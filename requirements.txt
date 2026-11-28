@@ -1,0 +1,7 @@
+# Python >= 3.9. The runner, search and teacher use only the standard library plus:
+numpy
+opencv-python-headless
+pillow
+# optional: rubric search reads one PDF source (falls back to an archived passage without it)
+pypdf
+# External tools (not pip): Blender 4.5.x (Cycles/OPTIX), ffmpeg, and for the Codex students the Codex CLI (Node.js).

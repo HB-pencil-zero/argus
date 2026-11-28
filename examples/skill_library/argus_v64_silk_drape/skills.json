@@ -1,0 +1,294 @@
+[
+  {
+    "name": "composition-envelope-and-gallery-light-hierarchy",
+    "kind": "method",
+    "fixes": "F2 + F4 — weak portrait scale, cropped cloth settlement, shallow architectural depth and evenly murky illumination.",
+    "when": "The existing cache completes the unveiling, but the camera allocates excessive area to blank room and loses the trailing cloth. Establish the final composition before adding architecture or changing physics.",
+    "preserve": "Slow physical push-in; complete unveiling; readable red cloth; warm bronze/cool gallery distinction; natural cloth shadows; existing collision behavior unless a trajectory change is explicitly rebaked; delivery pipeline.",
+    "do": [
+      "[starting guess] Build a shared camera-space envelope for bust, plinth and cloth instead of adjusting them independently. Use bpy_extras.object_utils.world_to_camera_view on evaluated cloth vertices and subject bounds across the cache. Compare neutral-clay renders with current framing and a revised camera while retaining the same light. Begin with camera.data.lens=45 mm and a physical push-in of 0.1–0.2 times the initial camera-to-subject distance. Starting final-frame targets: bust height 0.32–0.42 of image height, bust-plus-plinth height 0.65–0.8, settled cloth inside a 0.05 normalized-image margin. Keyframe camera.location and a tracking target, not focal-length zoom. If this envelope cannot contain the cloth, change only the existing pin path's lateral direction/end position toward the visible landing zone, preserving smooth motion and release timing, then rebake.",
+      "[starting guess] Design the room around that same envelope. Let H be bust-plus-plinth height in metres. Replace the close back-wall panel with an offset opening whose return wall lies another 1.5–3H behind it; construct actual jambs and wall thickness through mesh() or cube meshes. Keep the opening's strongest perspective line directed toward the hero rather than through the face. Place one low bench in the foreground outside both the camera-space hero silhouette and the measured swept cloth bounds. Use Principled wall Roughness=0.65–0.85, dimensionless. Compare clay renders: retain the change only if it produces unmistakable layered depth without requiring fog or decorative microdetail.",
+      "Separate sculpture illumination from cloth reflection using dedicated light-receiver collections. Create receivers with bpy.data.collections.new(), add the appropriate objects, and assign each light object's light_linking.receiver_collection. Do not alter shadow-linking collections: the covered sculpture must remain shadowed by the cloth. Starting guesses: orient a sculpture SPOT 30–45 degrees off the viewing direction; for illuminated radius R at distance D, initialize spot_size=2*atan(R/D), in radians. Start spot_blend=0.5 and shadow_soft_size=0.04H metres. Use a cloth AREA source of width 0.5–1H metres at a comparable distance, with lower intensity. These are look-development values, not measured gallery photometry.",
+      "[starting guess] Tune energies with isolated-light renders rather than adding lights or changing grading. Hold scene.view_settings.view_transform='AgX', the existing Medium High Contrast look, and exposure fixed. In scene-linear image measurements, begin with hero key contribution 3–5 times fill and distant wall pools 1–2 stops below the hero. Disable the existing room volume during this test. Reduce environment strength or use a matte off-camera flag if the shadow side remains uniformly filled. Keep atmospheric volume disabled unless the deeper architecture demonstrably needs it; if restored, use a bounded rear-bay ShaderNodeVolumeScatter → Material Output Volume with density sigma=tau/L, where L is the bay depth in metres and target optical depth tau begins at 0.02–0.06, dimensionless. Reject haze that raises foreground blacks."
+    ],
+    "check": "Use lookdev_inspect.py on 1280×720 previews at frames 1, 60, 120, 180 and 240, plus all-frame projected-bound checks. Require containment of the settled cloth, larger final portrait scale, and clear foreground/midground/background separation in clay as well as beauty renders. Verify covered bronze remains shadowed with light linking enabled. Confirm isolated-light measurements establish the intended hierarchy without clipping cloth highlights. If pin motion changed, repeat the full simulation and clearance audit before rendering the sequence.",
+    "sources": [
+      "https://docs.blender.org/manual/en/4.5/render/lights/light_linking.html"
+    ],
+    "evidence": [
+      {
+        "step": 3,
+        "url": "https://docs.blender.org/manual/en/4.5/render/lights/light_linking.html",
+        "quote": "With light linking, you can set up lights that only illuminate specific objects in the scene.",
+        "layer": "api"
+      },
+      {
+        "step": 3,
+        "url": "https://docs.blender.org/manual/en/4.5/render/lights/light_linking.html",
+        "quote": "If only included objects are specified, the light only affects those objects.",
+        "layer": "api"
+      }
+    ],
+    "step_evidence": [
+      {
+        "step": 1,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote supports camera-space envelope measurement, camera projection APIs, framing targets, or camera and cloth-path adjustments."
+      },
+      {
+        "step": 2,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote supports layered room construction, architectural placement relative to the subject and cloth, or wall roughness settings."
+      },
+      {
+        "step": 3,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/lights/light_linking.html",
+            "quote": "With light linking, you can set up lights that only illuminate specific objects in the scene.",
+            "layer": "api"
+          },
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/lights/light_linking.html",
+            "quote": "If only included objects are specified, the light only affects those objects.",
+            "layer": "api"
+          }
+        ],
+        "why": "Both quotes support the core technique of using light linking to restrict illumination to selected receiver objects, separating sculpture and cloth illumination."
+      },
+      {
+        "step": 4,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote supports isolated-light energy tuning, fixed color management, lighting ratios, or optical-depth-based volume settings."
+      }
+    ],
+    "dropped_numeric_claims": [],
+    "guess_tagged_settings": [],
+    "rejected_quotes": [],
+    "support_check": "llm_checked",
+    "source_kinds": [
+      "official_doc"
+    ],
+    "grounding": {
+      "steps": 4,
+      "sourced_steps": 1,
+      "dropped_numeric_sentences": 0,
+      "guess_tagged_settings": 0,
+      "quotes_verified": 4,
+      "quotes_rejected": 0,
+      "api_issues": 0,
+      "api_autofixed": 0
+    },
+    "api_issues": [],
+    "verified_on": "argus_v64_silk_drape_r0_g1",
+    "gate_verdict": {
+      "base": "argus_v64_silk_drape_r0",
+      "checks_before": 3,
+      "checks_after": 3,
+      "scores": {
+        "look": 2,
+        "motion": 0,
+        "task": 2,
+        "overall": 2
+      },
+      "pairwise_overall": 2
+    }
+  },
+  {
+    "name": "connected-gallery-geometry-and-parallax",
+    "kind": "method",
+    "fixes": "F2 — shallow background panels and broad empty planes lack actual connected exhibition-space depth.",
+    "when": "The verified camera and lighting arrangement works, but a substantial visible background region is physically shallow. Apply only when connected architecture can improve that region without moving the camera or obstructing the unveiling.",
+    "preserve": "Keep camera, lens, push-in, hero lighting and light linking, foreground bench, sculpture, plinth, floor collider and complete cloth cache. Preserve useful edge masking and the established negative space around the reveal.",
+    "do": [
+      "[starting guess] Diagnose geometry independently of lighting: render a temporary neutral material-override preview under broad illumination, with the delivery camera unchanged, then compare it with a simple offset doorway and rear-room blockout. Use bpy_extras.object_utils.world_to_camera_view at the beginning and end of the push-in. Starting acceptance target: connected architecture occupies 12–25% of the image and provides visible occlusion ordering without touching the hero silhouette. If the blockout cannot achieve that, abandon this card rather than compensating with brighter wall pools.",
+      "Cut an actual opening through a closed wall solid using wall.modifiers.new('GalleryOpening','BOOLEAN'), operation='DIFFERENCE', solver='EXACT' and object=door_cutter. Both operands must be manifold; apply the operation before excluding the cutter from the final scene. Starting proportional dimensions: for plinth width W metres, opening width=2.0–3.0 W, opening height=3.0–4.0 W and wall thickness=0.3–0.5 W. For W=0.8 m, this suggests a 1.6–2.4 m wide opening and 0.24–0.40 m deep reveals. Keep the reveals visible; a dark rectangular decal does not supply depth.",
+      "[starting guess] Using the existing mesh() helper and mesh.from_pydata, build a connected rear floor, ceiling and side walls extending 5–8 W behind the opening. Place a second offset portal another 3–5 W back, with lateral offset 0.5–1.5 W, and build real returns at both portals. Add one substantial abstract secondary exhibit, not scattered clutter, with projected height below half the hero's. Drive all bay dimensions from W in make_scene.py so later scale changes remain coherent. Tune the offset using occlusion and parallax, not a perfectly centered tunnel.",
+      "[starting guess] Before placing set geometry, sample the evaluated cloth across all 240 frames using evaluated_get(depsgraph).to_mesh(); transform vertices into world space, accumulate the swept bounds, and release each temporary mesh with to_mesh_clear(). Exclude these bounds plus a margin of 0.3 W from new architecture and dressing. Do not add Collision modifiers to distant set objects or modify the existing floor. Reuse existing wall/floor materials and existing lighting for the first gate; if the connected geometry is unreadable under that lighting, report the dependency instead of silently repeating the verified lighting-hierarchy intervention."
+    ],
+    "check": "Inspect frames 1, 120 and 240 at 1280×720 using lookdev_inspect.py. Require visible wall thickness and at least two rear occlusion layers, with near-reveal versus rear-exhibit parallax during the push-in. Starting full-frame gate: more than 5% of image pixels gain legible architectural structure rather than merely altered brightness. Confirm all new geometry lies outside the expanded cloth sweep and verify that original camera, lights, floor collider and cache references remain unchanged.",
+    "sources": [
+      "https://docs.blender.org/manual/en/4.5/modeling/modifiers/generate/booleans.html"
+    ],
+    "evidence": [
+      {
+        "step": 2,
+        "url": "https://docs.blender.org/manual/en/4.5/modeling/modifiers/generate/booleans.html",
+        "quote": "Cut the source meshes out of the modified mesh.",
+        "layer": "api"
+      }
+    ],
+    "step_evidence": [
+      {
+        "step": 1,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote supports material-override diagnosis, camera-space projection, or the architectural blockout acceptance test."
+      },
+      {
+        "step": 2,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/modeling/modifiers/generate/booleans.html",
+            "quote": "Cut the source meshes out of the modified mesh.",
+            "layer": "api"
+          }
+        ],
+        "why": "The quote supports the core Boolean subtraction technique used to cut an opening through the wall, though not the specific API, solver, or dimensions."
+      },
+      {
+        "step": 3,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote supports procedural construction of connected rear architecture, offset portals, or parallax-based layout."
+      },
+      {
+        "step": 4,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote supports evaluated-mesh sampling, swept-bounds computation, temporary-mesh cleanup, or clearance-based placement."
+      }
+    ],
+    "dropped_numeric_claims": [],
+    "guess_tagged_settings": [],
+    "rejected_quotes": [],
+    "support_check": "llm_checked",
+    "source_kinds": [
+      "official_doc"
+    ],
+    "grounding": {
+      "steps": 4,
+      "sourced_steps": 1,
+      "dropped_numeric_sentences": 0,
+      "guess_tagged_settings": 0,
+      "quotes_verified": 1,
+      "quotes_rejected": 0,
+      "api_issues": 0,
+      "api_autofixed": 0
+    },
+    "api_issues": [],
+    "verified_on": "argus_v64_silk_drape_r0_g1_g1",
+    "gate_verdict": {
+      "base": "argus_v64_silk_drape_r0_g1",
+      "checks_before": 3,
+      "checks_after": 3,
+      "scores": {
+        "look": 2,
+        "motion": 0,
+        "task": 2,
+        "overall": 2
+      },
+      "pairwise_overall": 2
+    }
+  },
+  {
+    "name": "single-field-multiscale-marble",
+    "kind": "method",
+    "fixes": "F5 — the refine() marble shader has equally weighted wandering veins, uniform matrix color and uncorrelated finish.",
+    "when": "The plinth occupies a substantial payoff-frame region and controlled comparisons identify its vein pattern as a stronger CG cue than its geometry or lighting. Replace only the marble shader block near refine() line 115.",
+    "preserve": "Keep plinth geometry, dimensions, bevels, transforms, collision behavior and honed finish; cloth settlement and contact shadows; bronze material; camera; lighting and caches.",
+    "do": [
+      "[starting guess] At frames 120, 180 and 240, compare the existing marble against a uniform pale Principled material with the same roughness, under identical lighting. If the plain material looks more convincing, prioritize pattern hierarchy; if both have the same shading defects, inspect normals and illumination first. Use a plinth material mask to estimate screen coverage. Starting gate: do not spend this repair pass here unless the plinth occupies at least 5% of a payoff frame or the change produces an equally substantial full-frame difference.",
+      "Create one shared volumetric coordinate warp. Assign an unscaled Empty to ShaderNodeTexCoord.object, aligned with the plinth and using scene metres. Connect Object to ShaderNodeTexNoise Vector; connect Noise Color through ShaderNodeVectorMath SUBTRACT with (0.5 [starting guess],0.5,0.5), then SCALE, then ADD back to Object coordinates. Use this resulting vector for every vein family. Starting guesses for slab width W metres: base noise scale=1.5/W inverse metres, Detail=3 dimensionless and warp amplitude=0.08–0.15 W metres. These are spatial noise scales, not claims of exact periodic frequency.",
+      "Generate the dominant bands with ShaderNodeTexWave using wave_type='BANDS', bands_direction='DIAGONAL' and wave_profile='SIN'; connect the shared warped vector to Vector and Fac to ShaderNodeValToRGB. Starting target spacing is 0.2–0.4 W metres, or 2.5/W–5/W cycles per metre; calibrate the Wave Scale input against measured band spacing rather than assuming its numerical value is a physical frequency. Make the dark crest narrow with broad pale shoulders. Feed a second Wave node from the same warped vector, with measured frequency 3–5 times higher and starting contrast only 15–25% of the primary family. Gate both families with a broad mask derived from the same warp-noise Fac, preserving large quiet regions rather than distributing equal veins everywhere.",
+      "[starting guess] Combine the related primary and secondary masks with ShaderNodeMath MULTIPLY and ADD, then use that combined mineral field for both Base Color and Roughness. Connect it through ShaderNodeValToRGB to Principled Base Color and through ShaderNodeMapRange to Roughness. Starting dimensionless values: matrix=(0.62,0.60,0.55,1), primary vein=(0.20,0.21,0.20,1), secondary vein=(0.42,0.42,0.39,1), roughness range=0.30–0.42. Use a softened remap of the same low-frequency warp-noise Fac for broad matrix transitions, not an unrelated noise network. Keep Bump disconnected for the first gate: geological color bands must not automatically become grooves in a honed surface."
+    ],
+    "check": "Run lookdev_inspect.py on full-resolution reveal and settlement frames, plus an adjacent-face plinth crop. Require one dominant vein family, weaker related secondary bands, broad quiet matrix areas and continuous pattern coordinates across edges. Confirm the roughness follows the same mineral structure without glossy zebra stripes or carved channels. Reject the revision if it only improves a magnified crop, competes with the hero, changes contact shadows through geometry edits, or leaves every vein equally strong.",
+    "sources": [
+      "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/wave.html"
+    ],
+    "evidence": [
+      {
+        "step": 2,
+        "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/wave.html",
+        "quote": "To replicate this, center its value range around zero, multiply it by a factor proportional to\n Distortion / Scale and add the result onto the texture coordinates.",
+        "layer": "api"
+      },
+      {
+        "step": 3,
+        "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/wave.html",
+        "quote": "The Wave Texture node adds procedural bands or rings with noise distortion.",
+        "layer": "api"
+      }
+    ],
+    "step_evidence": [
+      {
+        "step": 1,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "Neither quote supports the comparison render, diagnostic procedure, material mask, or screen-coverage gate."
+      },
+      {
+        "step": 2,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/wave.html",
+            "quote": "To replicate this, center its value range around zero, multiply it by a factor proportional to\n Distortion / Scale and add the result onto the texture coordinates.",
+            "layer": "api"
+          }
+        ],
+        "why": "q1 describes centering noise around zero, scaling it, and adding it to texture coordinates—the core coordinate-warp technique."
+      },
+      {
+        "step": 3,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/wave.html",
+            "quote": "The Wave Texture node adds procedural bands or rings with noise distortion.",
+            "layer": "api"
+          }
+        ],
+        "why": "q2 supports using Wave Texture to generate procedural bands with distortion, but does not establish the specified profile, spacing, contrast, or masking choices."
+      },
+      {
+        "step": 4,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "Neither quote supports combining mineral masks or using a shared mineral field to drive Base Color and Roughness."
+      }
+    ],
+    "dropped_numeric_claims": [],
+    "guess_tagged_settings": [
+      {
+        "step": 2,
+        "value": "0.5"
+      }
+    ],
+    "rejected_quotes": [],
+    "support_check": "llm_checked",
+    "source_kinds": [
+      "official_doc"
+    ],
+    "grounding": {
+      "steps": 4,
+      "sourced_steps": 2,
+      "dropped_numeric_sentences": 0,
+      "guess_tagged_settings": 1,
+      "quotes_verified": 2,
+      "quotes_rejected": 0,
+      "api_issues": 0,
+      "api_autofixed": 0
+    },
+    "api_issues": [],
+    "verified_on": "argus_v64_silk_drape_r0_g1_g2",
+    "gate_verdict": {
+      "base": "argus_v64_silk_drape_r0_g1",
+      "checks_before": 3,
+      "checks_after": 3,
+      "scores": {
+        "look": 2,
+        "motion": 0,
+        "task": 2,
+        "overall": 2
+      },
+      "pairwise_overall": 2
+    }
+  }
+]

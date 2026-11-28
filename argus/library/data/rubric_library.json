@@ -1,0 +1,114 @@
+{
+ "version": "6.3b",
+ "dev_rounds": [
+  "argus_v62_campfire_push_r1_m1",
+  "argus_v62_lantern_lake_r0_m1",
+  "argus_v62_glass_ice_pour_r0_g2",
+  "argus_v62_champagne_z_r0_m1",
+  "argus_v62_matcha_z_r0_m1",
+  "argus_v62_ink_water_bloom_r0_g1_g2",
+  "argus_v62_cola_fizz_r0_g1",
+  "argus_v62_silk_drape_r0"
+ ],
+ "still_threshold": 0.05,
+ "candidate_hash": "f5474d6cbfb93eb8a7b8dda2983e5b746cbe5ab2d67a51b68f137ac5d4c2f5c6",
+ "rules": [
+  {
+   "id": "abrupt_visual_pop",
+   "defect_kind": "pop",
+   "rule_text": "Flag an abrupt visual discontinuity within an intended continuous action when T['pop_peak'] exceeds the locally configured threshold. Define pop_peak as the maximum local-median-normalized adjacent-frame jump, with an amplitude floor to suppress trivial changes. Evaluate continuous-action spans rather than intentional edits. The threshold is a local operational choice, not a professional standard.",
+   "source_url": "https://www.scenedetect.com/docs/latest/api/detectors.html",
+   "kind": "metric",
+   "severity": "veto",
+   "evidence": [
+    "pop",
+    "timeline"
+   ],
+   "expr": "T['pop_peak'] > 6.0",
+   "local_policy": "An unmotivated appearance jump in a continuous shot is a hard regression.",
+   "verification": {
+    "method": "real_dev",
+    "dev_counts": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 7,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "dev_set_hash": "3c8f92c6b7087f111217e4c1a15b483c213abd445405e363f7935d4e4317e5ce"
+   },
+   "scope": "cross-task continuous shots"
+  },
+  {
+   "id": "unintended_static_action",
+   "defect_kind": "static",
+   "rule_text": "Flag an intended moving-action span when more than 40% of its duration has no significant frame-to-frame change. Calibrate the frame-difference noise floor separately; exclude intentional holds from the evaluated action span. The 0.4 cutoff is a local operational choice, not a professional standard.",
+   "source_url": "https://ffmpeg.org/ffmpeg-filters.html",
+   "kind": "metric",
+   "severity": "advisory",
+   "evidence": [
+    "still",
+    "timeline"
+   ],
+   "expr": "T['still_fraction'] > 0.4",
+   "verification": {
+    "method": "real_dev",
+    "dev_counts": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 1,
+     "tn": 5,
+     "precision": 1.0,
+     "recall": 0.6666666666666666
+    },
+    "dev_set_hash": "3c8f92c6b7087f111217e4c1a15b483c213abd445405e363f7935d4e4317e5ce"
+   },
+   "scope": "cross-task continuous shots"
+  },
+  {
+   "id": "beverage_colour_family_review",
+   "defect_kind": "colour",
+   "kind": "metric",
+   "severity": "advisory",
+   "rule_text": "Flag for major colour review when more than half of available projected drink samples have a median HSV hue more than 20 degrees from every retrieved swatch in the identified beverage family (matcha, orange juice, or espresso), allowing exposure, dark, and uncoloured exceptions. The references are named digital swatches, not calibrated physical measurements; lighting, grading, and drink variation limit their authority, so this is a cautious review candidate rather than proof of a defect. Outside-family cases return zero; missing measurements are not a pass.",
+   "source_url": "https://raw.githubusercontent.com/meodai/color-names/master/src/colornames.csv",
+   "evidence": [
+    "timeline",
+    "subject"
+   ],
+   "expr": "T['wrong_hue_fraction'] > 0.5",
+   "references": {
+    "matcha": {
+     "Matcha": "#d8d458",
+     "Matcha Powder": "#a0d404",
+     "Matcha Mecha": "#9faf6c",
+     "Rainforest Matcha": "#446019"
+    },
+    "orange juice": {
+     "Orange Juice": "#ff7f00",
+     "Orange Peel": "#ffa000"
+    },
+    "espresso": {
+     "Espresso": "#4e312d",
+     "Double Espresso": "#54423e",
+     "Ethereal Espresso": "#3e2723",
+     "Espresso Crema": "#d09c43"
+    }
+   },
+   "verification": {
+    "method": "real_dev",
+    "dev_counts": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 7,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "dev_set_hash": "3c8f92c6b7087f111217e4c1a15b483c213abd445405e363f7935d4e4317e5ce"
+   },
+   "scope": "named beverage references"
+  }
+ ]
+}

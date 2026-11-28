@@ -1,0 +1,45 @@
+#!/bin/bash
+# gate.sh v5 BASE_ROUND CARDFILE GATE_NAME GPU CODEX_HOME_DIR [MINUTES] [FEEDBACK_DIR]
+# Argus v5 upgrades:
+# - Copies hero_4k.jpg + sheet.jpg + detail.jpg + diagnosis.md into $G/teacher_feedback/ for high-res surgical look-dev repair.
+# - Preserves strict isolation and enforces look-dev keyframe inspection before full-sequence parallel OPTIX render.
+# Paths come from the environment (exported by the runner, see argus/config.py / README "Configure").
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+W=${ARGUS_WORKSPACE:?set ARGUS_WORKSPACE}; PY=${ARGUS_PYTHON:-python3}
+B=$W/rounds/$1; G=$W/rounds/$3; MIN=${6:-38}; FB=${7:-}
+chmod a-w "$B/out/"*.blend "$B/out/"*.mp4 2>/dev/null || true
+rm -rf "$G"; mkdir -p "$G"; if command -v rsync >/dev/null 2>&1; then rsync -a --exclude="*cache*" --exclude="*mantaflow*" --exclude="*.vdb" --exclude="*.uni" --exclude="*.bobj.gz" --exclude="*.bphys" --exclude="out/frames" --exclude="tmp" "$B/" "$G/"; else cp -a "$B/." "$G/"; rm -rf "$G/out/frames" "$G/tmp" "$G/"*cache* "$G/out/"*cache* 2>/dev/null || true; fi
+chmod -R u+w "$G/out" "$G/make_scene.py" 2>/dev/null || true
+rm -rf "$G/out/preview" "$G/out/"*.blend1 "$G/_log" "$G/teacher_feedback"; rm -f "$G/student.log" "$G/last_message.md"
+grep -rlI --exclude-dir=out --exclude-dir=tmp --exclude-dir=_log "rounds/$1\b" "$G" 2>/dev/null | xargs -r sed -i "s#rounds/$1\b#rounds/$3#g"
+if [ -f "$G/TASK_original.md" ]; then rm -f "$G/TASK.md"; else mv "$G/TASK.md" "$G/TASK_original.md"; fi
+if [ -n "$FB" ] && [ -d "$FB" ]; then
+  mkdir -p "$G/teacher_feedback"
+  for f in hero_4k.jpg sheet.jpg detail.jpg diagnosis.md; do
+    [ -f "$FB/$f" ] && cp -p "$FB/$f" "$G/teacher_feedback/$f"
+  done
+fi
+FIX=$(grep -m1 '^fixes:' "$2" | sed 's/^fixes: *//')
+PRESERVE=$(grep -m1 '^preserve:' "$2" | sed 's/^preserve: *//')
+cat > "$G/TASK.md" <<EOT
+# Surgical Cinema Upgrade Task (Argus v5 Gate)
+
+This folder holds a verified base attempt at the task in TASK_original.md: its code, its outputs in out/, and its NOTES.md.
+A Film/VFX Supervisor evaluated both the high-resolution renders AND the base code, and diagnosed this specific gap:
+
+    $FIX
+
+## Surgical Preservation Rule (CRITICAL — DO NOT REGRESS)
+${PRESERVE:-Preserve all working camera framing, lighting, materials, assets, and physics from the base attempt.}
+FIRST inspect \`teacher_feedback/diagnosis.md\`, \`teacher_feedback/hero_4k.jpg\`, \`teacher_feedback/sheet.jpg\`, and \`teacher_feedback/detail.jpg\` before editing \`make_scene.py\`.
+Make targeted, high-leverage surgical upgrades to apply the skill card below so the visual/physical leap is unmistakably visible in high-res keyframes WITHOUT breaking any working strength.
+
+## Execution Discipline (Time budget: ~$MIN minutes)
+1. Apply the skill card surgically to \`make_scene.py\` (do not rewrite working parts from scratch).
+2. Render 3-4 diagnostic keyframes into \`out/preview/\`, run \`$PY lookdev_inspect.py out/preview --out out/preview\`, visually inspect them against \`teacher_feedback/hero_4k.jpg\`, and refine once if needed so the upgrade clearly beats the base render!
+3. Regenerate full \`out/scene.blend\`, ALL \`out/frames/\` (Cycles OPTIX GPU, >=48-64 samples + denoising, 4-6 parallel GPU workers), and \`out/video.mp4\`.
+4. Append a concise "Repair & Measured Delta" section to \`NOTES.md\`.
+
+$(cat "$2")
+EOT
+TMO=$(( (MIN + 15) * 60 )) CH=${5:-codex_home_sub500} bash "$HERE/student.sh" "$3" "$4"

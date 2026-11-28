@@ -1,0 +1,193 @@
+# Argus
+
+Argus is a method for letting a model improve itself from **external knowledge**. It has three parts:
+
+1. **Search** – find external knowledge (docs, tutorials, practitioner write-ups, Q&A, papers, open-source code) about
+   what the result should *look like in reality*, how *professionals* do it, and which *API* calls implement it.
+2. **Skill library** – keep only techniques that were *verified to actually help*. A technique enters the library as a
+   *skill card* only after a gated experiment shows it improves the result.
+3. **Teacher** – look at the results, judge them, and decide what is kept.
+
+Search is the key part. The review checks themselves are also found by search: the teacher's rubric rules are
+retrieved from professional QC sources and validated against labelled rounds before they may veto anything.
+
+The method is model-agnostic. This implementation drives text-to-3D video tasks in Blender (a "student" model writes and
+runs `make_scene.py`, renders 240 frames + `video.mp4`) and talks to any OpenAI-compatible endpoint.
+
+## How one experiment runs
+
+```
+task.md ──► check-first search (rubric rules for this shot) ──► round 0 (student builds the shot, or --seed-round)
+   ▲                                                                   │
+   │                         teacher diagnosis (frames + code + checks)│
+   │                                                                   ▼
+   │          agentic search ──► 3 candidate skill cards (each step backed by a verbatim quote from a page it read,
+   │                               Blender API names checked offline against the real 4.5 RNA)
+   │                                                                   │
+   │                         one GATE per card (parallel): copy base round, apply only that card, re-render
+   │                                                                   │
+   │       teacher judges each gate vs. its base ──► ADOPT → card appended to library/skills.json
+   │                                                └► REJECT (Pareto near-miss → one targeted polish round, re-judged)
+   └──── warm-start round merges all adopted cards into the best round; repeat for --rounds
+```
+
+### How the teacher's gates work
+
+A gate is a controlled experiment. `scripts/gate.sh` clones the base round, writes a surgical `TASK.md` that contains
+the diagnosed gap, a "do not regress" list and exactly one skill card, then runs the student on it. The teacher then
+compares base (A) and gate (B) (`pair_judge_noref` in `argus/runner/main.py`):
+
+* **Measurements** (`argus/teacher/telemetry.py`, `probe_runner.py` + `camera_probe.py` inside Blender): frame count,
+  pops/flashes between frames, frozen stretches, when the action ends, and whether the subject stays in frame.
+* **Rubric library** (`argus/library/`): rules found by search and frozen in `data/rubric_library.json`. A rule may
+  **veto** only if it passed validation on real labelled rounds (`verify_rubrics.gate`: on the dev split it must catch at
+  least 2/3 of true defects with at most one false alarm). All other rules are advisory. Shot-specific rules found by
+  search at run time are added only after the same real-data validation.
+* **Substance check** (`argus/teacher/substance_check.py`): a reviewer that is not shown the brief describes what each
+  substance looks like over time (e.g. "the poured stream is colourless, it turns brown in the glass"). The continuity
+  part carries veto power only because its labelled validation (`data/substance_verification.json`) passes the same
+  gate.
+* **Blind review** (`argus/teacher/blind_review.py`): an independent model describes both clips without the brief. A
+  second call lists mismatches with the brief. Both are cached by content hash.
+* **Pairwise judge**: high-res hero frame + contact sheet + 1:1 detail crop of A and B, shown in both orders
+  (position-swapped). It scores look / motion / task / overall in −2..+2.
+
+Adoption rule (`_should_adopt`): reject if B introduces a vetoed failure, or passes fewer veto checks than A.
+Otherwise adopt if overall ≥ +1, or if overall = 0 and B passes more checks or gains ≥ 2 axis points with no axis worse.
+Near-misses that win on one axis but lose on another get one *Pareto polish* round fed with the judge's exact critique.
+Adopted cards are stored with their evidence (`verified_on`, `gate_verdict`) in
+`$ARGUS_WORKSPACE/argus_auto_runs/<exp>/library/skills.json`.
+
+## Install
+
+```bash
+git clone <this repo> argus && cd argus
+python -m pip install -r requirements.txt      # numpy, opencv-python-headless, pillow, (optional) pypdf
+```
+
+External tools (only needed for live runs): Blender 4.5.x with a GPU (Cycles/OPTIX), `ffmpeg`, and, for the Codex
+students (`astra*` backends), the Codex CLI with Node.js. Python ≥ 3.9. No package install is needed: run from the repo
+root or put the repo on `PYTHONPATH`.
+
+## Configure
+
+All machine-specific settings are environment variables (see `argus/config.py`). Run `python -m argus.config` to
+print the effective values. Copy `configs/argus.env.example` to `configs/local.env` (git-ignored), edit it, and load
+it with `set -a; . configs/local.env; set +a`.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `ARGUS_WORKSPACE` | `<repo>/workspace` | `rounds/<round>/` (student folders), `argus_auto_runs/<exp>/` (logs, `library/skills.json`), `codex_home*/key.env`, `tools/codex`, `assets_scenes/` |
+| `ARGUS_ARTIFACTS` | `$ARGUS_WORKSPACE/argus_artifacts` | teacher cache (telemetry, VLM verdicts, blind reviews), keyed by content hash |
+| `ARGUS_KEY_DIR` | `$ARGUS_WORKSPACE/keys` | one-line key files `.ds_official_key`, `.sub2api_key` (python students) |
+| `ARGUS_ASSETS` | `$ARGUS_WORKSPACE/assets_scenes` | substituted for `${ARGUS_ASSETS}` in `tasks/*.md` |
+| `ARGUS_PYTHON` | the running interpreter | Python used for students and named in student prompts |
+| `ARGUS_BLENDER` (or `BLENDER`) | `blender` | Blender 4.5 binary (camera probe, scene probes, tasks) |
+| `ARGUS_BLENDER_USERPREF` | `~/.config/blender/4.5/config/userpref.blend` | headless OPTIX prefs copied into each round |
+| `ARGUS_CODEX_BIN` | `$ARGUS_WORKSPACE/tools/codex/node_modules/.bin/codex` | Codex CLI for codex students |
+| `ARGUS_RELAY_BASE` | *(unset)* | OpenAI-compatible base URL (`…/v1`) for `astra_sub2`, `astra_sub500`, `qwen4`, `glm` and for web search (`/responses` with `web_search`) |
+| `ARGUS_ALT_RELAY_BASE` | *(unset)* | base URL for the `astra` backend |
+| `ARGUS_DEEPSEEK_BASE` | `https://api.deepseek.com` | `deepseek` backend |
+| `ARGUS_SEARCH_MODEL` | `gpt-6.2-astra` | model used for relay web search / page reading |
+| `ARGUS_SEARCH_KEY_ENV` | `$ARGUS_WORKSPACE/codex_home_sub500/key.env` | key file for search (`export SUB2API_OPENAI_API_KEY=...`) |
+| `ARGUS_RELAY_SESSION_ID` | `codex-cli-default` | `session_id` header sent to `ARGUS_RELAY_BASE` |
+
+**Credentials** are never stored in the repo. Backends `astra*` read `export <VAR>=...` from
+`$ARGUS_WORKSPACE/<codex_home>/key.env`; this is the same file the Codex CLI student sources. Backends
+`deepseek`/`qwen4`/`glm` read a one-line file in `$ARGUS_KEY_DIR`. Per-backend overrides are `ARGUS_KEY_ASTRA_SUB500`,
+`ARGUS_KEY_ASTRA_SUB2`, `ARGUS_KEY_ASTRA`, `ARGUS_KEY_DEEPSEEK`, `ARGUS_KEY_QWEN4` and `ARGUS_KEY_GLM`. If the selected
+backend has no endpoint or no credential, the runner automatically switches to `--dry-run`.
+
+Backends (`--backend`): `astra_sub500` (default, `gpt-6.1-sol`), `astra_sub2` / `astra` (`gpt-6-astra`), all with
+Codex CLI students; `deepseek`, `qwen4`, `glm` with the built-in python tool-calling students in `scripts/students/`.
+
+## Run one example task
+
+Dry run. It needs no relay and no GPU, and makes no model calls. It walks through the whole experiment: config, task,
+target frame count, frozen rubric library with veto/advisory status, the skill library plus the offline Blender API
+check, the round-0 `TASK.md` the student would get, one gate card per candidate, and the exact student/gate commands:
+
+```bash
+export ARGUS_WORKSPACE=$PWD/workspace
+python -m argus --exp demo_vase --task tasks/vase_shatter.md --backend astra_sub500 --gate-parallel 2 \
+    --library examples/skill_library/argus_v64_vase_shatter/skills.json --dry-run
+# -> workspace/argus_auto_runs/demo_vase/dry_run/{TASK_r0.md, card_0.md, card_1.md}
+```
+
+Check the endpoint with one tiny call (a few tokens):
+
+```bash
+python scripts/smoke_relay.py astra_sub500
+```
+
+Live run on one GPU. It takes hours and needs Blender + GPU + relay:
+
+```bash
+python -m argus --exp vase_demo --task tasks/vase_shatter.md --backend astra_sub500 --gpu 0 \
+    --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish --rounds 2 --r0-min 48 --gate-min 45 --improve-min 45
+# optional: --seed-round <existing round under $ARGUS_WORKSPACE/rounds> to start from an earlier delivery
+```
+
+To score an existing delivery with the frozen rubric library: `python -m argus --rubric-only <round> [--offline]`
+(`--offline` only uses cached VLM decisions). `scripts/zenith/run_zenith_4gpu.sh` is the job script for a 4-GPU node
+(one experiment per GPU, with pre-flight checks).
+
+Logs: `$ARGUS_WORKSPACE/argus_auto_runs/<exp>/argus.log`; the search trace for each round is in
+`search_r*/agentic_search_trace.json`; the video for each round is in `$ARGUS_WORKSPACE/rounds/<round>/out/video.mp4`.
+Watch the whole video frame by frame before trusting a verdict. Screenshots miss defects such as a pour that is
+transparent until it reaches the glass.
+
+## Tests
+
+```bash
+python -m compileall -q argus scripts tests
+python tests/t_audit.py          # offline unit test of the search evidence audit (no network)
+python tests/search_e2e.py       # PAID end-to-end search against the relay (~15 calls); manual only
+```
+
+## Layout
+
+```
+argus/
+  config.py                 every path / endpoint / credential lookup (env vars, documented defaults)
+  search/
+    agentic_search.py       tool-using research agent (relay web search + page reading, GitHub, StackExchange, arXiv,
+                            Blender docs); junk-site filter; three layers: reality -> craft -> API; per-step evidence
+                            audit (verbatim quotes from pages actually read; unsupported numbers dropped or labelled)
+    api_check.py            offline check of Blender 4.5 API names in skill cards (data/blender45_api.json)
+    rubric_search.py        search for professional review criteria -> candidate rubric rules
+    mixed_search.py         earlier stand-alone multi-source retriever (StackExchange / GitHub / Blender docs)
+    data/blender45_api.json Blender 4.5.10 RNA dump (regenerate: scripts/dump_blender_api.py)
+  library/
+    verify_rubrics.py       validates candidate rules on labelled rounds and freezes the library (the veto gate)
+    rubric_runtime.py       evaluates metric / VLM rules on a round
+    rubric_integration.py   adapter used by the runner (shared library + shot-specific verified rules)
+    rubric_features.py      colour / framing features used by rules
+    data/                   rubric_library.json (frozen), labels.json, substance_labels.json, substance_verification.json
+  teacher/
+    telemetry.py            frame-level measurements + evidence images
+    probe_runner.py, camera_probe.py   subject-in-frame probe run inside Blender
+    blind_review.py         brief-blind description + mismatch check
+    substance_check.py      substance continuity / identity check
+    lookdev_inspect.py      copied into every round; students use it to self-inspect previews
+    common.py               shared paths and atomic JSON I/O
+  runner/
+    main.py                 the Argus experiment loop (v6.3/v6.4): `python -m argus` / `python -m argus.runner.main`
+    base_v62.py             previous runner version (v6.2); also provides the LLM client (`llm_call`, `llm_json`,
+                            BACKENDS) used by the teacher modules
+    handoff_parallel.py     legacy helper for base_v62 (wait for r0, relaunch with parallel gates)
+scripts/
+  student.sh, gate.sh       Codex CLI student / gate (gate_ds.sh, gate_qw.sh, gate_glm.sh for python students)
+  students/                 ds_student.py, qw_student.py, glm_student.py (tool-calling students, sandboxed commands)
+  zenith/run_zenith_4gpu.sh 4-GPU job script
+  smoke_relay.py            one tiny live call
+  dump_blender_api.py       regenerate the Blender RNA dump
+configs/argus.env.example   configuration template
+tasks/                      example task briefs (vase shatter, domino chain, helicopter take-off, silk drape, cola pour)
+examples/skill_library/     real skill libraries (skills.json + rendered verified_library.md) from four v6.4 runs
+tests/                      t_audit.py (offline), search_e2e.py (paid)
+```
+
+## License
+
+The original code does not state a license, so this repository has no LICENSE file. Ask the authors before reusing it.

@@ -1,0 +1,125 @@
+{
+ "_note": "Ground truth from a manual full-video audit 2026-11-27 (逐帧复核_1127.md). Round dirs under $ARGUS_WORKSPACE/rounds/. defects: list of defect kinds present; [] = clean on that axis. score = reviewer 1-5.",
+ "argus_v62_campfire_push_r1_m1": {
+  "score": 3.8,
+  "defects": [],
+  "notes": "good; a bit dark",
+  "split": "dev"
+ },
+ "argus_v62_red_wine_pour_r0_g0": {
+  "score": 3.5,
+  "defects": [],
+  "notes": "good; last 6 frames bottle empty but still in place, glass reflections whitish",
+  "split": "heldout"
+ },
+ "argus_v62_lantern_lake_r0_m1": {
+  "score": 3.5,
+  "defects": [
+   "static"
+  ],
+  "notes": "pretty, but almost nothing moves for 10 s",
+  "split": "dev"
+ },
+ "argus_v62_honey_drizzle_r0_g2": {
+  "score": 3.3,
+  "defects": [
+   "material",
+   "static"
+  ],
+  "notes": "honey on pancake side looks like an orange hard shell; second half nearly static",
+  "split": "heldout"
+ },
+ "argus_v62_glass_ice_pour_r0_g2": {
+  "score": 3.2,
+  "defects": [
+   "out_of_frame",
+   "static"
+  ],
+  "notes": "bottle leaves frame, last 9 s static",
+  "split": "dev"
+ },
+ "argus_v62_sparkling_r0_g1": {
+  "score": 3.0,
+  "defects": [
+   "out_of_frame"
+  ],
+  "notes": "bottle mostly outside the frame; few bubbles",
+  "split": "heldout"
+ },
+ "argus_v62_champagne_z_r0_m1": {
+  "score": 2.8,
+  "defects": [
+   "material"
+  ],
+  "notes": "second half: overflowing wine becomes white rigid sheets on the rims, plastic",
+  "split": "dev"
+ },
+ "argus_v62_matcha_z_r0_m1": {
+  "score": 2.6,
+  "defects": [
+   "colour",
+   "static"
+  ],
+  "notes": "from 2 s whole glass neon green, no milk/matcha layering; unchanged for 8 s",
+  "split": "dev"
+ },
+ "argus_v62_orange_juice_r0": {
+  "score": 2.7,
+  "defects": [
+   "colour",
+   "material",
+   "static"
+  ],
+  "notes": "looks like apple juice; oranges pink plastic; last 5 s static",
+  "split": "heldout"
+ },
+ "argus_v62_ink_water_bloom_r0_g1_g2": {
+  "score": 2.6,
+  "defects": [
+   "material",
+   "framing"
+  ],
+  "notes": "ink blobs like cotton balls; tank and drop not visible",
+  "split": "dev"
+ },
+ "argus_v62_espresso_fresh_r0_g0_p": {
+  "score": 2.5,
+  "defects": [
+   "colour",
+   "static"
+  ],
+  "notes": "white milk + ice, coffee hardly visible; little change in 10 s",
+  "split": "heldout"
+ },
+ "argus_v62_cola_fizz_r0_g1": {
+  "score": 1.8,
+  "defects": [
+   "pop",
+   "material",
+   "penetration"
+  ],
+  "notes": "frame 144 whole glass suddenly changes (temporal pop); liquid turns to metallic sheets; ice through glass; foam top like sandpaper",
+  "split": "dev"
+ },
+ "argus_v62_waterfall_mist_r0_g1": {
+  "score": 2.2,
+  "defects": [
+   "material",
+   "static"
+  ],
+  "notes": "water like a white ice block, barely flows",
+  "split": "heldout"
+ },
+ "argus_v62_silk_drape_r0_m2": {
+  "score": 3.5,
+  "defects": [],
+  "notes": "GPT best; ok",
+  "split": "heldout"
+ },
+ "argus_v62_silk_drape_r0": {
+  "score": 3.3,
+  "defects": [],
+  "notes": "GPT r0",
+  "split": "dev"
+ }
+}
