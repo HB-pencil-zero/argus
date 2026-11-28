@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.bak*
+*.out
+*.log
+.DS_Store
+# local workspace / caches / credentials - never commit
+workspace/
+configs/local.env
+*.env
+!configs/argus.env.example
+key.env
+*.key
+.*_key

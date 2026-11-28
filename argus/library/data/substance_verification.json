@@ -1,0 +1,3 @@
+{"_note": "Claude C1 2026-11-27. Labels: substance_labels.json (written before any run). Run 2 = substance_check VERSION c1-1127-v2 (v64/c1/substance_run2.jsonl). The container-emptying exclusion was added after run 1 produced one FP (red wine bottle emptying) - so heldout numbers are not fully blind for that one round. Run 1 (v1 prompt): continuity tp7 fp1 fn0 tn16.",
+ "continuity": {"counts": {"tp": 7, "fp": 0, "fn": 0, "tn": 17}, "heldout": {"tp": 3, "fp": 0, "fn": 0, "tn": 16}, "dev": {"tp": 4, "fp": 0, "fn": 0, "tn": 1}, "unscored_ambiguous": 1},
+ "identity": {"counts": {"tp": 7, "fp": 0, "fn": 3, "tn": 10}, "heldout": {"tp": 3, "fp": 0, "fn": 3, "tn": 9}, "note": "misses OJ-looks-like-apple-juice x2 and neon matcha: stays advisory"}}

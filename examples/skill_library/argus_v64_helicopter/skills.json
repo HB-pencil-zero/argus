@@ -1,0 +1,503 @@
+[
+  {
+    "name": "sun-sky-and-optical-depth-separation",
+    "kind": "method",
+    "fixes": "F2 — flat olive illumination, weak sunward edge and flattening atmosphere; F4 — existing dust structure poorly revealed.",
+    "when": "Apply when TEX_SKY and working dust grids exist but golden-hour directionality is weak. At t=0 first inspect the actual sun strength, world strength and world-volume connection; do not infer them from telemetry.",
+    "preserve": "Preserve rescue colours, existing AgX transform, rotor blur, simulated density timing, GPU delivery and readable shadows. Do not substitute exposure, saturation or volume emission for directional illumination.",
+    "do": [
+      "[starting guess] Lock scene.view_settings.exposure at its current value and render one hero frame with atmosphere disabled in three variants: sun-only, sky-only and combined. Then restore atmosphere for a fourth comparison. Put identical neutral diffuse patches on sun-facing and shadow-facing pad surfaces. Missing direction in sun-only means orientation or occlusion; lost contrast in combined means excess fill; lost contrast only after atmosphere means excessive extinction. Keep shaders and camera fixed during this test.",
+      "Establish a single solar direction: use an explicit SUN object and ShaderNodeTexSky with sky_type='NISHITA' and sun_disc=False. Align sky.sun_elevation and sky.sun_rotation with the SUN direction using radians in Python. Start elevation at 7 degrees and a rear three-quarter azimuth, then tune by the actual fuselage rim and shadow projection. Start sun.data.angle at math.radians(0.6), sun.data.energy at 2.0 and sun.data.color at (1.0,0.72,0.46); these are artistic calibration seeds, not measured irradiance. Adjust World Background Strength from an initial 0.2 until neutral sunlit/shaded patches have a scene-linear luminance ratio near 4:1. Preserve cooler sky contribution rather than tinting the entire image orange.",
+      "If a haze shader is connected to World Output Volume, replace that unbounded atmosphere with closed, outward-facing mesh bounds. Connect ShaderNodeVolumeScatter to ShaderNodeOutputMaterial's Volume input and leave Surface unconnected. Shape density spatially inside the bounds so distant landforms receive aerial perspective without equally veiling the foreground. Keep the simulated dust VDB separate and preserve its density attribute.",
+      "Calibrate bounded haze using representative camera-path length L in metres: start scattering coefficient near tau/L with dimensionless optical-depth target tau=0.15 for a distant landform. Reduce foreground optical depth rather than globally reducing contrast. For dust, keep density unchanged while comparing anisotropy values 0.0 [starting guess], 0.4 [starting guess] and 0.6 [starting guess], all dimensionless. Choose a value and sun azimuth that reveal front edges without washing out internal density variation. Do not animate shader density to fake the advancing ring. Retain current volume bounces initially and benchmark before increasing them."
+    ],
+    "check": "Run lookdev_inspect.py on full-resolution frames 1, 96, 160 and 224, including aircraft and dust crops. Inspect scene-linear diagnostic patches separately from display-transformed PNG statistics. Proposed acceptance targets: approximately 4:1 sunlit/shaded neutral-patch ratio, visible sunward aircraft edge, declining background contrast with distance, and foreground contrast close to the no-haze baseline. Require the raw density front to remain recognizable in the beauty render and highlight clipping below 1%. Benchmark both clear and dusty frames before starting the full sequence.",
+    "sources": [
+      "https://docs.blender.org/manual/en/4.5/render/lights/light_object.html",
+      "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/sky.html",
+      "https://docs.blender.org/manual/en/4.5/render/materials/components/volume.html"
+    ],
+    "evidence": [
+      {
+        "step": 2,
+        "url": "https://docs.blender.org/manual/en/4.5/render/lights/light_object.html",
+        "quote": "A sun light provides light of constant intensity emitted in a single direction from infinitely far away.",
+        "layer": "api"
+      },
+      {
+        "step": 2,
+        "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/sky.html",
+        "quote": "Enable/Disable sun disc lighting.",
+        "layer": "api"
+      },
+      {
+        "step": 3,
+        "url": "https://docs.blender.org/manual/en/4.5/render/materials/components/volume.html",
+        "quote": "Meshes can also be used to create such shapes by removing the default surface shader\nand using a volume shader with the mesh shape defining the volume bounds\nand textures defining the volume density.",
+        "layer": "craft"
+      },
+      {
+        "step": 4,
+        "url": "https://docs.blender.org/manual/en/4.5/render/materials/components/volume.html",
+        "quote": "negative values let light scatter mostly backwards, and positive values let light scatter mostly forward.",
+        "layer": "craft"
+      }
+    ],
+    "step_evidence": [
+      {
+        "step": 1,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote describes the lighting-isolation renders, neutral-patch diagnostic, exposure lock, or contrast-based diagnosis."
+      },
+      {
+        "step": 2,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/lights/light_object.html",
+            "quote": "A sun light provides light of constant intensity emitted in a single direction from infinitely far away.",
+            "layer": "api"
+          },
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/sky.html",
+            "quote": "Enable/Disable sun disc lighting.",
+            "layer": "api"
+          }
+        ],
+        "why": "q1 supports using a Sun light for a single directional solar contribution; q2 supports disabling sky sun-disc lighting. Neither quote establishes the proposed calibration values or alignment API."
+      },
+      {
+        "step": 3,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/materials/components/volume.html",
+            "quote": "Meshes can also be used to create such shapes by removing the default surface shader\nand using a volume shader with the mesh shape defining the volume bounds\nand textures defining the volume density.",
+            "layer": "craft"
+          }
+        ],
+        "why": "q3 directly supports mesh-bounded volumes with the surface shader removed and spatial density defined by textures."
+      },
+      {
+        "step": 4,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/materials/components/volume.html",
+            "quote": "negative values let light scatter mostly backwards, and positive values let light scatter mostly forward.",
+            "layer": "craft"
+          }
+        ],
+        "why": "q4 supports the dust-calibration technique of varying scattering directionality. It does not support the haze coefficient formula, optical-depth target, or bounce benchmarking."
+      }
+    ],
+    "dropped_numeric_claims": [],
+    "guess_tagged_settings": [
+      {
+        "step": 4,
+        "value": "0.0"
+      },
+      {
+        "step": 4,
+        "value": "0.4"
+      },
+      {
+        "step": 4,
+        "value": "0.6"
+      }
+    ],
+    "rejected_quotes": [],
+    "support_check": "llm_checked",
+    "source_kinds": [
+      "official_doc"
+    ],
+    "grounding": {
+      "steps": 4,
+      "sourced_steps": 3,
+      "dropped_numeric_sentences": 0,
+      "guess_tagged_settings": 3,
+      "quotes_verified": 4,
+      "quotes_rejected": 0,
+      "api_issues": 0,
+      "api_autofixed": 0
+    },
+    "api_issues": [],
+    "verified_on": "argus_v64_helicopter_r0_g0",
+    "gate_verdict": {
+      "base": "argus_v64_helicopter_r0",
+      "checks_before": 3,
+      "checks_after": 3,
+      "scores": {
+        "look": 2,
+        "motion": 0,
+        "task": 2,
+        "overall": 2
+      },
+      "pairwise_overall": 2
+    }
+  },
+  {
+    "name": "authored-landforms-and-clustered-meadow",
+    "kind": "method",
+    "fixes": "F1 — sinusoidal hills, uniform grass carpet, rounded trees and weak foreground/background composition.",
+    "when": "At t=0 the pad and aircraft contacts are correct, but the surrounding terrain and vegetation remain visibly procedural. Rebuild vegetation rest positions and affected physics caches after changing terrain.",
+    "preserve": "Keep pad elevation and markings, skid contact, low dolly, aircraft hierarchy, grass springs, natural contact masking, verified lighting and the complete GPU delivery pipeline.",
+    "do": [
+      "[starting guess] Diagnose silhouette/layout before materials: use scene.frame_set() and reversible neutral diffuse overrides for terrain and trees at frames 1, 120 and 240. Compare these against original-material renders with identical camera and lighting. Persistent horizontal bands and rounded crowns identify geometry/layout failure. Recompose around one near-camera vegetation bank covering approximately 15–25% of image area, an unobstructed pad corridor and overlapping background ridges; those coverage targets are design guesses. Project candidate geometry with bpy_extras.object_utils.world_to_camera_view before generating expensive vegetation.",
+      "Replace terrain_z's sinusoidal base with deliberately positioned broad landforms, then add medium and fine relief rather than relying on noise to compose the scene. The source requires high-, medium- and low-frequency layers. Implementation guesses, with R the measured rotor radius in metres: broad ridge widths 4–12R and relief 0.4–1.5R, swale widths 0.5–2R and depth 0.05–0.2R, foreground hummock widths 0.08–0.3R and height 0.01–0.04R. Implement one CPU terrain_z(x,y) using elongated ridge/swale functions plus seeded multiscale noise; create its mesh with bpy.data.meshes.new and mesh.from_pydata. Blend to the unchanged pad plane with a smooth exclusion mask. Use the identical function and gradient for grass roots, collision heights and slope masks; do not add an unevaluated second displacement after planting.",
+      "[starting guess] Replace independent uniform grass scatter with seeded patch sampling p=pad_exclusion*slope_suitability*patch_density. Begin with patch correlation lengths 0.4–1.5R and within-patch clump radii 0.04–0.15R. Species heights remain ecological design guesses rather than scaling blindly with the helicopter: turf 0.08–0.18 m, meadow blades 0.25–0.55 m, sparse seed heads 0.5–0.9 m. Create shared prototype meshes with bpy.data.objects.new(name, prototype.data), keep stable root IDs, and evaluate the existing grass spring solver at each root. Use one metre-scaled terrain Empty for ShaderNodeTexCoord.object; connect Object → ShaderNodeTexNoise.Vector → ShaderNodeValToRGB.Fac → Principled BSDF Base Color, with noise Scale initially 1/patch_length in inverse metres. Keep sparse plants and exposed soil interleaved around pad edges, not a sharp cleared circle.",
+      "Replace spherical tree crowns with repeated branch assemblies, using the source's rotated-branch method and simplified distant variants. Build tapered branch meshes using mesh.from_pydata and instance their shared mesh datablocks at different rotations; the source specifically uses four or five repetitions. Additional implementation guesses: expose irregular crown gaps at least 2–5 pixels across at delivery resolution and reserve individually readable 0.05–0.15 m leaves for nearer silhouettes. Use simpler shared branch/leaf clusters when their projected width falls below approximately 2 pixels, rather than using rounded low-poly spheres. Put the strongest stems and leaf silhouettes in the asymmetric foreground bank without blocking the aircraft."
+    ],
+    "check": "Run lookdev_inspect.py if it exists inside the permitted working folder; otherwise create equivalent local contact-sheet and crop inspection without searching elsewhere. Inspect 1280×720 frames 1, 80, 160, 220 and 240 in both clay and final materials. Require distinct near/middle/far silhouettes, no straight exposed terrain boundary, no floating grass, no pad intersections and an unmistakably asymmetric foreground. Starting visual gate: the redesigned bank should occupy at least 15% of frame area without hiding the rescue identity. Verify the same revised terrain heights were used in collision and spring-cache generation.",
+    "sources": [
+      "https://80.lv/articles/mountain-environments-with-blender"
+    ],
+    "evidence": [
+      {
+        "step": 2,
+        "url": "https://80.lv/articles/mountain-environments-with-blender",
+        "quote": "The most important thing to keep in mind is that there needs to be layers of detail – high, medium, and low frequency – in order to appear realistic.",
+        "layer": "craft"
+      },
+      {
+        "step": 4,
+        "url": "https://80.lv/articles/mountain-environments-with-blender",
+        "quote": "I actually created a tree with very few branches and then instanced those branches four or five times at random rotations so that it looks full and random but is actually quite decent to render.",
+        "layer": "craft"
+      }
+    ],
+    "step_evidence": [
+      {
+        "step": 1,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote supports neutral-material diagnostic comparisons or camera-space projection. q1 only supports the subsidiary idea of planning composition."
+      },
+      {
+        "step": 2,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://80.lv/articles/mountain-environments-with-blender",
+            "quote": "The most important thing to keep in mind is that there needs to be layers of detail – high, medium, and low frequency – in order to appear realistic.",
+            "layer": "craft"
+          }
+        ],
+        "why": "q2 explicitly supports the core technique of combining high-, medium-, and low-frequency terrain detail, but not the specific implementation or dimensions."
+      },
+      {
+        "step": 3,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote supports the core replacement of uniform grass scattering with seeded ecological patches. q3 supports only the subsidiary object-coordinate shader setup."
+      },
+      {
+        "step": 4,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://80.lv/articles/mountain-environments-with-blender",
+            "quote": "I actually created a tree with very few branches and then instanced those branches four or five times at random rotations so that it looks full and random but is actually quite decent to render.",
+            "layer": "craft"
+          }
+        ],
+        "why": "q4 directly supports constructing fuller, irregular trees by instancing branches at different rotations. It does not establish the proposed leaf sizes or pixel thresholds."
+      }
+    ],
+    "dropped_numeric_claims": [],
+    "guess_tagged_settings": [],
+    "rejected_quotes": [],
+    "support_check": "llm_checked",
+    "source_kinds": [
+      "web_tutorial"
+    ],
+    "grounding": {
+      "steps": 4,
+      "sourced_steps": 2,
+      "dropped_numeric_sentences": 0,
+      "guess_tagged_settings": 0,
+      "quotes_verified": 4,
+      "quotes_rejected": 0,
+      "api_issues": 0,
+      "api_autofixed": 0
+    },
+    "api_issues": [],
+    "verified_on": "argus_v64_helicopter_r0_g0_g0",
+    "gate_verdict": {
+      "base": "argus_v64_helicopter_r0_g0",
+      "checks_before": 3,
+      "checks_after": 3,
+      "scores": {
+        "look": 2,
+        "motion": 0,
+        "task": 2,
+        "overall": 2
+      },
+      "pairwise_overall": 2
+    }
+  },
+  {
+    "name": "continuous-aircraft-shell-paint-and-glazing",
+    "kind": "method",
+    "fixes": "F2 — inflated body forms, stepped red/white paint boundaries, opaque cockpit and missing mechanical depth.",
+    "when": "The aircraft is already animated and identifiable, but the closest hero frames expose primitive-based body construction and a simplified cockpit. Prioritize camera-visible silhouette, paint and windows over subpixel detail.",
+    "preserve": "Keep aircraft length and rotor radius, rotor/skid clearances, contact height, animation root, rescue markings, main/tail rotor blur, camera and approved illumination.",
+    "do": [
+      "[starting guess] Render the closest frame three ways using scene.frame_set() and reversible object/material changes: original materials, neutral glossy fuselage, and glazing temporarily hidden. A poor neutral-gloss silhouette implicates topology; steps visible only in the original implicate face-based paint assignment; an empty cavity after hiding glazing implicates missing interior. Restore all visibility and materials before proceeding. Save identical-camera crops so later improvements cannot be credited merely to a lighting change.",
+      "Construct fuselage, doors and windows as separate coherent surfaces rather than one mesh attempting every feature. The helicopter breakdown explicitly recommends this separation. Implementation guesses: loft nose, cabin and tail-transition meshes from cross-section rings with mesh.from_pydata; add supporting loops around pillars and apertures, then obj.modifiers.new('BodySurface','SUBSURF') with levels=2 and render_levels=2. Determine ring spacing from projected curvature error: increase resolution until the hero silhouette changes by less than approximately one output pixel. Preserve measured overall dimensions. Model recessed doors, mast/hub structure and skid brackets before rivets; keep all assemblies under the existing aircraft root.",
+      "Use one aircraft-attached object coordinate system for continuous paint across separate panels. Create a unit-scale Empty, parent it to the aircraft root and assign it to ShaderNodeTexCoord.object. Connect Object → ShaderNodeSeparateXYZ; construct signed distance d=z-boundary(x) with ShaderNodeMath nodes, then d → ShaderNodeMapRange → ShaderNodeMixRGB.Fac; connect the red/white mixture to Principled BSDF Base Color. The coordinate source is documented; this exact mask is an implementation guess. Start the transition width at the surface-space width of approximately one delivery pixel, measured by projecting two nearby points; tune between roughly half and one-and-a-half pixels rather than tying the boundary to polygon size. Preserve readable existing decals.",
+      "Use Principled transmission for glazing rather than reduced alpha or dark opaque paint. Set ShaderNodeBsdfPrincipled.inputs['Transmission Weight'].default_value=1 and inputs['IOR'].default_value=1.5; connect BSDF → Material Output Surface. The documented glass IOR is 1.5. Other values are starting guesses: Roughness=0.025–0.09, neutral near-white Base Color and a SOLIDIFY shell 0.004–0.008 m thick with correct outward normals and no overlapping pane surfaces. Build seats, coaming, floor and rear bulkhead inside the actual cabin envelope, leaving visible depth behind the windshield. Inspect through the original camera under the original light; do not compensate for an empty cockpit with added illumination.",
+      "Replace material()/finish()'s global roughness noise with shared shader groups exposing panel-specific controls. Start painted-panel Roughness at 0.22–0.38, Coat Weight at 0.2–0.45 and Coat Roughness at 0.12–0.25; these are dimensionless look-development guesses. Connect shared aircraft-space Noise Texture → Map Range → Roughness, with characteristic wavelength initially 0.1–0.4 times the panel width in metres. Add separate localized wear masks near steps, handles and exhausts, not uniform full-body scratches. Judge door recesses, intake depth and panel reflection breaks at delivery resolution; defer extra rivets until those macro features pass."
+    ],
+    "check": "Use lookdev_inspect.py or an equivalent local inspection script on the closest hero frame and frames 1, 80 and 160. At 1280×720 require a continuous paint boundary across neighboring panels, visible cabin depth through a major pane, and a coherent non-inflated silhouette. Compare both whole-frame views and 1:1 aircraft crops. Verify every replacement mesh follows the original root, no new geometry intersects rotors or skids, and temporal blur and rescue identity remain intact.",
+    "sources": [
+      "https://80.lv/articles/001agt-004adk-creating-a-realistic-helicopter-step-by-step",
+      "https://docs.blender.org/manual/en/4.5/render/shader_nodes/input/texture_coordinate.html",
+      "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+      "https://blender.stackexchange.com/questions/201793/how-to-rotate-a-procedural-texture-on-a-single-object"
+    ],
+    "evidence": [
+      {
+        "step": 2,
+        "url": "https://80.lv/articles/001agt-004adk-creating-a-realistic-helicopter-step-by-step",
+        "quote": "The point is that you should not try to get the shape of the Helicopter and all the parts like doors, windows, etc. in one single mesh.",
+        "layer": "craft"
+      },
+      {
+        "step": 3,
+        "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/input/texture_coordinate.html",
+        "quote": "Object Uses an object as a source for coordinates.",
+        "layer": "api"
+      },
+      {
+        "step": 4,
+        "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+        "quote": "The transmission component includes both\nspecular reflection and refraction.",
+        "layer": "api"
+      },
+      {
+        "step": 4,
+        "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+        "quote": "The default value of 1.5 is a good approximation for glass.",
+        "layer": "api"
+      },
+      {
+        "step": 5,
+        "url": "https://blender.stackexchange.com/questions/201793/how-to-rotate-a-procedural-texture-on-a-single-object",
+        "quote": "you can create a Node Group that contains most of your material and re-use that group within each seaptarate material",
+        "layer": "api"
+      }
+    ],
+    "step_evidence": [
+      {
+        "step": 1,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote supports the diagnostic render variants, frame_set API, or material-versus-topology tests."
+      },
+      {
+        "step": 2,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://80.lv/articles/001agt-004adk-creating-a-realistic-helicopter-step-by-step",
+            "quote": "The point is that you should not try to get the shape of the Helicopter and all the parts like doors, windows, etc. in one single mesh.",
+            "layer": "craft"
+          }
+        ],
+        "why": "q2 explicitly recommends not building the helicopter shape, doors, and windows in a single mesh."
+      },
+      {
+        "step": 3,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/input/texture_coordinate.html",
+            "quote": "Object Uses an object as a source for coordinates.",
+            "layer": "api"
+          }
+        ],
+        "why": "q3 documents using an object as the coordinate source, supporting the shared object-coordinate technique, but not the specific paint-mask construction."
+      },
+      {
+        "step": 4,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+            "quote": "The transmission component includes both\nspecular reflection and refraction.",
+            "layer": "api"
+          },
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+            "quote": "The default value of 1.5 is a good approximation for glass.",
+            "layer": "api"
+          }
+        ],
+        "why": "q1 supports transmission-based glazing through reflection and refraction; q4 explicitly supports 1.5 as an approximation for glass IOR."
+      },
+      {
+        "step": 5,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://blender.stackexchange.com/questions/201793/how-to-rotate-a-procedural-texture-on-a-single-object",
+            "quote": "you can create a Node Group that contains most of your material and re-use that group within each seaptarate material",
+            "layer": "api"
+          }
+        ],
+        "why": "q5 explicitly supports placing shared material logic in a reusable node group across separate materials, but does not establish the proposed roughness, coat, or wear settings."
+      }
+    ],
+    "dropped_numeric_claims": [],
+    "guess_tagged_settings": [],
+    "rejected_quotes": [],
+    "support_check": "llm_checked",
+    "source_kinds": [
+      "official_doc",
+      "qa_forum",
+      "web_tutorial"
+    ],
+    "grounding": {
+      "steps": 5,
+      "sourced_steps": 4,
+      "dropped_numeric_sentences": 0,
+      "guess_tagged_settings": 0,
+      "quotes_verified": 5,
+      "quotes_rejected": 0,
+      "api_issues": 0,
+      "api_autofixed": 0
+    },
+    "api_issues": [],
+    "verified_on": "argus_v64_helicopter_r0_g0_g1",
+    "gate_verdict": {
+      "base": "argus_v64_helicopter_r0_g0",
+      "checks_before": 3,
+      "checks_after": 3,
+      "scores": {
+        "look": 2,
+        "motion": 0,
+        "task": 2,
+        "overall": 2
+      },
+      "pairwise_overall": 2
+    }
+  },
+  {
+    "name": "shared-traveling-downwash-and-departure",
+    "kind": "method",
+    "fixes": "F4 — smooth dust blanket, absent traveling grass/debris gusts and weak cloud decay; F5 — abrupt ascent acceleration and premature exit.",
+    "when": "The existing Newton/drag particles, VDB transfer and grass springs work at t=0. Retain these physical integrations while replacing the smooth forcing, excessive deposition smoothing and piecewise-linear flight path.",
+    "preserve": "Keep seeded simulation identities, the real solver, spring-driven grass, approved volume appearance and lighting, rotor blur, RAM-disk cache policy and all 240-frame delivery checks. Do not claim the reduced-order airflow is full rotor CFD.",
+    "do": [
+      "[starting guess] Diagnose transport versus deposition versus shading before changing density. At frames 80, 120 and 180 compare temporary mesh markers at simulated particle positions, unsmoothed VDB density and the current smoothed VDB, using identical cameras. A blanket in markers identifies airflow/entrainment failure; structure lost only in VDB identifies deposition failure; structure present in raw density but absent in the final image identifies shading/optical-depth failure. Use bpy.data.objects.new with shared diagnostic marker geometry and remove it from final rendering. Record radial mass profiles, vertical mass quantiles and total mass rather than native-modifier counts.",
+      "[starting guess] Replace climb()'s np.interp with position/velocity/acceleration-continuous quintic segments through contact release, clearance and lateral departure. Use the same trajectory function for aircraft transforms and airflow origin. Start lateral travel at 0.5–1 measured rotor radii after skid clearance, with approximately 2–5 degrees of departure attitude; these are choreography guesses. Sample the trajectory every frame using keyframe_insert, and verify interpolated transforms at subframes used by motion blur. Project evaluated aircraft and rotor bounds with bpy_extras.object_utils.world_to_camera_view and tune exit near frames 225–232, leaving a short aftermath. Rebuild all physics after this change; a departing aircraft must not leave a stationary downwash source.",
+      "Add advected coherent vortex rings to airflow() as a reduced-order model motivated by the brownout experiment. For rotor radius R, define each ring in cylindrical coordinates using psi=A*r*exp(-((r-RingRadius(t))^2+(z-zc)^2)/a^2), u_r=-(1/r)*dpsi/dz and u_z=(1/r)*dpsi/dr, with smooth axis regularization. A has units m²/s; tune it so ring velocity is initially 15–35% of local ground-jet speed U. Start core radius a=0.08–0.18R and shedding interval=(0.5–1.5)*R/U seconds, all model guesses. Advect ring centers with the background flow, grow their radius through the ground jet, decay their strength and add smoothly advected azimuthal asymmetry. Evaluate this single total velocity field for dust drag, leaf drag and grass forcing. This creates physically integrated responses rather than three independently keyed effects.",
+      "[starting guess] Use finite sediment reservoirs and heterogeneous entrainment outside clean concrete. Let each ground cell store M=surface_loading_kg_per_m2*cell_area_m2; initial loading must be calibrated from a small test patch, not presented as measured soil data. Emit at rate k*M*max((speed/threshold)^2-1,0), with k in s^-1, and subtract emitted mass. Begin threshold at 0.2–0.4 times representative near-ground jet speed and k at 0.2–1 times U/R, both guesses. Integrate fine dust and leaf/grass debris with the existing Newton/drag solver; initialize drag response times as 0.05–0.2 and 0.2–1 times the local eddy crossing time a/U respectively. Keep spring forcing on the same field. Choose dt <= min(0.5*dx/Umax, 0.25*tau_min, 0.2/omega_spring), with seconds throughout, and n_substeps=max(4,ceil((1/FPS)/dt)); safety factors are starting stability choices.",
+      "[starting guess] Remove repeated Gaussian smoothing at density deposition. Start voxel size dx <= core_diameter/6 and use a single compact mass-conserving particle deposition kernel approximately one voxel wide; export density as deposited mass divided by voxel volume, with any optical conversion explicitly separate. Compare particle and grid mass after each transfer. Stop fresh entrainment as the jet weakens or reservoirs empty; let particles advect, settle and leave the domain rather than perpetually reseeding haze. Add no global fade initially. If unresolved mixing requires a sink, document it separately and scale its decay time to the measured cloud crossing time Lcloud/Ucrosswind. Fine noise cannot repair missing bulk transport.",
+      "Use Blender's documented Volume sequence controls for playback: create the datablock with bpy.data.volumes.new, set filepath to the first VDB, is_sequence=True, frame_start=1, frame_duration=240 and sequence_mode='CLIP'; the frame values implement this task. If the exported velocity field is in metres per second, use velocity_grid='velocity', velocity_unit='SECOND' and initially velocity_scale=1. Shader implementation starting guess: ShaderNodeAttribute with attribute_name='density', Fac → ShaderNodeMath MULTIPLY → ShaderNodeVolumePrincipled Density, then Volume → ShaderNodeOutputMaterial Volume. Retain the approved optical multiplier for the first comparison so solver changes are not hidden by a density adjustment. Verify changing grid bounds or density checksums across frames before launching render workers; keep caches in $TMPDIR and retain the documented regeneration path."
+    ],
+    "check": "Inspect full 1280×720 frames and pad crops at 48, 80, 120, 160, 200, 225 and 240 with lookdev_inspect.py or equivalent permitted local tooling, plus consecutive-frame playback. Starting gates: track an outward density ridge moving at least one core width; show both ground-attached and lofted dust; observe grass and debris reacting in the same traveling gust region; and verify decreasing airborne mass after emission stops. Log mass balance, CFL-like displacement, drag and spring timestep limits, and cache identity. Require deliberate aircraft framing until departure and approximately 0.3–0.6 seconds of aftermath. Reject a static torus, shader-only turbulence, uniform opacity fading or an aircraft path changed without regenerated physics.",
+    "sources": [
+      "https://meetings-archive.aps.org/dfd/2013/a8/5/",
+      "https://docs.blender.org/api/4.5/bpy.types.Volume.html"
+    ],
+    "evidence": [
+      {
+        "step": 3,
+        "url": "https://meetings-archive.aps.org/dfd/2013/a8/5/",
+        "quote": "Coherent vortex rings are generated through oscillatory forcing of a vertical impinging jet onto a sediment bed.",
+        "layer": "reality"
+      },
+      {
+        "step": 6,
+        "url": "https://docs.blender.org/api/4.5/bpy.types.Volume.html",
+        "quote": "is_sequence ¶ \n Whether the cache is separated in a series of files",
+        "layer": "api"
+      }
+    ],
+    "step_evidence": [
+      {
+        "step": 1,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote supports the diagnostic comparison of particle markers, deposited density and final shading, or the proposed mass-profile measurements."
+      },
+      {
+        "step": 2,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote supports quintic trajectory construction, synchronization of aircraft and airflow origins, or the specified animation and projection APIs."
+      },
+      {
+        "step": 3,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://meetings-archive.aps.org/dfd/2013/a8/5/",
+            "quote": "Coherent vortex rings are generated through oscillatory forcing of a vertical impinging jet onto a sediment bed.",
+            "layer": "reality"
+          }
+        ],
+        "why": "q3 directly supports coherent vortex rings in an impinging jet over sediment as the physical motivation. It does not establish the proposed analytical field or its numerical tuning."
+      },
+      {
+        "step": 4,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "The experiment quotes concern erosion and sediment behavior but do not support finite-reservoir entrainment, the emission law, drag integration or the stability prescription."
+      },
+      {
+        "step": 5,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote supports replacing smoothing with compact mass-conserving deposition. q1 and q5 support only the peripheral warning that noise does not change bulk motion."
+      },
+      {
+        "step": 6,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/api/4.5/bpy.types.Volume.html",
+            "quote": "is_sequence ¶ \n Whether the cache is separated in a series of files",
+            "layer": "api"
+          }
+        ],
+        "why": "q6 explicitly documents is_sequence, a parameter used for the step's core volume-sequence playback action. It does not document the other playback, velocity or shader settings."
+      }
+    ],
+    "dropped_numeric_claims": [],
+    "guess_tagged_settings": [],
+    "rejected_quotes": [],
+    "support_check": "llm_checked",
+    "source_kinds": [
+      "official_doc",
+      "web_tutorial"
+    ],
+    "grounding": {
+      "steps": 6,
+      "sourced_steps": 2,
+      "dropped_numeric_sentences": 0,
+      "guess_tagged_settings": 0,
+      "quotes_verified": 6,
+      "quotes_rejected": 0,
+      "api_issues": 0,
+      "api_autofixed": 0
+    },
+    "api_issues": [],
+    "verified_on": "argus_v64_helicopter_r0_g0_g2",
+    "gate_verdict": {
+      "base": "argus_v64_helicopter_r0_g0",
+      "checks_before": 3,
+      "checks_after": 3,
+      "scores": {
+        "look": 2,
+        "motion": 2,
+        "task": 2,
+        "overall": 2
+      },
+      "pairwise_overall": 2
+    }
+  }
+]
