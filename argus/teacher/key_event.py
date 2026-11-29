@@ -125,6 +125,10 @@ row); `key_event.jpg` = 12 dense frames across the most active window. Judge the
   flakes that crumple or sag in place, NOT debris that freezes the moment it lands.
 - Fire / smoke / liquids / take-off: separated, flickering structure (flame tongues, smoke column, stream) that changes tile to tile; NOT one
   static overexposed blob, NOT a glitter/noise cloud.
+- Slow motion / retime: if the code summary shows simulation time remapped to frames (retime knots, time_scale keys, np.interp
+  of sim frames), check the rate: it must not DROP while the object is still in the air before contact (that makes the object
+  decelerate mid-fall = hover). Real slow motion is one constant rate, or a ramp that starts at/after contact. If the motion sheet
+  shows hover/drift and the code has such a remap, name the remap as the `code_root_cause` of the key-event failure.
 - Framing: the key event must be large and readable at its key moment; the shot must not end on a long empty / near-empty stretch.
 Fill `key_event` truthfully. If it is weak, the failure that names it is F1 and its `failure_ids` list every F that is about it."""
 
@@ -149,7 +153,32 @@ Compare ONLY the key event as it plays out over time, as a real-footage referenc
 - the known defects above: did B fix them, keep them, or make them worse?
 Ignore floor colour, walls, glaze, grading or lighting unless they change how the key event reads.
 Say "same" unless one candidate's key event is VISIBLY more like the real thing in the motion sheet / strip; name the frames you used.
-Return JSON: {{"winner": "A"|"B"|"same", "why": "concrete frame-referenced reason", "a_defects": ["..."], "b_defects": ["..."]}}"""
+For EACH known defect above (same order) say how visible it still is in A and in B: "kept" (still clearly there), "reduced"
+(visibly smaller / shorter, but still there), "gone" (no longer seen), "worse" (more visible than in the current best). Judge each from
+the frames, not from the candidate's overall quality: a new nice detail does not reduce an unrelated defect.
+Return JSON: {{"winner": "A"|"B"|"same", "why": "concrete frame-referenced reason", "a_defects": ["..."], "b_defects": ["..."],
+"known_a": ["kept"|"reduced"|"gone"|"worse", ...one per known defect], "known_b": [...one per known defect]}}"""
+
+_RANK = {"worse": -1, "kept": 0, "reduced": 1, "gone": 2}
+
+
+def _known(v, key, n):
+    raw = (v or {}).get(key) or []
+    out = [_RANK.get(str(x).strip().lower(), 0) for x in raw][:n]
+    return out + [0] * (n - len(out)), len(raw) >= n
+
+
+def defect_progress(ab, ba, n_defects):
+    """Per known defect: did the CANDIDATE (B in ab, A in ba) reduce it vs the base, in both orders? -> (improved_ids, regressed_ids, ok)."""
+    if n_defects <= 0:
+        return [], [], False
+    b1, ok1 = _known(ab, "known_b", n_defects)
+    a1, _ = _known(ab, "known_a", n_defects)
+    b2, ok2 = _known(ba, "known_a", n_defects)     # ba: the candidate is shown first (A)
+    a2, _ = _known(ba, "known_b", n_defects)
+    improved = [i + 1 for i in range(n_defects) if b1[i] > a1[i] and b2[i] > a2[i]]
+    regressed = [i + 1 for i in range(n_defects) if b1[i] < a1[i] or b2[i] < a2[i]]
+    return improved, regressed, (ok1 and ok2)
 
 
 def _ask(llm_json, prompt, images, attempts=2):
@@ -181,7 +210,11 @@ def judge_key_event(llm_json, task_text, key_event, frames_a, frames_b, out_dir,
     ab = _ask(llm_json, judge_prompt(task_text, ke, 2, 2), ia + ib)
     ba = _ask(llm_json, judge_prompt(task_text, ke, 2, 2), ib + ia)
     score = {"B": 1, "A": -1}.get(ab.get("winner"), 0) + {"A": 1, "B": -1}.get(ba.get("winner"), 0)
-    res = {"score": score, "weak_base": bool(ke.get("weak")), "window": win, "key_event": ke.get("name", ""), "ab": ab, "ba": ba}
+    n_def = len(ke.get("defects") or [])
+    improved, regressed, complete = defect_progress(ab, ba, n_def)
+    res = {"score": score, "weak_base": bool(ke.get("weak")), "window": win, "key_event": ke.get("name", ""),
+           "n_defects": n_def, "defects_improved": improved, "defects_regressed": regressed, "defect_check": complete,
+           "ab": ab, "ba": ba}
     json.dump(res, open(os.path.join(out_dir, "key_event_verdict.json"), "w"), indent=2, ensure_ascii=False)
     return res
 
@@ -191,6 +224,45 @@ def key_event_gate(ke_verdict):
     if not ke_verdict or ke_verdict.get("skipped"):
         return True, "no key-event evidence"
     s = int(ke_verdict.get("score", 0))
+    imp, reg = ke_verdict.get("defects_improved") or [], ke_verdict.get("defects_regressed") or []
+    per_defect = bool(ke_verdict.get("defect_check")) and int(ke_verdict.get("n_defects", 0)) > 0
     if ke_verdict.get("weak_base"):
-        return (s >= 1), f"key event weak in base -> needs a visible key-event improvement (score {s:+d}, need >= +1)"
+        if not per_defect:
+            return (s >= 1), f"key event weak in base -> needs a visible key-event improvement (score {s:+d}, need >= +1)"
+        # Claude C22 11-29 (after watching the C22 vase run): the key-event judge preferred a candidate (+2) for a new
+        # rotation while writing that the main defect (weightless hover f53-101) was still there -> nothing named was fixed.
+        # Now a weak key event needs score >= +1 AND >= 1 known defect reduced in BOTH orders AND none made worse.
+        ok = s >= 1 and bool(imp) and not reg
+        return ok, (f"key event weak in base -> needs score >= +1 and a known defect reduced in both orders, none worse "
+                    f"(score {s:+d}, reduced {imp or 'none'}, worse {reg or 'none'} of {ke_verdict.get('n_defects')})")
+    if per_defect and reg:
+        return False, f"key event ok in base -> known defect(s) {reg} made worse"
     return (s >= 0), f"key event ok in base -> must not regress (score {s:+d}, need >= 0)"
+
+
+_HOVER_WORDS = ("hover", "suspend", "drift", "float", "weightless", "glid", "weight", "decelerat", "slow fall", "mid-air", "mid air")
+
+
+def apply_fall_measure(ke_v, key_event, fc_a, fc_b, worst):
+    """Claude C22 11-29: overrule the LLM on gravity with the measured fall (teacher/fall_check.py).
+    For every known defect about hover / drift / weight (and the MEASURED defect itself) the candidate counts as
+    'reduced' only if its measured fall is clearly closer to free fall (score x1.5 or no longer flagged), and as
+    'worse' if the measured fall got worse (score x0.8). C22 vase g1: judge 'hover reduced' in both orders while the
+    vase held at pedestal height longer -> now decided by the numbers."""
+    if not ke_v or not fc_a or not fc_a.get("flag"):
+        return ke_v
+    defects = (key_event or {}).get("defects") or []
+    idx = [i + 1 for i, d in enumerate(defects) if str(d).startswith("MEASURED") or any(w in str(d).lower() for w in _HOVER_WORDS)]
+    sa, sb = worst(fc_a), worst(fc_b) if fc_b else None
+    better = fc_b is not None and not fc_b.get("skipped") and (not fc_b.get("flag") or (sa is not None and sb is not None and sb >= 1.5 * sa))
+    worse = sa is not None and sb is not None and sb < 0.8 * sa
+    imp = [i for i in (ke_v.get("defects_improved") or []) if i not in idx]
+    reg = [i for i in (ke_v.get("defects_regressed") or []) if i not in idx]
+    if better:
+        imp += idx
+    if worse:
+        reg += idx
+    ke_v["defects_improved"], ke_v["defects_regressed"] = sorted(set(imp)), sorted(set(reg))
+    ke_v["fall_measure"] = {"base": fc_a.get("summary"), "cand": (fc_b or {}).get("summary"), "base_score": sa, "cand_score": sb,
+                            "gravity_defects": idx, "measured_better": better, "measured_worse": worse}
+    return ke_v

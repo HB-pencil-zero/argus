@@ -24,6 +24,7 @@ from argus.teacher import blind_review
 from argus.teacher.common import task_brief
 from argus.teacher import substance_check  # Claude C1 11-27: substance continuity/identity (veto if validated)
 from argus.teacher import key_event as KE  # Claude C22 11-29: full-video motion sheet + key-event strip + key-event gate
+from argus.teacher import fall_check as FC  # Claude C22 11-29: measured free-fall check from scene.blend
 from argus.library.rubric_integration import review_round, failure_images, veto_regressions, public_checks, gate_counts
 
 W = str(config.WORKSPACE)          # env ARGUS_WORKSPACE: rounds/, argus_auto_runs/, codex_home*/
@@ -180,7 +181,43 @@ def find_round_video(round_dir):
     return sorted(mp4s, key=os.path.getsize, reverse=True)[0] if mp4s else ""
 
 
-def extract_code_summary(round_dir, max_chars=8000):
+_TIMING_PAT = re.compile(
+    r"(time_scale|retim|rawtime|raw_time|frame_map|time_remap|timewarp|time_warp|speed_ramp|slow[ _-]?mo|"
+    r"presentation_(frame|impact)|frame_offset|playback|np\.interp\(|fps_base|frame_step)",
+    re.I,
+)
+
+
+def _timing_excerpt(lines, max_hits=6, ctx=8, max_chars=2400):
+    """Claude C22 11-29: how simulation time is mapped to the delivered frames. The C22 vase hover came from a
+    piecewise-linear retime (presentation f42-90 = 2.4 raw frames/frame, f90-145 = 0.55 raw/frame): sim time slowed
+    ~4x while the vase was still falling, so it decelerated in mid-air. In a 1600-line script that block never reached
+    the teacher (5500-char generic excerpt), so the diagnosis said 'suspended' without a code root cause and the
+    cards were told to PRESERVE the retime. Listed first so the cap cannot cut it."""
+    def is_code(ln):
+        t = ln.strip()
+        return t and len(t) < 160 and not t.startswith(("#", "\"", "'")) and any(c in t for c in "=([")
+    hits = [i for i, ln in enumerate(lines) if _TIMING_PAT.search(ln) and is_code(ln)]
+    strong = re.compile(r"np\.interp\(|time_scale\s*=|retim\w*\s*=|raw_?times?\s*=|frame_map\s*=|time_remap|speed_ramp", re.I)
+    hits = sorted(hits, key=lambda i: (0 if strong.search(lines[i]) else 1, i))
+    if not hits:
+        return ""
+    seen, out, used = set(), [], 0
+    for i in hits:                                       # strongest blocks first, so the cap cannot cut them
+        if used >= max_hits or i in seen:
+            continue
+        back = 12 if strong.search(lines[i]) else 3      # np.interp(...) usually follows its knot list
+        block = [k for k in range(max(0, i - back), min(len(lines), i + ctx)) if k not in seen]
+        seen.update(block)
+        out.append("  ...\n")
+        out += [f"{k+1:4d}: {lines[k].rstrip()[:160]}\n" for k in block]
+        used += 1
+    return ("### Simulation-time -> frame mapping (retime / time_scale / slow motion) in the main script\n"
+            "A falling or thrown object must keep accelerating until contact: any remap whose rate DROPS before contact "
+            "makes it decelerate in mid-air (reads as hover / weightless drift).\n" + "".join(out))[:max_chars]
+
+
+def extract_code_summary(round_dir, max_chars=10500):
     """Extract compact, high-signal summary of student build scripts + NOTES.md for Code-Aware Teacher Diagnosis."""
     chunks = []
     notes_p = os.path.join(round_dir, "NOTES.md")
@@ -229,6 +266,9 @@ def extract_code_summary(round_dir, max_chars=8000):
                     out_lns.append(f"{i+1:4d}: {lines[i]}")
                     prev_i = i
                 code_s = "".join(out_lns)
+            timing = _timing_excerpt(lines)
+            if timing:
+                chunks.append(timing)
             chunks.append(f"### Main Script: {os.path.basename(main_py)} ({total} lines)\n{code_s[:5500]}")
         except Exception:
             pass
@@ -538,6 +578,8 @@ def teacher_diagnose(round_name, task_text, checks, exp_dir, round_idx, log_fn):
         out_hero=os.path.join(ddir, "hero_4k.jpg"),
     )
     code_summary = extract_code_summary(rdir, max_chars=7500)
+    fall = FC.fall_check(rdir, blender=config.BLENDER)
+    telem["measured_fall"] = fall.get("summary")
     fdir = os.path.join(rdir, "out", "frames")
     has_motion = KE.build_motion_sheet(fdir, os.path.join(ddir, "motion.jpg"))
     has_key = has_motion and KE.build_key_strip(fdir, os.path.join(ddir, "key_event.jpg"), KE.auto_key_window(fdir))
@@ -608,6 +650,12 @@ Return JSON:
     ke["weak"] = bool(ke.get("weak"))
     nfr = len(load_clean_frames(fdir))
     ke["frames"] = KE.clamp_window(ke.get("frames") or [], nfr, pad=0.0) or KE.auto_key_window(fdir)
+    if fall.get("flag"):
+        # Claude C22 11-29: a measured mid-air deceleration / glide is a key-event defect whatever the LLM wrote.
+        ke["weak"] = True
+        ke["defects"] = ["MEASURED in scene.blend (every frame): " + fall["summary"] +
+                         ". A real falling object keeps accelerating until contact; check any sim-time retime / time_scale keys."] + list(ke.get("defects") or [])
+    diag["fall_check"] = fall
     diag["key_event"] = ke
     for rule_id, result in chk_res.items():
         if not result['passed']:
@@ -734,7 +782,10 @@ Return JSON: {{"look": ["A"|"B"|"same", "why"], "motion": ["A"|"B"|"same", "why"
     imgs_b = [os.path.join(out_dir, "B_hero.jpg"), os.path.join(out_dir, "B.jpg"), os.path.join(out_dir, "B_detail.jpg"), os.path.join(out_dir, "B_motion.jpg")]
     imgs_a += failure_images(ca)
     imgs_b += failure_images(cb)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+        # Claude C22 11-29: measured fall of both candidates (scene.blend, every frame) decides hover / weight defects
+        fut_fa = ex.submit(FC.fall_check, os.path.join(W, "rounds", round_a), config.BLENDER)
+        fut_fb = ex.submit(FC.fall_check, os.path.join(W, "rounds", round_b), config.BLENDER)
         fut_ab = ex.submit(ask_one, ta, ca, imgs_a, blind_a, tb, cb, imgs_b, blind_b)
         fut_ba = ex.submit(ask_one, tb, cb, imgs_b, blind_b, ta, ca, imgs_a, blind_a)
         # Claude C22 11-29: separate key-event judge (full-video motion sheet + dense key-event strip, both orders)
@@ -743,6 +794,7 @@ Return JSON: {{"look": ["A"|"B"|"same", "why"], "motion": ["A"|"B"|"same", "why"
         ab = fut_ab.result()
         ba = fut_ba.result()
         ke_v = fut_ke.result()
+        ke_v = KE.apply_fall_measure(ke_v, key_event, fut_fa.result(), fut_fb.result(), FC.worst)
     scores = {}
     for k in ("look", "motion", "task", "overall"):
         scores[k] = {"B": 1, "A": -1}.get(ab[k][0], 0) + {"A": 1, "B": -1}.get(ba[k][0], 0)
@@ -1093,6 +1145,11 @@ def _should_adopt(verdict):
         return False
     if ov >= 1:
         return True
+    # Claude C22 11-29: key event first. A weak key event that the key-event judge finds clearly better in BOTH orders (+2)
+    # is adopted when the overall judge sees no regression (ov 0). C22 domino m1_g0: key event +2, overall 0 -> was REJECTED.
+    ke = verdict.get("key_event") or {}
+    if ov == 0 and ke.get("weak_base") and int(ke.get("score", 0)) >= 2 and (ke.get("defects_improved") or not ke.get("defect_check")) and min(sc.get(k, 0) for k in ("look", "motion", "task")) >= 0:
+        return True
     if ov == 0 and cb > ca:
         return True
     axis_vals = [sc.get(k, 0) for k in ("look", "motion", "task")]
@@ -1133,6 +1190,14 @@ def run_gate_candidates(base_round, cand_cards, task_file, task_text, checks, di
         nf = wait_blender_settled(gname, target_frames=target_frames)
         cname = card["name"]
         vdir = os.path.join(exp_dir, f"gate_r{round_idx}_g{j}_{cname[:20]}")
+        if nf < int(0.95 * target_frames):
+            # Claude C22 11-29: the student ran out of time (campfire: Mantaflow res raised to 192, 101/123 of 240 frames).
+            # A cut video says nothing about the card -> no judge call, not adopted, flagged so the next search does not
+            # treat the direction as a failed one.
+            log_fn(f"  [Gate Incomplete] '{cname}' ({tested_base}->{gname}): {nf}/{target_frames} frames in budget -> REJECT as "
+                   f"INCOMPLETE (card not judged; cost too high for the gate budget)")
+            card["incomplete_frames"] = nf
+            return j, False, card, tested_base, gname, -2, {}, 0, 0
         verdict = pair_judge_noref(
             task_text, checks, tested_base, gname, vdir,
             target_fix=card.get("fixes", ""),
@@ -1226,7 +1291,12 @@ def run_gate_candidates(base_round, cand_cards, task_file, task_text, checks, di
                     cur_diag = dict(cur_diag, diag_dir=new_fb)
                     log_fn(f"  [Progressive Chain] Advancing active gate base -> {cur_base}!")
             else:
-                rejected_info.append({"name": card["name"], "fixes": card.get("fixes", ""), "scores": sc, "overall": ov})
+                info = {"name": card["name"], "fixes": card.get("fixes", ""), "scores": sc, "overall": ov}
+                if card.get("incomplete_frames") is not None:
+                    info = {"name": card["name"], "fixes": card.get("fixes", ""),
+                            "result": f"NOT JUDGED: render incomplete ({card['incomplete_frames']}/{target_frames} frames in the gate budget). "
+                                      f"The direction may be right; a retry must stay within the base's simulation/render cost."}
+                rejected_info.append(info)
                 _prune_round_frames(winner_round, log_fn=log_fn)
     return kept, cur_base, rejected_info
 
