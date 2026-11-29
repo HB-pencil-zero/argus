@@ -39,6 +39,10 @@ Make targeted, high-leverage surgical upgrades to apply the skill card below so 
 2. Render 3-4 diagnostic keyframes into \`out/preview/\`, run \`$PY lookdev_inspect.py out/preview --out out/preview\`, visually inspect them against \`teacher_feedback/hero_4k.jpg\`, and refine once if needed so the upgrade clearly beats the base render!
 3. Regenerate full \`out/scene.blend\`, ALL \`out/frames/\` (Cycles OPTIX GPU, >=48-64 samples + denoising, 4-6 parallel GPU workers), and \`out/video.mp4\`.
 4. Append a concise "Repair & Measured Delta" section to \`NOTES.md\`.
+5. HARD BUDGET: the full video must be finished inside ~$MIN minutes. A cut video is not judged and the card is lost.
+   Before raising any simulation cost (Mantaflow/fluid/smoke resolution, substeps, particle counts, fracture shard count)
+   time the bake/render of a short test range, extrapolate to the full range, and keep the base's settings when it would
+   not fit with a 25% margin. Get the visible improvement from the cheapest change that achieves it.
 
 $(cat "$2")
 EOT
