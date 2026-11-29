@@ -1,0 +1,284 @@
+{
+ "version": "c1-1127-v2",
+ "selection": {
+  "action_window": [
+   105,
+   225
+  ],
+  "crop_box": [
+   0.0,
+   0.2908,
+   1.0,
+   1.0
+  ],
+  "detail_frames": [
+   117,
+   149,
+   180,
+   213
+  ],
+  "timeline_frames": [
+   1,
+   48,
+   96,
+   144,
+   192,
+   240
+  ]
+ },
+ "continuity": {
+  "fires": false,
+  "breaks": []
+ },
+ "identity": {
+  "fires": false,
+  "mismatches": []
+ },
+ "description": {
+  "substances": [
+   {
+    "name": "Painted helicopter body",
+    "appearances": [
+     {
+      "where": "Cabin shell, engine housing and red tail accents throughout the visible flight",
+      "panels": "image1 #1-#3; image2 #1-#5",
+      "colour": "Red to dark burgundy, with brighter red highlights and deep red-brown underside shading",
+      "opacity": "opaque",
+      "reads_as": "metal"
+     },
+     {
+      "where": "Cabin stripe, tail boom and vertical tail",
+      "panels": "image1 #1-#3; image2 #1-#5",
+      "colour": "Off-white to pale cool grey, becoming darker grey in shadow",
+      "opacity": "opaque",
+      "reads_as": "metal"
+     },
+     {
+      "where": "Lettering, registration, vents and small body fittings",
+      "panels": "image1 #1-#3; image2 #1-#5",
+      "colour": "Black or dark grey markings, with small white markings",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Cockpit and cabin glazing",
+    "appearances": [
+     {
+      "where": "Front windscreen and forward side windows",
+      "panels": "image1 #1-#3; image2 #1-#5",
+      "colour": "Pale blue-grey sky reflections over darker blue-grey interior silhouettes",
+      "opacity": "translucent",
+      "reads_as": "glass"
+     },
+     {
+      "where": "Rear side windows beneath the engine housing",
+      "panels": "image1 #1-#3; image2 #1-#5",
+      "colour": "Dark charcoal-grey to muted blue-grey, with pale reflected patches",
+      "opacity": "translucent",
+      "reads_as": "glass"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Landing gear and exposed mechanical metal",
+    "appearances": [
+     {
+      "where": "Skid rails, support struts, rotor mast and underside fittings",
+      "panels": "image1 #1-#3; image2 #1-#5",
+      "colour": "Silver-grey with blue-grey shadows, dark edges and occasional bright white highlights",
+      "opacity": "opaque",
+      "reads_as": "metal"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Rotor blade surfaces",
+    "appearances": [
+     {
+      "where": "Spinning main rotor above the helicopter",
+      "panels": "image1 #1-#3; image2 #1-#5",
+      "colour": "Faint grey and pale grey-white streaks",
+      "opacity": "translucent",
+      "reads_as": "other"
+     },
+     {
+      "where": "Blur around the tail rotor region",
+      "panels": "image1 #1-#3; image2 #1-#5",
+      "colour": "Faint grey blending into the background",
+      "opacity": "translucent",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Undernose mounted housing",
+    "appearances": [
+     {
+      "where": "Small rounded attachment below the nose",
+      "panels": "image1 #1-#3; image2 #1-#4",
+      "colour": "Off-white or light grey outer housing with a nearly black circular face",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Visible occupant and cabin interior surfaces",
+    "appearances": [
+     {
+      "where": "Silhouettes behind the cockpit glazing",
+      "panels": "image1 #1-#3; image2 #1-#4",
+      "colour": "Muted blue-grey, charcoal and occasional pale grey patches; individual fabrics and interior materials are not resolved",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Airborne dust",
+    "appearances": [
+     {
+      "where": "Near the pad at the beginning",
+      "panels": "image2 #1",
+      "colour": "Little or no distinct airborne dust visible",
+      "opacity": "transparent/colourless",
+      "reads_as": "other"
+     },
+     {
+      "where": "Low spreading layer around and to the right of the pad during lift-off",
+      "panels": "image2 #2-#3; image1 #1",
+      "colour": "Pale sandy beige to warm golden tan",
+      "opacity": "translucent",
+      "reads_as": "other"
+     },
+     {
+      "where": "Denser billowing cloud beneath and behind the rising helicopter",
+      "panels": "image1 #2; image2 #4",
+      "colour": "Golden brown and ochre-beige, with lighter feathered edges",
+      "opacity": "translucent",
+      "reads_as": "other"
+     },
+     {
+      "where": "Residual low haze as the helicopter exits and the pad is left empty",
+      "panels": "image1 #3-#4; image2 #5-#6",
+      "colour": "Faint warm beige, diminishing into the landscape",
+      "opacity": "translucent",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Helipad hard surface",
+    "appearances": [
+     {
+      "where": "Circular pad, raised perimeter and surface seams before, during and after departure",
+      "panels": "image1 #1, #4; image2 #1-#3, #6",
+      "colour": "Light warm grey or off-white with darker grey seams, rim shading and cast shadows",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Grass, shrub and tree foliage",
+    "appearances": [
+     {
+      "where": "Foreground grass and shrubs",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Dark olive and green in shaded growth, with straw-yellow, beige and pale gold grass tips",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Trees and grass across the hills",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Olive-green to dark brown-green foliage, muted tan grass and warm sunlit edges",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Tree trunks and branches",
+    "appearances": [
+     {
+      "where": "Exposed trunks and branch silhouettes across the landscape",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Dark grey-brown to nearly black",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Exposed ground and distant hill surfaces",
+    "appearances": [
+     {
+      "where": "Bare patches, rolling terrain and background hill",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Muted beige, grey-tan and olive-grey, with darker shaded slopes",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   }
+  ]
+ },
+ "evidence": [
+  "$ARGUS_ARTIFACTS/argus_v64_helicopter_r1_m2/substance_detail.jpg",
+  "$ARGUS_ARTIFACTS/argus_v64_helicopter_r1_m2/substance_timeline.jpg"
+ ],
+ "sources": [
+  {
+   "url": "https://filmlifestyle.com/continuity-error-in-film/",
+   "quote": "A continuity error in film occurs when there's an inconsistency in the story or visual elements from one scene to the next."
+  },
+  {
+   "url": "https://blog.studiovity.com/script-supervisor-role-in-film-production/",
+   "quote": "Similarly, the level of liquid in a glass must remain consistent."
+  },
+  {
+   "url": "https://www.keheka.com/tech-check-checklist/",
+   "quote": "Check that the overall look, CG lineup, colour grading, positioning and timing of elements, haze level, and any other specific characteristics are all matching up with the hero/reference shot."
+  },
+  {
+   "url": "https://3dmodelingservice.com/material-and-texture-tips-for-realistic-renders/",
+   "quote": "Color liquids and tinted glass through absorption or volume color, not through the surface color, so thicker areas look deeper."
+  }
+ ]
+}

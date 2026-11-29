@@ -1,0 +1,47 @@
+{
+  "scores": {
+    "look": 0,
+    "motion": 1,
+    "task": 1,
+    "overall": 0
+  },
+  "overall": 0,
+  "ab": {
+    "look": [
+      "A",
+      "A has more cohesive twilight lighting and more naturally integrated background trees. B makes the central trunks easier to see, but their pale, strongly outlined roots and abruptly bright bases read as spotlighted CG assets against the dark ground. This introduces a conspicuous object-ground integration problem without substantially resolving the overlapping canopy or uniform blue distance. A preserves the more photographic lighting hierarchy."
+    ],
+    "motion": [
+      "B",
+      "The sampled timeline shows stronger variation in flame height, branching, and lateral shape, particularly around 3.8–5.5 seconds. The close-ups retain flames wrapping around the logs while embers rise above them. Both sustain an already-burning fire and gradual push-in; B has the more varied visible flame dynamics, although contact sheets cannot establish continuous temporal smoothness."
+    ],
+    "task": [
+      "same",
+      "Both pass the supplied delivery, exposure, scene-configuration, and simulation-structure checks, retaining warm-versus-cool contrast, zero measured white clipping, and sustained motion. B improves central trunk visibility but does not convincingly establish richer atmospheric depth across the forest, and its conspicuous root lighting compromises integration. Neither the images nor the stated checks independently verify a baked Mantaflow fire cache or every aspect of smoke and wind behavior."
+    ],
+    "overall": [
+      "A",
+      "A is the more cohesive film-like shot. B's richer sampled flame variation is a benefit, but the newly conspicuous pale trunks and sharply separated root bases distract from the hearth and weaken physical integration. Under the contact-boundary anti-regression requirement, that visual regression outweighs B's limited gain in forest readability."
+    ]
+  },
+  "ba": {
+    "look": [
+      "A",
+      "A provides clearer separation between the clearing, middle-distance trunks, and receding forest. B's central trees merge more heavily into a dark blue recess. A retains detailed ground materials and controlled flame highlights. Its pale background trunks look somewhat overlit, but the depth improvement is visible. B also shows an orange, rectangular-looking patch across the foreground stone at f202 that reads as an unnatural fire/contact artifact."
+    ],
+    "motion": [
+      "same",
+      "Both timelines show sustained flame-shape changes, rising embers, and a gradual push-in, supported by motion in all four telemetry quartiles. B has a larger foreground flare around f202, but its questionable contact with the stone prevents treating that as a physical improvement. The sampled stills do not establish a clear advantage in temporal continuity, wind response, or smoke dynamics."
+    ],
+    "task": [
+      "A",
+      "Both candidates pass the supplied checks and preserve the burning opening, changing flames, embers, warm-versus-cool lighting, and zero measured white clipping. A better addresses the targeted forest-depth problem through more legible trunks and spatial layers. Neither the images nor the supplied checks independently verify the complete fire bake or all pipeline deliverables."
+    ],
+    "overall": [
+      "A",
+      "A is the stronger shot because its forest reads with greater spatial depth while retaining the established hearth lighting and sustained activity. B remains more visually compressed in the background and introduces a conspicuous foreground fire/contact artifact in the close-ups. A still needs more natural integration of the bright central trunks and more clearly resolved smoke to reach studio-grade photorealism."
+    ]
+  },
+  "checks_a": 5,
+  "checks_b": 5
+}

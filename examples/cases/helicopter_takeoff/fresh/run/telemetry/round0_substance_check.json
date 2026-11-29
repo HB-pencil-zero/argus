@@ -1,0 +1,366 @@
+{
+ "version": "c1-1127-v2",
+ "selection": {
+  "action_window": [
+   3,
+   235
+  ],
+  "crop_box": [
+   0.0,
+   0.0,
+   0.6866,
+   1.0
+  ],
+  "detail_frames": [
+   26,
+   88,
+   149,
+   211
+  ],
+  "timeline_frames": [
+   1,
+   48,
+   96,
+   144,
+   192,
+   240
+  ]
+ },
+ "continuity": {
+  "fires": false,
+  "breaks": []
+ },
+ "identity": {
+  "fires": false,
+  "mismatches": []
+ },
+ "description": {
+  "substances": [
+   {
+    "name": "Red helicopter paint",
+    "appearances": [
+     {
+      "where": "Lower fuselage, nose, and rescue-cross markings while on the pad",
+      "panels": "image1 #1; image2 #1-#2",
+      "colour": "Bright red to darker shaded red",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Same painted surfaces during ascent and departure",
+      "panels": "image1 #2-#4; image2 #3-#5",
+      "colour": "Red to orange-red on lit surfaces, deep red underneath",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "White and cream helicopter paint",
+    "appearances": [
+     {
+      "where": "Upper fuselage, engine housing, canopy framing, and tail before ascent",
+      "panels": "image1 #1; image2 #1-#2",
+      "colour": "Off-white, pale cream, and shaded grey",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Same upper body, framing, and tail during ascent",
+      "panels": "image1 #2-#3; image2 #3-#5",
+      "colour": "Off-white to warm cream, with grey shaded areas",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Canopy glazing",
+    "appearances": [
+     {
+      "where": "Front and side cabin windows near the pad",
+      "panels": "image1 #1; image2 #1-#2",
+      "colour": "Mostly colourless with grey-green tint and pale blue-grey reflections; cabin remains visible",
+      "opacity": "transparent/colourless",
+      "reads_as": "glass"
+     },
+     {
+      "where": "Front and side cabin windows during ascent",
+      "panels": "image1 #2-#3; image2 #3-#5",
+      "colour": "Mostly colourless with muted grey-green tint, cream and blue-grey reflections",
+      "opacity": "transparent/colourless",
+      "reads_as": "glass"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Landing-skid and support metal",
+    "appearances": [
+     {
+      "where": "Skids and struts on or close to the pad",
+      "panels": "image1 #1-#2; image2 #1-#2",
+      "colour": "Silver-grey with dark grey undersides and narrow pale highlights",
+      "opacity": "opaque",
+      "reads_as": "metal"
+     },
+     {
+      "where": "Skids and struts suspended above the pad, including the cropped departing underside",
+      "panels": "image1 #3-#4; image2 #3-#5",
+      "colour": "Grey, charcoal grey, and slightly warm silver highlights",
+      "opacity": "opaque",
+      "reads_as": "metal"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Rotor blades and rotor hardware",
+    "appearances": [
+     {
+      "where": "More distinctly resolved main rotor before rapid rotation",
+      "panels": "image2 #1",
+      "colour": "Dark grey blades with grey metallic central hardware",
+      "opacity": "opaque",
+      "reads_as": "metal"
+     },
+     {
+      "where": "Resolved hubs and motion-blurred main rotor during spin-up and ascent; blurred tail rotor where visible",
+      "panels": "image1 #1-#3; image2 #2-#5",
+      "colour": "Grey to charcoal hubs; pale grey and dark grey blurred blade sweeps",
+      "opacity": "translucent",
+      "reads_as": "metal"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Dark helicopter fittings",
+    "appearances": [
+     {
+      "where": "Engine vents, antenna, lower trim, and small exterior fittings",
+      "panels": "image1 #1-#4; image2 #1-#5",
+      "colour": "Black to charcoal grey, occasionally with grey highlights",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Cabin interior surfaces",
+    "appearances": [
+     {
+      "where": "Seats and interior shapes visible through the canopy before ascent",
+      "panels": "image1 #1; image2 #1-#2",
+      "colour": "Muted beige, olive-grey, and dark grey",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Cabin shapes visible through different window angles during ascent",
+      "panels": "image1 #2-#3; image2 #3-#5",
+      "colour": "Beige, warm grey, olive-grey, and dark grey",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "White rescue lettering",
+    "appearances": [
+     {
+      "where": "Lettering on red fuselage before and during ascent",
+      "panels": "image1 #1-#4; image2 #1-#5",
+      "colour": "White to cream-white",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Airborne dust-like material",
+    "appearances": [
+     {
+      "where": "Low cloud around the pad and grass during rotor spin-up",
+      "panels": "image1 #1-#2; image2 #2-#3",
+      "colour": "Muted tan, ochre, and brown",
+      "opacity": "translucent",
+      "reads_as": "other"
+     },
+     {
+      "where": "Broader diffuse cloud beneath the ascending helicopter and over the field",
+      "panels": "image1 #3; image2 #4-#5",
+      "colour": "Tan to warm brown, with paler diffuse edges",
+      "opacity": "translucent",
+      "reads_as": "other"
+     },
+     {
+      "where": "Residual haze over the field after the helicopter departs",
+      "panels": "image1 #4; image2 #6",
+      "colour": "Faint muted brown and tan",
+      "opacity": "translucent",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Grass leaves and stalks",
+    "appearances": [
+     {
+      "where": "Foreground vegetation and field before ascent",
+      "panels": "image1 #1; image2 #1",
+      "colour": "Green, olive-green, yellow-green, and dark green",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Foreground and field during ascent and after departure",
+      "panels": "image1 #2-#4; image2 #2-#6",
+      "colour": "Olive-green, yellow-green, and darker green, locally muted by brown haze",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Grass seed heads",
+    "appearances": [
+     {
+      "where": "Tall foreground seed heads throughout the shot",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Pale yellow, straw-gold, and muted ochre",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Helipad surface",
+    "appearances": [
+     {
+      "where": "Circular ground pad beneath the helicopter and exposed after departure",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Cool grey to muted warm grey",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Helipad markings",
+    "appearances": [
+     {
+      "where": "Circular outline and interior painted lines on the pad",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "White to pale grey",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Tree trunks and branches",
+    "appearances": [
+     {
+      "where": "Trees behind the pad throughout the shot",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Muted brown, grey-brown, and dark olive-grey",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Tree foliage",
+    "appearances": [
+     {
+      "where": "Sparse distant tree crowns",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Muted olive-green, olive-brown, and grey-green",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Terrain and mountain surfaces",
+    "appearances": [
+     {
+      "where": "Pale exposed ground behind the field and layered mountain backdrop",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Ground is sandy beige; mountain faces are muted olive-grey, green-grey, and brown-grey",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   }
+  ]
+ },
+ "evidence": [
+  "$ARGUS_ARTIFACTS/case_helicopter_takeoff_r0/substance_detail.jpg",
+  "$ARGUS_ARTIFACTS/case_helicopter_takeoff_r0/substance_timeline.jpg"
+ ],
+ "sources": [
+  {
+   "url": "https://filmlifestyle.com/continuity-error-in-film/",
+   "quote": "A continuity error in film occurs when there's an inconsistency in the story or visual elements from one scene to the next."
+  },
+  {
+   "url": "https://blog.studiovity.com/script-supervisor-role-in-film-production/",
+   "quote": "Similarly, the level of liquid in a glass must remain consistent."
+  },
+  {
+   "url": "https://www.keheka.com/tech-check-checklist/",
+   "quote": "Check that the overall look, CG lineup, colour grading, positioning and timing of elements, haze level, and any other specific characteristics are all matching up with the hero/reference shot."
+  },
+  {
+   "url": "https://3dmodelingservice.com/material-and-texture-tips-for-realistic-renders/",
+   "quote": "Color liquids and tinted glass through absorption or volume color, not through the surface color, so thicker areas look deeper."
+  }
+ ]
+}

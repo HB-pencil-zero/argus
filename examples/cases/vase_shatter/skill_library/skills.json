@@ -1,0 +1,557 @@
+[
+  {
+    "name": "contact-driven-brittle-fracture-hierarchy",
+    "kind": "method",
+    "fixes": "F4/F5 - Uniform tiny cells and global release cause a granular pancake; large surviving curved sections and actual fracture-edge relief are missing.",
+    "when": "At t=0 cell_polys() produces a closed decorated Voronoi shell and rb() yields continuous simulated dispersion. Use only when there is time to rebuild and validate the raw physics cache; do not apply as an untested edit to already baked shard animation.",
+    "preserve": "Preserve surf()'s exterior silhouette, decoration coordinates, blue glaze and unglazed cut-face assignments, working convex-cell simulation, support/floor colliders, simulation-to-presentation retime, continuous visibility handoff, real bounce/sliding, and existing temporal continuity.",
+    "do": [
+      "[starting guess] Run a contact-free control before changing fracture: duplicate the current release setup into an isolated test scene inside the working folder, remove the floor and pedestal colliders, and preserve identical initial poses and intended velocities. Compare the released assembly with the intact motion over the same raw-time interval. Measure mass-weighted centroid velocity and kinetic energy, accounting for gravity. Expansion or unexplained energy growth without contact identifies overlapping hulls, collision margins, or bad velocity inheritance; a stable free-fall control followed by floor-contact collapse identifies hierarchy and bond failure as the primary cause. Begin with a guessed tolerance of 5% excess kinetic energy and inspect blur-free release frames.",
+      "Rebuild cell_polys() with spatially varying seed density instead of merely gluing the same uniformly tiny flakes. Let H be vase height and t the local wall thickness, both in metres. Start with recognizable neck/shoulder/body cells spanning 0.15-0.35H and impact-zone cells spanning 0.03-0.10H; retain several intermediate sizes. Where a large curved patch would make an oversized convex collider, subdivide it into smaller convex shell cells but preserve its visual section through intracluster bonds. Construct adjacency from shared cut boundaries. At each shared-face centroid create an Empty, make it active, call bpy.ops.rigidbody.constraint_add(), then set c=obj.rigid_body_constraint; c.type='FIXED'; c.object1=a; c.object2=b; c.enabled=True; c.disable_collisions=True. Keep decoration coordinates in original vase space so differing cells do not restart the pattern.",
+      "Use collision impulses to fail intercluster bonds locally instead of deleting all bonds at first contact. Set c.use_breaking=True and c.breaking_threshold for intercluster connections; keep selected neck/body intracluster connections unbreakable or stronger. Starting calibration model: J_ref=m_cluster*v_impact in kg m/s; test thresholds 0.02-0.15 times J_ref on weak impact-zone bonds, weighted by shared boundary area relative to the median bond area, and 5-10 times higher on surviving-section bonds. These are calibration guesses, not measured porcelain strength or a guaranteed solver-unit conversion. Release the constrained assembly before contact using the existing rigid-body activation mechanism, with matched translational and angular motion verified by the control. Remove the old global first-contact release of all individual cells; subsequent bounce and sliding must remain rigid-body simulated.",
+      "Choose rigid-body resolution from feature travel rather than a fixed substep cap. With raw timestep per frame dt=world.time_scale/fps seconds, maximum contact speed v_max in m/s, and thinnest collider feature h in metres, use world.substeps_per_frame=ceil(v_max*dt/(alpha*h)), with guessed alpha=0.25-0.5 dimensionless. Start world.solver_iterations at 40-80 iterations per substep and repeat with doubled resolution; reduce alpha until key trajectories and bond-failure ordering stabilize. Set cell mass from rho*closed_mesh_volume, choosing rho from the intended total vase mass divided by total ceramic volume rather than retaining rb()'s uniform mass. Starting guesses for rb(): collision_margin=0.05-0.15 times local wall thickness, friction=0.35-0.60 dimensionless, and restitution=0.08-0.22 dimensionless. Preserve convex component colliders; do not replace a hollow curved cluster with a single hull that fills its interior.",
+      "[starting guess] Add geometric fracture relief only after the large-section hierarchy passes physics checks. Track generated cut-face indices and shared cut-edge identifiers during mesh construction. Subdivide visible fracture boundaries at spacing 0.2-0.6 times local wall thickness and displace them by 0.03-0.10 times that thickness using a deterministic original-space field. Match the displacement on opposing cut faces and taper it to zero at untouched exterior edges so the intact shell remains closed. Keep this render relief separate from the simpler collision mesh. Assign cut faces unglazed white ceramic with guessed Roughness 0.65-0.85 and Coat Weight=0, both dimensionless; leave the exterior image and glaze intact. The existing shader bump can supplement fracture shading but cannot supply a chipped silhouette."
+    ],
+    "check": "Cache raw physics in $TMPDIR and inspect opening, activation minus/plus one raw sample, first contact, maximum dispersion, and final frames using lookdev_inspect.py. Suggested delivery-scale targets: at least three recognizable neck/body/foot sections approximately 30 pixels or larger, a clearly varied population of loose chips, and no precontact expansion, decoration jump, or spring-like reassembly. Compare the baseline and doubled-resolution simulations numerically and visually. Inspect chipped silhouettes against a temporary flat background, then restore final lighting; reject any relief that opens intact seams or violates the verified floor clearance. Render the full sequence only after both contact-free and contact tests pass.",
+    "sources": [
+      "https://docs.blender.org/manual/en/4.5/physics/rigid_body/constraints/types/fixed.html",
+      "https://docs.blender.org/api/4.5/bpy.types.RigidBodyConstraint.html",
+      "https://docs.blender.org/api/4.5/bpy.types.RigidBodyWorld.html"
+    ],
+    "evidence": [
+      {
+        "step": 2,
+        "url": "https://docs.blender.org/manual/en/4.5/physics/rigid_body/constraints/types/fixed.html",
+        "quote": "This constraint cause the two objects to move as one.",
+        "layer": "api"
+      },
+      {
+        "step": 3,
+        "url": "https://docs.blender.org/api/4.5/bpy.types.RigidBodyConstraint.html",
+        "quote": "Constraint can be broken if it receives an impulse above the threshold",
+        "layer": "api"
+      },
+      {
+        "step": 4,
+        "url": "https://docs.blender.org/api/4.5/bpy.types.RigidBodyWorld.html",
+        "quote": "Number of simulation steps taken per frame (higher values are more accurate but slower)",
+        "layer": "api"
+      }
+    ],
+    "step_evidence": [
+      {
+        "step": 1,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "q1 identifies overlapping collision bounds as an impact source, but does not support the core contact-free control, energy comparison, or diagnostic decision procedure."
+      },
+      {
+        "step": 2,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/physics/rigid_body/constraints/types/fixed.html",
+            "quote": "This constraint cause the two objects to move as one.",
+            "layer": "api"
+          }
+        ],
+        "why": "q2 supports using fixed constraints to make bonded fragments move as one section; it does not establish the proposed seed-density distribution or cell sizes."
+      },
+      {
+        "step": 3,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/api/4.5/bpy.types.RigidBodyConstraint.html",
+            "quote": "Constraint can be broken if it receives an impulse above the threshold",
+            "layer": "api"
+          }
+        ],
+        "why": "q3 directly supports the core technique of breaking constraints locally when collision impulses exceed a threshold."
+      },
+      {
+        "step": 4,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/api/4.5/bpy.types.RigidBodyWorld.html",
+            "quote": "Number of simulation steps taken per frame (higher values are more accurate but slower)",
+            "layer": "api"
+          }
+        ],
+        "why": "q4 documents simulation steps per frame and their accuracy tradeoff, supporting the core resolution adjustment, though not the proposed feature-travel formula or calibration values."
+      },
+      {
+        "step": 5,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "q5 explains bump mapping, but does not support the core geometric fracture-relief construction or cut-face material assignment."
+      }
+    ],
+    "dropped_numeric_claims": [
+      {
+        "step": 5,
+        "sentence": "For the current 0.005 m wall, these correspond to guessed spacing 0.001-0.003 m and amplitude 0.00015-0.0005 m.",
+        "numbers": [
+          "0.005"
+        ]
+      }
+    ],
+    "guess_tagged_settings": [],
+    "rejected_quotes": [],
+    "support_check": "llm_checked",
+    "source_kinds": [
+      "official_doc"
+    ],
+    "grounding": {
+      "steps": 5,
+      "sourced_steps": 3,
+      "dropped_numeric_sentences": 1,
+      "guess_tagged_settings": 0,
+      "quotes_verified": 5,
+      "quotes_rejected": 0,
+      "api_issues": 0,
+      "api_autofixed": 0
+    },
+    "api_issues": [],
+    "verified_on": "argus_v64_vase_shatter_r0_g2",
+    "gate_verdict": {
+      "base": "argus_v64_vase_shatter_r0",
+      "checks_before": 3,
+      "checks_after": 3,
+      "scores": {
+        "look": 2,
+        "motion": 0,
+        "task": 2,
+        "overall": 2
+      },
+      "pairwise_overall": 2
+    }
+  },
+  {
+    "name": "manufactured-slab-floor-separated-polish",
+    "kind": "method",
+    "fixes": "F1 / rubric_substance_identity - Concrete-like floor identity caused by broad cloudy coloration and contaminated polished reflections.",
+    "when": "At t=0, the existing flat floor and its collisions work, but the rendered floor dominates the image and reads as concrete. Use after the diagnostic below; do not repeat a global noise-and-roughness adjustment without introducing recognizable cut-slab organization.",
+    "preserve": "Original floor mesh geometry, top elevation, collision shape, friction, restitution, margins, all simulated trajectories, pedestal support, porcelain decoration and white fracture faces, camera, lighting, and verified delivery settings.",
+    "do": [
+      "Diagnose surface identity versus reflected-environment deficiency. At opening, impact and settling, temporarily assign a uniform Principled floor material with Base Color=(0.12,0.12,0.12,1), Metallic=0, Roughness=0.10 and IOR=1.5; these are dimensionless starting settings. Compare with the original material with only its Bump/Normal connection removed. If recognizable pedestal/architecture reflections return, the material is responsible; if neither test produces recognizable reflected structure, combine with Card 2 rather than lowering roughness indefinitely. Restore the material after testing.",
+      "[starting guess] Keep the original floor geometry and make manufactured slabs entirely in its shader. Let H be the intact vase height in metres; start slab dimensions a=2H and b=1.3H, then adjust until several broad slabs are visible across the foreground. Set planar UVs from world-space floor XY through floor.data.uv_layers.new(name='StonePlanar') and uv.data[loop_index].uv=(world_x/a,world_y/b). Connect ShaderNodeUVMap to ShaderNodeSeparateXYZ; apply ShaderNodeMath FRACT independently to X and Y. Build a joint mask from distance to each integer boundary using MINIMUM, SUBTRACT and LESS_THAN. Start joint width g=0.002H metres, so UV thresholds are g/a and g/b. Feed the mask into ShaderNodeMixRGB between stone and restrained joint color, never into displacement. The collision and rendered top surface remain identical.",
+      "Use one slab-coordinate field for cut orientation, mineral pattern and polish variation. Combine the fractional slab coordinates with ShaderNodeCombineXYZ and feed ShaderNodeTexWave.inputs['Vector']; set wave_type='BANDS', bands_direction='X', wave_profile='SIN'. Wave Fac -> ShaderNodeValToRGB -> Principled Base Color. Target an initial dominant vein spacing lambda=0.4H to 0.8H metres, equivalent to frequency 1/lambda cycles per metre. Calibrate Wave Scale against a rendered strip of known length instead of assuming its Scale socket directly equals physical frequency. Start Distortion=3 and Detail=3 as dimensionless artistic guesses. Use narrow dark vein cores and broader pale shoulders; do not restore broad noise as the primary color.",
+      "Erode the veins through coordinate distortion, not a second unrelated cloudy color layer. Slab coordinates -> ShaderNodeTexNoise; Color -> ShaderNodeVectorMath SUBTRACT with (0.5 [starting guess],0.5,0.5), then MULTIPLY and ADD back to the slab coordinates before the Wave node. Start physical warp amplitude A=0.1lambda and noise correlation length L=lambda; in normalized slab space use displacement components A/a and A/b. Tune against recognizable winding ribbons at 1280x720. Add a weaker differently oriented Wave layer only if the primary bands look artificially periodic; its initial color contribution is 0.1, dimensionless.",
+      "Keep the polished normal independent of the high-contrast vein mask. Set Principled Metallic=0, IOR=1.5 [starting guess], Specular IOR Level=0.5 [starting guess] and initial Roughness=0.10-0.16, all dimensionless. A separate weak texture may vary roughness by ±0.015. For residual relief, Texture Fac -> ShaderNodeBump Height -> Principled Normal; start Bump Distance=h=0.00003H metres and Strength=0.05, dimensionless. Leave Coat Weight=0 initially. Tune using reflected pedestal and shard silhouettes; coloration should remain identifiable while broad diffuse light pools no longer define the floor."
+    ],
+    "check": "Use the local lookdev_inspect.py workflow, if present, on 1280x720 opening, impact and settled previews and an undenoised floor crop. Starting acceptance targets: cut-slab structure and mineral ribbons are readable over at least 25% of the image; reflected pedestal or architectural edges have discernible silhouettes; adjacent frames show no joint aliasing or vein shimmer. Require identical floor vertex positions, rigid-body properties and evaluated shard transforms before/after. Reject a change visible only in magnified crops.",
+    "sources": [
+      "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+      "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/wave.html",
+      "https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/bump.html"
+    ],
+    "evidence": [
+      {
+        "step": 1,
+        "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+        "quote": "A value of 0.0 gives a perfectly sharp reflection, while 1.0 gives a diffuse reflection.",
+        "layer": "api"
+      },
+      {
+        "step": 3,
+        "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/wave.html",
+        "quote": "The Wave Texture node adds procedural bands or rings with noise distortion.",
+        "layer": "api"
+      },
+      {
+        "step": 4,
+        "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/wave.html",
+        "quote": "To replicate this, center its value range around zero, multiply it by a factor proportional to\n Distortion / Scale and add the result onto the texture coordinates.",
+        "layer": "api"
+      },
+      {
+        "step": 5,
+        "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+        "quote": "A value of 0.0 gives a perfectly sharp reflection, while 1.0 gives a diffuse reflection.",
+        "layer": "api"
+      },
+      {
+        "step": 5,
+        "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/bump.html",
+        "quote": "Distance Multiplier for the height value to control the overall distance for bump mapping.",
+        "layer": "api"
+      }
+    ],
+    "step_evidence": [
+      {
+        "step": 1,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+            "quote": "A value of 0.0 gives a perfectly sharp reflection, while 1.0 gives a diffuse reflection.",
+            "layer": "api"
+          }
+        ],
+        "why": "The quote supports the sharp-versus-diffuse reflection behavior underlying the controlled low-roughness material test, but does not establish the full diagnostic procedure."
+      },
+      {
+        "step": 2,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "q2 only mentions finding UVs through indices; it does not support constructing shader-only slabs using planar coordinates, fractional coordinates and boundary masks."
+      },
+      {
+        "step": 3,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/wave.html",
+            "quote": "The Wave Texture node adds procedural bands or rings with noise distortion.",
+            "layer": "api"
+          }
+        ],
+        "why": "q3 explicitly supports using Wave Texture procedural bands with noise distortion as the mineral-pattern generator."
+      },
+      {
+        "step": 4,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/wave.html",
+            "quote": "To replicate this, center its value range around zero, multiply it by a factor proportional to\n Distortion / Scale and add the result onto the texture coordinates.",
+            "layer": "api"
+          }
+        ],
+        "why": "q4 directly describes centering a texture around zero, scaling it and adding it to texture coordinates—the core coordinate-warping technique."
+      },
+      {
+        "step": 5,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+            "quote": "A value of 0.0 gives a perfectly sharp reflection, while 1.0 gives a diffuse reflection.",
+            "layer": "api"
+          },
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/bump.html",
+            "quote": "Distance Multiplier for the height value to control the overall distance for bump mapping.",
+            "layer": "api"
+          }
+        ],
+        "why": "q1 supports controlling reflection sharpness through roughness; q5 explicitly supports Bump Distance as the control for limiting surface relief."
+      }
+    ],
+    "dropped_numeric_claims": [],
+    "guess_tagged_settings": [
+      {
+        "step": 4,
+        "value": "0.5"
+      },
+      {
+        "step": 5,
+        "value": "1.5"
+      },
+      {
+        "step": 5,
+        "value": "0.5"
+      }
+    ],
+    "rejected_quotes": [],
+    "support_check": "llm_checked",
+    "source_kinds": [
+      "official_doc"
+    ],
+    "grounding": {
+      "steps": 5,
+      "sourced_steps": 4,
+      "dropped_numeric_sentences": 0,
+      "guess_tagged_settings": 3,
+      "quotes_verified": 5,
+      "quotes_rejected": 0,
+      "api_issues": 0,
+      "api_autofixed": 0
+    },
+    "api_issues": [],
+    "verified_on": "argus_v64_vase_shatter_r0_g2_g0",
+    "gate_verdict": {
+      "base": "argus_v64_vase_shatter_r0_g2",
+      "checks_before": 3,
+      "checks_after": 3,
+      "scores": {
+        "look": 2,
+        "motion": 0,
+        "task": 2,
+        "overall": 2
+      },
+      "pairwise_overall": 2
+    }
+  },
+  {
+    "name": "measured-trajectory-envelope-cinematography",
+    "kind": "method",
+    "fixes": "F3 - Small product and underused impact zone in the delivered wide shot.",
+    "when": "At t=0, a coherent Bullet simulation exists and the vase's small delivered image area is confirmed. Apply as a camera-only revision; it cannot repair the precarious initial pose and must not conceal the support/contact story.",
+    "preserve": "Every rigid-body transform, impact frame, fracture ordering, pedestal/floor positions, material continuity, hero lighting, low camera character, timing, motion blur, 240-frame sequence and output settings.",
+    "do": [
+      "[starting guess] Diagnose coverage versus focus. At opening, last support, mid-fall, first contact, peak breakup and settling, evaluate geometry after scene.frame_set(f) with scene.evaluated_depsgraph_get(). Project evaluated world-space vertices through world_to_camera_view(scene,camera,point); record intact-product height and principal-shard trajectory envelope in normalized image coordinates. Render matching DOF-off previews. If the vase remains small, solve coverage; if its silhouette is large but only DOF-on detail fails, solve focus first. Keep this diagnostic and the transformation log inside the working folder.",
+      "Solve lens and distance from the measured envelope rather than selecting a fixed lens range. Let H be product height in metres, q its desired opening image-height fraction, and s_y the effective sensor height in millimetres. Starting target q=0.5; choose a trial focal length f=1.4 times the existing 43 mm lens, then initialize camera distance d=fH/(q*s_y) metres. Set sensor_fit='HORIZONTAL' and derive s_y from sensor_width and output aspect ratio. Place camera height initially 0.5H above the floor, then refine distance and aim using actual projected vertices because the formula is only a frontoparallel initialization. Use camera.data.shift_x to place the product near normalized x=0.4 [starting guess]. Preserve a visible support edge and initial trajectory margin of 0.1 [starting guess] image width/height.",
+      "[starting guess] Fit a restrained opening-to-impact camera transition from the same measured envelope. Solve a second pose containing the principal impact/debris envelope plus the same margin; prefer a fixed lens. Keyframe camera.location and camera.rotation_euler with keyframe_insert(), building orientations with to_track_quat('-Z','Y'). Start total dolly displacement at 0.3H metres and transition duration at half the existing support-loss-to-contact interval; these are guesses to be refined by projection tests. Complete repositioning before contact and hold through peak fragmentation. Sample every intervening frame; reject paths that chase shards, lose support evidence or visibly correct after impact.",
+      "Derive focus from the hero trajectory, not separate art-directed shard motion. Create and link an Empty named ShotFocus; assign camera.data.dof.focus_object=focus and use_dof=True. Move the focus target from the decorated front surface to the central impact patch before contact, using evaluated simulation positions. Start aperture_fstop=4 and aperture_blades=9, dimensionless guesses. Render a bracket with f-stop multiplied/divided by sqrt(2); choose the widest aperture that keeps the vase lip, decorated front and principal impact fracture faces readable. Only camera/focus objects receive new animation.",
+      "Add purposeful framing only after the coverage/focus solve succeeds. Reuse an existing architectural return, or create a render-only return with cube() outside the swept shard envelope. Solve its placement by projection for an initial edge coverage of 0.07 [starting guess] image width, rather than assigning arbitrary world dimensions. Place it nearer than the subject, but never across the support edge, opening silhouette or first-contact patch. Retain useful natural masking and do not remove foreground elements solely to reveal cleaner CG seams."
+    ],
+    "check": "Run the local lookdev_inspect.py workflow, if available, on a full-size contact sheet and 1:1 opening/contact crops. Starting acceptance targets: opening product height is at least 1.35 times baseline; blue decoration and principal white fracture faces are readable at 1280x720; the impact remains safely in frame through peak breakup; adjacent contact frames show no camera correction or focus pumping. Require identical evaluated shard transforms and impact timing. Rerun existing temporal and delivery verification after the full render.",
+    "sources": [
+      "https://docs.blender.org/manual/en/4.5/render/cameras.html",
+      "https://docs.blender.org/api/4.5/bpy.types.CameraDOFSettings.html",
+      "https://80.lv/articles/get-away-lighting-composition-in-environment-art"
+    ],
+    "evidence": [
+      {
+        "step": 2,
+        "url": "https://docs.blender.org/manual/en/4.5/render/cameras.html",
+        "quote": "Longer focal lengths result in a smaller FOV (more zoom),",
+        "layer": "api"
+      },
+      {
+        "step": 4,
+        "url": "https://docs.blender.org/api/4.5/bpy.types.CameraDOFSettings.html",
+        "quote": "Use this object to define the depth of field focal point",
+        "layer": "api"
+      },
+      {
+        "step": 5,
+        "url": "https://80.lv/articles/get-away-lighting-composition-in-environment-art",
+        "quote": "I made sure to have elements in the foreground to frame the main visual interest and add more depth to the scene.",
+        "layer": "craft"
+      }
+    ],
+    "step_evidence": [
+      {
+        "step": 1,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "q1 defines camera-frame coordinates but does not establish evaluated-geometry projection or the coverage-versus-focus diagnostic."
+      },
+      {
+        "step": 2,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/cameras.html",
+            "quote": "Longer focal lengths result in a smaller FOV (more zoom),",
+            "layer": "api"
+          }
+        ],
+        "why": "q2 supports changing focal length to change field of view and product coverage, though it does not substantiate the distance formula or proposed values."
+      },
+      {
+        "step": 3,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "q3 describes coordinated focal-length changes for a dolly zoom, not the proposed fixed-lens, envelope-fitted camera transition or its animation APIs."
+      },
+      {
+        "step": 4,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/api/4.5/bpy.types.CameraDOFSettings.html",
+            "quote": "Use this object to define the depth of field focal point",
+            "layer": "api"
+          }
+        ],
+        "why": "q4 directly supports using an object to define the camera's depth-of-field focal point."
+      },
+      {
+        "step": 5,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://80.lv/articles/get-away-lighting-composition-in-environment-art",
+            "quote": "I made sure to have elements in the foreground to frame the main visual interest and add more depth to the scene.",
+            "layer": "craft"
+          }
+        ],
+        "why": "q5 supports placing foreground elements to frame the main subject and add depth."
+      }
+    ],
+    "dropped_numeric_claims": [],
+    "guess_tagged_settings": [
+      {
+        "step": 2,
+        "value": "0.4"
+      },
+      {
+        "step": 2,
+        "value": "0.1"
+      },
+      {
+        "step": 5,
+        "value": "0.07"
+      }
+    ],
+    "rejected_quotes": [],
+    "support_check": "llm_checked",
+    "source_kinds": [
+      "official_doc",
+      "web_tutorial"
+    ],
+    "grounding": {
+      "steps": 5,
+      "sourced_steps": 3,
+      "dropped_numeric_sentences": 0,
+      "guess_tagged_settings": 3,
+      "quotes_verified": 5,
+      "quotes_rejected": 0,
+      "api_issues": 0,
+      "api_autofixed": 0
+    },
+    "api_issues": [],
+    "verified_on": "argus_v64_vase_shatter_r0_g2_g1",
+    "gate_verdict": {
+      "base": "argus_v64_vase_shatter_r0_g2",
+      "checks_before": 3,
+      "checks_after": 3,
+      "scores": {
+        "look": 2,
+        "motion": 0,
+        "task": 2,
+        "overall": 2
+      },
+      "pairwise_overall": 2
+    }
+  },
+  {
+    "name": "camera-visible-gallery-construction-hierarchy",
+    "kind": "method",
+    "fixes": "F2 - Sparse repeated-box corridor, materially undifferentiated planes and blank termination.",
+    "when": "At t=0, the destruction simulation works, but repeated architectural boxes and a blank hall termination occupy substantial image area. Modify only camera-visible architecture outside the full-sequence shard envelope; architectural geometry must improve without haze or increased background blur.",
+    "preserve": "Hero assets, pedestal support and collider, floor collisions, fracture simulation, blue exterior decoration, white fracture surfaces, original hero key/rim lighting and HDR, useful foreground masking, camera animation and verified output pipeline.",
+    "do": [
+      "[starting guess] Diagnose geometry versus shading before rebuilding. Temporarily assign the architecture a uniform neutral Principled material with Roughness=0.45, a dimensionless starting guess, and disable camera.data.dof.use_dof for diagnostic renders only. Inspect opening and settling frames. If the repeated-box silhouette and blank termination persist, prioritize construction; if those shapes read convincingly but the original materials fail, prioritize material divisions. Restore camera DOF and material assignments after testing. Use world_to_camera_view(scene,camera,point) to identify which architectural corners contribute to the background and floor reflections.",
+      "Break up the dominant continuous wall and ceiling planes through actual changes in surface depth. Use the existing cube() helper to create a broad recessed terminal wall, deep side-wall reveals and a stepped ceiling return, rather than adding another row of decorative boxes. Let W be hall width and R the available depth behind the swept shard envelope, both in metres. Start recess depth at 0.12W, ceiling-return depth at 0.08W, and the terminal recess approximately 0.7R behind the envelope. These proportions are starting guesses. Give the terminal recess a side opening so its back plane is not an uninterrupted dark rectangle; keep all new geometry outside the impact stage.",
+      "Make trim and edge elements explicitly separate the large architectural material regions. Using cube(), build continuous wood frames around recessed wall panels and stone reveals around the terminal opening; assign related elements shared materials through object.data.materials. Let B be the width of each framed panel in metres: start trim width at 0.04B and reveal depth at 0.02B. Use contrasting but restrained wood, pale wall and darker stone regions so the boundaries remain legible at 1280x720. Start their Principled Roughness values at 0.3, 0.5 and 0.2 respectively, all dimensionless artistic guesses. Avoid high-frequency glossy noise until these broad material divisions work.",
+      "Replace uniform background illumination with a spatial warm/cool light hierarchy, keeping light intensity lower away from the hero. Reuse area() to illuminate the middle architectural reveal with a restrained warm source and the deeper recess with a cooler source; this follows the source's contrasting warm/cold lighting approach rather than claiming a specific physical opening-light prescription. Start emitter width at 0.6 times the illuminated reveal width in metres. Initial warm RGB=(1,0.85,0.7) and cool RGB=(0.8,0.9,1) are dimensionless guesses. Adjust light.data.energy in watts from test renders until the deeper architectural region is visibly dimmer than the middle region and neither competes with the hero. Keep the original vase key/rim unchanged.",
+      "Restrict the new architectural emitters through their documented receiver collections: create receivers=bpy.data.collections.new('GalleryReceivers'), link the intended architectural objects with receivers.objects.link(obj), and assign each new light object's light_linking.receiver_collection=receivers. Keep porcelain and shard objects outside this collection. Verify with new lights enabled/disabled that the architecture changes while the hero's direct lighting remains unchanged; do not change blocker_collection or existing hero-light linking."
+    ],
+    "check": "Use the available local lookdev_inspect.py workflow on 1280x720 opening, falling, impact and settled previews, including an architecture-neutral diagnostic with DOF disabled. Starting acceptance targets: broad recesses and material boundaries replace the repeated-box reading across at least 15% of image pixels; the terminal region contains discernible depth rather than a merely brighter blank plane; deeper illumination remains subordinate to the hero. Require unchanged evaluated shard transforms, support geometry and impact timing, and no new construction within the swept shard envelope. Reject any improvement dependent on haze, extra blur or washed-out porcelain.",
+    "sources": [
+      "https://80.lv/articles/lighting-tutorial-creating-realistic-environment-concept-art",
+      "https://80.lv/articles/get-away-lighting-composition-in-environment-art",
+      "https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html"
+    ],
+    "evidence": [
+      {
+        "step": 2,
+        "url": "https://80.lv/articles/lighting-tutorial-creating-realistic-environment-concept-art",
+        "quote": "Changing the elevation of your surfaces helps add interest and breaks up large and continuous surfaces.",
+        "layer": "craft"
+      },
+      {
+        "step": 3,
+        "url": "https://80.lv/articles/lighting-tutorial-creating-realistic-environment-concept-art",
+        "quote": "Adding trim or edge elements can help frame certain areas and make them more distinct from one another.",
+        "layer": "craft"
+      },
+      {
+        "step": 4,
+        "url": "https://80.lv/articles/get-away-lighting-composition-in-environment-art",
+        "quote": "By using different colors of light throughout the scene I achieved more depth by going from cold -> warm -> cold.",
+        "layer": "craft"
+      },
+      {
+        "step": 5,
+        "url": "https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html",
+        "quote": "Collection which defines light linking relation of this emitter",
+        "layer": "api"
+      }
+    ],
+    "step_evidence": [
+      {
+        "step": 1,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "q1 supports only the auxiliary camera-coordinate query, not the core geometry-versus-shading diagnostic procedure."
+      },
+      {
+        "step": 2,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://80.lv/articles/lighting-tutorial-creating-realistic-environment-concept-art",
+            "quote": "Changing the elevation of your surfaces helps add interest and breaks up large and continuous surfaces.",
+            "layer": "craft"
+          }
+        ],
+        "why": "q2 explicitly recommends changing surface elevation to break up large continuous surfaces, supporting the recessed and stepped architecture."
+      },
+      {
+        "step": 3,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://80.lv/articles/lighting-tutorial-creating-realistic-environment-concept-art",
+            "quote": "Adding trim or edge elements can help frame certain areas and make them more distinct from one another.",
+            "layer": "craft"
+          }
+        ],
+        "why": "q3 explicitly supports using trim and edge elements to frame areas and distinguish architectural regions."
+      },
+      {
+        "step": 4,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://80.lv/articles/get-away-lighting-composition-in-environment-art",
+            "quote": "By using different colors of light throughout the scene I achieved more depth by going from cold -> warm -> cold.",
+            "layer": "craft"
+          }
+        ],
+        "why": "q4 supports using contrasting warm and cool lighting across a scene to create depth, but does not establish the proposed emitter dimensions, colors, or intensity hierarchy."
+      },
+      {
+        "step": 5,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html",
+            "quote": "Collection which defines light linking relation of this emitter",
+            "layer": "api"
+          }
+        ],
+        "why": "q5 documents an emitter's light-linking collection, supporting collection-based restriction of the new lights' receivers."
+      }
+    ],
+    "dropped_numeric_claims": [],
+    "guess_tagged_settings": [],
+    "rejected_quotes": [],
+    "support_check": "llm_checked",
+    "source_kinds": [
+      "official_doc",
+      "web_tutorial"
+    ],
+    "grounding": {
+      "steps": 5,
+      "sourced_steps": 4,
+      "dropped_numeric_sentences": 0,
+      "guess_tagged_settings": 0,
+      "quotes_verified": 5,
+      "quotes_rejected": 0,
+      "api_issues": 0,
+      "api_autofixed": 0
+    },
+    "api_issues": [],
+    "verified_on": "argus_v64_vase_shatter_r0_g2_g2",
+    "gate_verdict": {
+      "base": "argus_v64_vase_shatter_r0_g2",
+      "checks_before": 3,
+      "checks_after": 3,
+      "scores": {
+        "look": 2,
+        "motion": 0,
+        "task": 2,
+        "overall": 2
+      },
+      "pairwise_overall": 2
+    }
+  }
+]

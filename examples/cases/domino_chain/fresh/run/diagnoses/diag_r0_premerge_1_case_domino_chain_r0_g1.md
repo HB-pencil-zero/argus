@@ -1,0 +1,19 @@
+# Teacher Cinema Visual & Code Diagnosis (case_domino_chain_r0_g1)
+- Gating checks passed: 2/2 (advisories do not count)
+- Visual quality (1-5): 3
+- Craft audit: device=GPU, samples=192, view=AgX/AgX - Medium High Contrast, dof=True, mblur=True, vol=True, sharpness=30.2, sat=116.9, clip=0.01%, quartile_motion=[19.341, 21.015, 23.932, 20.075]
+
+## Preserved Strengths (DO NOT BREAK OR REGRESS THESE)
+- The timeline shows a coherent traveling toppling wave, with convincing leaning and overlapping contact poses rather than simultaneous collapse.
+- The endpoint sequence visibly progresses from the domino strike through marble travel to a marble resting inside the cup.
+- Delivery telemetry confirms 240 frames, Cycles GPU rendering at 192 samples, denoising, motion blur, and sufficient ray-bounce budgets; both supplied veto checks pass.
+
+## Diagnosed Visual Gaps & Code Root Causes To Fix
+- **F1**: The tabletop dominates the opening and middle frames but reads as a smooth brown CG surface. Broad, faint grain lacks the pores, directional reflections, and fine surface variation needed to sustain macro scrutiny.
+  - *Code Root Cause*: The procedural tabletop shading in add_art provides insufficient multiscale surface detail; the notes explicitly acknowledge broad grain and restrained detail. Rebuild the wood shader with physically scaled longitudinal grain, finer pores, subtle bump, and correlated roughness variation. Judge these features through the delivery camera rather than increasing global sharpness.
+- **F2**: Across all three artifacts, warm brown midtones dominate nearly every depth plane. Dominoes receive soft, generic shading, while the room provides little cool separation or distinctive reflected-light structure. The result is pleasant but visibly synthetic rather than cinematic HDR.
+  - *Code Root Cause*: The four-light/environment setup and its material response produce insufficient directional and temperature contrast. AgX Medium High Contrast and exposure 0.25 cannot supply missing lighting structure. Rebalance the HDR and lights around a motivated warm practical, a cooler window contribution, controlled negative fill, and narrow grazing reflections on the lacquer and wood.
+- **F3**: The opening leaves a large unstructured foreground tabletop, and much of the middle repeats similar low-angle rows against a blurred brown wall. The final cup close-up improves subject emphasis, but the overall camera journey lacks a distinctive foreground anchor and consistently layered composition.
+  - *Code Root Cause*: animate_camera follows the measured wave, but the framing remains organized primarily around front tracking rather than designed compositions. The 50 mm lens and shallow-focus treatment further simplify the background into an indistinct band. Redesign the camera path with selected reveal compositions, asymmetric near-field domino framing, and deliberate background lamp/book placement while keeping the active contact front readable.
+- **F4**: The close-up strip exposes uniformly pristine domino faces with white dots that read as surface markings rather than engraved inlays. The final cup has an unusually simplified circular handle and immaculate shell; these hero assets retain a procedural-product-render appearance.
+  - *Code Root Cause*: The repeated H=.042, W=.021, D=.007 domino construction, generic cube helper with three-segment bevels, and simple procedural cup treatment do not provide enough authored manufacturing detail. The notes also acknowledge the simple handle. Build actual recessed pip geometry and inlays, calibrated edge radii and restrained lacquer variation; replace the cup handle with a believable ceramic profile and integrated attachment transitions. These changes must remain subordinate to the established rigid-body collision shapes.

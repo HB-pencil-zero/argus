@@ -1,0 +1,113 @@
+
+def repair_cache():
+    """Restore the exact deterministic simulation and relink only this shot's RAM disk."""
+    bpy.ops.wm.open_mainfile(filepath=str(ROOT/'out'/'base_scene.blend'))
+    bake_physics()
+    data=np.load(CACHE/'grass_static.npz')
+    static={k:data[k].copy() for k in data.files}
+    foreground=np.linalg.norm(static['base'][:,:2]-np.array([-8.8,-12.5]),axis=1)<1.1
+    static['lengths'][foreground]*=1.65
+    static['widths'][foreground]*=.6
+    np.savez(CACHE/'grass_static.npz',**static)
+    # Recover the existing leaf rest geometry by undoing its cached frame-one transform.
+    loose=bpy.data.objects['Simulated airborne grass and leaves']
+    coords=np.empty(len(loose.data.vertices)*3,np.float32)
+    loose.data.vertices.foreach_get('co',coords)
+    v=coords.reshape(-1,4,3)
+    state=np.load(CACHE/'debris.npy',mmap_mode='r')[0]
+    v-=state[:,:3,None].transpose(0,2,1)
+    for axis in [2,1,0]:
+        a,b=(axis+1)%3,(axis+2)%3
+        c=np.cos(-state[:,3+axis])[:,None];s=np.sin(-state[:,3+axis])[:,None]
+        va,vb=v[:,:,a].copy(),v[:,:,b].copy()
+        v[:,:,a]=va*c-vb*s;v[:,:,b]=va*s+vb*c
+    np.save(CACHE/'debris_local.npy',v.reshape(-1,3))
+    for vol in bpy.data.volumes:vol.filepath=str(CACHE/'dust/dust_0001.vdb')
+    for ob in bpy.data.objects:
+        if 'physics_cache' in ob:ob['physics_cache']=str(CACHE/Path(ob['physics_cache']).name)
+    scene=bpy.context.scene;scene['Cache_directory']=str(CACHE)
+    handler=bpy.data.texts.get('cached_physics_loader.py');handler.clear()
+    handler.write("import runpy, bpy\nns=runpy.run_path("+repr(str(ROOT/'make_scene.py'))+")\nfn=ns['update_physics']\nbpy.app.handlers.frame_change_pre.append(fn)\nfn(bpy.context.scene)\n")
+    bpy.app.handlers.frame_change_pre.clear();bpy.app.handlers.frame_change_pre.append(update_physics)
+    scene.frame_set(1)
+    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'out/scene.blend'))
+
+
+def lighting_repair(iteration=1):
+    bpy.ops.wm.open_mainfile(filepath=str(ROOT/'out/scene.blend'))
+    scene=bpy.context.scene
+    sun=bpy.data.objects['Low amber sun • 3800 K']
+    elevation=math.radians(7);azimuth=math.radians(105)
+    toward=Vector((math.cos(elevation)*math.cos(azimuth),math.cos(elevation)*math.sin(azimuth),math.sin(elevation)))
+    sun.rotation_euler=(-toward).to_track_quat('-Z','Y').to_euler()
+    sun.data.energy=5.0;sun.data.angle=math.radians(.6);sun.data.color=(1,.72,.46)
+    sky=next(n for n in scene.world.node_tree.nodes if n.type=='TEX_SKY')
+    sky.sky_type='NISHITA';sky.sun_disc=False;sky.sun_elevation=elevation;sky.sun_rotation=azimuth
+    sky.air_density=1.0;sky.dust_density=.6;sky.ozone_density=1.0
+    scene.world.node_tree.nodes.get('Background').inputs['Strength'].default_value=.12
+    bpy.data.lights['Cool sky soft fill'].energy=0
+    # Keep sky visible at its physical strength. No emission or grading compensation.
+    haze=bpy.data.objects['Open atmospheric depth']
+    haze.location=(0,135,36);haze.dimensions=(420,350,90)
+    mat=haze.data.materials[0];n=mat.node_tree.nodes;l=mat.node_tree.links;n.clear()
+    out=n.new('ShaderNodeOutputMaterial');scatter=n.new('ShaderNodeVolumeScatter')
+    scatter.inputs['Color'].default_value=(.66,.78,1,1)
+    scatter.inputs['Anisotropy'].default_value=.25
+    geo=n.new('ShaderNodeNewGeometry');sep=n.new('ShaderNodeSeparateXYZ');l.new(geo.outputs['Position'],sep.inputs[0])
+    ramp=n.new('ShaderNodeMapRange');ramp.clamp=True;ramp.interpolation_type='SMOOTHSTEP'
+    ramp.inputs['From Min'].default_value=18;ramp.inputs['From Max'].default_value=110
+    ramp.inputs['To Min'].default_value=0;ramp.inputs['To Max'].default_value=.00125
+    l.new(sep.outputs['Y'],ramp.inputs['Value'])
+    noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=.028;noise.inputs['Detail'].default_value=3;noise.inputs['Roughness'].default_value=.65
+    l.new(geo.outputs['Position'],noise.inputs['Vector'])
+    mod=n.new('ShaderNodeMapRange');mod.inputs['To Min'].default_value=.65;mod.inputs['To Max'].default_value=1.15;l.new(noise.outputs['Fac'],mod.inputs['Value'])
+    mul=n.new('ShaderNodeMath');mul.operation='MULTIPLY';l.new(ramp.outputs['Result'],mul.inputs[0]);l.new(mod.outputs['Result'],mul.inputs[1]);l.new(mul.outputs[0],scatter.inputs['Density']);l.new(scatter.outputs[0],out.inputs['Volume'])
+    dust=bpy.data.materials['Sunlit mineral dust • soft multi-scale extinction']
+    pv=next(n for n in dust.node_tree.nodes if n.type=='PRINCIPLED_VOLUME');pv.inputs['Anisotropy'].default_value=.4
+    scene['Lighting_repair']='Aligned 7 degree sun and Nishita sky; distance-ramped bounded scattering; preserved VDB density, exposure and all animation.'
+    scene['haze_calibration']='sigma max 0.00125 /m; representative 120 m distant path tau approximately 0.15 before ramp/noise; zero haze for world y <= 18m.'
+    setup_render(48)
+    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'out/scene.blend'))
+
+
+def diagnostic(options):
+    from bpy_extras.object_utils import world_to_camera_view
+    bpy.ops.wm.open_mainfile(filepath=str(ROOT/'out/scene.blend'))
+    setup_render(options.samples)
+    scene=bpy.context.scene
+    bpy.app.handlers.frame_change_pre.clear();bpy.app.handlers.frame_change_pre.append(update_physics)
+    scene.frame_set(96)
+    variant=options.variant
+    if variant.startswith('aniso'):
+        dust=bpy.data.materials['Sunlit mineral dust • soft multi-scale extinction']
+        next(n for n in dust.node_tree.nodes if n.type=='PRINCIPLED_VOLUME').inputs['Anisotropy'].default_value=float(variant[5:])
+    else:
+        # Identical horizontal Lambertian targets: one receives direct sun, one a controlled shadow.
+        mat=bpy.data.materials.new('Diagnostic neutral 18 percent diffuse');mat.use_nodes=True
+        n=mat.node_tree.nodes;l=mat.node_tree.links;n.clear();out=n.new('ShaderNodeOutputMaterial');bs=n.new('ShaderNodeBsdfDiffuse');bs.inputs['Color'].default_value=(.18,.18,.18,1);l.new(bs.outputs[0],out.inputs['Surface'])
+        centers=[Vector((-3.8,-3.1,.125)),Vector((-2.8,-3.1,.125))]
+        for i,p in enumerate(centers):cube('Diagnostic neutral '+str(i),p,(.65,.65,.008),mat,0)
+        sun=bpy.data.objects['Low amber sun • 3800 K'];direction=sun.rotation_euler.to_quaternion()@Vector((0,0,1))
+        blocker=cube('Diagnostic solar occluder',centers[1]+direction*3,(1.2,1.2,.02),mat,0)
+        blocker.visible_camera=False;blocker.visible_diffuse=False;blocker.visible_glossy=False
+        if variant in ('sun','sky','combined'):
+            bpy.data.objects['Open atmospheric depth'].hide_render=True
+            bpy.data.objects['Rotor downwash • physically advected VDB dust'].hide_render=True
+        if variant=='sun':
+            scene.world.node_tree.nodes.get('Background').inputs['Strength'].default_value=0
+            bpy.data.lights['Cool sky soft fill'].energy=0
+        if variant=='sky':sun.data.energy=0
+    folder=ROOT/options.folder;folder.mkdir(exist_ok=True,parents=True)
+    scene.render.filepath=str(folder/(variant+'.png'))
+    start=time.monotonic();bpy.ops.render.render(write_still=True)
+    scene.render.image_settings.file_format='OPEN_EXR';scene.render.image_settings.color_mode='RGBA';scene.render.image_settings.color_depth='32'
+    exr=CACHE/(variant+'_linear.exr');bpy.data.images['Render Result'].save_render(str(exr),scene=scene)
+    im=bpy.data.images.load(str(exr),check_existing=False);pixels=np.array(im.pixels[:],np.float32).reshape(720,1280,4)
+    report={'variant':variant,'seconds':time.monotonic()-start,'exposure':scene.view_settings.exposure}
+    if not variant.startswith('aniso'):
+        values=[];uvs=[]
+        for p in centers:
+            uv=world_to_camera_view(scene,scene.camera,p);x=int(uv.x*1280);y=int(uv.y*720)
+            rgb=pixels[y-2:y+3,x-4:x+5,:3].mean((0,1));values.append(float(rgb@np.array([.2126,.7152,.0722])));uvs.append([x,720-y])
+        report.update(patch_luminance=values,patch_ratio=values[0]/max(values[1],1e-8),patch_pixel_centers=uvs)
+    (folder/(variant+'.json')).write_text(json.dumps(report,indent=2));print('DIAGNOSTIC',report,flush=True)

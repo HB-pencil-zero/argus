@@ -1,0 +1,153 @@
+def authored_terrain_mesh():
+    xs=np.unique(np.concatenate((np.arange(-1100,-160,12),np.arange(-160,-45,2),np.arange(-45,46,.42),np.arange(46,180,2),np.arange(180,1101,12))))
+    ys=np.unique(np.concatenate((np.arange(-180,-30,3),np.arange(-30,66,.42),np.arange(66,240,2),np.arange(240,1401,10))))
+    xx,yy=np.meshgrid(xs,ys);zz=terrain_z(xx,yy)
+    verts=np.column_stack((xx.ravel(),yy.ravel(),zz.ravel()))
+    w=len(xs);h=len(ys);a=(np.arange(h-1)[:,None]*w+np.arange(w-1)).ravel()
+    faces=np.column_stack((a,a+1,a+w+1,a+w))
+    ob=bpy.data.objects['Continuous rolling meadow • 320 metre vista']
+    old=ob.data;me=bpy.data.meshes.new('Authored ridges swale hummocks • single evaluated surface');me.from_pydata(verts.tolist(),[],faces.tolist());me.update()
+    for m in old.materials:me.materials.append(m)
+    ob.data=me;bpy.data.meshes.remove(old);smooth(ob)
+    ob['terrain_function']='terrain_z; identical to grass roots and collision heights'
+    ob['layers']='Elongated authored landforms; 13 m and 3.3 m relief; .7 m hummocks'
+    return ob
+
+
+def terrain_palette():
+    anchor=bpy.data.objects.get('Terrain metre coordinates')
+    if not anchor:
+        anchor=bpy.data.objects.new('Terrain metre coordinates',None);bpy.context.collection.objects.link(anchor)
+    mat=bpy.data.materials['Meadow loam and dry margin'];n=mat.node_tree.nodes;l=mat.node_tree.links;n.clear()
+    out=n.new('ShaderNodeOutputMaterial');p=n.new('ShaderNodeBsdfPrincipled');p.inputs['Roughness'].default_value=.93;l.new(p.outputs[0],out.inputs['Surface'])
+    tc=n.new('ShaderNodeTexCoord');tc.object=anchor
+    noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=1/4.8;noise.inputs['Detail'].default_value=4;l.new(tc.outputs['Object'],noise.inputs['Vector'])
+    ramp=n.new('ShaderNodeValToRGB');ramp.color_ramp.elements[0].position=.22;ramp.color_ramp.elements[0].color=(.032,.052,.019,1)
+    ramp.color_ramp.elements[1].position=.78;ramp.color_ramp.elements[1].color=(.19,.16,.062,1)
+    e=ramp.color_ramp.elements.new(.5);e.color=(.085,.115,.034,1)
+    l.new(noise.outputs['Fac'],ramp.inputs['Fac']);l.new(ramp.outputs['Color'],p.inputs['Base Color'])
+    fine=n.new('ShaderNodeTexNoise');fine.inputs['Scale'].default_value=55;fine.inputs['Detail'].default_value=3;l.new(tc.outputs['Object'],fine.inputs['Vector'])
+    bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.32;bump.inputs['Distance'].default_value=.012;l.new(fine.outputs['Fac'],bump.inputs['Height']);l.new(bump.outputs[0],p.inputs['Normal'])
+    for name in ['Olive grass','Fresh grass','Dry grass','Shadow grass']:
+        m=bpy.data.materials[name]
+        for node in m.node_tree.nodes:
+            if node.type=='TEX_COORD':node.object=anchor
+            if node.type=='TEX_NOISE':node.inputs['Scale'].default_value=1/4.8
+
+
+def branch_prototype(name,seed,leafsize=.095,leaves=22):
+    """Tapered parent branch + secondary twigs + individually folded leaf blades."""
+    rng=np.random.default_rng(seed);vv=[];ff=[];mi=[]
+    def stem(a,b,r0,r1):
+        a=np.array(a);b=np.array(b);axis=b-a;axis=axis/np.linalg.norm(axis)
+        side=np.cross(axis,[0,0,1.]);side=side/(np.linalg.norm(side)+1.e-9);up=np.cross(axis,side);k=len(vv)
+        for pt,r in [(a,r0),(b,r1)]:
+            for j in range(6):vv.append(pt+r*(side*math.cos(j*math.tau/6)+up*math.sin(j*math.tau/6)))
+        for j in range(6):ff.append((k+j,k+(j+1)%6,k+(j+1)%6+6,k+j+6));mi.append(0)
+    stem((0,0,0),(1.75,.12,1.05),.095,.012)
+    for k in range(15):
+        t=.18+.8*k/15;root=np.array([1.75*t,.12*t,1.05*t]);sgn=(-1)**k
+        tip=root+np.array([rng.uniform(.14,.45),sgn*rng.uniform(.3,.8),rng.uniform(.25,.65)])
+        stem(root,tip,.024*(1-t*.5),.002)
+        for j in range(leaves):
+            u=rng.uniform(.25,1.1);pos=root+(tip-root)*u+rng.normal(0,.12,3)
+            a=rng.uniform(0,math.tau);length=leafsize*rng.uniform(.7,1.4)
+            direction=np.array([math.cos(a),math.sin(a),rng.uniform(-.4,.6)])*length
+            side=np.array([-math.sin(a),math.cos(a),.1])*length*.37
+            ix=len(vv);vv.extend([pos-direction*.5,pos+side,pos+direction*.55+np.array([0,0,.012]),pos-side,pos+np.array([0,0,.012])])
+            ff.extend([(ix,ix+1,ix+4),(ix+1,ix+2,ix+4),(ix+2,ix+3,ix+4),(ix+3,ix,ix+4)]);mi.extend([1+j%3]*4)
+    me=bpy.data.meshes.new(name);me.from_pydata(vv,[],ff);me.update()
+    for m in ['Distant tree bark','Bank leaf olive','Bank leaf sunlit','Bank leaf dry']:me.materials.append(bpy.data.materials[m])
+    for p,i in zip(me.polygons,mi):p.material_index=i;p.use_smooth=True
+    return me
+
+
+def structured_vegetation():
+    rng=np.random.default_rng(9861)
+    for name,col in [('Bank leaf olive',(.055,.105,.024)),('Bank leaf sunlit',(.14,.22,.042)),('Bank leaf dry',(.27,.22,.078))]:
+        mat=material(name,col,0,.77);p=mat.node_tree.nodes.get('Principled BSDF');p.inputs['Subsurface Weight'].default_value=.09
+    proto=[branch_prototype('Shared rotated branch assembly '+str(i),i+71,leaves=26 if i<2 else 14) for i in range(3)]
+    bark=bpy.data.materials['Distant tree bark']
+    trees=[(-24,19,5.4),(-31,31,7.2),(-16,37,5.1),(37,33,5.0),(46,51,7),(5,71,5.6),(17,94,6.5)]
+    for i in range(62):
+        cx,cy=[(-53,65),(76,105),(-77,170),(145,260)][i%4]
+        trees.append((cx+rng.normal(0,25),cy+rng.normal(0,15),rng.uniform(4,9)))
+    for i,(x,y,h) in enumerate(trees):
+        z=float(terrain_z(x,y));cylinder('Authored tree trunk', (x,y,z),(x+.18,y,z+h*.73),h*.022,bark,vertices=8)
+        for k in range(5):
+            ob=bpy.data.objects.new('Fivefold open branch canopy',proto[i%3]);bpy.context.collection.objects.link(ob)
+            ob.location=(x,y,z+h*(.35+.1*(k%3)));ob.rotation_euler=(rng.uniform(-.2,.15),rng.uniform(-.35,.1),k*math.tau/5+rng.uniform(-.25,.25))
+            sc=h*.31;ob.scale=(sc*rng.uniform(.8,1.1),sc,sc)
+    for i in range(30):
+        x,y=rng.normal((-10.5,-7.1),(1.25,1.8));z=float(terrain_z(x,y))
+        for k in range(4):
+            ob=bpy.data.objects.new('Foreground bank • shared leafy branch',proto[i%2]);bpy.context.collection.objects.link(ob)
+            ob.location=(x,y,z);ob.rotation_euler=(rng.uniform(-.2,.2),rng.uniform(-.3,.15),k*math.tau/4+rng.uniform(-.2,.2));sc=rng.uniform(.38,.78);ob.scale=(sc,sc,sc)
+    verts=[];faces=[]
+    for k in range(7):
+        z=.40+k*.045;w=.035*(1-k/10);j=len(verts)
+        verts.extend([(-w,0,z),(0,.012,z+.065),(w,0,z),(0,-.012,z+.065)]);faces.append((j,j+1,j+2,j+3))
+    me=bpy.data.meshes.new('Shared meadow seed prototype');me.from_pydata(verts,[],faces);me.materials.append(bpy.data.materials['Golden seed heads'])
+    data=np.load(CACHE/'grass_static.npz');base=data['base'];inds=np.where((base[:,0]<-6)&(base[:,1]<1))[0]
+    for idx in rng.choice(inds,min(550,len(inds)),replace=False):
+        ob=bpy.data.objects.new('Spring-following seed head',me);bpy.context.collection.objects.link(ob);ob.location=base[idx];ob['root_id']=int(idx);sc=float(data['lengths'][idx]/.65);ob.scale=(1,1,sc)
+
+
+def rebuild_meadow_mesh():
+    data=np.load(CACHE/'grass_static.npz');base=data['base'];n=len(base)
+    v=grass_vertices(base,data['lengths'],data['widths'],data['angles'],np.zeros((n,2),np.float32))
+    ids=np.arange(n)*7;faces=np.concatenate([np.column_stack((ids,ids+1,ids+3,ids+2)),np.column_stack((ids+2,ids+3,ids+5,ids+4)),np.column_stack((ids+4,ids+5,ids+6,ids+6))])
+    ob=bpy.data.objects['Wind-responsive meadow • simulated elastic grass'];old=ob.data;me=bpy.data.meshes.new('Clustered ecological spring meadow');me.from_pydata(v.tolist(),[],faces.tolist())
+    for m in old.materials:me.materials.append(m)
+    me.polygons.foreach_set('material_index',np.tile(np.where(data['species']==0,3,np.where(data['species']==2,2,0)),3).astype(np.int32))
+    ob.data=me;bpy.data.meshes.remove(old);ob['physics_cache']=str(CACHE/'grass_bend.npy')
+
+
+def environment_upgrade():
+    bpy.ops.wm.open_mainfile(filepath=str(ROOT/'out/lighting_base.blend'));bpy.app.handlers.frame_change_pre.clear();_PHYSICS.clear()
+    scene=bpy.context.scene;scene.frame_set(1)
+    from bpy_extras.object_utils import world_to_camera_view
+    projection={}
+    for f in [1,80,120,160,220,240]:
+        scene.frame_set(f)
+        corners=[world_to_camera_view(scene,scene.camera,Vector((x,y,float(terrain_z(x,y))+z))) for x in [-13,-8] for y in [-10,-4] for z in [0,1.8]]
+        projection[str(f)]=dict(min=[min(p.x for p in corners),min(p.y for p in corners)],max=[max(p.x for p in corners),max(p.y for p in corners)])
+    (ROOT/'out/f1_bank_projection.json').write_text(json.dumps(projection,indent=2))
+    scene.frame_set(1)
+    for ob in list(bpy.data.objects):
+        if ob.name.startswith(('Vista oak','Irregular distant oak','Foreground meadow seed','Feathered meadow seed')):bpy.data.objects.remove(ob,do_unlink=True)
+    authored_terrain_mesh();terrain_palette()
+    bake_physics();rebuild_meadow_mesh();structured_vegetation()
+    for ob in bpy.data.objects:
+        if ob.name.startswith('Broken aggregate'):ob.location.z=float(terrain_z(ob.location.x,ob.location.y))+.018
+    rng=np.random.default_rng(145);vv=[]
+    for i in range(1100):
+        ss=rng.uniform(.018,.06);vv.extend([(0,-ss*.3,0),(ss*.85,0,ss*.1),(0,ss*.3,0),(-ss*.85,0,-ss*.08)])
+    np.save(CACHE/'debris_local.npy',np.array(vv,np.float32))
+    for vol in bpy.data.volumes:
+        vol.filepath=str(CACHE/'dust/dust_0001.vdb');vol.is_sequence=True;vol.frame_start=1;vol.frame_duration=240;vol.sequence_mode='CLIP'
+    scene['Cache_directory']=str(CACHE);scene['Environment_F1']='Authored ridges, seeded multiscale relief, patch/clump meadow, shared fivefold branch assemblies; terrain-consistent physics'
+    handler=bpy.data.texts.get('cached_physics_loader.py');handler.clear();handler.write("import runpy,bpy\nns=runpy.run_path("+repr(str(ROOT/'make_scene.py'))+")\nfn=ns['update_physics']\nbpy.app.handlers.frame_change_pre.append(fn)\nfn(bpy.context.scene)\n");handler.use_module=True
+    setup_render(64);bpy.app.handlers.frame_change_pre.append(update_physics);scene.frame_set(1)
+    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'out/scene.blend'))
+    print('F1_ENVIRONMENT_READY',len(bpy.data.objects),flush=True)
+
+
+def environment_refine():
+    bpy.ops.wm.open_mainfile(filepath=str(ROOT/'out/scene.blend'))
+    setup_render(64)
+    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'out/scene.blend'))
+
+
+def render_environment_clay(options):
+    bpy.ops.wm.open_mainfile(filepath=str(ROOT/'out/scene.blend'));setup_render(options.samples)
+    clay=material('Diagnostic neutral environment diffuse',(.25,.25,.25),0,.8)
+    for ob in bpy.data.objects:
+        if ob.type=='MESH' and (ob.name.startswith(('Authored','Fivefold','Foreground bank','Spring-following','Continuous rolling','Wind-responsive'))):
+            for i in range(len(ob.data.materials)):ob.data.materials[i]=clay
+    bpy.app.handlers.frame_change_pre.append(update_physics);scene=bpy.context.scene
+    folder=ROOT/options.folder;folder.mkdir(parents=True,exist_ok=True)
+    for f in map(int,options.frames.split(',')):
+        scene.frame_set(f);scene.render.filepath=str(folder/f'{f:04d}.png');bpy.ops.render.render(write_still=True)
+
+

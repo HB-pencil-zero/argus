@@ -40,7 +40,8 @@ def task_library(task, experiment, log):
         extra=verify(proposals,directory/'verification',dev_only=True)['rules']
     except (OSError,ValueError,KeyError,RuntimeError) as exc:
         write_json(directory/'search_error.json',{'error':str(exc),'fallback':'shared real-dev library'})
-        log(f'Shot-specific candidates unavailable ({exc}); retaining the verified shared library only.')
+        log(f'Shot-specific candidates unavailable ({exc}); retaining the verified shared library only '
+            '(validation needs the labelled rounds: set ARGUS_LABELLED_ROUNDS).')
         return runtime_rules(shared['rules'])
     rules=list(shared['rules']); ids={r['id'] for r in rules}
     for rule in extra:

@@ -1,0 +1,59 @@
+[2026-11-29 08:51:13] === ARGUS v5 START: exp=case_helicopter_takeoff, backend=astra_sub500 (gpt-6.1-sol), gpu=2, gate_parallel=2, zero_start=True, chain_gates=False, warm_start=True, pareto_polish=True, rounds=1, target_frames=240 ===
+[2026-11-29 08:51:13] Seed skill library examples/cases/helicopter_takeoff/skill_library/skills.json: 4 verified cards -> round 0 student
+[2026-11-29 08:51:13] Searching for shot-specific reviewer criteria; only real-dev-verified candidates may supplement the shared library.
+[2026-11-29 08:52:00] Shot-specific candidates unavailable ($ARGUS_WORKSPACE/rounds/argus_v62_campfire_push_r1_m1: missing sequence or duplicate frame numbers); retaining the verified shared library only.
+[2026-11-29 08:52:00] Launching Fresh Student Round case_helicopter_takeoff_r0 (gpt-6.1-sol) on GPU 2 with 4 verified cards (48 min)...
+[2026-11-29 09:29:18] Round case_helicopter_takeoff_r0 settled with 240 frames.
+[2026-11-29 09:31:35] Teacher diagnosis on case_helicopter_takeoff_r0: checks=2/2, quality=3/5, preserved=3, failures=['F1:The environment dominates the frame with simplified mou', 'F2:Across all three artifacts, the sky, landscape, and air', 'F3:The close-up strip exposes a clean, rounded, toy-like a', 'F4:Downwash appears chiefly as a broad amber ground-huggin', 'F5:The composition stays close to a side-on aircraft prese']
+[2026-11-29 09:31:51]   [Agentic Search t1] web_search({"query": "helicopter brownout rotor downwash ground vortex dust recirculation photographs", "max_results": 4}) -> total_urls=4
+[2026-11-29 09:31:55]   [Agentic Search t2] read_url({"url": "https://rotorcraft.arc.nasa.gov/Research/Programs/brownout.html", "layer": "reality", "max_chars": 75) -> total_urls=4
+[2026-11-29 09:32:14]   [Agentic Search t3] web_search({"query": "80.lv realistic forest environment tree foliage photogrammetry helicopter modeling cockpit breakdow) -> total_urls=10
+[2026-11-29 09:32:21]   [Agentic Search t4] read_url({"url": "https://80.lv/articles/creating-a-forest-biome-with-photogrammetry", "layer": "craft", "max_chars": 1) -> total_urls=10
+[2026-11-29 09:32:22]   [Agentic Search t4] read_url({"url": "https://80.lv/articles/001agt-004adk-creating-a-realistic-helicopter-step-by-step", "layer": "craft",) -> total_urls=10
+[2026-11-29 09:32:23]   [Agentic Search t4] read_url({"url": "https://www.sidefx.com/tutorials/houdini-introduction-to-volumes-i-dust-interaction-1/", "layer": "cr) -> total_urls=10
+[2026-11-29 09:32:36]   [Agentic Search t5] search_github({"query": "python fluid projection", "max_repos": 3}) -> total_urls=13
+[2026-11-29 09:32:50]   [Agentic Search t5] web_search({"query": "site:docs.blender.org/api/4.5 Volume velocity_grid velocity_unit motion_blur FluidDomainSettings vo) -> total_urls=14
+[2026-11-29 09:33:05]   [Agentic Search t5] web_search({"query": "site:docs.blender.org/manual/en/latest geometry nodes instance on points collection info realize in) -> total_urls=17
+[2026-11-29 09:33:07]   [Agentic Search t5] search_stackexchange({"query": "create boolean modifier exact python difference mesh", "max_items": 2}) -> total_urls=18
+[2026-11-29 09:33:15]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.Volume.html", "layer": "api", "max_chars": 12500}) -> total_urls=19
+[2026-11-29 09:33:16]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html", "layer": "api", "max_chars": 22) -> total_urls=20
+[2026-11-29 09:33:17]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/modeling/geometry_nodes/input/scene/collection_info.html", "la) -> total_urls=21
+[2026-11-29 09:33:18]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/modeling/geometry_nodes/instances/instance_on_points.html", "l) -> total_urls=22
+[2026-11-29 09:33:22]   [Agentic Search t6] read_url({"url": "https://www.sidefx.com/docs/houdini/nodes/cop/pyro_vortexconfinement", "layer": "craft", "max_chars":) -> total_urls=22
+[2026-11-29 09:33:31]   [Agentic Search t7] inspect_github_repo({"repo": "danielschafi/Lid-Driven-Cavity", "path": "lid_driven_cavity.ipynb", "max_chars": 10000}) -> total_urls=23
+[2026-11-29 09:33:32]   [Agentic Search t7] read_url({"url": "https://80.lv/articles/breakdown-cockpit-cinematic-by-tor-frick", "layer": "craft", "max_chars": 1000) -> total_urls=23
+[2026-11-29 09:33:33]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.BooleanModifier.html", "layer": "api", "max_chars": 6500}) -> total_urls=24
+[2026-11-29 09:33:34]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/translucent.html", "layer": "api", ) -> total_urls=25
+[2026-11-29 09:33:42]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidFlowSettings.html", "layer": "api", "max_chars": 1500) -> total_urls=26
+[2026-11-29 09:33:47]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/gas.html", "layer": "api", "max_char) -> total_urls=27
+[2026-11-29 09:33:48]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html", "layer": "api", ") -> total_urls=28
+[2026-11-29 09:37:25]   [Agentic Search t10] read_url({"url": "https://www.sidefx.com/docs/houdini/nodes/dop/gasprojectnondivergent.html", "layer": "craft", "max_ch) -> total_urls=29
+[2026-11-29 09:37:27]   [Agentic Search t10] read_url({"url": "https://www.sidefx.com/docs/houdini/nodes/dop/gasadvect.html", "layer": "craft", "max_chars": 5500}) -> total_urls=30
+[2026-11-29 09:37:28]   [Agentic Search t10] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/cycles/object_settings/object_data.html", "layer": "api) -> total_urls=31
+[2026-11-29 09:39:01]   [Plan Critique] thin=True unbacked=7/15 extra_reads=3 rewritten=True
+[2026-11-29 09:39:50]   [API Repair] cards revised after Blender 4.5 RNA check (11 lines of findings)
+[2026-11-29 09:40:07]   [Card Audit PASS] botanical-crown-occupancy-and-irregular-edge-screen: 3/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://80.lv/articles/creating-a-forest-biome-with-photogrammetry', 'https://docs.blender.org/manual/en/4.5/modeling/geometry_nodes/input/scene/collection_info.html', 'https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/translucent.html']
+[2026-11-29 09:40:30]   [Card Audit PASS] evolved-ground-impact-flow-and-coherent-entrainment: 4/5 steps sourced, 1 unsourced numeric-fact sentences dropped, 1 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://www.sidefx.com/docs/houdini/nodes/dop/gasprojectnondivergent.html', 'https://www.sidefx.com/docs/houdini/nodes/cop/pyro_vortexconfinement', 'https://www.sidefx.com/docs/houdini/nodes/dop/gasadvect.html']
+[2026-11-29 09:40:48]   [Card Audit PASS] functional-aircraft-openings-and-interior-occlusion-depth: 3/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://80.lv/articles/001agt-004adk-creating-a-realistic-helicopter-step-by-step', 'https://docs.blender.org/api/4.5/bpy.types.BooleanModifier.html', 'https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html']
+[2026-11-29 09:40:48] Agentic 3D-Agent Search finished: 25 tool calls, 31 real URLs across {'web_tutorial': 12, 'official_doc': 14, 'code_repo': 4, 'qa_forum': 1}, 3 audited cards.
+[2026-11-29 09:40:48]   [Gate Launch] Testing card 'botanical-crown-occupancy-and-irregular-edge-screen' on base 'case_helicopter_takeoff_r0' -> case_helicopter_takeoff_r0_g0 on GPU 2 (45 min)...
+[2026-11-29 09:40:48]   [Gate Launch] Testing card 'evolved-ground-impact-flow-and-coherent-entrainment' on base 'case_helicopter_takeoff_r0' -> case_helicopter_takeoff_r0_g1 on GPU 2 (45 min)...
+[2026-11-29 10:11:28]   [Gate Pareto Hit] 'botanical-crown-occupancy-and-irregular-edge-screen' (case_helicopter_takeoff_r0_g0, 167 fr): scores={'look': 2, 'motion': -1, 'task': -2, 'overall': 0} -> triggering 1-shot Pareto Auto-Polish!
+[2026-11-29 10:11:39]   [Pareto Auto-Polish] Launching surgical polish case_helicopter_takeoff_r0_g0_p on top of breakthrough case_helicopter_takeoff_r0_g0 (scores={'look': 2, 'motion': -1, 'task': -2, 'overall': 0}, 22 min)...
+[2026-11-29 10:32:15]   [Gate Verdict] 'evolved-ground-impact-flow-and-coherent-entrainment' (case_helicopter_takeoff_r0->case_helicopter_takeoff_r0_g1, 240 fr): checks 2->2, scores={'look': 2, 'motion': 2, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-29 10:39:56]   [Pareto Auto-Polish] case_helicopter_takeoff_r0_g0_p settled with 240 frames.
+[2026-11-29 10:42:22]   [Pareto Verdict] 'botanical-crown-occupancy-and-irregular-edge-screen' (case_helicopter_takeoff_r0->case_helicopter_takeoff_r0_g0_p, 240 fr): checks 2->2, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-29 10:42:22]   [Gate Launch] Testing card 'functional-aircraft-openings-and-interior-occlusion-depth' on base 'case_helicopter_takeoff_r0' -> case_helicopter_takeoff_r0_g2 on GPU 2 (45 min)...
+[2026-11-29 11:09:07]   [Gate Verdict] 'functional-aircraft-openings-and-interior-occlusion-depth' (case_helicopter_takeoff_r0->case_helicopter_takeoff_r0_g2, 240 fr): checks 2->2, scores={'look': 2, 'motion': 0, 'task': 1, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-29 11:09:07] Library updated: now holds 7 verified skills! Best after gating = case_helicopter_takeoff_r0_g1 (from 3 adopted gates)
+[2026-11-29 11:09:07] === Incremental 1-by-1 Surgical Merge of 2 runner-up winning card(s) onto case_helicopter_takeoff_r0_g1 ===
+[2026-11-29 11:10:04] Teacher diagnosis on case_helicopter_takeoff_r0_g1: checks=2/2, quality=3/5, preserved=4, failures=['F1:The environment reads as a shallow procedural diorama a', 'F2:Large areas of sky, hills, and field sit in flat grey-g', 'F3:The close-up strip exposes a toy-like aircraft: bulbous', 'F4:The downwash becomes diffuse orange-brown ribbons behin', 'F5:Foreground vegetation occupies a large fraction of the ']
+[2026-11-29 11:10:04]   [Incremental Merge 1] Applying 'botanical-crown-occupancy-and-irregular-edge-screen' onto 'case_helicopter_takeoff_r0_g1' -> case_helicopter_takeoff_r0_m1 on GPU 2 (45 min)...
+[2026-11-29 11:39:12]   [Incremental Merge 1] ACCEPTED case_helicopter_takeoff_r0_m1 over case_helicopter_takeoff_r0_g1 (checks 2->2, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2, 240 fr)!
+[2026-11-29 11:39:12]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round case_helicopter_takeoff_r0_g0_p (kept video.mp4 & scripts).
+[2026-11-29 11:39:46] Teacher diagnosis on case_helicopter_takeoff_r0_m1: checks=2/2, quality=None/5, preserved=0, failures=[]
+[2026-11-29 11:39:46]   [Incremental Merge 2] Applying 'functional-aircraft-openings-and-interior-occlusion-depth' onto 'case_helicopter_takeoff_r0_m1' -> case_helicopter_takeoff_r0_m2 on GPU 2 (45 min)...
+[2026-11-29 12:11:21]   [Incremental Merge 2] REJECTED case_helicopter_takeoff_r0_m2 (checks 2->2, scores={'look': 0, 'motion': 0, 'task': 1, 'overall': 0}, overall=+0); keeping case_helicopter_takeoff_r0_m1.
+[2026-11-29 12:11:22]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round case_helicopter_takeoff_r0_m2 (kept video.mp4 & scripts).
+[2026-11-29 12:11:22]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round case_helicopter_takeoff_r0_g2 (kept video.mp4 & scripts).
+[2026-11-29 12:11:22] === ARGUS v5.5 COMPLETE: BEST ROUND = case_helicopter_takeoff_r0_m1, VERIFIED SKILLS = 7, VERIFIED CHECKS = 3 ===

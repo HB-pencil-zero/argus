@@ -1,0 +1,49 @@
+[2026-11-29 19:05:41] === ARGUS v5 START: exp=case2_campfire_push, backend=astra_sub500 (gpt-6.1-sol), gpu=1, gate_parallel=2, zero_start=True, chain_gates=False, warm_start=True, pareto_polish=True, rounds=1, target_frames=240 ===
+[2026-11-29 19:05:41] Seed skill library <repo>/examples/cases/campfire_push/skill_library/skills.json: 6 verified cards -> round 0 student
+[2026-11-29 19:05:41] Searching for shot-specific reviewer criteria; only real-dev-verified candidates may supplement the shared library.
+[2026-11-29 19:08:54] Launching Fresh Student Round case2_campfire_push_r0 (gpt-6.1-sol) on GPU 1 with 6 verified cards (90 min)...
+[2026-11-29 20:49:06] Round case2_campfire_push_r0 settled with 240 frames.
+[2026-11-29 20:51:27] Teacher diagnosis on case2_campfire_push_r0: checks=3/3, quality=3/5, preserved=3, failures=['F1:The central action does not read as convincing cracklin', 'F2:The forest floor occupies much of the image but reads a', 'F3:The scene feels like a bounded forest set rather than a', "F4:Warm/cool separation works, but the forest's large blac", 'F5:The hearth close-ups retain a constructed appearance: l', 'rubric_unintended_static_action:still_fraction=0.5088; fires when > 0.4', 'rubric_excessive_temporal_stillness:still_fraction=0.5088; fires when > 0.4']
+[2026-11-29 20:51:51]   [Agentic Search t1] web_search({"query": "forest floor pine needle litter accumulates roots microtopography twilight smoke fire photography",) -> total_urls=3
+[2026-11-29 20:52:07]   [Agentic Search t2] read_url({"url": "https://research.fs.usda.gov/treesearch/81327", "layer": "reality", "max_chars": 5000}) -> total_urls=3
+[2026-11-29 20:52:18]   [Agentic Search t3] read_url({"url": "https://longleafalliance.org/what-is-longleaf/the-ecosystem/built-by-fire/", "layer": "reality", "max) -> total_urls=3
+[2026-11-29 20:52:30]   [Agentic Search t3] web_search({"query": "Blender realistic fire smoke vorticity blackbody flame attribute tutorial", "max_results": 5}) -> total_urls=7
+[2026-11-29 20:55:01]   [Agentic Search t3] web_search({"query": "80.lv forest environment procedural ground scattering breakdown lighting", "max_results": 5}) -> total_urls=7
+[2026-11-29 20:55:09]   [Agentic Search t3] search_stackexchange({"query": "volume scatter absorption smoke fire attributes flame temperature", "max_items": 3}) -> total_urls=10
+[2026-11-29 20:55:22]   [Agentic Search t4] read_url({"url": "https://www.francescomilanese.com/tutorials-en-all/en-b3d-fire-smoke/tut-177-en-b3d-fire-smoke-07.htm) -> total_urls=10
+[2026-11-29 20:55:34]   [Agentic Search t4] web_search({"query": "site:80.lv forest floor scatter leaves blender environment breakdown", "max_results": 3}) -> total_urls=13
+[2026-11-29 20:55:50]   [Agentic Search t4] web_search({"query": "site:francescomilanese.com fire simulations blender 4.5 fuel burning rate noise", "max_results": 4}) -> total_urls=15
+[2026-11-29 20:55:54]   [Agentic Search t4] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/volume_principled.html", "layer": ") -> total_urls=16
+[2026-11-29 20:55:56]   [Agentic Search t4] search_github({"query": "blender procedural forest", "max_repos": 2}) -> total_urls=18
+[2026-11-29 20:56:12]   [Agentic Search t5] read_url({"url": "https://www.francescomilanese.com/tutorials-en-all/en-b3d-fire-smoke/tut-175-en-b3d-fire-smoke-05.htm) -> total_urls=18
+[2026-11-29 20:56:17]   [Agentic Search t5] read_url({"url": "https://80.lv/articles/making-realistic-tileable-forest-floor-material-using-substance-3d-designer-s-) -> total_urls=18
+[2026-11-29 20:56:18]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidFlowSettings.html", "layer": "api", "max_chars": 1800) -> total_urls=19
+[2026-11-29 20:56:37]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html", "layer": "api", "max_chars": 24) -> total_urls=20
+[2026-11-29 20:56:40]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/lights/light_linking.html", "layer": "api", "max_chars") -> total_urls=21
+[2026-11-29 20:56:42]   [Agentic Search t5] read_url({"url": "https://80.lv/articles/studying-short-forest-scenes-with-dimitris-sakkas", "layer": "craft", "max_cha) -> total_urls=21
+[2026-11-29 20:56:53]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html?", "layer": "api", "max_chars": 2) -> total_urls=22
+[2026-11-29 20:57:39]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html", "layer": "api", "max_chars": 500) -> total_urls=23
+[2026-11-29 20:57:41]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/modeling/geometry_nodes/point/distribute_points_on_faces.html") -> total_urls=24
+[2026-11-29 20:57:43]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/modeling/geometry_nodes/instances/instance_on_points.html", "l) -> total_urls=25
+[2026-11-29 20:57:45]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/gas/noise.html", "layer": "api", "ma) -> total_urls=26
+[2026-11-29 20:57:47]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/cycles/render_settings/light_paths.html", "layer": "api) -> total_urls=27
+[2026-11-29 21:00:32]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.LightLinking.html", "layer": "api", "max_chars": 6000}) -> total_urls=28
+[2026-11-29 21:00:43]   [Agentic Search t7] web_search({"query": "site:docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html noise_scale noise_strength flame_v) -> total_urls=29
+[2026-11-29 21:00:45]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/flow.html", "layer": "api", "max_chars": 15) -> total_urls=30
+[2026-11-29 21:00:58]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html?", "layer": "api", "max_chars": 6) -> total_urls=30
+[2026-11-29 21:01:01]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.Object.html", "layer": "api", "max_chars": 2500}) -> total_urls=31
+[2026-11-29 21:01:03]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html?", "layer": "api", "max_chars": 60) -> total_urls=32
+[2026-11-29 21:05:23]   [Plan Critique] thin=True unbacked=6/17 extra_reads=0 rewritten=True
+[2026-11-29 21:06:21]   [API Repair] cards revised after Blender 4.5 RNA check (14 lines of findings)
+[2026-11-29 21:06:41]   [Card Audit PASS] wavelet-fire-detail-with-cache-path-verification: 5/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://www.francescomilanese.com/tutorials-en-all/en-b3d-fire-smoke/tut-177-en-b3d-fire-smoke-07.html', 'https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/gas/noise.html', 'https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html?']
+[2026-11-29 21:07:39]   [Card Audit PASS] ecological-litter-mats-over-independent-grass-scatter: 3/6 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=6/0, sources=['https://80.lv/articles/making-realistic-tileable-forest-floor-material-using-substance-3d-designer-s-nodes', 'https://docs.blender.org/manual/en/4.5/modeling/geometry_nodes/point/distribute_points_on_faces.html', 'https://docs.blender.org/manual/en/4.5/modeling/geometry_nodes/instances/instance_on_points.html']
+[2026-11-29 21:08:01]   [Card Audit PASS] selective-smoke-transport-and-fire-bounce-relay: 3/6 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=6/0, sources=['https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html?', 'https://docs.blender.org/manual/en/4.5/render/lights/light_linking.html', 'https://docs.blender.org/manual/en/4.5/render/cycles/render_settings/light_paths.html']
+[2026-11-29 21:08:01] Agentic 3D-Agent Search finished: 29 tool calls, 32 real URLs across {'official_doc': 16, 'web_tutorial': 11, 'qa_forum': 3, 'code_repo': 2}, 3 audited cards.
+[2026-11-29 21:08:01]   [Gate Launch] Testing card 'wavelet-fire-detail-with-cache-path-verification' on base 'case2_campfire_push_r0' -> case2_campfire_push_r0_g0 on GPU 1 (75 min)...
+[2026-11-29 21:08:01]   [Gate Launch] Testing card 'ecological-litter-mats-over-independent-grass-scatter' on base 'case2_campfire_push_r0' -> case2_campfire_push_r0_g1 on GPU 1 (75 min)...
+[2026-11-29 22:07:35]   [Gate Verdict] 'ecological-litter-mats-over-independent-grass-scatter' (case2_campfire_push_r0->case2_campfire_push_r0_g1, 240 fr): checks 3->3, scores={'look': -2, 'motion': -2, 'task': -1, 'overall': -2}, overall=-2 -> REJECT
+[2026-11-29 22:49:23]   [Gate Verdict] 'wavelet-fire-detail-with-cache-path-verification' (case2_campfire_push_r0->case2_campfire_push_r0_g0, 240 fr): checks 3->3, scores={'look': -2, 'motion': -2, 'task': -2, 'overall': -2}, overall=-2 -> REJECT
+[2026-11-29 22:49:25]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round case2_campfire_push_r0_g0 (kept video.mp4 & scripts).
+[2026-11-29 22:49:25]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round case2_campfire_push_r0_g1 (kept video.mp4 & scripts).
+[2026-11-29 22:49:25]   [Gate Launch] Testing card 'selective-smoke-transport-and-fire-bounce-relay' on base 'case2_campfire_push_r0' -> case2_campfire_push_r0_g2 on GPU 1 (75 min)...
+[2026-11-29 22:50:44] C11: run stopped by operator after g0/g1 were rejected; g2 could not finish before the 4 h wall clock (23:05).

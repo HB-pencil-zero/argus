@@ -68,20 +68,36 @@ CUDA_VISIBLE_DEVICES=0 /root/opt/blender-4.5.10-linux-x64/blender -b --python-ex
   echo "PREFLIGHT codex_home_sub500 HTTP=$CODE"
   [ "$CODE" = "200" ]
 )
-echo "=== [$(date +"%F %T")] PRE-FLIGHT PASSED — LAUNCHING 4 SEEDED ARGUS RUNS ==="
+echo "=== [$(date +"%F %T")] PRE-FLIGHT PASSED — LAUNCHING ARGUS RUNS ==="
 LOGDIR=$W/argus_auto_runs/_launch; mkdir -p "$LOGDIR"
 cd "$ARGUS_REPO"
 export OMP_NUM_THREADS=18
 PIDS=""
-launch() { # gpu exp task backend seed
-  timeout 23400 "$ARGUS_PYTHON" -u -m argus.runner.main --exp "$2" --task "${ARGUS_TASKS:-$ARGUS_REPO/tasks}/$3" --backend "$4" --gpu "$1" \
-    --seed-round "$5" --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish \
-    --rounds 2 --r0-min 48 --gate-min 45 --improve-min 45 > "$LOGDIR/$2.out" 2>&1 &
+# One run per line of $ARGUS_RUNS_FILE: "<gpu> <exp> <task.md> <backend> <seed-round|-> <seed-library.json|-> [round0|gate]"
+# (paths relative to the repo). Runs get stdin=/dev/null: a student (codex) that reads stdin would otherwise eat the
+# remaining lines of the runs file. Without a runs file, the four seeded v6.4 runs below are launched.
+# ARGUS_RUN_TIMEOUT (s, default 23400) and ARGUS_ROUNDS (default 2) bound each run.
+launch() { # gpu exp task backend seed library [seed-mode]
+  local extra=()
+  [ -n "${7:-}" ] && extra+=(--seed-mode "$7")
+  [ "${5:--}" != "-" ] && extra+=(--seed-round "$5")
+  [ "${6:--}" != "-" ] && extra+=(--library "$6")
+  timeout "${ARGUS_RUN_TIMEOUT:-23400}" "$ARGUS_PYTHON" -u -m argus.runner.main --exp "$2" --task "${ARGUS_TASKS:-$ARGUS_REPO/tasks}/$3" \
+    --backend "$4" --gpu "$1" "${extra[@]}" --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish \
+    --rounds "${ARGUS_ROUNDS:-2}" --r0-min "${ARGUS_R0_MIN:-48}" --gate-min "${ARGUS_GATE_MIN:-45}" \
+    --improve-min "${ARGUS_IMPROVE_MIN:-45}" < /dev/null > "$LOGDIR/$2.out" 2>&1 &
   echo "Launched GPU $1: $2 (PID=$!)"; PIDS="$PIDS $!"; sleep 20
 }
-launch 0 argus_v64_helicopter    helicopter_takeoff.md   astra_sub2   argus_v62_helicopter_r0
-launch 1 argus_v64_vase_shatter  vase_shatter.md         astra_sub500 argus_v62_vase_shatter_r0
-launch 2 argus_v64_silk_drape    silk_drape_reveal.md    astra_sub2   argus_v62_silk_drape_r0
-launch 3 argus_v64_domino        domino_chain.md         astra_sub500 argus_v62_domino_r0
+if [ -n "${ARGUS_RUNS_FILE:-}" ]; then
+  while read -r g e t b s l m; do
+    case "$g" in ''|'#'*) continue;; esac
+    launch "$g" "$e" "$t" "$b" "$s" "$l" "$m"
+  done < "$ARGUS_RUNS_FILE"
+else
+  launch 0 argus_v64_helicopter    helicopter_takeoff.md   astra_sub2   argus_v62_helicopter_r0
+  launch 1 argus_v64_vase_shatter  vase_shatter.md         astra_sub500 argus_v62_vase_shatter_r0
+  launch 2 argus_v64_silk_drape    silk_drape_reveal.md    astra_sub2   argus_v62_silk_drape_r0
+  launch 3 argus_v64_domino        domino_chain.md         astra_sub500 argus_v62_domino_r0
+fi
 for p in $PIDS; do wait $p || true; done
-echo "=== [$(date +"%F %T")] ALL 4 SEEDED RUNS DONE ==="
+echo "=== [$(date +"%F %T")] ALL RUNS DONE ==="

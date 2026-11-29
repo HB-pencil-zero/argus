@@ -1,0 +1,217 @@
+{
+ "version": "c1-1127-v2",
+ "selection": {
+  "action_window": [
+   51,
+   217
+  ],
+  "crop_box": [
+   0.1395,
+   0.0,
+   0.7448,
+   0.7156
+  ],
+  "detail_frames": [
+   67,
+   112,
+   155,
+   200
+  ],
+  "timeline_frames": [
+   1,
+   48,
+   96,
+   144,
+   192,
+   240
+  ]
+ },
+ "continuity": {
+  "fires": false,
+  "breaks": []
+ },
+ "identity": {
+  "fires": false,
+  "mismatches": []
+ },
+ "description": {
+  "substances": [
+   {
+    "name": "White ceramic vase body and fragments",
+    "appearances": [
+     {
+      "where": "Intact vase, including body, neck, rim and visible inner surface",
+      "panels": "image1 #1; image2 #1-#2",
+      "colour": "White to pale ivory, with cool pale-blue shading and bright white highlights",
+      "opacity": "opaque",
+      "reads_as": "ceramic"
+     },
+     {
+      "where": "Freshly shattered, compact pile beside the pedestal",
+      "panels": "image1 #2; image2 #3",
+      "colour": "White and pale ivory, with gray-blue shaded surfaces",
+      "opacity": "opaque",
+      "reads_as": "ceramic"
+     },
+     {
+      "where": "Spreading and settled fragments across the floor, including thin edges and larger curved pieces",
+      "panels": "image1 #3-#4; image2 #4-#6",
+      "colour": "White to pale ivory; shaded undersides and edges are gray",
+      "opacity": "opaque",
+      "reads_as": "ceramic"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Blue decorative pigment on the ceramic",
+    "appearances": [
+     {
+      "where": "Floral dots, fine lines and bands on the intact vase",
+      "panels": "image1 #1; image2 #1-#2",
+      "colour": "Medium to dark cobalt blue, with some paler blue marks",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Decorated surfaces of broken ceramic pieces",
+      "panels": "image1 #2-#4; image2 #3-#6",
+      "colour": "The same medium and dark blue markings against white ceramic; less prominent as fragments turn and spread",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Fine airborne debris or dust",
+    "appearances": [
+     {
+      "where": "Faint particulate cloud above and behind the fresh shard pile",
+      "panels": "image1 #2; image2 #3-#4",
+      "colour": "Pale gray-white specks and haze",
+      "opacity": "translucent",
+      "reads_as": "other"
+     },
+     {
+      "where": "Diffuse, thinning particulate haze above the spreading fragments",
+      "panels": "image1 #3-#4; image2 #5-#6",
+      "colour": "Pale gray-white, faint against the floor and background",
+      "opacity": "translucent",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Wood or wood-veneered pedestal",
+    "appearances": [
+     {
+      "where": "Front face and upper edge throughout the shot",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Warm orange-brown with darker vertical grain and a lighter upper-edge highlight",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Side face throughout the shot",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Muted tan-brown to warm brown with vertical grain; apparent brightness varies with view and lighting",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Gray hard floor surface",
+    "appearances": [
+     {
+      "where": "Exposed floor surrounding the pedestal and beneath the vase and shards",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Cool gray with pale mottling, darker seams and soft warm beige reflections",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Floor directly beneath and around the settled fragments",
+      "panels": "image1 #2-#4; image2 #3-#6",
+      "colour": "The same gray surface, locally darkened by contact shadows and brightened by reflections",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Light architectural wall and column surfaces",
+    "appearances": [
+     {
+      "where": "Light wall planes and vertical architectural elements in the background",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Cream, beige and warm tan on illuminated faces; gray-brown in recesses",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Dark architectural panels and recess surfaces",
+    "appearances": [
+     {
+      "where": "Small rectangular wall-mounted panels",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Muted brown to taupe with darker lower edges",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Large dark background planes and vertical dark trim",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Charcoal gray, dark blue-gray and near-black in deeper shadow",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   }
+  ]
+ },
+ "evidence": [
+  "$ARGUS_ARTIFACTS/argus_v64_vase_shatter_r0/substance_detail.jpg",
+  "$ARGUS_ARTIFACTS/argus_v64_vase_shatter_r0/substance_timeline.jpg"
+ ],
+ "sources": [
+  {
+   "url": "https://filmlifestyle.com/continuity-error-in-film/",
+   "quote": "A continuity error in film occurs when there's an inconsistency in the story or visual elements from one scene to the next."
+  },
+  {
+   "url": "https://blog.studiovity.com/script-supervisor-role-in-film-production/",
+   "quote": "Similarly, the level of liquid in a glass must remain consistent."
+  },
+  {
+   "url": "https://www.keheka.com/tech-check-checklist/",
+   "quote": "Check that the overall look, CG lineup, colour grading, positioning and timing of elements, haze level, and any other specific characteristics are all matching up with the hero/reference shot."
+  },
+  {
+   "url": "https://3dmodelingservice.com/material-and-texture-tips-for-realistic-renders/",
+   "quote": "Color liquids and tinted glass through absorption or volume color, not through the surface color, so thicker areas look deeper."
+  }
+ ]
+}

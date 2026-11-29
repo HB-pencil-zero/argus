@@ -1,0 +1,20 @@
+import os,signal,subprocess,time,json
+from pathlib import Path
+import cv2
+root=Path(__file__).resolve().parent
+start=time.monotonic();children=[];interrupted=[]
+for pid,offset,gpu in [(681246,2,2),(681250,6,3)]:
+ os.kill(pid,signal.SIGTERM);interrupted.append({'pid':pid,'reason':'GPU 1 became contended; unfinished frames moved to GPUs 2/3'})
+ time.sleep(.5)
+ frames=[]
+ for f in range(offset,241,6):
+  p=root/'out/frames'/f'{f:04d}.png';im=cv2.imread(str(p)) if p.exists() else None
+  if im is None or im.shape!=(720,1280,3):frames.append(f)
+ env=os.environ.copy();env['CUDA_VISIBLE_DEVICES']=str(gpu);env['TMPDIR']='@ARGUS_TMP@/argus_v64_helicopter_r1_m1'
+ log=open(root/'out/frames'/f'recovery_gpu_{gpu}.log','w')
+ cmd=['@ARGUS_BLENDER@','-b','-t','8','--python-exit-code','1','-P',str(root/'make_scene.py'),'--','render','--folder','out/frames','--samples','64','--frames',','.join(map(str,frames))]
+ p=subprocess.Popen(cmd,env=env,stdout=log,stderr=subprocess.STDOUT);log.close();children.append((gpu,frames,p));print('MIGRATED',pid,'GPU',gpu,'frames',frames,flush=True)
+results=[]
+for gpu,frames,p in children:results.append({'gpu':gpu,'frames':frames,'exit':p.wait()})
+(root/'out/recovery_workers.json').write_text(json.dumps({'seconds':time.monotonic()-start,'interrupted':interrupted,'results':results},indent=2))
+print(results,flush=True)

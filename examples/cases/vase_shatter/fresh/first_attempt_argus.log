@@ -1,0 +1,55 @@
+[2026-11-29 08:50:53] === ARGUS v5 START: exp=case_vase_shatter, backend=astra_sub500 (gpt-6.1-sol), gpu=1, gate_parallel=2, zero_start=True, chain_gates=False, warm_start=True, pareto_polish=True, rounds=1, target_frames=240 ===
+[2026-11-29 08:50:53] Seed skill library examples/cases/vase_shatter/skill_library/skills.json: 4 verified cards -> round 0 student
+[2026-11-29 08:50:53] Searching for shot-specific reviewer criteria; only real-dev-verified candidates may supplement the shared library.
+[2026-11-29 08:51:46] Shot-specific candidates unavailable ($ARGUS_WORKSPACE/rounds/argus_v62_campfire_push_r1_m1: missing sequence or duplicate frame numbers); retaining the verified shared library only.
+[2026-11-29 08:51:46] Launching Fresh Student Round case_vase_shatter_r0 (gpt-6.1-sol) on GPU 1 with 4 verified cards (48 min)...
+[2026-11-29 09:47:25] Round case_vase_shatter_r0 settled with 240 frames.
+[2026-11-29 09:49:22] Teacher diagnosis on case_vase_shatter_r0: checks=2/2, quality=3/5, preserved=3, failures=['F1:The floor dominates the lower image with uniformly glos', 'F2:The setting reads as a sparse, enclosed CG room: broad ', 'F3:Lighting remains predominantly grey-brown through all t', 'F4:The close-up strip shows clean, smooth porcelain before', 'F5:The fall and breakup are legible, but impact lacks an u']
+[2026-11-29 09:49:34]   [Agentic Search t1] web_search({"query": "porcelain broken shards unglazed fracture surface blue white ceramic museum photography", "max_resu) -> total_urls=3
+[2026-11-29 09:49:45]   [Agentic Search t2] read_url({"url": "https://anth1130.omeka.fas.harvard.edu/items/show/1373", "layer": "reality"}) -> total_urls=3
+[2026-11-29 09:50:03]   [Agentic Search t2] web_search({"query": "cinematography haze backlight warm cool lighting separation interior volumetric", "max_results": 4}) -> total_urls=7
+[2026-11-29 09:50:18]   [Agentic Search t2] web_search({"query": "80.lv procedural marble material noise roughness blender", "max_results": 4}) -> total_urls=11
+[2026-11-29 09:50:30]   [Agentic Search t3] read_url({"url": "https://theasc.com/article/flashback-last-tango-in-paris/", "layer": "reality", "max_chars": 6500}) -> total_urls=11
+[2026-11-29 09:50:32]   [Agentic Search t3] read_url({"url": "https://spectrum.rosco.com/index.php/2017/07/four-haze-techniques-to-enhance-your-filmmaking", "layer) -> total_urls=11
+[2026-11-29 09:50:46]   [Agentic Search t3] read_url({"url": "https://theasc.com/article/blade-runner-cronenweths-photography/", "layer": "craft", "max_chars": 900) -> total_urls=11
+[2026-11-29 09:50:56]   [Agentic Search t3] web_search({"query": "site.80.lv destruction dust particles impact breakdown", "max_results": 3}) -> total_urls=14
+[2026-11-29 09:50:57]   [Agentic Search t3] search_github({"query": "blender fracture material", "max_repos": 2}) -> total_urls=15
+[2026-11-29 09:51:07]   [Agentic Search t4] read_url({"url": "https://80.lv/articles/destruction-simulation-tips-and-tricks", "layer": "craft", "max_chars": 13000}) -> total_urls=15
+[2026-11-29 09:51:08]   [Agentic Search t4] read_url({"url": "https://80.lv/articles/005cg-006sdf-simulating-destruction-in-houdini-at-cgma", "layer": "craft", "ma) -> total_urls=15
+[2026-11-29 09:51:24]   [Agentic Search t4] web_search({"query": "site:docs.blender.org/manual/en/4.5 light linking volume principled volume", "max_results": 3}) -> total_urls=17
+[2026-11-29 09:51:26]   [Agentic Search t4] search_stackexchange({"query": "transfer UV data fractured mesh material faces python", "max_items": 2}) -> total_urls=17
+[2026-11-29 09:51:38]   [Agentic Search t4] web_search({"query": "blender ceramic glaze unglazed rough material shader tutorial", "max_results": 3}) -> total_urls=20
+[2026-11-29 09:51:47]   [Agentic Search t5] read_url({"url": "https://oldetinkererstudio.com/how-to-make-a-procedural-glazed-ceramic-material-blender-3-5/", "layer) -> total_urls=20
+[2026-11-29 09:51:49]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/lights/light_linking.html", "layer": "api", "max_chars") -> total_urls=20
+[2026-11-29 09:51:50]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/materials/components/volume.html", "layer": "api", "max) -> total_urls=20
+[2026-11-29 09:51:54]   [Agentic Search t5] search_stackexchange({"query": "python assign material polygon material_index", "max_items": 2}) -> total_urls=21
+[2026-11-29 09:51:55]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html", "layer": "api", ") -> total_urls=22
+[2026-11-29 09:51:56]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/volume_principled.html", "layer": ") -> total_urls=23
+[2026-11-29 09:52:09]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html", "layer": "api", "max_chars": 550) -> total_urls=24
+[2026-11-29 09:52:10]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.MeshUVLoopLayer.html", "layer": "api", "max_chars": 5500}) -> total_urls=25
+[2026-11-29 09:52:12]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/bump.html", "layer": "api", "max_ch) -> total_urls=26
+[2026-11-29 09:52:13]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/noise.html", "layer": "api", "max) -> total_urls=27
+[2026-11-29 09:52:14]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.RigidBodyWorld.html", "layer": "api", "max_chars": 7500}) -> total_urls=28
+[2026-11-29 09:52:15]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.RigidBodyObject.html", "layer": "api", "max_chars": 10000}) -> total_urls=29
+[2026-11-29 09:56:20]   [Plan Critique] thin=False unbacked=3/15 extra_reads=0 rewritten=True
+[2026-11-29 09:57:06]   [API Repair] cards revised after Blender 4.5 RNA check (10 lines of findings)
+[2026-11-29 09:57:26]   [Card Audit PASS] motivated-gallery-light-and-bounded-haze: 3/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://docs.blender.org/manual/en/4.5/render/lights/light_linking.html', 'https://docs.blender.org/manual/en/4.5/render/materials/components/volume.html', 'https://spectrum.rosco.com/index.php/2017/07/four-haze-techniques-to-enhance-your-filmmaking']
+[2026-11-29 09:57:49]   [Card Audit PASS] paint-preserving-ceramic-cross-section: 5/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://blender.stackexchange.com/questions/183413/how-to-get-material-index-from-individual-faces-in-a-blender-2-8-script', 'https://docs.blender.org/api/4.5/bpy.types.MeshUVLoopLayer.html', 'https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html']
+[2026-11-29 09:58:26]   [Card Audit PASS] raw-time-secondary-chip-and-dust-pass: 2/5 steps sourced, 2 unsourced numeric-fact sentences dropped, 2 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://docs.blender.org/api/4.5/bpy.types.RigidBodyWorld.html', 'https://docs.blender.org/manual/en/4.5/render/materials/components/volume.html']
+[2026-11-29 09:58:26] Agentic 3D-Agent Search finished: 26 tool calls, 29 real URLs across {'web_tutorial': 17, 'official_doc': 10, 'qa_forum': 1, 'code_repo': 1}, 3 audited cards.
+[2026-11-29 09:58:26]   [Gate Launch] Testing card 'motivated-gallery-light-and-bounded-haze' on base 'case_vase_shatter_r0' -> case_vase_shatter_r0_g0 on GPU 1 (45 min)...
+[2026-11-29 09:58:26]   [Gate Launch] Testing card 'paint-preserving-ceramic-cross-section' on base 'case_vase_shatter_r0' -> case_vase_shatter_r0_g1 on GPU 1 (45 min)...
+[2026-11-29 10:13:38]   [Gate Verdict] 'paint-preserving-ceramic-cross-section' (case_vase_shatter_r0->case_vase_shatter_r0_g1, 38 fr): checks 2->2, scores={'look': -2, 'motion': -2, 'task': -2, 'overall': -2}, overall=-2 -> REJECT
+----- runner stderr tail -----
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/argus/runner/main.py", line 1109, in <lambda>
+    results = sorted(ex.map(lambda it: _finish_one(it, cur_diag), procs), key=lambda x: x[0])
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/argus/runner/main.py", line 1049, in _finish_one
+    verdict = pair_judge_noref(
+              ^^^^^^^^^^^^^^^^^
+  File "<repo>/argus/runner/main.py", line 687, in pair_judge_noref
+    scores[k] = {"B": 1, "A": -1}.get(ab[k][0], 0) + {"A": 1, "B": -1}.get(ba[k][0], 0)
+                                      ~~^^^
+KeyError: 'look'
