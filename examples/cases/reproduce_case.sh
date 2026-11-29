@@ -12,7 +12,8 @@
 # Env: ARGUS_WORKSPACE (default <repo>/workspace), ARGUS_GPU (default 0), ARGUS_BACKEND (default astra_sub500),
 #      ARGUS_EXP (default case_<case>), ARGUS_ROUNDS (default 1), ARGUS_R0_MIN / ARGUS_GATE_MIN / ARGUS_IMPROVE_MIN
 #      (student budgets in minutes; a case may set R0_MIN/GATE_MIN, e.g. longer ones for Mantaflow fire), 
-#      ARGUS_SEED_MODE (round0 | gate; a case may set SEED_MODE).
+#      ARGUS_SEED_MODE (round0 | gate; a case may set SEED_MODE), ARGUS_WALL_MIN (whole-run wall clock in minutes; gates /
+#      merges / rounds that no longer fit are skipped instead of being cut by an outer timeout; 0 = no limit).
 set -euo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[1]:-$0}")" && pwd)
 REPO=$(cd "$HERE/../../.." && pwd)
@@ -24,7 +25,7 @@ ARGS=(--exp "$EXP" --task "$REPO/tasks/$TASK" --backend "${ARGUS_BACKEND:-astra_
       --library "$HERE/skill_library/skills.json" --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish
       --rounds "${ARGUS_ROUNDS:-1}" --seed-mode "${ARGUS_SEED_MODE:-${SEED_MODE:-round0}}"
       --r0-min "${ARGUS_R0_MIN:-${R0_MIN:-48}}" --gate-min "${ARGUS_GATE_MIN:-${GATE_MIN:-45}}"
-      --improve-min "${ARGUS_IMPROVE_MIN:-${IMPROVE_MIN:-40}}")
+      --improve-min "${ARGUS_IMPROVE_MIN:-${IMPROVE_MIN:-40}}" --wall-min "${ARGUS_WALL_MIN:-0}")
 cd "$REPO"
 case "${1:-}" in
   ""|--dry-run) exec "$PY" -m argus "${ARGS[@]}" --dry-run ;;

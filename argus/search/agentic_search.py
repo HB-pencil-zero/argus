@@ -93,10 +93,40 @@ def url_layer(url, hint=""):
     return "craft"     # manuals (non-API), tutorials, artist breakdowns, forums, studio / SideFX docs
 
 
-def _budget_note(read_layers, turn, max_turns):
+MIN_KEY_READS = {"reality": 2, "craft": 2}   # pages ABOUT THE KEY EVENT per layer, before any card
+
+
+def key_terms(key_event):
+    """Word stems that identify the key event (name + real-world description from the diagnosis)."""
+    ke = key_event or {}
+    txt = " ".join([str(ke.get("name", ""))] * 2 + [str(ke.get("real_reference", ""))])
+    generic = {"real", "look", "looks", "like", "frame", "frames", "shot", "event", "under", "then", "into", "onto", "each",
+               "slow", "motion", "time", "visible", "above", "below", "with", "from", "that", "this", "they", "their", "clearly", "should", "must", "more", "less", "small", "large", "very"}
+    return sorted({t[:5] for t in _terms(txt) if len(t) >= 4 and t not in generic and not t.isdigit()})
+
+
+def is_key_page(text, kterms):
+    if not kterms:
+        return False
+    low = (text or "").lower()
+    return sum(1 for t in kterms if t in low) >= min(2, len(kterms))
+
+
+def _key_counts(read_layers, key_pages):
+    return {k: sum(1 for u in key_pages if read_layers.get(u) == k) for k in ("reality", "craft", "api")}
+
+
+def _budget_note(read_layers, turn, max_turns, key_pages=None):
     n = {k: sum(1 for v in read_layers.values() if v == k) for k in ("reality", "craft", "api")}
     tot = sum(n.values())
     need = []
+    if key_pages is not None:
+        kc = _key_counts(read_layers, key_pages)
+        for lay, mn in MIN_KEY_READS.items():
+            if kc[lay] < mn:
+                need.append(f"KEY EVENT FIRST: read >= {mn - kc[lay]} more {lay.upper()} page(s) about the KEY EVENT itself "
+                            + ("(real footage / high-speed photography / physics of exactly this event)" if lay == "reality" else
+                               "(how VFX artists / studios build exactly this event: destruction / fire / fluid breakdowns, tutorials)"))
     if n["craft"] < MIN_CRAFT_READS:
         need.append(f"read >= {MIN_CRAFT_READS - n['craft']} more CRAFT pages (how professional artists / studios / tutorials / "
                     "production breakdowns / SideFX-Houdini or Blender manual workflow pages actually achieve this; read_url with layer='craft')")
@@ -104,11 +134,16 @@ def _budget_note(read_layers, turn, max_turns):
         need.append("reality budget used: no more reality pages unless a step depends on a missing physical fact")
     if tot < MIN_TOTAL_READS:
         need.append(f"read >= {MIN_TOTAL_READS - tot} more pages in total before writing cards")
-    return (f"[read budget] turn {turn + 1}/{max_turns}; pages read: reality={n['reality']} craft={n['craft']} api={n['api']}. "
+    kk = "" if key_pages is None else " key-event pages: " + str(_key_counts(read_layers, key_pages)) + "."
+    return (f"[read budget] turn {turn + 1}/{max_turns}; pages read: reality={n['reality']} craft={n['craft']} api={n['api']}.{kk} "
             + ("; ".join(need) if need else "budget satisfied; read more only where a planned step still lacks a source."))
 
 
-def _budget_ok(read_layers):
+def _budget_ok(read_layers, key_pages=None):
+    if key_pages is not None:
+        kc = _key_counts(read_layers, key_pages)
+        if any(kc[k] < mn for k, mn in MIN_KEY_READS.items()):
+            return False
     return (sum(1 for v in read_layers.values() if v == "craft") >= MIN_CRAFT_READS
             and len(read_layers) >= MIN_TOTAL_READS)
 
@@ -772,6 +807,7 @@ def run_agentic_search(
     code_context="",
     visual_quality=1,
     rejected_cards=(),
+    key_event=None,
 ):
     """
     Argus v5 Code- & Stage-Aware Multi-Turn 3D-Agent Knowledge Searcher:
@@ -800,11 +836,36 @@ def run_agentic_search(
         else ""
     )
 
+    # KEY EVENT FIRST in the search itself. C11's fresh vase/campfire searches read 1 reality page (about
+    # porcelain strength / forest litter, not the shatter / the flames), 11-12 API pages, and the prompt forced 3 'orthogonal'
+    # cards (lighting / physics / material), so 2 of 3 cards always went to secondary looks while the key event stayed bad.
+    ke = key_event if isinstance(key_event, dict) else {}
+    ke_weak = bool(ke.get("weak")) and bool(ke.get("name"))
+    kterms = key_terms(ke) if ke_weak else []
+    ke_ids = [str(x) for x in (ke.get("failure_ids") or [])] or (["F1"] if ke_weak else [])
+    key_pages = set() if ke_weak else None
+    key_note = (f"""
+KEY EVENT (weak in the current render — this is what the search is for): {ke.get('name')}
+- frames {ke.get('frames')}; defects seen: {json.dumps(ke.get('defects') or [], ensure_ascii=False)[:900]}
+- teacher's note on the real thing: {ke.get('real_reference', '')}
+- failure ids about it: {ke_ids}
+SEARCH ORDER FOR THE KEY EVENT (enforced in code; key-event pages are counted by their text):
+  (A) REALITY of exactly this event first: what real footage / high-speed photography / physics shows (timing, gravity, how it breaks /
+      burns / flows, sizes, shapes, light). At least {MIN_KEY_READS['reality']} pages.
+  (B) CRAFT of exactly this event: how VFX artists / studios / tutorials build it (destruction, fracture, fire, fluid breakdowns).
+      At least {MIN_KEY_READS['craft']} pages.
+  (C) API: only then the Blender 4.5 implementation of the steps the craft pages describe.
+CARDS: cards 1 and 2 MUST fix the key event (their `fixes` starts with one of {ke_ids}) through two DIFFERENT root-cause mechanisms
+(e.g. simulation/physics vs geometry/fracture pattern vs timing/camera of the event). Card 3 may fix the key event too or the next
+failure. In every key-event card, the step that carries the main mechanism must be backed by a verbatim quote from a REALITY or
+CRAFT page (not only API docs); a key-event card where fewer than half of the steps are backed is sent back for re-anchoring.
+""" if ke_weak else "")
+
     if visual_quality >= 3:
         stage_directive = """STAGE MODE = CINEMA ELEVATION (Current visual quality is already 3-4/5 — basic delivery works!).
 DO NOT waste cards on generic beginner tips ("render on GPU", "save video", "add a camera") AND DO NOT waste cards on sub-threshold micro-tweaks affecting <5% of hero pixels (like faint edge bevels or subtle local fill) while macro visual bottlenecks remain!
 Your mission is to bridge the FINAL GAP from "competent 3D render (3.5-4.2/5)" to "feature-film photorealistic VFX (4.5-5/5)" with BOLD, DELIVERY-SCALE VISUAL IMPACT:
-- Attack the LARGEST screen-area photorealism gaps first: closing exposed straight horizon cutoffs with layered receding vistas & volumetric aerial haze, sculpting smooth featureless ground/terrain into real undulating relief with foreground anchors/boulders/drifts, replacing chunky/isolated volumes with multi-octave eroded wispy clouds/fog/halation, scaling weather/particle/fluid density & DOF bokeh/motion blur to authentic cinematic energy, and using Light Linking + AgX Medium High Contrast for dramatic warm/cool volumetric bloom.
+- If a KEY EVENT is named below, it comes first, regardless of its pixel area. Otherwise attack the LARGEST screen-area photorealism gaps first: closing exposed straight horizon cutoffs with layered receding vistas & volumetric aerial haze, sculpting smooth featureless ground/terrain into real undulating relief with foreground anchors/boulders/drifts, replacing chunky/isolated volumes with multi-octave eroded wispy clouds/fog/halation, scaling weather/particle/fluid density & DOF bokeh/motion blur to authentic cinematic energy, and using Light Linking + AgX Medium High Contrast for dramatic warm/cool volumetric bloom.
 - Every card MUST produce an unmistakable, immediately legible visual leap at 1280x720 hero camera distance — NEVER strip away natural edge masking/foliage to expose raw CG contact seams!
 - Each card MUST give concrete Blender 4.5 Python API patterns, exact shader/modifier node connections, and realistic numerical parameter ranges so the student can make an unmistakable visual leap in a single gate pass!"""
     else:
@@ -814,7 +875,7 @@ Focus on fixing broken delivery, unconvincing core physics/simulation, bad camer
     system_prompt = f"""You are the Autonomous 3D-Agent & Cinema VFX Knowledge Searcher of Argus v5 ("Self-improving Visual Agents from Knowledge of Mixed Sources").
 
 {stage_directive}
-
+{key_note}
 Research Protocol (the point of search is knowledge the student does NOT already have):
 0. THREE LAYERS, in this order, for the top failures:
    (A) REALITY — what the real thing looks like / how it behaves (photography, optics, physics facts, e.g. how dark a thin
@@ -835,7 +896,9 @@ Research Protocol (the point of search is knowledge the student does NOT already
 2. Use `read_url` and `inspect_github_repo` to READ real technical details, equations, node setups, and Blender 4.5 Python parameters — never stop at search snippets.
 3. Anchor every card directly to the diagnosed failures (and `code_root_cause` / student script summary when provided) so applying the card causes a DRAMATIC, unmistakable visual or physical upgrade without breaking `preserved_strengths`.
 4. Avoid repeating any previously rejected approach — if a subtle tweak failed to register visually, search for a cleaner, stronger, physically grounded mechanism.
-5. Make the 3 candidate cards ORTHOGONAL (covering 3 distinct high-leverage axes, e.g., Card 1 = Lighting/Atmosphere/Color, Card 2 = Primary 3D Physics/Motion fidelity, Card 3 = Hero Asset/Material micro-detail & secondary realism), so they can even be cleanly combined in Consolidation!
+5. Make the 3 candidate cards ORTHOGONAL in MECHANISM (each attacks a different root cause, so they can be combined in Consolidation).
+   When a KEY EVENT is named, cards 1 and 2 both attack it (see KEY EVENT); do not spend cards on lighting / walls / floor / grading
+   while the key event is weak.
 
 When you have gathered concrete technical knowledge (typically 10-16 pages read, meeting the read budget), STOP calling tools and output ONLY a single valid JSON object with at most 3 high-impact SKILL CARDS:
 {{
@@ -880,7 +943,7 @@ STRICT RULES (enforced in code):
 ---
 
 Current visual quality: {visual_quality}/5 | Search mode: {search_mode}
-Diagnosed failures / bottlenecks (with visual symptoms and code root causes):
+{('KEY EVENT (search for this first): ' + str(ke.get('name')) + chr(10)) if ke_weak else ''}Diagnosed failures / bottlenecks (with visual symptoms and code root causes):
 {json.dumps(failures, indent=2, ensure_ascii=False)}
 {preserve_note}{existing_note}{rejected_note}{code_note}
 Start researching now! Keep `search_github` queries to 2-4 focused keywords, dig into Blender StackExchange / web VFX tutorials / docs / papers for concrete parameter-level recipes, and inspect actual pages before writing 3 orthogonal, high-impact cards."""
@@ -951,6 +1014,8 @@ Start researching now! Keep `search_github` queries to 2-4 focused keywords, dig
                     new_read.append((it["url"], "api"))
         for u, hint in new_read:
             read_layers.setdefault(u, url_layer(u, hint))
+            if key_pages is not None and is_key_page(read_urls.get(u, "")[:20000], kterms):
+                key_pages.add(u)
         out_s = json.dumps(res, ensure_ascii=False)
         if len(out_s) > 7500:
             out_s = out_s[:7500] + "... [truncated]"
@@ -961,7 +1026,7 @@ Start researching now! Keep `search_github` queries to 2-4 focused keywords, dig
 
     def _tool_phase(n_turns, phase, enforce_budget):
         """Run up to n_turns model turns with tools. Returns parsed JSON if the model wrote its cards, else None."""
-        extra_budget_turns = 4 if enforce_budget else 0
+        extra_budget_turns = (6 if key_pages is not None else 4) if enforce_budget else 0
         k = 0
         while k < n_turns and state["turn"] < hard_cap:
             body = {"model": model, "messages": msgs, "max_tokens": min(max_tokens, 16000), "tools": SEARCH_TOOLS}
@@ -973,11 +1038,11 @@ Start researching now! Keep `search_github` queries to 2-4 focused keywords, dig
             k += 1
             state["turn"] += 1
             if not tcs:
-                if enforce_budget and not _budget_ok(read_layers) and extra_budget_turns > 0:
+                if enforce_budget and not _budget_ok(read_layers, key_pages) and extra_budget_turns > 0:
                     # read budget not met: the model wanted to stop early -> give it more turns, aimed at the craft layer
                     extra_budget_turns -= 1
                     n_turns += 1
-                    msgs.append({"role": "user", "content": "Not yet. " + _budget_note(read_layers, state["turn"], hard_cap)
+                    msgs.append({"role": "user", "content": "Not yet. " + _budget_note(read_layers, state["turn"], hard_cap, key_pages)
                                  + " Keep researching with tools; write the cards only after the budget is met."})
                     log_fn(f"  [Read Budget] {phase}: model stopped early, budget not met -> extra turn")
                     continue
@@ -990,7 +1055,7 @@ Start researching now! Keep `search_github` queries to 2-4 focused keywords, dig
                 out_s = _run_tool(tc)
                 msgs.append({"role": "tool", "tool_call_id": tc["id"], "content": out_s})
             # budget note goes with the turn's last tool result (user turns between tool results are not allowed)
-            msgs[-1]["content"] += "\n" + _budget_note(read_layers, state["turn"], hard_cap)
+            msgs[-1]["content"] += "\n" + _budget_note(read_layers, state["turn"], hard_cap, key_pages)
         return None
 
     def _final_json(instruction):
@@ -1067,7 +1132,7 @@ Check each card and write the critique in 6-10 short lines (plain text, before a
    density x volume. Replace bare magic numbers with the formula plus a starting value.
 5. REAL APPEARANCE: does the target look match what the reality pages say the real thing looks like?
 6. API: are all Blender 4.5 names ones you saw in a doc page or are sure of? Mark doubtful ones.
-Steps that still have NO verbatim quote from a page you read ({len(unbacked)} of {n_steps}):
+{('7. KEY EVENT: do cards 1 and 2 both attack the key event (' + str(ke.get('name')) + ') by different mechanisms, and does what they produce match the REALITY pages about it? If not, rewrite them.' + chr(10)) if ke_weak else ''}Steps that still have NO verbatim quote from a page you read ({len(unbacked)} of {n_steps}):
 {chr(10).join(unbacked[:14]) or '(none)'}
 You may call tools for up to {n_extra} more turn(s) to read pages that would back or correct these steps (prefer CRAFT pages: artist
 breakdowns, production talks, tutorials, studio docs; then exact API docs). Then output the REWRITTEN, complete JSON object (same schema,
@@ -1107,6 +1172,32 @@ per-step evidence, unsourced steps start with '[starting guess]', complete 4-6 s
     dropped = []
     valid_cards = audit_cards_per_step((parsed.get("cards") or [])[:3], read_urls, api_base, api_key, model, log_fn,
                                        given_text=given_text, dropped_out=dropped)
+
+    def _key_check(c):
+        """is this a key-event card, and is its mechanism backed by reality/craft quotes?"""
+        txt = f"{c.get('fixes', '')} {c.get('name', '')}"
+        is_key = ke_weak and (any(re.search(r"\b" + re.escape(i) + r"\b", str(c.get("fixes", ""))) for i in ke_ids)
+                              or is_key_page(txt, kterms))
+        g = c.get("grounding") or {}
+        frac = g.get("sourced_steps", 0) / max(1, g.get("steps", 1))
+        lays = {read_layers.get(q.get("url"), url_layer(q.get("url", ""))) for e in (c.get("step_evidence") or []) for q in e.get("quotes", [])}
+        strong = frac >= 0.5 and bool(lays & {"reality", "craft"})
+        c["key_event_card"] = bool(is_key)
+        c["key_grounding"] = {"sourced_fraction": round(frac, 2), "layers": sorted(x for x in lays if x), "ok": strong}
+        return is_key, strong, frac, lays
+
+    if ke_weak:
+        keep = []
+        for c in valid_cards:
+            is_key, strong, frac, lays = _key_check(c)
+            if is_key and not strong:
+                dropped.append({"name": c["name"], "why": [f"KEY-EVENT card: only {frac:.0%} of steps backed by a supporting quote and "
+                                                          f"quote layers {sorted(x for x in lays if x)}; needs >= 50% and the main mechanism "
+                                                          "backed by a REALITY or CRAFT page about the key event"], "_card": c})
+                log_fn(f"  [Key Grounding] {c['name']}: {frac:.0%} sourced, layers={sorted(x for x in lays if x)} -> re-anchor")
+            else:
+                keep.append(c)
+        valid_cards = keep
     # a dropped card is often the one that attacks the main defect. One re-anchoring turn: the model
     # sees the checker's reasons and may re-quote from pages it READ (or rewrite a step to what a source really says).
     rescue_info = []
@@ -1114,8 +1205,8 @@ per-step evidence, unsourced steps start with '[starting guess]', complete 4-6 s
         names = {d["name"] for d in dropped}
         try:
             d = _final_json(
-                "AUDIT RESULT: these cards were DISCARDED because no `do` step had a quote that supports its core action: "
-                + json.dumps(dropped, ensure_ascii=False)[:2500]
+                "AUDIT RESULT: these cards were DISCARDED (reasons in `why`; usually no `do` step had a quote that supports its core action): "
+                + json.dumps([{k: v for k, v in x.items() if k != "_card"} for x in dropped], ensure_ascii=False)[:2500]
                 + "\nFor each discarded card, output it again (same name) with evidence re-anchored: for each step copy a verbatim "
                 "sentence from a page you READ that states the step's main technique / parameter / fact, or rewrite the step so it "
                 "does what a read source actually says. Keep steps without support, labelled '[starting guess]'. Output ONLY JSON "
@@ -1129,6 +1220,18 @@ per-step evidence, unsourced steps start with '[starting guess]', complete 4-6 s
             log_fn(f"  [Card Rescue] dropped={sorted(names)} rescued={rescue_info}")
         except Exception as e:
             log_fn(f"  [Card Rescue] skipped: {type(e).__name__}: {str(e)[:120]}")
+    if ke_weak:
+        # a key-event card that is still thin after re-anchoring is kept (flagged) rather than leaving the key event without
+        # any card; ordering puts well-grounded key-event cards first, so they are gated in the first batch
+        have = {c["name"] for c in valid_cards}
+        for x in dropped:
+            if x.get("_card") is not None and x["name"] not in have and len(valid_cards) < 3:
+                valid_cards.append(x["_card"])
+        for c in valid_cards:
+            _key_check(c)
+        valid_cards.sort(key=lambda c: (not c.get("key_event_card"), not (c.get("key_grounding") or {}).get("ok")))
+        log_fn(f"  [Key Event] '{ke.get('name')}': key pages read {_key_counts(read_layers, key_pages)}; cards = "
+               + str([(c['name'], 'KEY' if c.get('key_event_card') else 'other', (c.get('key_grounding') or {}).get('sourced_fraction')) for c in valid_cards]))
     try:
         from argus.search import api_check
         api_check.check_cards(valid_cards, log_fn)   # leftovers: auto-correct unambiguous names, tag the rest in the step text
@@ -1151,6 +1254,8 @@ per-step evidence, unsourced steps start with '[starting guess]', complete 4-6 s
         "read_layers": read_layers,
         "read_layer_counts": {k: sum(1 for v in read_layers.values() if v == k) for k in ("reality", "craft", "api")},
         "plan_critique": critique_info,
+        "key_event": ke if ke_weak else None,
+        "key_pages": sorted(key_pages) if key_pages is not None else None,
         "card_rescue": {"dropped": [d["name"] for d in dropped], "rescued": rescue_info},
         "junk_visited": sorted(u for u in visited_urls if is_junk_url(u)),
         "trace": trace,
