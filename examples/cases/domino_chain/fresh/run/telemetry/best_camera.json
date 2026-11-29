@@ -1,0 +1,9736 @@
+{
+ "fps": 24.0,
+ "objects": {
+  "True 3D interior atmospheric volume": "mesh",
+  "Lamp linen shade": "mesh",
+  "Lamp weighted base": "mesh",
+  "Field notes | linen hardcover": "mesh",
+  "Field notes | linen hardcover.001": "mesh",
+  "Field notes | cream page block": "mesh",
+  "Field notes | cloth spine": "mesh",
+  "Manufactured porcelain cup | connected handle roots": "vessel",
+  "Lamp upright stem": "mesh",
+  "Glass marble | physical trigger": "vessel",
+  "Window mullion": "mesh",
+  "Window mullion.001": "mesh",
+  "Window mullion.002": "mesh"
+ },
+ "samples": {
+  "1": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -152.01449,
+     -174.63034,
+     128.13237,
+     26.01858
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.26522,
+     -0.23006,
+     0.51413,
+     0.02673
+    ],
+    "visible_fraction": 0.10409,
+    "screen_area": 0.006653,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.31476,
+     0.21055,
+     0.47351,
+     0.25139
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.006482,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     0.8608,
+     0.17564,
+     1.03075,
+     0.19363
+    ],
+    "visible_fraction": 0.81908,
+    "screen_area": 0.002504,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     0.86171,
+     0.14221,
+     1.03207,
+     0.1561
+    ],
+    "visible_fraction": 0.81176,
+    "screen_area": 0.001922,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | cream page block": {
+    "box": [
+     0.86393,
+     0.14675,
+     1.02908,
+     0.18844
+    ],
+    "visible_fraction": 0.82395,
+    "screen_area": 0.005674,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     0.86202,
+     0.14708,
+     1.00505,
+     0.1937
+    ],
+    "visible_fraction": 0.96467,
+    "screen_area": 0.006433,
+    "edges": [
+     "right"
+    ]
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     -0.00139,
+     0.29189,
+     0.11407,
+     0.43838
+    ],
+    "visible_fraction": 0.98796,
+    "screen_area": 0.01671,
+    "edges": [
+     "left"
+    ]
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.38808,
+     -0.04907,
+     0.39982,
+     0.21946
+    ],
+    "visible_fraction": 0.81725,
+    "screen_area": 0.002577,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     -0.05096,
+     0.4086,
+     -0.01604,
+     0.45619
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.21208,
+     -1.09154,
+     0.24903,
+     -0.01345
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     0.37152,
+     -1.19214,
+     0.39856,
+     -0.01927
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     0.55635,
+     -1.31201,
+     0.58065,
+     -0.0261
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "5": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -151.77235,
+     -174.83946,
+     128.75253,
+     25.54419
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.26302,
+     -0.23745,
+     0.51851,
+     0.02983
+    ],
+    "visible_fraction": 0.11162,
+    "screen_area": 0.007622,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.31366,
+     0.21772,
+     0.47668,
+     0.25828
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.006612,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     0.87706,
+     0.17829,
+     1.05347,
+     0.19488
+    ],
+    "visible_fraction": 0.69691,
+    "screen_area": 0.002039,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     0.878,
+     0.1437,
+     1.05484,
+     0.15586
+    ],
+    "visible_fraction": 0.6899,
+    "screen_area": 0.001484,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | cream page block": {
+    "box": [
+     0.8803,
+     0.14835,
+     1.05174,
+     0.18954
+    ],
+    "visible_fraction": 0.6982,
+    "screen_area": 0.004931,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     0.87834,
+     0.14765,
+     1.02774,
+     0.19495
+    ],
+    "visible_fraction": 0.81431,
+    "screen_area": 0.005754,
+    "edges": [
+     "right"
+    ]
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     -0.03494,
+     0.28597,
+     0.08854,
+     0.4409
+    ],
+    "visible_fraction": 0.71703,
+    "screen_area": 0.013716,
+    "edges": [
+     "left"
+    ]
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.38907,
+     -0.04944,
+     0.40102,
+     0.22615
+    ],
+    "visible_fraction": 0.8206,
+    "screen_area": 0.002702,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     -0.0909,
+     0.40878,
+     -0.0533,
+     0.45941
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.21649,
+     -1.08379,
+     0.25258,
+     -0.00085
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     0.37659,
+     -1.18694,
+     0.40311,
+     -0.00733
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     0.56238,
+     -1.31017,
+     0.58718,
+     -0.01494
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "9": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -151.42775,
+     -174.97727,
+     129.46718,
+     25.15635
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.2282,
+     -0.25443,
+     0.49938,
+     0.03297
+    ],
+    "visible_fraction": 0.11471,
+    "screen_area": 0.00894,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.28265,
+     0.23033,
+     0.45564,
+     0.27256
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.007304,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     0.87743,
+     0.18634,
+     1.06787,
+     0.20282
+    ],
+    "visible_fraction": 0.64362,
+    "screen_area": 0.00202,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     0.8784,
+     0.14922,
+     1.06932,
+     0.16054
+    ],
+    "visible_fraction": 0.63693,
+    "screen_area": 0.001377,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | cream page block": {
+    "box": [
+     0.88092,
+     0.15417,
+     1.06599,
+     0.19707
+    ],
+    "visible_fraction": 0.64343,
+    "screen_area": 0.005108,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     0.8788,
+     0.15259,
+     1.04045,
+     0.20288
+    ],
+    "visible_fraction": 0.74975,
+    "screen_area": 0.006096,
+    "edges": [
+     "right"
+    ]
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     -0.18354,
+     0.29791,
+     -0.03823,
+     0.47704
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.3623,
+     -0.05236,
+     0.37537,
+     0.23885
+    ],
+    "visible_fraction": 0.8202,
+    "screen_area": 0.003121,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     -0.26116,
+     0.4401,
+     -0.21598,
+     0.4996
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.20821,
+     -1.08885,
+     0.24475,
+     0.01148
+    ],
+    "visible_fraction": 0.01043,
+    "screen_area": 0.000419,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.36986,
+     -1.19702,
+     0.39708,
+     0.00427
+    ],
+    "visible_fraction": 0.00355,
+    "screen_area": 0.000116,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.55884,
+     -1.32689,
+     0.58373,
+     -0.00426
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "13": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -150.76848,
+     -175.06283,
+     130.46172,
+     24.85482
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.1923,
+     -0.27662,
+     0.48292,
+     0.03538
+    ],
+    "visible_fraction": 0.1134,
+    "screen_area": 0.010283,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.25132,
+     0.24441,
+     0.43642,
+     0.2892
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.008291,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     0.88738,
+     0.19586,
+     1.09567,
+     0.21283
+    ],
+    "visible_fraction": 0.54069,
+    "screen_area": 0.001911,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     0.88842,
+     0.15556,
+     1.09726,
+     0.16635
+    ],
+    "visible_fraction": 0.53428,
+    "screen_area": 0.001204,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | cream page block": {
+    "box": [
+     0.89119,
+     0.16091,
+     1.09364,
+     0.20653
+    ],
+    "visible_fraction": 0.53745,
+    "screen_area": 0.004965,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     0.88888,
+     0.15846,
+     1.06714,
+     0.2129
+    ],
+    "visible_fraction": 0.62335,
+    "screen_area": 0.00605,
+    "edges": [
+     "right"
+    ]
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     -0.38566,
+     0.31872,
+     -0.20664,
+     0.53593
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.33621,
+     -0.05716,
+     0.35056,
+     0.25329
+    ],
+    "visible_fraction": 0.81588,
+    "screen_area": 0.003635,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     -0.50076,
+     0.49244,
+     -0.44336,
+     0.56645
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.20026,
+     -1.09851,
+     0.23734,
+     0.02282
+    ],
+    "visible_fraction": 0.02035,
+    "screen_area": 0.000846,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.36405,
+     -1.21243,
+     0.39199,
+     0.01487
+    ],
+    "visible_fraction": 0.01212,
+    "screen_area": 0.000416,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.55692,
+     -1.34995,
+     0.58212,
+     0.00544
+    ],
+    "visible_fraction": 0.00401,
+    "screen_area": 0.000137,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "17": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -149.55119,
+     -175.10852,
+     131.95115,
+     24.63973
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.16157,
+     -0.30814,
+     0.47633,
+     0.03531
+    ],
+    "visible_fraction": 0.10282,
+    "screen_area": 0.011116,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.22608,
+     0.25915,
+     0.42625,
+     0.30785
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.009749,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     0.92161,
+     0.20618,
+     1.15352,
+     0.22463
+    ],
+    "visible_fraction": 0.33802,
+    "screen_area": 0.001447,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     0.92282,
+     0.16168,
+     1.1554,
+     0.17244
+    ],
+    "visible_fraction": 0.33184,
+    "screen_area": 0.000831,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | cream page block": {
+    "box": [
+     0.92581,
+     0.16756,
+     1.15143,
+     0.21757
+    ],
+    "visible_fraction": 0.32882,
+    "screen_area": 0.00371,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     0.9233,
+     0.16428,
+     1.12611,
+     0.2247
+    ],
+    "visible_fraction": 0.37819,
+    "screen_area": 0.004635,
+    "edges": [
+     "right"
+    ]
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     -0.6742,
+     0.35593,
+     -0.43618,
+     0.64173
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.31771,
+     -0.06619,
+     0.33346,
+     0.2688
+    ],
+    "visible_fraction": 0.80243,
+    "screen_area": 0.004235,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     -0.86457,
+     0.58902,
+     -0.7842,
+     0.69095
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.19454,
+     -1.11603,
+     0.23225,
+     0.03154
+    ],
+    "visible_fraction": 0.02748,
+    "screen_area": 0.001189,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.36155,
+     -1.23674,
+     0.39013,
+     0.02287
+    ],
+    "visible_fraction": 0.01816,
+    "screen_area": 0.000654,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.55939,
+     -1.38337,
+     0.58541,
+     0.01251
+    ],
+    "visible_fraction": 0.00896,
+    "screen_area": 0.000325,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "21": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -148.18783,
+     -175.13076,
+     133.49255,
+     24.51107
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.14989,
+     -0.33922,
+     0.4859,
+     0.03354
+    ],
+    "visible_fraction": 0.08997,
+    "screen_area": 0.011269,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.21892,
+     0.27079,
+     0.43241,
+     0.3234
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.011231,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     0.97779,
+     0.21438,
+     1.2324,
+     0.23465
+    ],
+    "visible_fraction": 0.08724,
+    "screen_area": 0.00045,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     0.97926,
+     0.16588,
+     1.23465,
+     0.17686
+    ],
+    "visible_fraction": 0.08121,
+    "screen_area": 0.000228,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | cream page block": {
+    "box": [
+     0.98234,
+     0.17228,
+     1.23038,
+     0.22684
+    ],
+    "visible_fraction": 0.07118,
+    "screen_area": 0.000963,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     0.97969,
+     0.1683,
+     1.20941,
+     0.23473
+    ],
+    "visible_fraction": 0.08842,
+    "screen_area": 0.001349,
+    "edges": [
+     "right"
+    ]
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     -0.98436,
+     0.40254,
+     -0.66628,
+     0.78456
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.3168,
+     -0.07615,
+     0.33353,
+     0.2813
+    ],
+    "visible_fraction": 0.78697,
+    "screen_area": 0.004706,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     -1.29542,
+     0.72314,
+     -1.18041,
+     0.86834
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.19449,
+     -1.13319,
+     0.23251,
+     0.03692
+    ],
+    "visible_fraction": 0.03155,
+    "screen_area": 0.001403,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.36481,
+     -1.25968,
+     0.39357,
+     0.02768
+    ],
+    "visible_fraction": 0.0215,
+    "screen_area": 0.000796,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.56708,
+     -1.41412,
+     0.59422,
+     0.01659
+    ],
+    "visible_fraction": 0.01159,
+    "screen_area": 0.00045,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "25": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -146.17336,
+     -175.13661,
+     135.56953,
+     24.46811
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.15811,
+     -0.38021,
+     0.51864,
+     0.02785
+    ],
+    "visible_fraction": 0.06825,
+    "screen_area": 0.01004,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.23188,
+     0.28112,
+     0.46057,
+     0.33918
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.013279,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.08173,
+     0.22247,
+     1.36452,
+     0.24633
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.08371,
+     0.16902,
+     1.36745,
+     0.18136
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.08667,
+     0.17607,
+     1.36286,
+     0.23751
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.08393,
+     0.17171,
+     1.35316,
+     0.24643
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     -1.45107,
+     0.49821,
+     -0.9721,
+     1.08825
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.33733,
+     -0.09136,
+     0.35479,
+     0.29302
+    ],
+    "visible_fraction": 0.76232,
+    "screen_area": 0.005114,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     -2.08733,
+     1.02555,
+     -1.85366,
+     1.28219
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.19914,
+     -1.15996,
+     0.23751,
+     0.03727
+    ],
+    "visible_fraction": 0.03113,
+    "screen_area": 0.00143,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.37415,
+     -1.29293,
+     0.40282,
+     0.02753
+    ],
+    "visible_fraction": 0.02085,
+    "screen_area": 0.000789,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.58193,
+     -1.45616,
+     0.61091,
+     0.01578
+    ],
+    "visible_fraction": 0.01072,
+    "screen_area": 0.000457,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "29": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -143.85352,
+     -175.13638,
+     137.88865,
+     24.46811
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.1957,
+     -0.42279,
+     0.57931,
+     0.02091
+    ],
+    "visible_fraction": 0.04712,
+    "screen_area": 0.008021,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.27287,
+     0.28989,
+     0.51558,
+     0.35388
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.015531,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.23535,
+     0.23025,
+     1.54986,
+     0.25884
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.23812,
+     0.17169,
+     1.55429,
+     0.18615
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.2406,
+     0.17943,
+     1.54872,
+     0.24891
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.23794,
+     0.17494,
+     1.55754,
+     0.25896
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     -2.13163,
+     0.67937,
+     -1.31856,
+     1.76696
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.38605,
+     -0.10766,
+     0.40347,
+     0.3034
+    ],
+    "visible_fraction": 0.73809,
+    "screen_area": 0.005285,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     -3.86827,
+     1.78427,
+     -3.11226,
+     2.43486
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.21097,
+     -1.18755,
+     0.24925,
+     0.03523
+    ],
+    "visible_fraction": 0.02881,
+    "screen_area": 0.001349,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.39129,
+     -1.32652,
+     0.41924,
+     0.02509
+    ],
+    "visible_fraction": 0.01857,
+    "screen_area": 0.000701,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.60453,
+     -1.49795,
+     0.636,
+     0.01281
+    ],
+    "visible_fraction": 0.00848,
+    "screen_area": 0.000403,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "33": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -141.35972,
+     -175.13651,
+     140.38273,
+     24.46805
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.26595,
+     -0.46376,
+     0.6693,
+     0.01447
+    ],
+    "visible_fraction": 0.03026,
+    "screen_area": 0.005837,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.34445,
+     0.29804,
+     0.59915,
+     0.36783
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.017776,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.44257,
+     0.23793,
+     1.8189,
+     0.27172
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.44647,
+     0.17432,
+     1.82508,
+     0.19109
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.44801,
+     0.18275,
+     1.8171,
+     0.26064
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.44562,
+     0.17821,
+     1.82901,
+     0.27188
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     -3.3558,
+     1.07067,
+     -1.687,
+     3.00812
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.46527,
+     -0.12302,
+     0.48162,
+     0.31316
+    ],
+    "visible_fraction": 0.71796,
+    "screen_area": 0.005122,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.23084,
+     -1.21134,
+     0.26832,
+     0.03349
+    ],
+    "visible_fraction": 0.0269,
+    "screen_area": 0.001255,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.41682,
+     -1.3556,
+     0.44326,
+     0.02299
+    ],
+    "visible_fraction": 0.01668,
+    "screen_area": 0.000608,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.63511,
+     -1.5343,
+     0.66968,
+     0.01024
+    ],
+    "visible_fraction": 0.00663,
+    "screen_area": 0.000354,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "37": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -138.83149,
+     -175.13609,
+     142.91134,
+     24.46814
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.36802,
+     -0.49796,
+     0.78486,
+     0.00928
+    ],
+    "visible_fraction": 0.01829,
+    "screen_area": 0.003866,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.44509,
+     0.30464,
+     0.70795,
+     0.37934
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019636,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.6727,
+     0.2445,
+     2.13689,
+     0.28317
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.67731,
+     0.17657,
+     2.14523,
+     0.19549
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.6786,
+     0.18559,
+     2.13426,
+     0.27106
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.69439,
+     0.18104,
+     2.14992,
+     0.28336
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.57076,
+     -0.1356,
+     0.58904,
+     0.32113
+    ],
+    "visible_fraction": 0.7031,
+    "screen_area": 0.005872,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.25787,
+     -1.22941,
+     0.29384,
+     0.03216
+    ],
+    "visible_fraction": 0.02549,
+    "screen_area": 0.001157,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.44949,
+     -1.37776,
+     0.47368,
+     0.0214
+    ],
+    "visible_fraction": 0.01529,
+    "screen_area": 0.000517,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.67204,
+     -1.56211,
+     0.71013,
+     0.00828
+    ],
+    "visible_fraction": 0.00527,
+    "screen_area": 0.000315,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "41": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -136.41092,
+     -175.13638,
+     145.3314,
+     24.46811
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.49471,
+     -0.51966,
+     0.91633,
+     0.00606
+    ],
+    "visible_fraction": 0.01152,
+    "screen_area": 0.002553,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.56726,
+     0.30874,
+     0.83317,
+     0.38658
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.020699,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.9025,
+     0.24874,
+     2.4627,
+     0.2908
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.90825,
+     0.17803,
+     2.47325,
+     0.19842
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.90999,
+     0.18743,
+     2.45921,
+     0.27799
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.95553,
+     0.1829,
+     2.47864,
+     0.291
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.69453,
+     -0.14348,
+     0.71642,
+     0.3261
+    ],
+    "visible_fraction": 0.69445,
+    "screen_area": 0.007139,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.29041,
+     -1.24013,
+     0.32426,
+     0.03138
+    ],
+    "visible_fraction": 0.02468,
+    "screen_area": 0.001062,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.48723,
+     -1.39093,
+     0.50924,
+     0.02045
+    ],
+    "visible_fraction": 0.01449,
+    "screen_area": 0.00045,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.71286,
+     -1.5787,
+     0.75461,
+     0.00711
+    ],
+    "visible_fraction": 0.00448,
+    "screen_area": 0.000297,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "45": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -134.24116,
+     -175.1364,
+     147.50117,
+     24.46803
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.62918,
+     -0.52446,
+     1.0489,
+     0.00535
+    ],
+    "visible_fraction": 0.00892,
+    "screen_area": 0.001984,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.69782,
+     0.30964,
+     0.96103,
+     0.38817
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.020672,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     2.10668,
+     0.24969,
+     2.73721,
+     0.29252
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     2.11333,
+     0.17835,
+     2.74937,
+     0.19908
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     2.11543,
+     0.18784,
+     2.73306,
+     0.27956
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     2.18745,
+     0.18331,
+     2.75521,
+     0.29273
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.82396,
+     -0.14521,
+     0.84924,
+     0.3272
+    ],
+    "visible_fraction": 0.69261,
+    "screen_area": 0.00827,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.32618,
+     -1.24243,
+     0.35744,
+     0.03121
+    ],
+    "visible_fraction": 0.0245,
+    "screen_area": 0.000976,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.52522,
+     -1.39377,
+     0.54899,
+     0.02025
+    ],
+    "visible_fraction": 0.01432,
+    "screen_area": 0.000481,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.75447,
+     -1.58227,
+     0.79968,
+     0.00686
+    ],
+    "visible_fraction": 0.00432,
+    "screen_area": 0.00031,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "49": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -132.72204,
+     -175.13598,
+     149.02048,
+     24.46815
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.73698,
+     -0.51456,
+     1.14816,
+     0.00681
+    ],
+    "visible_fraction": 0.00835,
+    "screen_area": 0.00179,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.80144,
+     0.30778,
+     1.0582,
+     0.38488
+    ],
+    "visible_fraction": 0.77332,
+    "screen_area": 0.015309,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     2.23321,
+     0.24774,
+     2.88758,
+     0.28898
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     2.24024,
+     0.17768,
+     2.90025,
+     0.19772
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     2.24253,
+     0.18699,
+     2.8832,
+     0.27634
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     2.32886,
+     0.18246,
+     2.90616,
+     0.28918
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.92459,
+     -0.14164,
+     0.95205,
+     0.32494
+    ],
+    "visible_fraction": 0.69643,
+    "screen_area": 0.008922,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.35645,
+     -1.23766,
+     0.3854,
+     0.03156
+    ],
+    "visible_fraction": 0.02486,
+    "screen_area": 0.000913,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.55559,
+     -1.3879,
+     0.58146,
+     0.02067
+    ],
+    "visible_fraction": 0.01467,
+    "screen_area": 0.000535,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.78734,
+     -1.57487,
+     0.835,
+     0.00738
+    ],
+    "visible_fraction": 0.00466,
+    "screen_area": 0.000352,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "53": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -131.34355,
+     -175.13642,
+     150.39905,
+     24.46806
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.84753,
+     -0.48801,
+     1.24153,
+     0.01077
+    ],
+    "visible_fraction": 0.00836,
+    "screen_area": 0.001642,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.90651,
+     0.30274,
+     1.15165,
+     0.37601
+    ],
+    "visible_fraction": 0.38136,
+    "screen_area": 0.006849,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     2.31538,
+     0.24257,
+     2.95247,
+     0.27977
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     2.32239,
+     0.17591,
+     2.96467,
+     0.19418
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     2.3247,
+     0.18476,
+     2.94822,
+     0.26797
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     2.41596,
+     0.1802,
+     2.97029,
+     0.27995
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     1.02414,
+     -0.13197,
+     1.05305,
+     0.31882
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.39088,
+     -1.22431,
+     0.41707,
+     0.03253
+    ],
+    "visible_fraction": 0.02589,
+    "screen_area": 0.000852,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.58895,
+     -1.37149,
+     0.61691,
+     0.02185
+    ],
+    "visible_fraction": 0.01568,
+    "screen_area": 0.000611,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.82183,
+     -1.55424,
+     0.87167,
+     0.00883
+    ],
+    "visible_fraction": 0.00565,
+    "screen_area": 0.00044,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "57": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -130.5378,
+     -175.13722,
+     151.20523,
+     24.46817
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.92715,
+     -0.45028,
+     1.29904,
+     0.01656
+    ],
+    "visible_fraction": 0.00695,
+    "screen_area": 0.001207,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.9809,
+     0.29539,
+     1.21188,
+     0.36326
+    ],
+    "visible_fraction": 0.08269,
+    "screen_area": 0.001296,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     2.32036,
+     0.23538,
+     2.90174,
+     0.26739
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     2.32689,
+     0.17345,
+     2.91262,
+     0.18943
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     2.32904,
+     0.18165,
+     2.89797,
+     0.2567
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     2.41356,
+     0.17712,
+     2.91767,
+     0.26753
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     4.60642,
+     0.89804,
+     8.74896,
+     2.88747
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     1.09172,
+     -0.118,
+     1.1207,
+     0.30997
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.42073,
+     -1.20378,
+     0.44441,
+     0.03404
+    ],
+    "visible_fraction": 0.0275,
+    "screen_area": 0.000806,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.61652,
+     -1.34635,
+     0.64595,
+     0.02366
+    ],
+    "visible_fraction": 0.01727,
+    "screen_area": 0.000696,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.84843,
+     -1.52272,
+     0.89944,
+     0.01106
+    ],
+    "visible_fraction": 0.00721,
+    "screen_area": 0.000564,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "61": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -130.36084,
+     -175.13693,
+     151.38223,
+     24.46812
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.97147,
+     -0.40733,
+     1.31924,
+     0.0234
+    ],
+    "visible_fraction": 0.00446,
+    "screen_area": 0.000668,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     1.02072,
+     0.28674,
+     1.23675,
+     0.34857
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     2.26155,
+     0.2274,
+     2.76838,
+     0.2542
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     2.26734,
+     0.17071,
+     2.77757,
+     0.18438
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     2.26922,
+     0.1782,
+     2.76523,
+     0.24468
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     2.33997,
+     0.17375,
+     2.78195,
+     0.25432
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     3.46412,
+     0.59918,
+     5.00787,
+     1.44464
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     1.1243,
+     -0.10178,
+     1.15218,
+     0.29966
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     4.89408,
+     1.40897,
+     5.65604,
+     1.842
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.44385,
+     -1.1779,
+     0.46548,
+     0.03594
+    ],
+    "visible_fraction": 0.02961,
+    "screen_area": 0.000778,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.63637,
+     -1.31475,
+     0.66655,
+     0.02595
+    ],
+    "visible_fraction": 0.01935,
+    "screen_area": 0.000783,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.86535,
+     -1.48328,
+     0.91646,
+     0.01385
+    ],
+    "visible_fraction": 0.00925,
+    "screen_area": 0.000708,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "65": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -130.83397,
+     -175.1368,
+     150.90897,
+     24.46809
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.98208,
+     -0.36433,
+     1.30618,
+     0.03051
+    ],
+    "visible_fraction": 0.00427,
+    "screen_area": 0.000547,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     1.02775,
+     0.27776,
+     1.22943,
+     0.33365
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     2.15883,
+     0.21962,
+     2.58896,
+     0.24188
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     2.16378,
+     0.16804,
+     2.5965,
+     0.17966
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     2.16537,
+     0.17484,
+     2.58642,
+     0.23345
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     2.21996,
+     0.17053,
+     2.60023,
+     0.24197
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     2.73916,
+     0.45435,
+     3.491,
+     0.94808
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     1.12436,
+     -0.08519,
+     1.15034,
+     0.28908
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     3.34262,
+     0.88301,
+     3.62156,
+     1.08485
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.45881,
+     -1.14881,
+     0.47897,
+     0.03809
+    ],
+    "visible_fraction": 0.03209,
+    "screen_area": 0.000768,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.64736,
+     -1.2794,
+     0.67755,
+     0.02851
+    ],
+    "visible_fraction": 0.0218,
+    "screen_area": 0.000861,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.87179,
+     -1.4394,
+     0.92202,
+     0.01698
+    ],
+    "visible_fraction": 0.01166,
+    "screen_area": 0.000853,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "69": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -131.93293,
+     -175.13619,
+     149.80996,
+     24.46814
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.96413,
+     -0.32483,
+     1.26668,
+     0.03729
+    ],
+    "visible_fraction": 0.01221,
+    "screen_area": 0.001337,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     1.00712,
+     0.26923,
+     1.19595,
+     0.31976
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     2.0311,
+     0.21264,
+     2.39206,
+     0.23126
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     2.03526,
+     0.16566,
+     2.39816,
+     0.1756
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     2.03656,
+     0.17184,
+     2.39005,
+     0.22376
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     2.07561,
+     0.16771,
+     2.40134,
+     0.23134
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     2.23338,
+     0.37458,
+     2.66936,
+     0.71274
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     1.09747,
+     -0.06962,
+     1.12117,
+     0.27913
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     2.53615,
+     0.65336,
+     2.67465,
+     0.7783
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.46495,
+     -1.11878,
+     0.48426,
+     0.04031
+    ],
+    "visible_fraction": 0.03478,
+    "screen_area": 0.000778,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.64918,
+     -1.24306,
+     0.67872,
+     0.03116
+    ],
+    "visible_fraction": 0.02446,
+    "screen_area": 0.000921,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.86793,
+     -1.39455,
+     0.91647,
+     0.02019
+    ],
+    "visible_fraction": 0.01427,
+    "screen_area": 0.00098,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "73": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -133.58926,
+     -175.13663,
+     148.15381,
+     24.46812
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.92401,
+     -0.29084,
+     1.2081,
+     0.04332
+    ],
+    "visible_fraction": 0.03468,
+    "screen_area": 0.003292,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.96512,
+     0.26165,
+     1.1431,
+     0.30767
+    ],
+    "visible_fraction": 0.19597,
+    "screen_area": 0.001605,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.89285,
+     0.20678,
+     2.19589,
+     0.22262
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.89633,
+     0.16365,
+     2.20083,
+     0.17229
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.89737,
+     0.16931,
+     2.19431,
+     0.21587
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.92285,
+     0.16536,
+     2.20356,
+     0.22268
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     1.85354,
+     0.32695,
+     2.13563,
+     0.58301
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     1.05016,
+     -0.05597,
+     1.07153,
+     0.27037
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     2.01881,
+     0.53166,
+     2.09922,
+     0.62129
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.46233,
+     -1.08992,
+     0.4814,
+     0.04246
+    ],
+    "visible_fraction": 0.03749,
+    "screen_area": 0.00081,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.6422,
+     -1.20831,
+     0.67057,
+     0.03371
+    ],
+    "visible_fraction": 0.02714,
+    "screen_area": 0.000956,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.85465,
+     -1.35189,
+     0.90093,
+     0.02326
+    ],
+    "visible_fraction": 0.01691,
+    "screen_area": 0.001076,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "77": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -135.31746,
+     -175.13684,
+     146.42569,
+     24.46811
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.87804,
+     -0.26738,
+     1.14949,
+     0.0476
+    ],
+    "visible_fraction": 0.06791,
+    "screen_area": 0.005806,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.91813,
+     0.25629,
+     1.08878,
+     0.29924
+    ],
+    "visible_fraction": 0.47975,
+    "screen_area": 0.003517,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.7768,
+     0.20279,
+     2.04039,
+     0.21691
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.77979,
+     0.16228,
+     2.04456,
+     0.17011
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.78066,
+     0.1676,
+     2.0391,
+     0.21064
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.79655,
+     0.16379,
+     2.04698,
+     0.21696
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     1.59742,
+     0.30124,
+     1.80567,
+     0.51602
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.99958,
+     -0.0464,
+     1.01908,
+     0.26422
+    ],
+    "visible_fraction": 0.0182,
+    "screen_area": 0.00011,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     1.69931,
+     0.47013,
+     1.75431,
+     0.54328
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.45391,
+     -1.06812,
+     0.47321,
+     0.04408
+    ],
+    "visible_fraction": 0.03963,
+    "screen_area": 0.000851,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.63033,
+     -1.18215,
+     0.65742,
+     0.03563
+    ],
+    "visible_fraction": 0.02926,
+    "screen_area": 0.000965,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.83744,
+     -1.31994,
+     0.88156,
+     0.02557
+    ],
+    "visible_fraction": 0.019,
+    "screen_area": 0.001128,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "81": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -137.68332,
+     -175.1364,
+     144.05917,
+     24.46809
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.81235,
+     -0.24526,
+     1.07208,
+     0.05173
+    ],
+    "visible_fraction": 0.12584,
+    "screen_area": 0.009707,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.85181,
+     0.25114,
+     1.0158,
+     0.29124
+    ],
+    "visible_fraction": 0.90364,
+    "screen_area": 0.005943,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.64202,
+     0.19909,
+     1.86781,
+     0.21169
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.64454,
+     0.16102,
+     1.87126,
+     0.16812
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.64522,
+     0.16601,
+     1.86679,
+     0.20587
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.65148,
+     0.16234,
+     1.8734,
+     0.21174
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     1.33765,
+     0.28088,
+     1.49024,
+     0.46441
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.92999,
+     -0.03728,
+     0.94745,
+     0.25835
+    ],
+    "visible_fraction": 0.8739,
+    "screen_area": 0.004511,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     1.39109,
+     0.4233,
+     1.43014,
+     0.48451
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.4372,
+     -1.04596,
+     0.45724,
+     0.04574
+    ],
+    "visible_fraction": 0.04189,
+    "screen_area": 0.000917,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.60996,
+     -1.15567,
+     0.63526,
+     0.03758
+    ],
+    "visible_fraction": 0.0315,
+    "screen_area": 0.000951,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.81092,
+     -1.28772,
+     0.85229,
+     0.02791
+    ],
+    "visible_fraction": 0.02121,
+    "screen_area": 0.001154,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "85": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -140.20487,
+     -175.13638,
+     141.53718,
+     24.46814
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.73919,
+     -0.22968,
+     0.99099,
+     0.05469
+    ],
+    "visible_fraction": 0.19231,
+    "screen_area": 0.01377,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.77862,
+     0.24744,
+     0.93828,
+     0.28557
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.006088,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.51511,
+     0.19651,
+     1.71276,
+     0.20812
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.51738,
+     0.16014,
+     1.71566,
+     0.16675
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.518,
+     0.1649,
+     1.71194,
+     0.2026
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.51681,
+     0.16134,
+     1.7176,
+     0.20816
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     1.10699,
+     0.26832,
+     1.23013,
+     0.43319
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.85464,
+     -0.03079,
+     0.87033,
+     0.25416
+    ],
+    "visible_fraction": 0.89196,
+    "screen_area": 0.003988,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     1.13158,
+     0.39523,
+     1.16722,
+     0.44953
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.41457,
+     -1.02931,
+     0.43578,
+     0.04698
+    ],
+    "visible_fraction": 0.04365,
+    "screen_area": 0.000996,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.58436,
+     -1.13583,
+     0.60774,
+     0.03905
+    ],
+    "visible_fraction": 0.03324,
+    "screen_area": 0.000913,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.77981,
+     -1.26367,
+     0.81843,
+     0.02966
+    ],
+    "visible_fraction": 0.02293,
+    "screen_area": 0.001145,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "89": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -142.68982,
+     -175.13682,
+     139.05332,
+     24.46815
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.66195,
+     -0.22048,
+     0.90962,
+     0.05646
+    ],
+    "visible_fraction": 0.20386,
+    "screen_area": 0.013983,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.70194,
+     0.24524,
+     0.85962,
+     0.28221
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00583,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.39287,
+     0.195,
+     1.57638,
+     0.20604
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.39481,
+     0.15962,
+     1.57887,
+     0.16596
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.39578,
+     0.16425,
+     1.57572,
+     0.2007
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.39445,
+     0.16075,
+     1.58067,
+     0.20608
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.89667,
+     0.2615,
+     1.01355,
+     0.41643
+    ],
+    "visible_fraction": 0.8841,
+    "screen_area": 0.016009,
+    "edges": [
+     "right"
+    ]
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.77694,
+     -0.02693,
+     0.79113,
+     0.25167
+    ],
+    "visible_fraction": 0.90334,
+    "screen_area": 0.003571,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.90383,
+     0.38023,
+     0.93776,
+     0.43091
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00172,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.38757,
+     -1.01905,
+     0.41028,
+     0.04775
+    ],
+    "visible_fraction": 0.04476,
+    "screen_area": 0.001085,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.55525,
+     -1.12363,
+     0.57667,
+     0.03995
+    ],
+    "visible_fraction": 0.03434,
+    "screen_area": 0.000856,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.74611,
+     -1.24892,
+     0.78213,
+     0.03073
+    ],
+    "visible_fraction": 0.02402,
+    "screen_area": 0.001107,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "93": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -144.59032,
+     -175.1368,
+     137.15217,
+     24.46813
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.59654,
+     -0.21762,
+     0.84369,
+     0.05701
+    ],
+    "visible_fraction": 0.20758,
+    "screen_area": 0.01409,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.63745,
+     0.24455,
+     0.79529,
+     0.28116
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.005779,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.30191,
+     0.19453,
+     1.48086,
+     0.2054
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.30364,
+     0.15946,
+     1.48297,
+     0.16572
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.30487,
+     0.16405,
+     1.48016,
+     0.20012
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.30343,
+     0.16057,
+     1.48181,
+     0.20544
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.73344,
+     0.25947,
+     0.8487,
+     0.41144
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.017517,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.71248,
+     -0.02573,
+     0.72562,
+     0.2509
+    ],
+    "visible_fraction": 0.907,
+    "screen_area": 0.003297,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.72831,
+     0.37577,
+     0.76193,
+     0.42539
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.001668,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.36296,
+     -1.01579,
+     0.38715,
+     0.048
+    ],
+    "visible_fraction": 0.04512,
+    "screen_area": 0.001161,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.52961,
+     -1.11975,
+     0.54945,
+     0.04024
+    ],
+    "visible_fraction": 0.03469,
+    "screen_area": 0.000798,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.71754,
+     -1.24424,
+     0.75157,
+     0.03108
+    ],
+    "visible_fraction": 0.02437,
+    "screen_area": 0.001058,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "97": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -146.50198,
+     -175.13619,
+     135.24005,
+     24.46811
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.51916,
+     -0.21998,
+     0.76921,
+     0.05655
+    ],
+    "visible_fraction": 0.20451,
+    "screen_area": 0.014142,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.56174,
+     0.24511,
+     0.72196,
+     0.28202
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.005913,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.20759,
+     0.19491,
+     1.38817,
+     0.20593
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.20912,
+     0.15959,
+     1.39009,
+     0.16592
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.21064,
+     0.16422,
+     1.38718,
+     0.2006
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.20906,
+     0.16072,
+     1.3828,
+     0.20596
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.54557,
+     0.26114,
+     0.66301,
+     0.41554
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.018133,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.63785,
+     -0.02672,
+     0.64997,
+     0.25154
+    ],
+    "visible_fraction": 0.90399,
+    "screen_area": 0.003048,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.52614,
+     0.37943,
+     0.56067,
+     0.42992
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.001744,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.3325,
+     -1.01848,
+     0.35864,
+     0.0478
+    ],
+    "visible_fraction": 0.04482,
+    "screen_area": 0.00125,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.4988,
+     -1.12294,
+     0.51693,
+     0.04
+    ],
+    "visible_fraction": 0.0344,
+    "screen_area": 0.000725,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.68446,
+     -1.24809,
+     0.71642,
+     0.0308
+    ],
+    "visible_fraction": 0.02408,
+    "screen_area": 0.000984,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "101": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -147.85724,
+     -175.13619,
+     133.88607,
+     24.46815
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.44497,
+     -0.22879,
+     0.70265,
+     0.05486
+    ],
+    "visible_fraction": 0.19341,
+    "screen_area": 0.014136,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.49063,
+     0.24723,
+     0.65568,
+     0.28524
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.006275,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.13214,
+     0.19636,
+     1.31812,
+     0.20791
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.13355,
+     0.16009,
+     1.31994,
+     0.16668
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.13534,
+     0.16484,
+     1.31689,
+     0.20241
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.13362,
+     0.16128,
+     1.30765,
+     0.20795
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.35969,
+     0.26764,
+     0.48557,
+     0.43151
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.020628,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.56901,
+     -0.03041,
+     0.58036,
+     0.25392
+    ],
+    "visible_fraction": 0.89304,
+    "screen_area": 0.00288,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.32499,
+     0.39372,
+     0.36287,
+     0.44765
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.002043,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.30291,
+     -1.02833,
+     0.33112,
+     0.04706
+    ],
+    "visible_fraction": 0.04376,
+    "screen_area": 0.001328,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.46807,
+     -1.13466,
+     0.4874,
+     0.03914
+    ],
+    "visible_fraction": 0.03334,
+    "screen_area": 0.000756,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.65474,
+     -1.26225,
+     0.68506,
+     0.02976
+    ],
+    "visible_fraction": 0.02304,
+    "screen_area": 0.000902,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "105": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -148.52683,
+     -175.13661,
+     133.21572,
+     24.46817
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.37807,
+     -0.24429,
+     0.64762,
+     0.05191
+    ],
+    "visible_fraction": 0.17526,
+    "screen_area": 0.013993,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.4276,
+     0.25091,
+     0.60006,
+     0.29089
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.006896,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.07987,
+     0.19893,
+     1.27525,
+     0.21147
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.08123,
+     0.16096,
+     1.27706,
+     0.16803
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.08328,
+     0.16594,
+     1.27382,
+     0.20567
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.08139,
+     0.16228,
+     1.26105,
+     0.21151
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.17166,
+     0.28006,
+     0.31436,
+     0.46235
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.026013,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.50954,
+     -0.03688,
+     0.52037,
+     0.25809
+    ],
+    "visible_fraction": 0.87498,
+    "screen_area": 0.002797,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.11764,
+     0.42144,
+     0.16142,
+     0.48219
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00266,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.27633,
+     -1.04495,
+     0.30661,
+     0.04581
+    ],
+    "visible_fraction": 0.042,
+    "screen_area": 0.001387,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.4416,
+     -1.15446,
+     0.46303,
+     0.03767
+    ],
+    "visible_fraction": 0.0316,
+    "screen_area": 0.000807,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.63058,
+     -1.28625,
+     0.65978,
+     0.02801
+    ],
+    "visible_fraction": 0.02132,
+    "screen_area": 0.000818,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "109": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -148.44138,
+     -175.13659,
+     133.30097,
+     24.46809
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.3234,
+     -0.2667,
+     0.60874,
+     0.04773
+    ],
+    "visible_fraction": 0.1518,
+    "screen_area": 0.013619,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.37733,
+     0.25614,
+     0.55961,
+     0.299
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.007813,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.05709,
+     0.20268,
+     1.26615,
+     0.21674
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.05849,
+     0.16225,
+     1.26807,
+     0.17005
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.06076,
+     0.16755,
+     1.26459,
+     0.21049
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.0587,
+     0.16374,
+     1.25016,
+     0.2168
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     -0.0215,
+     0.30057,
+     0.14782,
+     0.5143
+    ],
+    "visible_fraction": 0.873,
+    "screen_area": 0.031594,
+    "edges": [
+     "left"
+    ]
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.46334,
+     -0.04613,
+     0.47508,
+     0.26405
+    ],
+    "visible_fraction": 0.85129,
+    "screen_area": 0.0031,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     -0.10338,
+     0.46856,
+     -0.05003,
+     0.5413
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.25497,
+     -1.06746,
+     0.28718,
+     0.04413
+    ],
+    "visible_fraction": 0.0397,
+    "screen_area": 0.001421,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.42166,
+     -1.18137,
+     0.44491,
+     0.03569
+    ],
+    "visible_fraction": 0.02932,
+    "screen_area": 0.00083,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.61414,
+     -1.31899,
+     0.64288,
+     0.02564
+    ],
+    "visible_fraction": 0.01907,
+    "screen_area": 0.000737,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "113": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -147.59526,
+     -175.13682,
+     134.14777,
+     24.46814
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.28705,
+     -0.29587,
+     0.59163,
+     0.04242
+    ],
+    "visible_fraction": 0.12539,
+    "screen_area": 0.01292,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.34568,
+     0.26279,
+     0.53989,
+     0.30947
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.009065,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.07236,
+     0.20764,
+     1.29955,
+     0.22388
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.07392,
+     0.16394,
+     1.30173,
+     0.17277
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.07634,
+     0.16968,
+     1.29798,
+     0.21701
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.07412,
+     0.1657,
+     1.28496,
+     0.22394
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     -0.21947,
+     0.33314,
+     -0.00814,
+     0.59943
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.43689,
+     -0.05801,
+     0.44989,
+     0.27168
+    ],
+    "visible_fraction": 0.82406,
+    "screen_area": 0.003532,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     -0.34516,
+     0.54688,
+     -0.27598,
+     0.64073
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.24106,
+     -1.09439,
+     0.27485,
+     0.04212
+    ],
+    "visible_fraction": 0.03706,
+    "screen_area": 0.001423,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.41046,
+     -1.21368,
+     0.43505,
+     0.03331
+    ],
+    "visible_fraction": 0.02671,
+    "screen_area": 0.000819,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.60746,
+     -1.35847,
+     0.63649,
+     0.02279
+    ],
+    "visible_fraction": 0.0165,
+    "screen_area": 0.000662,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "117": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -146.05681,
+     -175.1368,
+     135.6861,
+     24.46811
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.27647,
+     -0.33081,
+     0.60257,
+     0.03624
+    ],
+    "visible_fraction": 0.09874,
+    "screen_area": 0.011819,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.33958,
+     0.27054,
+     0.54707,
+     0.32188
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.010652,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.13579,
+     0.21369,
+     1.38522,
+     0.23283
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.1377,
+     0.16601,
+     1.38787,
+     0.1762
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.14009,
+     0.17229,
+     1.38384,
+     0.22519
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.13778,
+     0.16813,
+     1.37732,
+     0.23291
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     -0.41101,
+     0.38464,
+     -0.13264,
+     0.74113
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.43712,
+     -0.072,
+     0.45101,
+     0.28065
+    ],
+    "visible_fraction": 0.79584,
+    "screen_area": 0.003897,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     -0.61025,
+     0.68044,
+     -0.51365,
+     0.81375
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.23653,
+     -1.12356,
+     0.27137,
+     0.03996
+    ],
+    "visible_fraction": 0.03434,
+    "screen_area": 0.001392,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.40987,
+     -1.24883,
+     0.43508,
+     0.03074
+    ],
+    "visible_fraction": 0.02402,
+    "screen_area": 0.000775,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.61206,
+     -1.40165,
+     0.64226,
+     0.01968
+    ],
+    "visible_fraction": 0.01385,
+    "screen_area": 0.000594,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "121": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -143.96635,
+     -175.13577,
+     137.77573,
+     24.46805
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.29926,
+     -0.36892,
+     0.64694,
+     0.02973
+    ],
+    "visible_fraction": 0.07459,
+    "screen_area": 0.010338,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.36581,
+     0.27874,
+     0.58656,
+     0.33525
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.012475,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.25591,
+     0.22044,
+     1.53055,
+     0.24315
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.25841,
+     0.16832,
+     1.53432,
+     0.18015
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.2605,
+     0.1752,
+     1.52959,
+     0.23461
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.2582,
+     0.17087,
+     1.53711,
+     0.24325
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     -0.55162,
+     0.46614,
+     -0.16628,
+     0.98498
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.47039,
+     -0.08698,
+     0.48446,
+     0.29022
+    ],
+    "visible_fraction": 0.76942,
+    "screen_area": 0.004083,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     -0.87695,
+     0.9201,
+     -0.73012,
+     1.13567
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.24271,
+     -1.15209,
+     0.27785,
+     0.03785
+    ],
+    "visible_fraction": 0.03181,
+    "screen_area": 0.00133,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.42095,
+     -1.28337,
+     0.44591,
+     0.02822
+    ],
+    "visible_fraction": 0.02152,
+    "screen_area": 0.000704,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.62859,
+     -1.44431,
+     0.66084,
+     0.01663
+    ],
+    "visible_fraction": 0.01138,
+    "screen_area": 0.000536,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "125": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -141.53197,
+     -175.13722,
+     140.21109,
+     24.46812
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.36032,
+     -0.40529,
+     0.72622,
+     0.02373
+    ],
+    "visible_fraction": 0.05531,
+    "screen_area": 0.008682,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.42822,
+     0.28632,
+     0.66012,
+     0.34786
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.014272,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.43266,
+     0.22703,
+     1.75555,
+     0.2536
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.43604,
+     0.17058,
+     1.76061,
+     0.18415
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.43744,
+     0.17804,
+     1.75411,
+     0.24413
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.43533,
+     0.1736,
+     1.76392,
+     0.25371
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     -0.50128,
+     0.59007,
+     0.04138,
+     1.4104
+    ],
+    "visible_fraction": 0.03811,
+    "screen_area": 0.016963,
+    "edges": [
+     "left",
+     "bottom"
+    ]
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.53885,
+     -0.101,
+     0.55418,
+     0.29917
+    ],
+    "visible_fraction": 0.7476,
+    "screen_area": 0.004588,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     -1.01069,
+     1.37075,
+     -0.77052,
+     1.7842
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.2598,
+     -1.1766,
+     0.29436,
+     0.03604
+    ],
+    "visible_fraction": 0.02972,
+    "screen_area": 0.001245,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.44352,
+     -1.31316,
+     0.46722,
+     0.02606
+    ],
+    "visible_fraction": 0.01946,
+    "screen_area": 0.000618,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.65622,
+     -1.48131,
+     0.69132,
+     0.01399
+    ],
+    "visible_fraction": 0.00936,
+    "screen_area": 0.000491,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "129": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -139.00985,
+     -175.13571,
+     142.7328,
+     24.46818
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.45728,
+     -0.43292,
+     0.83409,
+     0.01929
+    ],
+    "visible_fraction": 0.04267,
+    "screen_area": 0.007271,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.52359,
+     0.29193,
+     0.7622,
+     0.35734
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.015609,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.63515,
+     0.23213,
+     2.02048,
+     0.26194
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.63908,
+     0.17233,
+     2.02706,
+     0.18734
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.64016,
+     0.18024,
+     2.01846,
+     0.25174
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.64985,
+     0.17574,
+     2.03092,
+     0.26207
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.07202,
+     0.74564,
+     0.78046,
+     2.06483
+    ],
+    "visible_fraction": 0.19281,
+    "screen_area": 0.180197,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.63752,
+     -0.11149,
+     0.6557,
+     0.30583
+    ],
+    "visible_fraction": 0.73285,
+    "screen_area": 0.005562,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     -0.42938,
+     2.15817,
+     -0.06154,
+     3.01061
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.28646,
+     -1.19366,
+     0.31954,
+     0.03478
+    ],
+    "visible_fraction": 0.02831,
+    "screen_area": 0.00115,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.47559,
+     -1.33398,
+     0.4971,
+     0.02455
+    ],
+    "visible_fraction": 0.01807,
+    "screen_area": 0.000528,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.69231,
+     -1.50726,
+     0.73076,
+     0.01215
+    ],
+    "visible_fraction": 0.008,
+    "screen_area": 0.000467,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "133": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -136.68249,
+     -175.1368,
+     145.0605,
+     24.46809
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.57524,
+     -0.44461,
+     0.95424,
+     0.01745
+    ],
+    "visible_fraction": 0.03777,
+    "screen_area": 0.006614,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.63849,
+     0.29426,
+     0.87769,
+     0.36133
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.016043,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.82352,
+     0.23432,
+     2.26892,
+     0.26559
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.82821,
+     0.17308,
+     2.27681,
+     0.18874
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.82959,
+     0.18119,
+     2.26637,
+     0.25506
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.85976,
+     0.17666,
+     2.28107,
+     0.26573
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     1.31245,
+     0.8415,
+     2.51155,
+     2.5567
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.75285,
+     -0.11588,
+     0.77395,
+     0.30862
+    ],
+    "visible_fraction": 0.72702,
+    "screen_area": 0.006512,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.31963,
+     -1.20053,
+     0.35049,
+     0.03428
+    ],
+    "visible_fraction": 0.02776,
+    "screen_area": 0.001058,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.51235,
+     -1.34237,
+     0.53444,
+     0.02395
+    ],
+    "visible_fraction": 0.01753,
+    "screen_area": 0.000529,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.73236,
+     -1.51774,
+     0.77417,
+     0.01141
+    ],
+    "visible_fraction": 0.00746,
+    "screen_area": 0.000477,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "137": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -134.83035,
+     -175.1368,
+     146.91249,
+     24.46809
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.69209,
+     -0.43657,
+     1.06339,
+     0.01872
+    ],
+    "visible_fraction": 0.03409,
+    "screen_area": 0.005763,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.75134,
+     0.29266,
+     0.98459,
+     0.35859
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.015379,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.96235,
+     0.23281,
+     2.43369,
+     0.26307
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.96745,
+     0.17256,
+     2.44214,
+     0.18778
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.96902,
+     0.18054,
+     2.43089,
+     0.25277
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     2.01325,
+     0.17602,
+     2.4465,
+     0.26321
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     2.16614,
+     0.77302,
+     3.76469,
+     2.19738
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.86296,
+     -0.11286,
+     0.88627,
+     0.30671
+    ],
+    "visible_fraction": 0.73101,
+    "screen_area": 0.007149,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     3.37552,
+     2.33371,
+     3.95181,
+     3.01061
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.35478,
+     -1.19583,
+     0.38304,
+     0.03462
+    ],
+    "visible_fraction": 0.02814,
+    "screen_area": 0.000978,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.54771,
+     -1.33663,
+     0.57217,
+     0.02436
+    ],
+    "visible_fraction": 0.0179,
+    "screen_area": 0.000596,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.77066,
+     -1.51056,
+     0.81526,
+     0.01192
+    ],
+    "visible_fraction": 0.00783,
+    "screen_area": 0.000532,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "141": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -133.69336,
+     -175.1368,
+     148.04953,
+     24.46817
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.7851,
+     -0.41084,
+     1.13986,
+     0.02283
+    ],
+    "visible_fraction": 0.03189,
+    "screen_area": 0.004906,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.83963,
+     0.28746,
+     1.06185,
+     0.34978
+    ],
+    "visible_fraction": 0.72167,
+    "screen_area": 0.009994,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     2.02106,
+     0.22805,
+     2.4759,
+     0.25524
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     2.02609,
+     0.17093,
+     2.48398,
+     0.18478
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     2.02765,
+     0.17848,
+     2.47322,
+     0.24563
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     2.07513,
+     0.17402,
+     2.4881,
+     0.25536
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     2.38942,
+     0.61557,
+     3.52834,
+     1.50745
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.94599,
+     -0.10312,
+     0.9702,
+     0.30051
+    ],
+    "visible_fraction": 0.74452,
+    "screen_area": 0.007273,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     3.26584,
+     1.47987,
+     3.79145,
+     1.95043
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.38677,
+     -1.18012,
+     0.41247,
+     0.03578
+    ],
+    "visible_fraction": 0.02943,
+    "screen_area": 0.000919,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.57819,
+     -1.31746,
+     0.60443,
+     0.02575
+    ],
+    "visible_fraction": 0.01917,
+    "screen_area": 0.000676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.80142,
+     -1.48666,
+     0.84774,
+     0.01361
+    ],
+    "visible_fraction": 0.00907,
+    "screen_area": 0.000631,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "145": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -133.435,
+     -175.13596,
+     148.30736,
+     24.46814
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.8386,
+     -0.37429,
+     1.17187,
+     0.02883
+    ],
+    "visible_fraction": 0.03464,
+    "screen_area": 0.004654,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.88868,
+     0.27987,
+     1.09734,
+     0.33712
+    ],
+    "visible_fraction": 0.5335,
+    "screen_area": 0.006373,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.99685,
+     0.2214,
+     2.40426,
+     0.24466
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     2.00141,
+     0.16865,
+     2.41131,
+     0.18072
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     2.00283,
+     0.17561,
+     2.40193,
+     0.23599
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     2.04408,
+     0.17127,
+     2.41498,
+     0.24476
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     2.19916,
+     0.48083,
+     2.87551,
+     1.03175
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.98851,
+     -0.08907,
+     1.01219,
+     0.29156
+    ],
+    "visible_fraction": 0.3716,
+    "screen_area": 0.003349,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     2.6736,
+     0.96756,
+     2.91896,
+     1.20123
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.41087,
+     -1.15587,
+     0.43445,
+     0.03757
+    ],
+    "visible_fraction": 0.03148,
+    "screen_area": 0.000886,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.59929,
+     -1.28796,
+     0.62643,
+     0.02789
+    ],
+    "visible_fraction": 0.0212,
+    "screen_area": 0.000757,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.8201,
+     -1.45,
+     0.86679,
+     0.01622
+    ],
+    "visible_fraction": 0.01106,
+    "screen_area": 0.000757,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "149": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -134.11281,
+     -175.1368,
+     147.62923,
+     24.46809
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.84871,
+     -0.33506,
+     1.15978,
+     0.03551
+    ],
+    "visible_fraction": 0.0466,
+    "screen_area": 0.005372,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.89524,
+     0.27147,
+     1.09033,
+     0.32338
+    ],
+    "visible_fraction": 0.53696,
+    "screen_area": 0.005438,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.90913,
+     0.21443,
+     2.25752,
+     0.23395
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.91306,
+     0.16627,
+     2.26336,
+     0.17663
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.91425,
+     0.17261,
+     2.25564,
+     0.22621
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.94435,
+     0.16843,
+     2.26652,
+     0.23403
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     1.88805,
+     0.39216,
+     2.29393,
+     0.76257
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.9885,
+     -0.07368,
+     1.01061,
+     0.28173
+    ],
+    "visible_fraction": 0.41234,
+    "screen_area": 0.00324,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     2.13316,
+     0.70101,
+     2.25826,
+     0.84079
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.42371,
+     -1.1269,
+     0.44594,
+     0.03971
+    ],
+    "visible_fraction": 0.03404,
+    "screen_area": 0.000883,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.60815,
+     -1.25287,
+     0.63521,
+     0.03045
+    ],
+    "visible_fraction": 0.02372,
+    "screen_area": 0.000824,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.82432,
+     -1.40663,
+     0.87007,
+     0.01932
+    ],
+    "visible_fraction": 0.01355,
+    "screen_area": 0.000884,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "153": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -135.65351,
+     -175.13661,
+     146.08924,
+     24.46809
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.82079,
+     -0.2996,
+     1.11224,
+     0.04175
+    ],
+    "visible_fraction": 0.07521,
+    "screen_area": 0.007482,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.86491,
+     0.26363,
+     1.04829,
+     0.3108
+    ],
+    "visible_fraction": 0.73665,
+    "screen_area": 0.006372,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.78456,
+     0.20828,
+     2.07704,
+     0.22481
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.78784,
+     0.16416,
+     2.08176,
+     0.17313
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.78879,
+     0.16996,
+     2.07557,
+     0.21786
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.80681,
+     0.16596,
+     2.08447,
+     0.22487
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     1.57652,
+     0.33789,
+     1.83581,
+     0.61212
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.95247,
+     -0.05951,
+     0.97249,
+     0.27264
+    ],
+    "visible_fraction": 0.82084,
+    "screen_area": 0.005458,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     1.70186,
+     0.55868,
+     1.77245,
+     0.65583
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.42384,
+     -1.09765,
+     0.44558,
+     0.04188
+    ],
+    "visible_fraction": 0.03675,
+    "screen_area": 0.00091,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.60395,
+     -1.2176,
+     0.63007,
+     0.03303
+    ],
+    "visible_fraction": 0.02641,
+    "screen_area": 0.000862,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.81412,
+     -1.36327,
+     0.85788,
+     0.02244
+    ],
+    "visible_fraction": 0.01619,
+    "screen_area": 0.000982,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "157": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -137.84588,
+     -175.13619,
+     143.89717,
+     24.46817
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.76448,
+     -0.27183,
+     1.04095,
+     0.04678
+    ],
+    "visible_fraction": 0.12509,
+    "screen_area": 0.011019,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.80733,
+     0.25732,
+     0.98201,
+     0.30085
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.007604,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.64635,
+     0.20354,
+     1.89299,
+     0.21798
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.64907,
+     0.16254,
+     1.89682,
+     0.17052
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.64982,
+     0.16792,
+     1.89185,
+     0.21162
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.65691,
+     0.16408,
+     1.89918,
+     0.21803
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     1.29386,
+     0.30577,
+     1.47129,
+     0.52767
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.89063,
+     -0.04823,
+     0.9085,
+     0.2654
+    ],
+    "visible_fraction": 0.84622,
+    "screen_area": 0.004743,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     1.35073,
+     0.48076,
+     1.39795,
+     0.55669
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.41174,
+     -1.07239,
+     0.43385,
+     0.04376
+    ],
+    "visible_fraction": 0.03921,
+    "screen_area": 0.000968,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.58782,
+     -1.18727,
+     0.61235,
+     0.03525
+    ],
+    "visible_fraction": 0.02884,
+    "screen_area": 0.000865,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.79165,
+     -1.32618,
+     0.83278,
+     0.02512
+    ],
+    "visible_fraction": 0.01859,
+    "screen_area": 0.001033,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "161": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -140.35105,
+     -175.13638,
+     141.3911,
+     24.46814
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.69006,
+     -0.25376,
+     0.95734,
+     0.05014
+    ],
+    "visible_fraction": 0.16498,
+    "screen_area": 0.0134,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.73274,
+     0.25313,
+     0.90236,
+     0.29432
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.006987,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.51036,
+     0.20051,
+     1.72411,
+     0.21367
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.5128,
+     0.1615,
+     1.72729,
+     0.16888
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.51349,
+     0.16662,
+     1.72322,
+     0.20769
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.51219,
+     0.16289,
+     1.7294,
+     0.21372
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     1.02993,
+     0.28831,
+     1.17348,
+     0.48311
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.81352,
+     -0.0408,
+     0.82946,
+     0.26062
+    ],
+    "visible_fraction": 0.86465,
+    "screen_area": 0.004154,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     1.05161,
+     0.44021,
+     1.09382,
+     0.50567
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.38951,
+     -1.05466,
+     0.41275,
+     0.04509
+    ],
+    "visible_fraction": 0.041,
+    "screen_area": 0.001048,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.56248,
+     -1.16606,
+     0.58506,
+     0.03682
+    ],
+    "visible_fraction": 0.03061,
+    "screen_area": 0.000831,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.76057,
+     -1.30035,
+     0.79888,
+     0.02699
+    ],
+    "visible_fraction": 0.02033,
+    "screen_area": 0.001034,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "165": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -142.7464,
+     -175.13619,
+     138.99635,
+     24.46811
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.60713,
+     -0.24631,
+     0.8716,
+     0.05153
+    ],
+    "visible_fraction": 0.17302,
+    "screen_area": 0.013629,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.65073,
+     0.25138,
+     0.81926,
+     0.29162
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.006782,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.38295,
+     0.19926,
+     1.58246,
+     0.21193
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.38504,
+     0.16108,
+     1.5852,
+     0.16821
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.38612,
+     0.16608,
+     1.58174,
+     0.20609
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.38466,
+     0.16241,
+     1.58717,
+     0.21198
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.78908,
+     0.28177,
+     0.92674,
+     0.46664
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.02545,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.73092,
+     -0.03771,
+     0.74529,
+     0.25863
+    ],
+    "visible_fraction": 0.87274,
+    "screen_area": 0.003717,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.78787,
+     0.42531,
+     0.82855,
+     0.48702
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00251,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.3606,
+     -1.04704,
+     0.38555,
+     0.04565
+    ],
+    "visible_fraction": 0.04178,
+    "screen_area": 0.001139,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.53179,
+     -1.15696,
+     0.55234,
+     0.03749
+    ],
+    "visible_fraction": 0.03138,
+    "screen_area": 0.00077,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.72558,
+     -1.28929,
+     0.76125,
+     0.02779
+    ],
+    "visible_fraction": 0.0211,
+    "screen_area": 0.000991,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "169": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -144.58378,
+     -175.1368,
+     137.15906,
+     24.46816
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.52506,
+     -0.25003,
+     0.79345,
+     0.05083
+    ],
+    "visible_fraction": 0.16896,
+    "screen_area": 0.013643,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.57068,
+     0.25226,
+     0.74228,
+     0.29297
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.006987,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.28369,
+     0.19988,
+     1.48191,
+     0.2128
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.28556,
+     0.16129,
+     1.48425,
+     0.16854
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.28698,
+     0.16635,
+     1.48113,
+     0.20689
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.28536,
+     0.16265,
+     1.48305,
+     0.21285
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.56733,
+     0.28499,
+     0.70899,
+     0.47474
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.02688,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.65227,
+     -0.03925,
+     0.66552,
+     0.25962
+    ],
+    "visible_fraction": 0.86866,
+    "screen_area": 0.003439,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.54552,
+     0.43263,
+     0.58781,
+     0.49618
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.002688,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.32949,
+     -1.05087,
+     0.3565,
+     0.04537
+    ],
+    "visible_fraction": 0.04139,
+    "screen_area": 0.001226,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.50053,
+     -1.16153,
+     0.51923,
+     0.03715
+    ],
+    "visible_fraction": 0.03099,
+    "screen_area": 0.000695,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.69206,
+     -1.29484,
+     0.72559,
+     0.02739
+    ],
+    "visible_fraction": 0.02071,
+    "screen_area": 0.000919,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "173": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -145.47668,
+     -175.1364,
+     136.26665,
+     24.46819
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.4537,
+     -0.2652,
+     0.73344,
+     0.04801
+    ],
+    "visible_fraction": 0.15328,
+    "screen_area": 0.01343,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.50302,
+     0.25579,
+     0.68184,
+     0.29846
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00763,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.22485,
+     0.20243,
+     1.43246,
+     0.21638
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.22666,
+     0.16216,
+     1.43478,
+     0.16991
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.22835,
+     0.16744,
+     1.43148,
+     0.21016
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.22656,
+     0.16364,
+     1.42973,
+     0.21644
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.36273,
+     0.29908,
+     0.52109,
+     0.51049
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.033478,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.58803,
+     -0.04551,
+     0.60068,
+     0.26365
+    ],
+    "visible_fraction": 0.8528,
+    "screen_area": 0.003335,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.31832,
+     0.46509,
+     0.36708,
+     0.53692
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.003503,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.30146,
+     -1.066,
+     0.33061,
+     0.04424
+    ],
+    "visible_fraction": 0.03985,
+    "screen_area": 0.00129,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.47228,
+     -1.17962,
+     0.49194,
+     0.03582
+    ],
+    "visible_fraction": 0.02947,
+    "screen_area": 0.000704,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.66577,
+     -1.31685,
+     0.69801,
+     0.02579
+    ],
+    "visible_fraction": 0.01921,
+    "screen_area": 0.000832,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "177": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -146.76165,
+     -176.1217,
+     138.52877,
+     24.57979
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.41807,
+     -0.3061,
+     0.71897,
+     0.03321
+    ],
+    "visible_fraction": 0.09788,
+    "screen_area": 0.009994,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.47211,
+     0.25415,
+     0.66398,
+     0.30082
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.008954,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.24709,
+     0.19885,
+     1.47622,
+     0.21508
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.24917,
+     0.1549,
+     1.47893,
+     0.16367
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.25095,
+     0.16068,
+     1.47528,
+     0.20818
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.24898,
+     0.1566,
+     1.47506,
+     0.21514
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.19476,
+     0.32126,
+     0.39166,
+     0.58457
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.051845,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.56333,
+     -0.06753,
+     0.57645,
+     0.263
+    ],
+    "visible_fraction": 0.7957,
+    "screen_area": 0.003452,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.11837,
+     0.53172,
+     0.18122,
+     0.62411
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.005806,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.29388,
+     -1.10859,
+     0.32447,
+     0.03318
+    ],
+    "visible_fraction": 0.02906,
+    "screen_area": 0.001015,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.001": {
+    "box": [
+     0.46792,
+     -1.22993,
+     0.48854,
+     0.02422
+    ],
+    "visible_fraction": 0.01931,
+    "screen_area": 0.0005,
+    "edges": [
+     "top"
+    ]
+   },
+   "Window mullion.002": {
+    "box": [
+     0.66618,
+     -1.37756,
+     0.69986,
+     0.0135
+    ],
+    "visible_fraction": 0.0097,
+    "screen_area": 0.000455,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "181": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -152.2652,
+     -179.99879,
+     148.44066,
+     25.01554
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.4623,
+     -0.40013,
+     0.79756,
+     -0.01463
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.52049,
+     0.22869,
+     0.73328,
+     0.28197
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.011337,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.42403,
+     0.17054,
+     1.70346,
+     0.19112
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.42719,
+     0.11952,
+     1.708,
+     0.12991
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.4286,
+     0.12623,
+     1.70298,
+     0.18287
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.42636,
+     0.12142,
+     1.71085,
+     0.1912
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.12559,
+     0.34022,
+     0.39499,
+     0.71563
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.101136,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.62148,
+     -0.12806,
+     0.63747,
+     0.23913
+    ],
+    "visible_fraction": 0.65124,
+    "screen_area": 0.003822,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     -0.00165,
+     0.64761,
+     0.08874,
+     0.78725
+    ],
+    "visible_fraction": 0.98174,
+    "screen_area": 0.012392,
+    "edges": [
+     "left"
+    ]
+   },
+   "Window mullion": {
+    "box": [
+     0.34105,
+     -1.21009,
+     0.37042,
+     -0.00759
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     0.5223,
+     -1.34956,
+     0.54505,
+     -0.01781
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     0.7299,
+     -1.52233,
+     0.77245,
+     -0.03022
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "185": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -163.50656,
+     -185.95652,
+     163.20609,
+     25.67351
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.60046,
+     -0.5396,
+     0.98249,
+     -0.09387
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.66131,
+     0.17702,
+     0.90079,
+     0.23835
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.014688,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.78413,
+     0.11657,
+     2.17338,
+     0.14403
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.78992,
+     0.05512,
+     2.18195,
+     0.06758
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.78992,
+     0.0632,
+     2.17365,
+     0.13369
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.78728,
+     0.05706,
+     2.18603,
+     0.14416
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.2737,
+     0.35306,
+     0.65474,
+     0.92657
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.218534,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.77458,
+     -0.22363,
+     0.79711,
+     0.18935
+    ],
+    "visible_fraction": 0.45851,
+    "screen_area": 0.004266,
+    "edges": [
+     "top"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.09473,
+     0.83219,
+     0.22788,
+     1.06388
+    ],
+    "visible_fraction": 0.72428,
+    "screen_area": 0.022344,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Window mullion": {
+    "box": [
+     0.45391,
+     -1.36065,
+     0.47691,
+     -0.07726
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     0.63866,
+     -1.52928,
+     0.67423,
+     -0.08945
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     0.86454,
+     -1.74426,
+     0.92758,
+     -0.10461
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "189": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -172.26766,
+     -193.10362,
+     169.26295,
+     26.44497
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.79475,
+     -0.70378,
+     1.23316,
+     -0.2001
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.85611,
+     0.09633,
+     1.12501,
+     0.16438
+    ],
+    "visible_fraction": 0.5351,
+    "screen_area": 0.009792,
+    "edges": [
+     "right"
+    ]
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     2.25213,
+     0.03545,
+     2.80952,
+     0.07153
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     2.26172,
+     -0.03847,
+     2.82599,
+     -0.02435
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     2.25938,
+     -0.02877,
+     2.81256,
+     0.05854
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     2.25679,
+     -0.03689,
+     2.83207,
+     0.07173
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.53606,
+     0.29957,
+     1.00931,
+     1.0248
+    ],
+    "visible_fraction": 0.9468,
+    "screen_area": 0.324959,
+    "edges": [
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.98246,
+     -0.34542,
+     1.01561,
+     0.11011
+    ],
+    "visible_fraction": 0.12787,
+    "screen_area": 0.001931,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.34376,
+     0.89054,
+     0.50242,
+     1.18866
+    ],
+    "visible_fraction": 0.36717,
+    "screen_area": 0.017367,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Window mullion": {
+    "box": [
+     0.62091,
+     -1.55055,
+     0.65539,
+     -0.17415
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     0.81519,
+     -1.7602,
+     0.87565,
+     -0.189
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     1.065,
+     -2.03817,
+     1.16683,
+     -0.20805
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   }
+  },
+  "193": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -170.00995,
+     -200.43784,
+     156.69461,
+     27.2192
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     1.01917,
+     -0.89277,
+     1.53663,
+     -0.32539
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Lamp weighted base": {
+    "box": [
+     1.07951,
+     -0.00113,
+     1.38773,
+     0.07353
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     2.84602,
+     -0.05999,
+     3.69302,
+     -0.01038
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     2.86542,
+     -0.15122,
+     3.72603,
+     -0.13546
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     2.85805,
+     -0.13926,
+     3.70364,
+     -0.02735
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     2.85225,
+     -0.15029,
+     3.73589,
+     -0.01004
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.65819,
+     0.18515,
+     1.17565,
+     0.95118
+    ],
+    "visible_fraction": 0.66055,
+    "screen_area": 0.261836,
+    "edges": [
+     "right"
+    ]
+   },
+   "Lamp upright stem": {
+    "box": [
+     1.22295,
+     -0.4877,
+     1.27223,
+     0.01397
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.43966,
+     0.77216,
+     0.59982,
+     1.06858
+    ],
+    "visible_fraction": 0.76865,
+    "screen_area": 0.03649,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Window mullion": {
+    "box": [
+     0.83766,
+     -1.78686,
+     0.9028,
+     -0.28991
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     1.05053,
+     -2.05635,
+     1.15561,
+     -0.30843
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     1.33522,
+     -2.43291,
+     1.50773,
+     -0.33314
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   }
+  },
+  "197": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -158.79299,
+     -206.5811,
+     147.01176,
+     27.85857
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     1.23844,
+     -1.08323,
+     1.86069,
+     -0.44321
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Lamp weighted base": {
+    "box": [
+     1.29742,
+     -0.08719,
+     1.65612,
+     -0.00522
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     3.56997,
+     -0.14024,
+     4.94221,
+     -0.06695
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     3.60473,
+     -0.25585,
+     5.01056,
+     -0.23819
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     3.58934,
+     -0.2407,
+     4.97064,
+     -0.09026
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     3.57928,
+     -0.25569,
+     5.02808,
+     -0.06634
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.60933,
+     0.06732,
+     1.11386,
+     0.81839
+    ],
+    "visible_fraction": 0.77432,
+    "screen_area": 0.293417,
+    "edges": [
+     "right"
+    ]
+   },
+   "Lamp upright stem": {
+    "box": [
+     1.46247,
+     -0.62474,
+     1.5328,
+     -0.07065
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.33685,
+     0.6083,
+     0.48136,
+     0.8772
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.038858,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     1.07391,
+     -2.04273,
+     1.18347,
+     -0.39796
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     1.31218,
+     -2.39102,
+     1.4835,
+     -0.42103
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     1.64486,
+     -2.90814,
+     1.92749,
+     -0.45316
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   }
+  },
+  "201": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -153.378,
+     -209.79896,
+     142.41951,
+     28.19236
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     1.37426,
+     -1.20468,
+     2.08035,
+     -0.50988
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Lamp weighted base": {
+    "box": [
+     1.43256,
+     -0.13027,
+     1.83071,
+     -0.04272
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     4.15742,
+     -0.176,
+     6.14172,
+     -0.07568
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     4.2084,
+     -0.31599,
+     6.25722,
+     -0.29436
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     4.18447,
+     -0.29541,
+     6.1943,
+     -0.10557
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     4.16991,
+     -0.31602,
+     6.28484,
+     -0.0747
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.53304,
+     0.00744,
+     1.01806,
+     0.75676
+    ],
+    "visible_fraction": 0.96276,
+    "screen_area": 0.349898,
+    "edges": [
+     "right"
+    ]
+   },
+   "Lamp upright stem": {
+    "box": [
+     1.61431,
+     -0.70575,
+     1.70092,
+     -0.11258
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.22191,
+     0.52917,
+     0.35696,
+     0.78647
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.034747,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     1.22734,
+     -2.2118,
+     1.37226,
+     -0.45769
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     1.48607,
+     -2.62174,
+     1.71191,
+     -0.48414
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     1.85783,
+     -3.25686,
+     2.2364,
+     -0.52207
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   }
+  },
+  "205": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -153.13819,
+     -209.95072,
+     142.21286,
+     28.20795
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     1.38123,
+     -1.21107,
+     2.09214,
+     -0.51312
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Lamp weighted base": {
+    "box": [
+     1.4395,
+     -0.13217,
+     1.83991,
+     -0.0443
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     4.19257,
+     -0.1774,
+     6.21996,
+     -0.07518
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     4.24463,
+     -0.31897,
+     6.33898,
+     -0.29701
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     4.22013,
+     -0.29797,
+     6.27433,
+     -0.10551
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     4.20527,
+     -0.319,
+     6.36735,
+     -0.07418
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.52846,
+     0.00498,
+     1.01275,
+     0.75525
+    ],
+    "visible_fraction": 0.97366,
+    "screen_area": 0.353782,
+    "edges": [
+     "right"
+    ]
+   },
+   "Lamp upright stem": {
+    "box": [
+     1.6222,
+     -0.70981,
+     1.70973,
+     -0.11441
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.21502,
+     0.52651,
+     0.34971,
+     0.78367
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.034636,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     1.2352,
+     -2.22061,
+     1.38207,
+     -0.46053
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     1.49508,
+     -2.634,
+     1.724,
+     -0.48717
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     1.86906,
+     -3.27593,
+     2.25319,
+     -0.52542
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   }
+  },
+  "209": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -153.13819,
+     -209.95072,
+     142.21286,
+     28.20795
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     1.38123,
+     -1.21107,
+     2.09214,
+     -0.51312
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Lamp weighted base": {
+    "box": [
+     1.4395,
+     -0.13217,
+     1.83991,
+     -0.0443
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     4.19257,
+     -0.1774,
+     6.21996,
+     -0.07518
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     4.24463,
+     -0.31897,
+     6.33898,
+     -0.29701
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     4.22013,
+     -0.29797,
+     6.27433,
+     -0.10551
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     4.20527,
+     -0.319,
+     6.36735,
+     -0.07418
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.52846,
+     0.00498,
+     1.01275,
+     0.75525
+    ],
+    "visible_fraction": 0.97366,
+    "screen_area": 0.353782,
+    "edges": [
+     "right"
+    ]
+   },
+   "Lamp upright stem": {
+    "box": [
+     1.6222,
+     -0.70981,
+     1.70973,
+     -0.11441
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.21502,
+     0.52651,
+     0.34971,
+     0.78367
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.034636,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     1.2352,
+     -2.22061,
+     1.38207,
+     -0.46053
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     1.49508,
+     -2.634,
+     1.724,
+     -0.48717
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     1.86906,
+     -3.27593,
+     2.25319,
+     -0.52542
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   }
+  },
+  "213": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -153.13819,
+     -209.95072,
+     142.21286,
+     28.20795
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     1.38123,
+     -1.21107,
+     2.09214,
+     -0.51312
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Lamp weighted base": {
+    "box": [
+     1.4395,
+     -0.13217,
+     1.83991,
+     -0.0443
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     4.19257,
+     -0.1774,
+     6.21996,
+     -0.07518
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     4.24463,
+     -0.31897,
+     6.33898,
+     -0.29701
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     4.22013,
+     -0.29797,
+     6.27433,
+     -0.10551
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     4.20527,
+     -0.319,
+     6.36735,
+     -0.07418
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.52846,
+     0.00498,
+     1.01275,
+     0.75525
+    ],
+    "visible_fraction": 0.97366,
+    "screen_area": 0.353782,
+    "edges": [
+     "right"
+    ]
+   },
+   "Lamp upright stem": {
+    "box": [
+     1.6222,
+     -0.70981,
+     1.70973,
+     -0.11441
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.37874,
+     0.49114,
+     0.51481,
+     0.72141
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.031334,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     1.2352,
+     -2.22061,
+     1.38207,
+     -0.46053
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     1.49508,
+     -2.634,
+     1.724,
+     -0.48717
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     1.86906,
+     -3.27593,
+     2.25319,
+     -0.52542
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   }
+  },
+  "217": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -153.13819,
+     -209.95072,
+     142.21286,
+     28.20795
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     1.38123,
+     -1.21107,
+     2.09214,
+     -0.51312
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Lamp weighted base": {
+    "box": [
+     1.4395,
+     -0.13217,
+     1.83991,
+     -0.0443
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     4.19257,
+     -0.1774,
+     6.21996,
+     -0.07518
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     4.24463,
+     -0.31897,
+     6.33898,
+     -0.29701
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     4.22013,
+     -0.29797,
+     6.27433,
+     -0.10551
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     4.20527,
+     -0.319,
+     6.36735,
+     -0.07418
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.52846,
+     0.00498,
+     1.01275,
+     0.75525
+    ],
+    "visible_fraction": 0.97366,
+    "screen_area": 0.353782,
+    "edges": [
+     "right"
+    ]
+   },
+   "Lamp upright stem": {
+    "box": [
+     1.6222,
+     -0.70981,
+     1.70973,
+     -0.11441
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.68165,
+     0.39139,
+     0.82562,
+     0.62514
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.033653,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     1.2352,
+     -2.22061,
+     1.38207,
+     -0.46053
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     1.49508,
+     -2.634,
+     1.724,
+     -0.48717
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     1.86906,
+     -3.27593,
+     2.25319,
+     -0.52542
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   }
+  },
+  "221": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -154.83695,
+     -210.09997,
+     143.34302,
+     28.24445
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     1.3519,
+     -1.20854,
+     2.04728,
+     -0.51853
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Lamp weighted base": {
+    "box": [
+     1.40984,
+     -0.14094,
+     1.80224,
+     -0.05382
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     4.05391,
+     -0.18705,
+     5.91603,
+     -0.09047
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     4.10278,
+     -0.32177,
+     6.02385,
+     -0.30095
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     4.07968,
+     -0.30356,
+     5.96551,
+     -0.11923
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     4.06579,
+     -0.32177,
+     6.04937,
+     -0.08955
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.5254,
+     0.00278,
+     1.0104,
+     0.75313
+    ],
+    "visible_fraction": 0.97856,
+    "screen_area": 0.356114,
+    "edges": [
+     "right"
+    ]
+   },
+   "Lamp upright stem": {
+    "box": [
+     1.58923,
+     -0.71303,
+     1.67439,
+     -0.1233
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.6839,
+     0.37662,
+     0.83806,
+     0.60267
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.034848,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     1.20474,
+     -2.21959,
+     1.34685,
+     -0.46783
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     1.46083,
+     -2.62433,
+     1.68269,
+     -0.49383
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     1.82715,
+     -3.24827,
+     2.19868,
+     -0.53094
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   }
+  },
+  "225": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -168.29008,
+     -211.03264,
+     152.55121,
+     28.48871
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     1.16099,
+     -1.19421,
+     1.76741,
+     -0.55173
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Lamp weighted base": {
+    "box": [
+     1.21817,
+     -0.19388,
+     1.56503,
+     -0.11119
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     3.29801,
+     -0.24487,
+     4.43945,
+     -0.17473
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     3.33115,
+     -0.35435,
+     4.50066,
+     -0.33115
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     3.31524,
+     -0.33991,
+     4.46799,
+     -0.19608
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     3.30603,
+     -0.35263,
+     4.51472,
+     -0.17418
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.50453,
+     -0.00857,
+     0.98831,
+     0.73546
+    ],
+    "visible_fraction": 0.98848,
+    "screen_area": 0.355807,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp upright stem": {
+    "box": [
+     1.37859,
+     -0.73316,
+     1.44892,
+     -0.17688
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.66567,
+     0.35931,
+     0.81788,
+     0.59604
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.036032,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     1.00578,
+     -2.2196,
+     1.11623,
+     -0.51283
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     1.241,
+     -2.57215,
+     1.41769,
+     -0.53499
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     1.56488,
+     -3.09098,
+     1.85981,
+     -0.56543
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   }
+  },
+  "229": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -183.1296,
+     -212.07991,
+     172.85223,
+     28.83938
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.89455,
+     -1.17458,
+     1.40768,
+     -0.58705
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.95425,
+     -0.25085,
+     1.25447,
+     -0.17313
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     2.5355,
+     -0.3073,
+     3.19981,
+     -0.25767
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     2.5556,
+     -0.39378,
+     3.23181,
+     -0.37102
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     2.54615,
+     -0.3823,
+     3.2144,
+     -0.27314
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     2.54058,
+     -0.39024,
+     3.23924,
+     -0.25736
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.47248,
+     -0.01254,
+     0.93848,
+     0.70102
+    ],
+    "visible_fraction": 0.98243,
+    "screen_area": 0.326678,
+    "edges": [
+     "top"
+    ]
+   },
+   "Lamp upright stem": {
+    "box": [
+     1.09505,
+     -0.75346,
+     1.14635,
+     -0.23456
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.62287,
+     0.34352,
+     0.76413,
+     0.55139
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.029363,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.72393,
+     -2.23549,
+     0.78798,
+     -0.56368
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     0.94054,
+     -2.52507,
+     1.05605,
+     -0.5813
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     1.22379,
+     -2.92532,
+     1.42529,
+     -0.60429
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   }
+  },
+  "233": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -181.12302,
+     -212.57396,
+     180.14125,
+     29.1561
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.65347,
+     -1.14827,
+     1.10772,
+     -0.60067
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.71851,
+     -0.27863,
+     0.9905,
+     -0.20427
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     2.02346,
+     -0.33973,
+     2.47588,
+     -0.30093
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     2.03642,
+     -0.41227,
+     2.49498,
+     -0.39099
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     2.0308,
+     -0.40259,
+     2.48387,
+     -0.31324
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     2.02711,
+     -0.40746,
+     2.49975,
+     -0.30073
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.44467,
+     7e-05,
+     0.87726,
+     0.66369
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.287078,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.84742,
+     -0.75626,
+     0.88315,
+     -0.26278
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.58686,
+     0.33385,
+     0.71955,
+     0.54026
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.027388,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.45455,
+     -2.26099,
+     0.48354,
+     -0.59126
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     0.6711,
+     -2.50035,
+     0.73262,
+     -0.60536
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     0.9332,
+     -2.81322,
+     1.06081,
+     -0.62293
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "237": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -165.91682,
+     -212.57749,
+     177.85126,
+     29.35813
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.49848,
+     -1.12297,
+     0.9255,
+     -0.59711
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.56829,
+     -0.28179,
+     0.82787,
+     -0.2091
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.75204,
+     -0.34607,
+     2.12076,
+     -0.31215
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.76176,
+     -0.41183,
+     2.13466,
+     -0.39156
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.75797,
+     -0.40303,
+     2.12596,
+     -0.32302
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.7551,
+     -0.4063,
+     2.13843,
+     -0.31201
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.42922,
+     0.01779,
+     0.83215,
+     0.63891
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.250272,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.69206,
+     -0.74688,
+     0.71861,
+     -0.26614
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.55609,
+     0.3361,
+     0.67908,
+     0.51821
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.022397,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.24888,
+     -2.28129,
+     0.3089,
+     -0.59715
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     0.49642,
+     -2.49011,
+     0.52428,
+     -0.60916
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     0.75239,
+     -2.75337,
+     0.83682,
+     -0.6237
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "240": {
+   "True 3D interior atmospheric volume": {
+    "box": [
+     -162.69478,
+     -212.5345,
+     176.24352,
+     29.40909
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Lamp linen shade": {
+    "box": [
+     0.45785,
+     -1.11529,
+     0.88092,
+     -0.5945
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Lamp weighted base": {
+    "box": [
+     0.53073,
+     -0.28059,
+     0.78781,
+     -0.20828
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Field notes | linen hardcover": {
+    "box": [
+     1.68936,
+     -0.34572,
+     2.04121,
+     -0.31285
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | linen hardcover.001": {
+    "box": [
+     1.69822,
+     -0.40999,
+     2.05405,
+     -0.38996
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cream page block": {
+    "box": [
+     1.69499,
+     -0.40138,
+     2.04583,
+     -0.32341
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Field notes | cloth spine": {
+    "box": [
+     1.69229,
+     -0.40427,
+     2.05763,
+     -0.31272
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Manufactured porcelain cup | connected handle roots": {
+    "box": [
+     0.42578,
+     0.02349,
+     0.82035,
+     0.63279
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.240413,
+    "edges": []
+   },
+   "Lamp upright stem": {
+    "box": [
+     0.65349,
+     -0.7429,
+     0.67785,
+     -0.26498
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass marble | physical trigger": {
+    "box": [
+     0.55204,
+     0.33527,
+     0.67583,
+     0.52563
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.023564,
+    "edges": []
+   },
+   "Window mullion": {
+    "box": [
+     0.19598,
+     -2.2868,
+     0.26416,
+     -0.59701
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.001": {
+    "box": [
+     0.44382,
+     -2.48802,
+     0.47631,
+     -0.60851
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Window mullion.002": {
+    "box": [
+     0.70751,
+     -2.73939,
+     0.78156,
+     -0.62233
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  }
+ },
+ "signature": "78192ef69db37970e2156b1c3b2a6bcb37ab3887f8de729f63854241a556c7aa",
+ "blend": "scene.blend"
+}

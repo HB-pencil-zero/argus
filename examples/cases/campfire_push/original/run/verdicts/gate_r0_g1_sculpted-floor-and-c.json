@@ -1,0 +1,47 @@
+{
+  "scores": {
+    "look": 2,
+    "motion": 0,
+    "task": 2,
+    "overall": 2
+  },
+  "overall": 2,
+  "ab": {
+    "look": [
+      "B",
+      "B visibly improves the targeted material weaknesses: the foreground has raised, irregular relief, the fire bed contains scattered charcoal and debris, and the logs have broken, charred surfaces instead of A's conspicuously straight orange faces. These details strengthen contact shadows and the impression of partially consumed fuel. The warm firelight, cool forest depth, and controlled highlights remain effective. Some foreground clumps are coarse, but the supplied close-ups do not show a clear new contact seam or cutout artifact warranting the veto."
+    ],
+    "motion": [
+      "same",
+      "Both timelines show sustained changes in flame shape and airborne embers, with a restrained camera approach and no obvious opening discontinuity. B's slightly higher quartile motion measurements do not establish more physically convincing simulation. The sampled images cannot resolve fine temporal behavior, and neither candidate clearly demonstrates superior smoke turbulence or wind drift."
+    ],
+    "task": [
+      "B",
+      "Both candidates deliver 240 frames and pass all supplied checks. B more fully satisfies the explicit improvement focus through visible ground relief, a less pristine fire bed, and irregular charred fuel while preserving the principal lighting and sampled animation strengths. B does reduce Cycles samples from 64 to 48, so it does not preserve that configuration literally; however, it retains GPU rendering and the reported quality features, with no evident corresponding image-quality regression. Neither candidate's telemetry alone proves a baked fire simulation."
+    ],
+    "overall": [
+      "B",
+      "B is closer to a photographic VFX shot because its fuel and immediate surroundings look more weathered, dimensional, and affected by combustion. This is a clear improvement in the close-ups without an evident loss of the established atmosphere or exposure control. Both still have relatively soft, broad flames and limited visibly distinct smoke structure, but B removes more of the prominent material-related CG cues."
+    ]
+  },
+  "ba": {
+    "look": [
+      "A",
+      "A visibly improves the focal-area materials: logs have broken, charred contours and irregular surface relief, while scattered charcoal and rough debris interrupt B's smooth ash patch. B's straight orange log faces and clean, dark end caps look more manufactured. A retains the warm firelight, cool forest depth, and controlled highlights without introducing a conspicuous new contact seam or cutout artifact. The broader forest floor still looks somewhat carpet-like in both."
+    ],
+    "motion": [
+      "same",
+      "Both sampled timelines show sustained flame-shape changes and rising ember variation with a restrained camera approach. A's slightly higher quartile motion values do not establish better physical simulation. The supplied stills cannot resolve temporal smoothness, detailed smoke advection, or wind response well enough to identify a reliable winner."
+    ],
+    "task": [
+      "A",
+      "Both have 240 frames and pass all supplied checks, including sustained motion, controlled exposure, GPU configuration, and Mantaflow domain/flow infrastructure. A more directly fulfills the targeted improvement through irregular, partially consumed fuel and a less smooth fire bed, while preserving the visible lighting and animation strengths. Its reduction from 64 to 48 samples is a configuration regression, although no corresponding visible quality loss is evident here. Neither metadata set proves a baked fire simulation or final encode properties."
+    ],
+    "overall": [
+      "A",
+      "A is closer to a photographic VFX shot because the prominent fuel and fire-bed details feel more weathered, burned, and integrated into the clearing. This is a clear improvement over B's geometric logs and smooth central patch, with no evident boundary-artifact veto or loss of the established atmosphere. Both still have a broad, soft flame mass and repetitive ground texture that limit studio-grade realism."
+    ]
+  },
+  "checks_a": 5,
+  "checks_b": 5
+}

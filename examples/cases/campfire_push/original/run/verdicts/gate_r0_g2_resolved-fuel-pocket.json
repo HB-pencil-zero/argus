@@ -1,0 +1,47 @@
+{
+  "scores": {
+    "look": 2,
+    "motion": 2,
+    "task": 2,
+    "overall": 2
+  },
+  "overall": 2,
+  "ab": {
+    "look": [
+      "B",
+      "B has more articulated flame tongues, clearer gaps between burning regions, and better visibility of the charred logs than A's broad, merged orange column. The warm firelight, cool forest depth, and controlled highlights remain intact. The shared angular stones and dark log ends remain CG tells, but B does not introduce a clear new contact seam or cutout artifact. Smoke remains too orange and diffuse to read convincingly as a separate volume."
+    ],
+    "motion": [
+      "B",
+      "The sampled timeline shows more varied local combustion around individual logs, with changing flame heights, lateral tongues, and intermittent separation rather than primarily reshaping one central plume. Higher motion measurements across all four quartiles support sustained activity, although they do not independently establish realism. The foreground flame excursion near 8.4 seconds looks insufficiently connected to visible fuel and is a localized physical weakness."
+    ],
+    "task": [
+      "B",
+      "Both candidates report 240 frames, passing delivery checks, and equivalent Cycles GPU and Mantaflow infrastructure. B more directly addresses F3 through separated burning regions and finer turbulent flame structure while retaining the lighting hierarchy, ember activity, and restrained camera approach. Independent smoke readability remains unresolved; the supplied metadata also cannot verify the baked fire simulation itself."
+    ],
+    "overall": [
+      "B",
+      "B is the stronger VFX result because its combustion has more spatial structure and exposes the fuel arrangement more convincingly without a clear regression in the surrounding scene or exposure. The improvement is meaningful but incomplete: orange smoke-like haze, angular assets, and the isolated foreground flame excursion still limit studio-grade physical credibility."
+    ]
+  },
+  "ba": {
+    "look": [
+      "A",
+      "A has more broken, translucent flame structure, with distinct burning regions around the logs and better visibility through the fire. B's taller, smoother orange column reads as a merged luminous mass. Both preserve the warm firelight against the cool forest and controlled highlights. Angular stones and dark log ends are shared limitations; no clear new contact-boundary artifact in A warrants a veto."
+    ],
+    "motion": [
+      "A",
+      "The sampled timeline shows stronger changes in flame shape, separate tongues, lateral excursions, and intermittent flare-ups around different fuel regions. B varies but retains a more uniform upright plume. A's higher motion measurements across all four quartiles support the visible variation, although still samples cannot establish continuous temporal smoothness."
+    ],
+    "task": [
+      "A",
+      "Both pass the supplied delivery, exposure, sustained-motion, GPU-render configuration, and Mantaflow infrastructure checks. A better addresses the targeted separation of burning regions and turbulent combustion while retaining the lighting hierarchy, ember activity, and restrained camera approach. Independently readable smoke remains weak: A's diffuse orange haze is not a clearly resolved smoke column. The metadata does not independently verify the baked fire simulation."
+    ],
+    "overall": [
+      "A",
+      "A is the stronger VFX result because its less uniform combustion improves the fire's integration with the individual logs without a clear regression in the established forest atmosphere or delivery checks. B's broad, persistent orange plume is a more conspicuous synthetic cue. A still needs clearer non-emissive smoke and more convincing fuel-localized behavior, particularly during the large foreground flare near 8.4 seconds, to approach studio-grade realism."
+    ]
+  },
+  "checks_a": 5,
+  "checks_b": 5
+}

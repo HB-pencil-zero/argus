@@ -1,0 +1,47 @@
+{
+  "scores": {
+    "look": 2,
+    "motion": 0,
+    "task": 1,
+    "overall": 2
+  },
+  "overall": 2,
+  "ab": {
+    "look": [
+      "B",
+      "B provides stronger photographic depth: the detailed foreground stump and overlapping edge branches frame the fire asymmetrically, while midground trees and softer blue distant trunks form more readable depth planes. Warm firelight remains the dominant focal cue with controlled highlights. The added stump has an irregular root-to-ground transition; the supplied views show no clear new contact seam or cutout artifact that would trigger the veto. Both retain somewhat angular logs and stones."
+    ],
+    "motion": [
+      "same",
+      "Both timelines show sustained flame-shape changes, rising ember variation, and a restrained camera push-in without an obvious opening discontinuity. Their closely matched fire close-ups do not establish richer simulation in B. B's higher image-motion measurements can also reflect added foreground detail and parallax, so they do not independently demonstrate better physics."
+    ],
+    "task": [
+      "B",
+      "B more clearly fulfills the targeted foreground framing and three-plane forest-depth improvement while preserving the visible warm-versus-cool hierarchy, sustained fire activity, and complete 240-frame delivery checks. Both pass the supplied volume and Mantaflow infrastructure checks, although these do not verify a baked fire simulation. B reduces Cycles samples from 64 to 48, so it does not preserve that exact configuration strength, but no corresponding image-quality regression is evident in the supplied samples."
+    ],
+    "overall": [
+      "B",
+      "B is closer to a finished cinematic forest shot because its foreground framing, readable tree layers, and additional environmental detail give the campfire a stronger spatial setting. These improvements remain visible throughout the sampled push-in without displacing the fire as the focal point or introducing an evident boundary defect. Fire and smoke realism remain broadly comparable between candidates."
+    ]
+  },
+  "ba": {
+    "look": [
+      "A",
+      "A has stronger photographic depth: the textured foreground stump on the right and branches on the left frame the fire asymmetrically, with readable middle-distance trees and cooler, mist-softened background trunks. Ground and bark detail are clearer while the warm fire remains the focal point. The close-ups retain similarly angular stones and dark log ends in both candidates; A does not introduce an obvious harsh contact seam or cutout artifact that triggers the veto."
+    ],
+    "motion": [
+      "same",
+      "Both timelines show sustained changes in flame height, shape, and ember positions alongside a restrained camera approach, without an obvious opening discontinuity. A's higher aggregate motion measurements do not independently establish better fire physics. The sampled images show comparable rising plumes, but cannot establish continuous turbulence quality, wind response, or cache validity."
+    ],
+    "task": [
+      "same",
+      "A substantially improves the targeted foreground framing and forest depth while preserving controlled highlights, warm-versus-cool lighting, and sustained visible fire activity. Both report 240 frames and pass all supplied checks, including Mantaflow domain/flow infrastructure. However, A reduces the saved Cycles setting from B's 64 samples to 48, so it does not strictly preserve every stated pipeline strength. The telemetry also cannot verify a baked fire simulation for either candidate."
+    ],
+    "overall": [
+      "A",
+      "A is closer to a finished cinematic forest shot because its foreground framing, richer environmental detail, and clearer depth planes give the campfire a more convincing setting. These visible improvements preserve the central lighting hierarchy and comparable sampled animation, with no evident new boundary defect. Both still exhibit somewhat faceted stones and logs and a broad, soft flame plume that limit feature-film realism."
+    ]
+  },
+  "checks_a": 5,
+  "checks_b": 5
+}

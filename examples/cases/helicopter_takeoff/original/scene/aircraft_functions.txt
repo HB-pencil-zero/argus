@@ -1,0 +1,170 @@
+def aircraft_surf(x,a,offset=0):
+    # Metre-sized ring stations: restrained roof crown, straighter cabin sides,
+    # flatter keel and sloped windscreen, within the original nose/tail stations.
+    profile=np.array([[-3.05,.08,1.84,.13,.12],[-2.94,.34,1.86,.28,.25],[-2.72,.64,1.99,.51,.48],[-2.38,.87,2.06,.76,.69],[-1.95,.98,2.08,.88,.79],[-1.28,1.025,2.08,.91,.85],[-.3,1.035,2.08,.92,.86],[.85,1.00,2.09,.88,.83],[1.40,.90,2.13,.76,.75],[1.9,.64,2.20,.57,.56],[2.2,.39,2.23,.38,.36],[2.42,.16,2.25,.22,.20]])
+    ry,zc,top,bottom=[float(np.interp(x,profile[:,0],profile[:,i])) for i in range(1,5)]
+    c=math.cos(a);s=math.sin(a)
+    y=(ry+offset)*math.copysign(abs(c)**.64,c)
+    z=zc+((top if s>=0 else bottom)+offset)*math.copysign(abs(s)**.88,s)
+    return (float(x),y,z)
+
+
+def aircraft_panel_material(name,anchor,rough=.29,stripe=True,color=(.55,.017,.022)):
+    # One reusable coating shader, panel-specific inputs and shared aircraft coordinates.
+    group=bpy.data.node_groups.get('Aviation finish • shared metre-space coating')
+    if not group:
+        group=bpy.data.node_groups.new('Aviation finish • shared metre-space coating','ShaderNodeTree')
+        for name_,typ,direction,default in [('Color','NodeSocketColor','INPUT',(1,1,1,1)),('Roughness','NodeSocketFloat','INPUT',.29),('Coat','NodeSocketFloat','INPUT',.3),('Shader','NodeSocketShader','OUTPUT',None)]:
+            sock=group.interface.new_socket(name=name_,in_out=direction,socket_type=typ)
+            if default is not None:sock.default_value=default
+        n=group.nodes;l=group.links;inn=n.new('NodeGroupInput');out=n.new('NodeGroupOutput');p=n.new('ShaderNodeBsdfPrincipled')
+        l.new(inn.outputs['Color'],p.inputs['Base Color']);l.new(inn.outputs['Coat'],p.inputs['Coat Weight']);p.inputs['Coat Roughness'].default_value=.17;p.inputs['Metallic'].default_value=.12
+        tc=n.new('ShaderNodeTexCoord');tc.object=anchor
+        noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=5.;noise.inputs['Detail'].default_value=2;l.new(tc.outputs['Object'],noise.inputs['Vector'])
+        mul=n.new('ShaderNodeMath');mul.operation='MULTIPLY';mul.inputs[1].default_value=.07;l.new(noise.outputs['Fac'],mul.inputs[0])
+        add=n.new('ShaderNodeMath');add.operation='ADD';l.new(mul.outputs[0],add.inputs[0]);l.new(inn.outputs['Roughness'],add.inputs[1]);l.new(add.outputs[0],p.inputs['Roughness'])
+        l.new(p.outputs[0],out.inputs['Shader'])
+    m=bpy.data.materials.new(name);m.use_nodes=True;n=m.node_tree.nodes;l=m.node_tree.links;n.clear()
+    out=n.new('ShaderNodeOutputMaterial');g=n.new('ShaderNodeGroup');g.node_tree=group;g.inputs['Roughness'].default_value=rough;g.inputs['Color'].default_value=(*color,1);l.new(g.outputs[0],out.inputs['Surface'])
+    if stripe:
+        tc=n.new('ShaderNodeTexCoord');tc.object=anchor;sep=n.new('ShaderNodeSeparateXYZ');l.new(tc.outputs['Object'],sep.inputs[0])
+        slope=n.new('ShaderNodeMath');slope.operation='MULTIPLY';slope.inputs[1].default_value=.025;l.new(sep.outputs['X'],slope.inputs[0])
+        d=n.new('ShaderNodeMath');d.operation='SUBTRACT';l.new(sep.outputs['Z'],d.inputs[0]);l.new(slope.outputs[0],d.inputs[1])
+        masks=[]
+        for low,high,invert in [(1.665,1.680,False),(2.035,2.050,True)]:
+            r=n.new('ShaderNodeMapRange');r.clamp=True;r.inputs['From Min'].default_value=low;r.inputs['From Max'].default_value=high;r.inputs['To Min'].default_value=1 if invert else 0;r.inputs['To Max'].default_value=0 if invert else 1;l.new(d.outputs[0],r.inputs['Value']);masks.append(r)
+        product=n.new('ShaderNodeMath');product.operation='MULTIPLY';l.new(masks[0].outputs[0],product.inputs[0]);l.new(masks[1].outputs[0],product.inputs[1])
+        mix=n.new('ShaderNodeMixRGB');mix.inputs[1].default_value=(*color,1);mix.inputs[2].default_value=(.84,.86,.83,1);l.new(product.outputs[0],mix.inputs[0]);l.new(mix.outputs[0],g.inputs['Color'])
+    return m
+
+
+def aircraft_upgrade():
+    bpy.ops.wm.open_mainfile(filepath=str(ROOT/'out/scene.blend'))
+    bpy.app.handlers.frame_change_pre.clear();bpy.app.handlers.frame_change_pre.append(update_physics)
+    scene=bpy.context.scene;scene.frame_set(1)
+    if scene.get('F2_aircraft'):return
+    rig=bpy.data.objects['RESCUE 07 • aircraft motion rig • metres']
+    remove=('Precision lofted cabin','Continuous windshield mullion','Painted windshield cap','Windshield perimeter','Door window vertical gasket','Door window horizontal gasket','Sliding rescue cabin door seam','Cabin skin rivet','Door edge rivet','Door hinge bolt','Sliding door lower rail','Recessed door handle')
+    for ob in list(bpy.data.objects):
+        if ob.name.startswith(remove):bpy.data.objects.remove(ob,do_unlink=True)
+    anchor=bpy.data.objects.new('Aircraft metre paint coordinates',None);bpy.context.collection.objects.link(anchor);anchor.parent=rig
+    paint=aircraft_panel_material('F2 continuous red ivory livery',anchor,.25)
+    doorpaint=aircraft_panel_material('F2 recessed door enamel',anchor,.28)
+    cowlingpaint=aircraft_panel_material('F2 service cowling enamel',anchor,.28,False)
+    silver=bpy.data.materials['Brushed stainless fittings'];black=bpy.data.materials['Graphite composite'];rubber=bpy.data.materials['Rubber seals'];white=bpy.data.materials['Ivory aviation enamel']
+    glass=material('F2 optical laminated glazing • 6 mm',(.94,.975,.985),0,.042)
+    p=glass.node_tree.nodes.get('Principled BSDF');p.inputs['Transmission Weight'].default_value=1;p.inputs['IOR'].default_value=1.5
+    xs=np.unique(np.concatenate((np.linspace(-3.05,2.42,90),[-2.78,-1.28,-1.10,-.99,.12,1.18,1.35],np.array([-2.78,-1.28,-1.10,-.99,.12,1.18,1.35])-.006,np.array([-2.78,-1.28,-1.10,-.99,.12,1.18,1.35])+.006)))
+    angs=np.unique(np.concatenate((np.linspace(0,math.tau,129),[.13,1.,1.38,math.pi-1.38,math.pi-1.,math.pi-.13,2.05,4.12,math.tau-4.12,math.tau-2.05])))
+    vv=[aircraft_surf(x,a) for x in xs for a in angs];groups={};w=len(angs)
+    for i in range(len(xs)-1):
+      x=(xs[i]+xs[i+1])/2
+      for j in range(w-1):
+        a=(angs[j]+angs[j+1])/2
+        front=(-2.78<x<-1.28 and (.13<a<1.38 or math.pi-1.38<a<math.pi-.13))
+        rear=(-.99<x<1.18 and (.13<a<1. or math.pi-1.<a<math.pi-.13))
+        isdoor=(-1.10<x<1.35 and (2.05<a<4.12 or a<math.tau-4.12 or a>math.tau-2.05))
+        if front:name='F2 windshield '+('port' if a>math.pi/2 else 'starboard')
+        elif rear:name='F2 cabin pane '+('port' if a>math.pi/2 else 'starboard')+(' aft' if x>.12 else ' fore')
+        elif isdoor:name='F2 recessed cabin door '+('port' if a<4.12 and a>2.05 else 'starboard')
+        else:name='F2 continuous nose cabin tail-transition skin'
+        # Outward-facing winding around the x axis.
+        groups.setdefault(name,[]).append((i*w+j,i*w+j+1,(i+1)*w+j+1,(i+1)*w+j))
+    for name,faces in groups.items():
+        used=sorted(set(v for face in faces for v in face));mapping={v:i for i,v in enumerate(used)}
+        vertices=[vv[k] for k in used];glazed='windshield' in name or 'pane' in name;door='door' in name
+        ob=mesh(name,vertices,[[mapping[v] for v in face] for face in faces],glass if glazed else doorpaint if door else paint,rig);smooth(ob)
+        sub=ob.modifiers.new('BodySurface','SUBSURF');sub.levels=2;sub.render_levels=2
+        sol=ob.modifiers.new('Laminated 6 mm glass' if glazed else 'Aluminium skin 2 mm','SOLIDIFY');sol.thickness=.006 if glazed else .002;sol.offset=-1
+        ob['assembly']='F2';ob['glazing']=glazed
+    # Slender rubber gaskets and painted structural pillars follow each aperture.
+    def perimeter(x0,x1,a0,a1,label,r=.012,mat=rubber,offset=.008):
+        pts=[aircraft_surf(x,a0,offset) for x in np.linspace(x0,x1,40)]+[aircraft_surf(x1,a,offset) for a in np.linspace(a0,a1,32)]+[aircraft_surf(x,a1,offset) for x in np.linspace(x1,x0,40)]+[aircraft_surf(x0,a,offset) for a in np.linspace(a1,a0,32)]
+        pts.append(pts[0]);return tube(label,pts,r,mat,rig)
+    for a0,a1 in [(.13,1.38),(math.pi-1.38,math.pi-.13)]:perimeter(-2.78,-1.28,a0,a1,'F2 flush windshield seal')
+    for a0,a1 in [(.13,1.),(math.pi-1.,math.pi-.13)]:
+        for x0,x1 in [(-.99,.12),(.12,1.18)]:perimeter(x0,x1,a0,a1,'F2 cabin window gasket',.012)
+    for a0,a1 in [(2.05,4.12),(-.98,1.09)]:
+        perimeter(-1.10,1.35,a0,a1,'F2 recessed sliding door reveal',.0065)
+    # Nose avionics access panel and subtle longitudinal service joints.
+    perimeter(-2.73,-1.25,3.40,4.70,'F2 nose access panel joint',.0045)
+    for side in [-1,1]:
+        a=3.48 if side<0 else -.34
+        tube('F2 lower cabin rail',[aircraft_surf(x,a,.014) for x in np.linspace(-1.02,1.52,50)],.014,silver,rig)
+        pos=aircraft_surf(.75,3.24 if side<0 else -.10,.012)
+        cube('F2 handle recessed well',pos,(.28,.018,.075),rubber,.02,rig)
+        cube('F2 flush lever',(.75,pos[1]+side*.013,pos[2]),(.19,.025,.025),silver,.008,rig)
+        for x in [-1.04,1.29]:
+            for a in np.linspace(3.35 if side<0 else -.21,4.02 if side<0 else -.88,9):
+                pt=aircraft_surf(x,a,.008);sphere('F2 flush panel screw',pt,(.006,.004,.006),silver,rig,8,4)
+    # Existing rescue graphics are retained and seated onto the new side wall.
+    bpy.data.objects['Rescue identity'].location.y=-1.049
+    bpy.data.objects['Aircraft serial'].location=(-.83,-1.005,1.42)
+    # Cabin contents: keep actual original equipment, improve readable silhouette and depth.
+    upholstery=material('F2 warm grey woven upholstery',(.23,.24,.22),0,.78)
+    lining=material('F2 cabin lining',(.39,.42,.40),0,.63)
+    for ob in bpy.data.objects:
+        if ob.name.startswith(('Pilot sculpted seat back','Pilot headrest','Pilot seat cushion','Cabin rear backrest','Cabin rear seat')):
+            ob.data.materials.clear();ob.data.materials.append(upholstery)
+    cube('F2 rear cabin bulkhead',(1.33,0,2.05),(.055,1.65,1.45),lining,.055,rig)
+    cube('F2 cockpit headliner',(-.75,0,2.92),(2.0,1.35,.035),lining,.08,rig)
+    # Coaming does not plug the windshield aperture; the seat/headrest/floor establish real depth.
+    cube('F2 cockpit coaming lip',(-2.12,0,2.10),(.49,1.22,.065),black,.025,rig)
+    # Recessed engine inlets replace dark painted caps with actual duct depth.
+    for ob in list(bpy.data.objects):
+        if ob.name.startswith(('Twin turbine engine nacelle','Dark engine inlet','Engine intake grille')):bpy.data.objects.remove(ob,do_unlink=True)
+    for side in [-1,1]:
+        rings=[(-.72,.22,.20),(-.67,.30,.27),(-.40,.34,.29),(.6,.35,.30),(1.35,.28,.24),(1.68,.20,.17)]
+        v=[];f=[];N=48
+        for x,ry,rz in rings:
+            for j in range(N):
+                a=j*math.tau/N;v.append((x,side*.53+ry*math.cos(a),3.04+rz*math.sin(a)))
+        for i in range(len(rings)-1):
+            for j in range(N):f.append((i*N+j,i*N+(j+1)%N,(i+1)*N+(j+1)%N,(i+1)*N+j))
+        nac=smooth(mesh('F2 formed turbine cowling',v,f,cowlingpaint,rig));sub=nac.modifiers.new('Cowling curvature','SUBSURF');sub.levels=2;sub.render_levels=2
+        # Hollow duct cylindrical wall, setback fan and lip. Axis along x.
+        v=[];f=[]
+        for x in [-.73,-.25]:
+            for j in range(N):
+                a=j*math.tau/N;v.append((x,side*.53+.205*math.cos(a),3.04+.185*math.sin(a)))
+        for j in range(N):f.append((j,(j+1)%N,(j+1)%N+N,j+N))
+        smooth(mesh('F2 recessed intake duct',v,f,black,rig))
+        cylinder('F2 recessed compressor hub',(-.25,side*.53,3.04),(-.29,side*.53,3.04),.07,silver,rig)
+        for j in range(11):
+            a=j*math.tau/11
+            cylinder('F2 compressor vane',(-.25,side*.53+.07*math.cos(a),3.04+.065*math.sin(a)),(-.27,side*.53+.19*math.cos(a+.25),3.04+.17*math.sin(a+.25)),.012,silver,rig,8)
+    # Mechanical attachments are safely below the untouched spinning rotor plane.
+    for a in [0,math.pi/2,math.pi,3*math.pi/2]:
+        cylinder('F2 mast support link',(.35*math.cos(a),.35*math.sin(a),3.15),(.20*math.cos(a),.20*math.sin(a),3.48),.025,silver,rig)
+    for x in [-1.45,1.02]:
+        for side in [-1,1]:
+            cube('F2 skid load spreader',(x,side*.74,1.34),(.30,.22,.07),cowlingpaint,.018,rig)
+            cylinder('F2 skid bracket pin',(x,side*.62,1.32),(x,side*.87,1.32),.035,silver,rig)
+    # Small scuff plates confined to the working step/handle area.
+    for side in [-1,1]:
+        cube('F2 brushed boarding step',(.25,side*1.03,1.15),(.90,.17,.035),silver,.012,rig)
+        for x in np.linspace(-.1,.6,9):cube('F2 step traction groove',(float(x),side*1.03,1.17),(.018,.15,.006),rubber,.002,rig)
+    scene['F2_aircraft']='Coherent subdivided cabin/doors, separate optical glazing, shared metre-space paint, recessed intakes and cabin depth'
+    scene.frame_set(1);setup_render(64)
+    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'out/scene.blend'))
+    print('F2_AIRCRAFT_READY',flush=True)
+
+
+def aircraft_refine(iteration=1):
+    bpy.ops.wm.open_mainfile(filepath=str(ROOT/'out/scene.blend'))
+    scene=bpy.context.scene
+    # Refinement values are set after identical-camera preview inspection.
+    if iteration==1:
+        for ob in bpy.data.objects:
+            if ob.name.startswith('F2 flush windshield seal'):ob.data.bevel_depth=.009
+            if ob.name.startswith('F2 cabin window gasket'):ob.data.bevel_depth=.010
+        scene['F2_refinement_1']='Slimmer flush glazing seals; preserve all lighting/camera settings'
+    if iteration==2:
+        for m in bpy.data.materials:
+            if m.name.startswith('F2 '):
+                for n in m.node_tree.nodes if m.use_nodes else []:
+                    if n.type=='GROUP' and n.node_tree.name.startswith('Aviation finish'):n.inputs['Coat'].default_value=.24
+        scene['F2_refinement_2']='Restrained clearcoat for operational aircraft panels'
+    scene.frame_set(1);setup_render(64);bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'out/scene.blend'))
+
+

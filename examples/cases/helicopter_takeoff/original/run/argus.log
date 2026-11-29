@@ -1,0 +1,74 @@
+[2026-11-28 14:26:03] === ARGUS v5 START: exp=argus_v64_helicopter, backend=astra_sub2 (gpt-6-astra), gpu=0, gate_parallel=2, zero_start=False, chain_gates=False, warm_start=True, pareto_polish=True, rounds=2, target_frames=240 ===
+[2026-11-28 14:26:03] Searching for shot-specific reviewer criteria; only real-dev-verified candidates may supplement the shared library.
+[2026-11-28 14:27:02] Seeded argus_v64_helicopter_r0 from existing round argus_v62_helicopter_r0.
+[2026-11-28 14:30:28] Teacher diagnosis on argus_v64_helicopter_r0: checks=3/3, quality=2/5, preserved=3, failures=['F1:Across the hero frames and timeline, the landscape read', 'F2:Lighting is predominantly muted olive, gray and brown. ', 'F3:The close-up strip exposes a toy-like helicopter: swoll', 'F4:Downwash appears mainly as a diffuse tan veil. There is', 'F5:The departure reads as a largely level vertical transla']
+[2026-11-28 14:30:51]   [Agentic Search t1] web_search({"query": "helicopter brownout outwash ground vortex dust ring rotor height visualization", "max_results": 5}) -> total_urls=4
+[2026-11-28 14:30:58]   [Agentic Search t2] read_url({"url": "https://rotorcraft.arc.nasa.gov/Research/Programs/brownout.html", "layer": "reality"}) -> total_urls=4
+[2026-11-28 14:31:15]   [Agentic Search t2] read_url({"url": "https://eprints.soton.ac.uk/id/eprint/355705/", "layer": "reality"}) -> total_urls=4
+[2026-11-28 14:31:26]   [Agentic Search t2] web_search({"query": "site.80.lv helicopter realistic lighting environment breakdown vegetation", "max_results": 4}) -> total_urls=7
+[2026-11-28 14:31:34]   [Agentic Search t2] web_search({"query": "site.sidefx.com dust pyro disturbance shredding turbulence sparse solver", "max_results": 3}) -> total_urls=10
+[2026-11-28 14:35:14]   [Agentic Search t3] read_url({"url": "https://www.sidefx.com/docs/houdini/nodes/dop/pyrosolver_sparse.html", "layer": "craft", "max_chars":) -> total_urls=10
+[2026-11-28 14:35:17]   [Agentic Search t3] read_url({"url": "https://80.lv/articles/004adk-breakdown-realistic-environment-in-ue4", "layer": "craft", "max_chars":) -> total_urls=10
+[2026-11-28 14:35:35]   [Agentic Search t3] web_search({"query": "site.80.lv cinematic lighting golden hour sun sky environment breakdown", "max_results": 3}) -> total_urls=13
+[2026-11-28 14:35:37]   [Agentic Search t3] search_github({"query": "blender procedural tree", "max_repos": 2}) -> total_urls=15
+[2026-11-28 14:35:42]   [Agentic Search t3] search_stackexchange({"query": "world volume scatter sunlight scene dark density", "max_items": 2}) -> total_urls=15
+[2026-11-28 14:35:55]   [Agentic Search t4] read_url({"url": "https://www.sidefx.com/docs/houdini/pyro/background", "layer": "craft", "max_chars": 11000}) -> total_urls=15
+[2026-11-28 14:36:17]   [Agentic Search t4] read_url({"url": "https://80.lv/articles/setting-up-various-lighting-scenarios-for-a-victorian-era-scene", "layer": "cr) -> total_urls=15
+[2026-11-28 14:36:18]   [Agentic Search t4] inspect_github_repo({"repo": "friggog/tree-gen", "branch": "master", "path": "parametric/gen.py"}) -> total_urls=16
+[2026-11-28 14:36:20]   [Agentic Search t4] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/volume_scatter.html", "layer": "api) -> total_urls=17
+[2026-11-28 14:36:22]   [Agentic Search t4] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/lights/light_object.html", "layer": "api", "max_chars":) -> total_urls=18
+[2026-11-28 14:36:36]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/materials/legacy_textures/types/wood.html", "layer": "a) -> total_urls=19
+[2026-11-28 14:36:38]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html", "layer": "api", ") -> total_urls=20
+[2026-11-28 14:36:40]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/sky.html", "layer": "api", "max_c) -> total_urls=21
+[2026-11-28 14:36:42]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/materials/components/volume.html", "layer": "craft", "m) -> total_urls=22
+[2026-11-28 14:40:40]   [Plan Critique] thin=False unbacked=0/12 extra_reads=0 rewritten=True
+[2026-11-28 14:42:17]   [API Repair] cards revised after Blender 4.5 RNA check (6 lines of findings)
+[2026-11-28 14:42:46]   [Card Audit DROP] terrain-aware-shared-downwash: no step is backed by a verified, supporting quote (quotes verified=4, rejected=0)
+[2026-11-28 14:43:17]   [Card Audit PASS] sun-sky-and-optical-depth-separation: 3/4 steps sourced, 0 unsourced numeric-fact sentences dropped, 3 settings tagged as guesses, quotes ok/rejected=4/0, sources=['https://docs.blender.org/manual/en/4.5/render/lights/light_object.html', 'https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/sky.html', 'https://docs.blender.org/manual/en/4.5/render/materials/components/volume.html']
+[2026-11-28 14:43:38]   [Card Audit DROP] scale-coherent-vegetation-and-landform-hierarchy: no step is backed by a verified, supporting quote (quotes verified=4, rejected=0)
+[2026-11-28 14:43:38] Agentic 3D-Agent Search finished: 19 tool calls, 22 real URLs across {'web_tutorial': 13, 'official_doc': 6, 'code_repo': 3}, 1 audited cards.
+[2026-11-28 14:43:38]   [Gate Launch] Testing card 'sun-sky-and-optical-depth-separation' on base 'argus_v64_helicopter_r0' -> argus_v64_helicopter_r0_g0 on GPU 0 (45 min)...
+[2026-11-28 15:50:21]   [Gate Verdict] 'sun-sky-and-optical-depth-separation' (argus_v64_helicopter_r0->argus_v64_helicopter_r0_g0, 240 fr): checks 3->3, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-28 15:50:21] Library updated: now holds 1 verified skills! Best after gating = argus_v64_helicopter_r0_g0 (from 1 adopted gates)
+[2026-11-28 15:58:38] Teacher diagnosis on argus_v64_helicopter_r0_g0: checks=3/3, quality=3/5, preserved=3, failures=['F1:Across the hero frames and timeline, the landscape read', 'F2:The helicopter remains visibly synthetic at delivery sc', 'F3:Golden-hour illumination is present, but much of the la', 'F4:Downwash is visible mainly as a broad low tan veil. The', 'F5:The aircraft rises almost straight upward, begins clipp']
+[2026-11-28 15:59:04]   [Agentic Search t1] web_search({"query": "helicopter brownout dust vortex ring ground outwash particle entrainment", "max_results": 4}) -> total_urls=4
+[2026-11-28 15:59:19]   [Agentic Search t2] read_url({"url": "https://drum.lib.umd.edu/items/00e79521-5367-45ec-b0e3-b0a4e1594c98", "layer": "reality", "max_chars") -> total_urls=4
+[2026-11-28 15:59:51]   [Agentic Search t3] read_url({"url": "https://eprints.soton.ac.uk/id/eprint/355705/", "layer": "reality", "max_chars": 5500}) -> total_urls=4
+[2026-11-28 16:00:11]   [Agentic Search t3] web_search({"query": "site.80.lv helicopter procedural landscape grass environment breakdown blender", "max_results": 5}) -> total_urls=9
+[2026-11-28 16:00:26]   [Agentic Search t3] web_search({"query": "site.80.lv helicopter modeling cockpit glass aircraft breakdown", "max_results": 4}) -> total_urls=13
+[2026-11-28 16:02:53]   [Agentic Search t4] read_url({"url": "https://meetings-archive.aps.org/dfd/2013/a8/5/", "layer": "reality", "max_chars": 5000}) -> total_urls=13
+[2026-11-28 16:05:32]   [Agentic Search t4] read_url({"url": "https://80.lv/articles/atmospheric-photorealistic-landscape-made-with-gaea-blender", "layer": "craft") -> total_urls=13
+[2026-11-28 16:05:34]   [Agentic Search t4] read_url({"url": "https://80.lv/articles/001agt-004adk-creating-a-realistic-helicopter-step-by-step", "layer": "craft",) -> total_urls=13
+[2026-11-28 16:05:41]   [Agentic Search t4] read_url({"url": "https://80.lv/articles/check-out-this-awesome-vfx-breakdown-of-a-helicopter-taking-off", "layer": "cr) -> total_urls=13
+[2026-11-28 16:05:52]   [Agentic Search t5] read_url({"url": "https://80.lv/articles/mountain-environments-with-blender", "layer": "craft", "max_chars": 9000}) -> total_urls=13
+[2026-11-28 16:05:56]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/gas/noise.html", "layer": "craft") -> total_urls=14
+[2026-11-28 16:06:03]   [Agentic Search t5] search_stackexchange({"query": "procedural material object coordinates color ramp paint mask", "max_items": 2}) -> total_urls=16
+[2026-11-28 16:06:22]   [Agentic Search t5] web_search({"query": "site:docs.blender.org/manual/en/4.5 noise texture principled glass volume info", "max_results": 4}) -> total_urls=17
+[2026-11-28 16:06:34]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html", "layer": "api", ") -> total_urls=18
+[2026-11-28 16:06:36]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/input/texture_coordinate.html", "layer": ") -> total_urls=19
+[2026-11-28 16:06:49]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/modeling/geometry_nodes/texture/noise.html", "layer": "api", ") -> total_urls=19
+[2026-11-28 16:06:52]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.Volume.html", "layer": "api", "max_chars": 6500}) -> total_urls=20
+[2026-11-28 16:06:54]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/input/volume_info.html", "layer": "api", ") -> total_urls=21
+[2026-11-28 16:15:59]   [Plan Critique] thin=True unbacked=9/16 extra_reads=0 rewritten=True
+[2026-11-28 16:17:41]   [API Repair] cards revised after Blender 4.5 RNA check (7 lines of findings)
+[2026-11-28 16:18:02]   [Card Audit PASS] authored-landforms-and-clustered-meadow: 2/4 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=4/0, sources=['https://80.lv/articles/mountain-environments-with-blender']
+[2026-11-28 16:18:22]   [Card Audit PASS] continuous-aircraft-shell-paint-and-glazing: 4/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://80.lv/articles/001agt-004adk-creating-a-realistic-helicopter-step-by-step', 'https://docs.blender.org/manual/en/4.5/render/shader_nodes/input/texture_coordinate.html', 'https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html']
+[2026-11-28 16:18:50]   [Card Audit PASS] shared-traveling-downwash-and-departure: 2/6 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=6/0, sources=['https://meetings-archive.aps.org/dfd/2013/a8/5/', 'https://docs.blender.org/api/4.5/bpy.types.Volume.html']
+[2026-11-28 16:18:50] Agentic 3D-Agent Search finished: 18 tool calls, 21 real URLs across {'web_tutorial': 13, 'qa_forum': 2, 'official_doc': 6}, 3 audited cards.
+[2026-11-28 16:18:50]   [Gate Launch] Testing card 'authored-landforms-and-clustered-meadow' on base 'argus_v64_helicopter_r0_g0' -> argus_v64_helicopter_r0_g0_g0 on GPU 0 (45 min)...
+[2026-11-28 16:18:50]   [Gate Launch] Testing card 'continuous-aircraft-shell-paint-and-glazing' on base 'argus_v64_helicopter_r0_g0' -> argus_v64_helicopter_r0_g0_g1 on GPU 0 (45 min)...
+[2026-11-28 17:22:39]   [Gate Verdict] 'continuous-aircraft-shell-paint-and-glazing' (argus_v64_helicopter_r0_g0->argus_v64_helicopter_r0_g0_g1, 240 fr): checks 3->3, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-28 17:23:04]   [Gate Verdict] 'authored-landforms-and-clustered-meadow' (argus_v64_helicopter_r0_g0->argus_v64_helicopter_r0_g0_g0, 240 fr): checks 3->3, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-28 17:23:04]   [Gate Launch] Testing card 'shared-traveling-downwash-and-departure' on base 'argus_v64_helicopter_r0_g0' -> argus_v64_helicopter_r0_g0_g2 on GPU 0 (45 min)...
+[2026-11-28 18:26:15]   [Gate Verdict] 'shared-traveling-downwash-and-departure' (argus_v64_helicopter_r0_g0->argus_v64_helicopter_r0_g0_g2, 240 fr): checks 3->3, scores={'look': 2, 'motion': 2, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-28 18:26:15] Library updated: now holds 4 verified skills! Best after gating = argus_v64_helicopter_r0_g0_g2 (from 3 adopted gates)
+[2026-11-28 18:26:15] === Incremental 1-by-1 Surgical Merge of 2 runner-up winning card(s) onto argus_v64_helicopter_r0_g0_g2 ===
+[2026-11-28 18:27:17] Teacher diagnosis on argus_v64_helicopter_r0_g0_g2: checks=3/3, quality=2/5, preserved=3, failures=['F1:Across the hero frames and timeline, the environment re', 'F2:The aircraft is recognizable but visibly synthetic at d', 'F3:The large sky and terrain areas remain pale grey-beige,', 'F4:Downwash becomes a soft tan ground veil rather than an ']
+[2026-11-28 18:27:17]   [Incremental Merge 1] Applying 'authored-landforms-and-clustered-meadow' onto 'argus_v64_helicopter_r0_g0_g2' -> argus_v64_helicopter_r1_m1 on GPU 0 (45 min)...
+[2026-11-28 19:24:03]   [Incremental Merge 1] ACCEPTED argus_v64_helicopter_r1_m1 over argus_v64_helicopter_r0_g0_g2 (checks 3->3, scores={'look': 2, 'motion': 1, 'task': 2, 'overall': 2}, overall=+2, 240 fr)!
+[2026-11-28 19:24:03]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round argus_v64_helicopter_r0_g0_g0 (kept video.mp4 & scripts).
+[2026-11-28 19:25:22] Teacher diagnosis on argus_v64_helicopter_r1_m1: checks=3/3, quality=3/5, preserved=3, failures=['F1:The landscape reads as a procedural miniature across al', 'F2:The dominant helicopter still looks like a glossy model', 'F3:Lighting remains subdued grey-beige rather than convinc', 'F4:Downwash is visible, but primarily as a broad soft tan ', 'F5:The aircraft rises and then slides rapidly toward the u']
+[2026-11-28 19:25:22]   [Incremental Merge 2] Applying 'continuous-aircraft-shell-paint-and-glazing' onto 'argus_v64_helicopter_r1_m1' -> argus_v64_helicopter_r1_m2 on GPU 0 (45 min)...
+[2026-11-28 20:18:48]   [Incremental Merge 2] ACCEPTED argus_v64_helicopter_r1_m2 over argus_v64_helicopter_r1_m1 (checks 3->3, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2, 240 fr)!
+[2026-11-28 20:18:48]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round argus_v64_helicopter_r0_g0_g1 (kept video.mp4 & scripts).
+[2026-11-28 20:18:48] === ARGUS v5.5 COMPLETE: BEST ROUND = argus_v64_helicopter_r1_m2, VERIFIED SKILLS = 4, VERIFIED CHECKS = 5 ===

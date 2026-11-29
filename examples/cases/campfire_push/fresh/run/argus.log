@@ -1,0 +1,54 @@
+[2026-11-29 14:44:46] === ARGUS v5 START: exp=case_campfire_push, backend=astra_sub500 (gpt-6.1-sol), gpu=0, gate_parallel=2, zero_start=True, chain_gates=False, warm_start=True, pareto_polish=True, rounds=1, target_frames=240 ===
+[2026-11-29 14:44:46] Seed skill library examples/cases/campfire_push/skill_library/skills.json: 6 verified cards -> round 0 student
+[2026-11-29 14:44:46] Searching for shot-specific reviewer criteria; only real-dev-verified candidates may supplement the shared library.
+[2026-11-29 14:46:08] Launching Fresh Student Round case_campfire_push_r0 (gpt-6.1-sol) on GPU 0 with 6 verified cards (48 min)...
+[2026-11-29 15:59:18] Round case_campfire_push_r0 settled with 161 frames.
+[2026-11-29 16:01:34] Teacher diagnosis on case_campfire_push_r0: checks=2/2, quality=3/5, preserved=4, failures=['F1:Across the hero frames, the clearing occupies most of t', 'F2:The background reads as repeated upright trunks behind ', 'F3:In every close-up, the fire reads predominantly as a so', 'F4:The close-up strip exposes thick, smooth logs with cons', 'F5:The evaluated sequence contains only 161 frames, approx']
+[2026-11-29 16:01:51]   [Agentic Search t1] web_search({"query": "wood fire flame tongues soot orange flame buoyancy photography", "max_results": 4}) -> total_urls=4
+[2026-11-29 16:01:59]   [Agentic Search t2] read_url({"url": "https://www.nasa.gov/image-article/candle-flame-1g-vs-microgravity/", "layer": "reality", "max_chars") -> total_urls=4
+[2026-11-29 16:02:21]   [Agentic Search t3] web_search({"query": "site.sidefx.com docs pyro flames shredding disturbance temperature flame shape", "max_results": 3}) -> total_urls=7
+[2026-11-29 16:02:32]   [Agentic Search t3] web_search({"query": "80.lv forest floor procedural scattering clustering forest environment", "max_results": 3}) -> total_urls=10
+[2026-11-29 16:02:47]   [Agentic Search t3] web_search({"query": "blender procedural burned wood charcoal cracks displacement tutorial", "max_results": 3}) -> total_urls=13
+[2026-11-29 16:02:49]   [Agentic Search t3] search_github({"query": "blender procedural materials", "max_repos": 2}) -> total_urls=15
+[2026-11-29 16:02:55]   [Agentic Search t3] search_stackexchange({"query": "fire smoke flame attribute principled volume blackbody", "max_items": 2}) -> total_urls=17
+[2026-11-29 16:03:05]   [Agentic Search t4] read_url({"url": "https://www.sidefx.com/docs/houdini/pyro/pyro_look.html", "layer": "craft", "max_chars": 12500}) -> total_urls=17
+[2026-11-29 16:03:08]   [Agentic Search t4] read_url({"url": "https://80.lv/articles/making-realistic-tileable-forest-floor-material-using-substance-3d-designer-s-) -> total_urls=17
+[2026-11-29 16:03:16]   [Agentic Search t4] read_url({"url": "https://www.sidefx.com/docs/houdini/nodes/obj/labs--fire_presets.html", "layer": "craft", "max_chars") -> total_urls=17
+[2026-11-29 16:03:33]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html", "layer": "api", "max_chars": 28) -> total_urls=18
+[2026-11-29 16:03:35]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/gas/noise.html", "layer": "api", "ma) -> total_urls=19
+[2026-11-29 16:03:36]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/voronoi.html", "layer": "api", "m) -> total_urls=20
+[2026-11-29 16:03:45]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled_volume.html", "layer": ") -> total_urls=21
+[2026-11-29 16:03:48]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/modeling/modifiers/deform/displace.html", "layer": "api", "max) -> total_urls=22
+[2026-11-29 16:03:52]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/modeling/geometry_nodes/point/distribute_points_on_faces.html") -> total_urls=23
+[2026-11-29 16:07:27]   [Agentic Search t6] web_search({"query": "site:docs.blender.org/manual/en/4.5 \"Principled Volume\" \"Blackbody\"", "max_results": 2}) -> total_urls=23
+[2026-11-29 16:07:43]   [Agentic Search t6] web_search({"query": "site:docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html \"noise_strength\" \"flame_vortici) -> total_urls=23
+[2026-11-29 16:07:45]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidFlowSettings.html", "layer": "api", "max_chars": 1600) -> total_urls=24
+[2026-11-29 16:07:46]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/displacement.html", "layer": "api",) -> total_urls=25
+[2026-11-29 16:07:57]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/volume_principled.html", "layer") -> total_urls=26
+[2026-11-29 16:07:59]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html", "layer": "api", "max_chars": 62) -> total_urls=26
+[2026-11-29 16:08:14]   [Agentic Search t7] web_search({"query": "charred wood alligator cracking charcoal surface shrinkage", "max_results": 3}) -> total_urls=29
+[2026-11-29 16:08:15]   [Agentic Search t7] inspect_github_repo({"repo": "wildiness/NodeSharer", "branch": "master", "path": "README.md"}) -> total_urls=30
+[2026-11-29 16:08:48]   [Agentic Search t8] read_url({"url": "https://arxiv.org/html/1604.01249v3", "layer": "reality", "max_chars": 7500}) -> total_urls=30
+[2026-11-29 16:08:51]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/volume_principled.html", "layer": ") -> total_urls=31
+[2026-11-29 16:08:59]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/gas/fire.html", "layer": "api", "max) -> total_urls=32
+[2026-11-29 16:12:00]   [Agentic Search t10] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html", "layer": "api", "max_chars": 10) -> total_urls=32
+[2026-11-29 16:12:02]   [Agentic Search t10] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/gas/noise.html", "layer": "api", "ma) -> total_urls=32
+[2026-11-29 16:12:04]   [Agentic Search t10] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.Material.html", "layer": "api", "max_chars": 18000}) -> total_urls=33
+[2026-11-29 16:12:06]   [Agentic Search t10] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/input/attribute.html", "layer": "api", "ma) -> total_urls=34
+[2026-11-29 16:13:27]   [Agentic Search t11] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/gas/settings.html", "layer": "api", ) -> total_urls=35
+[2026-11-29 16:13:29]   [Agentic Search t11] inspect_github_repo({"repo": "blender/blender", "branch": "blender-v4.5-release", "path": "scripts/startup/bl_ui/properties_physic) -> total_urls=36
+[2026-11-29 16:13:54]   [Agentic Search t12] web_search({"query": "blender \"noise_scale\" \"noise_pos_scale\" \"Upres\"", "max_results": 3}) -> total_urls=39
+[2026-11-29 16:14:03]   [Agentic Search t13] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html#bpy.types.FluidDomainSettings.noi) -> total_urls=40
+[2026-11-29 16:15:23]   [Plan Critique] thin=True unbacked=6/15 extra_reads=4 rewritten=True
+[2026-11-29 16:16:18]   [API Repair] cards revised after Blender 4.5 RNA check (6 lines of findings)
+[2026-11-29 16:16:50]   [Card Audit PASS] ecologically-correlated-raised-duff-islands: 1/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 1 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://docs.blender.org/manual/en/4.5/modeling/geometry_nodes/point/distribute_points_on_faces.html']
+[2026-11-29 16:17:12]   [Card Audit PASS] cache-safe-flame-field-and-wavelet-gate: 5/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 2 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/volume_principled.html', 'https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html#bpy.types.FluidDomainSettings.noise_scale', 'https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/gas/noise.html']
+[2026-11-29 16:17:34]   [Card Audit PASS] directional-displaced-char-shell: 3/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 1 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://arxiv.org/html/1604.01249v3', 'https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/voronoi.html', 'https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/displacement.html']
+[2026-11-29 16:17:34] Agentic 3D-Agent Search finished: 35 tool calls, 40 real URLs across {'code_repo': 4, 'web_tutorial': 16, 'official_doc': 17, 'qa_forum': 2, 'paper': 1}, 3 audited cards.
+[2026-11-29 16:17:34]   [Gate Launch] Testing card 'ecologically-correlated-raised-duff-islands' on base 'case_campfire_push_r0' -> case_campfire_push_r0_g0 on GPU 0 (45 min)...
+[2026-11-29 16:17:34]   [Gate Launch] Testing card 'cache-safe-flame-field-and-wavelet-gate' on base 'case_campfire_push_r0' -> case_campfire_push_r0_g1 on GPU 0 (45 min)...
+[2026-11-29 17:33:09]   [Gate Verdict] 'cache-safe-flame-field-and-wavelet-gate' (case_campfire_push_r0->case_campfire_push_r0_g1, 0 fr): checks 2->0, scores={'look': -2, 'motion': -2, 'task': -2, 'overall': -2}, overall=-2 -> REJECT
+[2026-11-29 17:35:59]   [Gate Verdict] 'ecologically-correlated-raised-duff-islands' (case_campfire_push_r0->case_campfire_push_r0_g0, 172 fr): checks 2->2, scores={'look': -2, 'motion': 0, 'task': -1, 'overall': -2}, overall=-2 -> REJECT
+[2026-11-29 17:35:59]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round case_campfire_push_r0_g0 (kept video.mp4 & scripts).
+[2026-11-29 17:35:59]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round case_campfire_push_r0_g1 (kept video.mp4 & scripts).
+[2026-11-29 17:35:59]   [Gate Launch] Testing card 'directional-displaced-char-shell' on base 'case_campfire_push_r0' -> case_campfire_push_r0_g2 on GPU 0 (45 min)...

@@ -55,7 +55,7 @@ for ATTEMPT in $(seq 1 "$MAX_RETRY"); do
     timeout "$REM" "$CODEX" exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox \
       -C "$R" -o "$R/last_message.md" "$PROMPT" >> "$R/student.log" 2>&1
   else
-    CONT_PROMPT="The previous run was interrupted by a transient API 429/503 error. Inspect existing files in the current folder ($R) including make_scene.py, out/scene.blend, out/preview/, and out/frames/, and CONTINUE seamlessly from where it stopped to complete TASK.md (do not restart completed work). Follow the exact same strict isolation and cinema look-dev / OPTIX GPU delivery rules."
+    CONT_PROMPT="The previous run was interrupted by a transient API error (429/503/524, or 413 when the conversation grew too large for the relay). Inspect existing files in the current folder ($R) including make_scene.py, out/scene.blend, out/preview/, and out/frames/, and CONTINUE seamlessly from where it stopped to complete TASK.md (do not restart completed work). Follow the exact same strict isolation and cinema look-dev / OPTIX GPU delivery rules."
     timeout "$REM" "$CODEX" exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox \
       -C "$R" -o "$R/last_message.md" "$CONT_PROMPT" >> "$R/student.log" 2>&1
   fi
@@ -63,10 +63,11 @@ for ATTEMPT in $(seq 1 "$MAX_RETRY"); do
   if [ "$RC" -eq 0 ]; then
     break
   fi
-  if tail -n 30 "$R/student.log" | grep -qiE "429 Too Many Requests|503 Service Unavailable|524|exceeded retry limit|stream disconnected|connection reset"; then
+  # 413: the codex session context outgrew the relay limit; a new `codex exec` starts with a small context and continues.
+  if tail -n 30 "$R/student.log" | grep -qiE "429 Too Many Requests|503 Service Unavailable|524|413 Payload Too Large|payload is too large|exceeded retry limit|stream disconnected|connection reset"; then
     WAIT_S=$(( 45 * ATTEMPT ))
     [ "$WAIT_S" -gt 180 ] && WAIT_S=180
-    echo "[student.sh retry $ATTEMPT/$MAX_RETRY] Transient API 429/503 detected (rc=$RC); sleeping ${WAIT_S}s before continuing..." >> "$R/student.log"
+    echo "[student.sh retry $ATTEMPT/$MAX_RETRY] Transient API error (429/503/524/413) detected (rc=$RC); sleeping ${WAIT_S}s before continuing..." >> "$R/student.log"
     sleep "$WAIT_S"
   else
     break

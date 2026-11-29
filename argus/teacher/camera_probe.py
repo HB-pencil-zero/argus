@@ -8,7 +8,7 @@ import bpy
 from mathutils import Vector
 
 ENV = re.compile(r'backdrop|background|cyclorama|studio|floor|ground|table|softbox|light.?card|bounce|flag|reflector|proxy|collision|collider|effector|inflow|outflow|emitter|cutter|holdout|shadow.?catcher|distant|defocused|soft.?box|dew \d|shelf upright|warm practical|walnut counter', re.I)
-VESSEL = re.compile(r'bottle|decanter|pitcher|carafe|tumbler|goblet|coupe|tank|beaker|vessel|glass|cup|flute|aquarium|katakuchi|highball', re.I)
+VESSEL = re.compile(r'bottle|decanter|pitcher|carafe|tumbler|goblet|coupe|tank|beaker|vessel|glass|cup|flute|aquarium|katakuchi|highball|crystal|bordeaux|stemware|chalice|snifter|mug', re.I)
 LIQUID = re.compile(r'\b(?:liquid|beverage|fluid|pour|stream|meniscus|bulk|wine|matcha|juice|honey|coffee|espresso|milk|water|ink|cola|champagne)\b', re.I)
 
 
@@ -32,7 +32,7 @@ def subjects(scene, brief):
         if not domain and (ENV.search(name) or all(col.hide_render for col in obj.users_collection)):
             continue
         vessel = VESSEL.search(name)
-        liquid = domain or (LIQUID.search(name) and not re.search(r'ice |dipper|foil|wheel|cap |label|engraving', name, re.I) and (not vessel or re.search('reservoir|liquid|meniscus|fluid', name, re.I)))
+        liquid = domain or (LIQUID.search(name) and not re.search(r'ice |dipper|foil|wheel|cap |label|engraving|rack|shelf|shelves|cellar|cork|crate|barrel', name, re.I) and (not vessel or re.search('reservoir|liquid|meniscus|fluid', name, re.I)))
         role = 'domain' if domain else 'liquid' if liquid else 'vessel' if vessel else 'mesh'
         ranked.append((role, bool(words(name) & tokens), bigger(obj), name))
     ranked.sort(key=lambda item: (item[1], item[2]), reverse=True)

@@ -1,0 +1,257 @@
+{
+  "scores": {
+    "look": 2,
+    "motion": 0,
+    "task": 2,
+    "overall": 2
+  },
+  "overall": 2,
+  "ab": {
+    "look": [
+      "B",
+      "The floor replaces A’s conspicuous bright, branching veins with subdued mineral bands and mottled gray coloration. Reflections remain visible but compete less with the porcelain and debris, improving material realism and atmosphere. No new harsh contact seam or silhouette artifact is apparent."
+    ],
+    "motion": [
+      "same",
+      "Both timelines show essentially the same tipping, rotating fall, progressive fracture, fragment rebound and settling. Both pass the abrupt-pop veto check; the small telemetry differences do not establish a meaningful physics improvement."
+    ],
+    "task": [
+      "B",
+      "B directly addresses the targeted floor-material improvement while preserving the decorated vase, contrasting white fracture surfaces and continuous destruction sequence. Both report 240 frames, Cycles GPU rendering, motion blur and passing supplied veto checks. The evidence does not independently verify every pipeline requirement, but shows no substantive regression in B."
+    ],
+    "overall": [
+      "B",
+      "B is closer to a photographic VFX shot because its restrained stone treatment removes A’s most distracting environmental CG tell without sacrificing the established action or porcelain appearance. Shared limitations remain in the pristine room materials and thin, clean-looking shards."
+    ]
+  },
+  "ba": {
+    "look": [
+      "A",
+      "A’s floor has restrained gray mineral variation and softer, more integrated veining. B’s bright, repetitive branching lines resemble electrical tracery and compete with the vase and debris. A is more photographic, although both retain pristine wood and relatively uniform ceramic surfaces."
+    ],
+    "motion": [
+      "same",
+      "The sampled timelines show essentially the same tipping, rotating fall, progressive fracture, shard rebound and settling. Both pass the supplied continuity and visual-pop veto checks. The small telemetry differences do not establish a meaningful improvement in physical motion."
+    ],
+    "task": [
+      "A",
+      "A better satisfies the targeted floor-material improvement while retaining the decorated vase, contrasting ceramic debris, reflective floor and continuous destruction sequence. Both report 240 frames and matching GPU rendering settings, with all supplied veto checks passing. Dust and fracture-face detail remain difficult to assess fully from these stills."
+    ],
+    "overall": [
+      "A",
+      "A removes the most conspicuous environmental CG tell without an evident regression in the fall, fracture sequence or subject materials. Its quieter floor texture supports the museum atmosphere and keeps attention on the porcelain destruction; B’s luminous-looking veins undermine realism."
+    ]
+  },
+  "blind_a": {
+    "description": {
+      "objects": [
+        {
+          "name": "White ceramic vase with blue floral decoration, later broken into shards",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Square wooden display pedestal",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Glossy gray floor with pale, wavy veining",
+          "percent_visible_typical": 65,
+          "cut_by_edge": "left, right, bottom"
+        },
+        {
+          "name": "Walls and dark doorway openings",
+          "percent_visible_typical": 60,
+          "cut_by_edge": "top, left, right"
+        },
+        {
+          "name": "Framed geometric wall artwork",
+          "percent_visible_typical": 75,
+          "cut_by_edge": "top in later views"
+        }
+      ],
+      "liquids": [],
+      "physically_wrong": [
+        "The upright vase initially appears to hover slightly above the pedestal rather than make firm contact.",
+        "The vase tips off the pedestal without any visible initiating contact or disturbance.",
+        "After floor contact, a substantial vase-shaped shell briefly remains standing at an angle before breaking down into a much broader field of fragments; the staged breakup looks mechanically questionable."
+      ],
+      "first_half_events": "A decorated vase is upright above a wooden pedestal. It tilts toward the right, rotates almost horizontally while leaving the pedestal, then reaches the floor beside it. Its lower portion breaks, leaving loose fragments around a still largely recognizable body.",
+      "second_half_new_events": "The remaining vase body collapses into many ceramic fragments. Pieces spread outward across the floor, with some briefly airborne, then settle. The last two views show essentially the same debris arrangement.",
+      "cg_tells": [
+        "The vase's initial support and tipping motion lack convincing contact and a visible cause.",
+        "The fracture progresses like a staged shell breakup, with many similarly thin, clean-edged pieces rather than convincingly varied ceramic damage.",
+        "The polished floor has conspicuously uniform, luminous-looking wavy veins and very smooth reflections.",
+        "The wood grain, room surfaces, and lighting are unusually clean and even, giving the scene a rendered architectural-visualization appearance.",
+        "The impact and debris spread look choreographed rather than like a convincing recording of brittle ceramic hitting a hard floor."
+      ]
+    },
+    "mismatches": []
+  },
+  "blind_b": {
+    "description": {
+      "objects": [
+        {
+          "name": "White ceramic vase with blue floral decoration, later broken into shards",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Rectangular wooden display pedestal",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Smooth, reflective gray floor",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "left, right, and bottom"
+        },
+        {
+          "name": "Background walls and dark doorways",
+          "percent_visible_typical": 80,
+          "cut_by_edge": "top, left, and right"
+        },
+        {
+          "name": "Framed geometric wall artwork",
+          "percent_visible_typical": 65,
+          "cut_by_edge": "top in later views"
+        }
+      ],
+      "liquids": [],
+      "physically_wrong": [
+        "The vase starts tipping without any visible contact or disturbance. The sampled views do not establish a convincing cause.",
+        "During the fall, the vase appears to hang beside the pedestal rather than showing clearly grounded contact and weight; continuous motion would be needed to verify this."
+      ],
+      "first_half_events": "The intact vase is upright above the pedestal, then leans sharply right. It falls off, rotating until almost horizontal with its mouth pointing right. It reaches the floor beside the pedestal and begins breaking, with white fragments collecting around its lower body.",
+      "second_half_new_events": "The remaining vase body collapses into many fragments. Shards spread farther across the floor, leaving a broad, low pile with a recognizable circular neck or rim section. The final two views show essentially the same settled debris.",
+      "cg_tells": [
+        "The vase surface looks unusually clean and uniformly smooth, with little fine ceramic texture.",
+        "The pedestal's wood grain and beveled edges have a pristine, computer-rendered appearance.",
+        "The breakup produces numerous similarly thin, bright shards; their thickness and fracture surfaces are not convincingly differentiated.",
+        "Some fragments appear suspended during the breakup, and the debris resolves into a conspicuously flat spread.",
+        "Floor reflections and the room's broad, smooth shading look synthetic rather than convincingly photographic."
+      ]
+    },
+    "mismatches": []
+  },
+  "new_veto_failures": [],
+  "rubric_a": {
+    "abrupt_visual_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=2.0822; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0/pop.jpg",
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0/timeline.jpg"
+      ]
+    },
+    "unintended_static_action": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "still_fraction=0.3377; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0/still.jpg",
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0/timeline.jpg"
+      ]
+    },
+    "beverage_colour_family_review": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "wrong_hue_fraction=0.0000; fires when > 0.5; not a named reference beverage",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0/timeline.jpg",
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0/subject.jpg"
+      ]
+    },
+    "substance_continuity": {
+      "defect_kind": "material",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "same substance keeps colour/opacity across places and time",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0/substance_timeline.jpg"
+      ],
+      "source_url": "https://filmlifestyle.com/continuity-error-in-film/"
+    },
+    "substance_identity": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "named substances read as themselves",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0/substance_timeline.jpg"
+      ]
+    }
+  },
+  "rubric_b": {
+    "abrupt_visual_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=2.2095; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0_g0/pop.jpg",
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0_g0/timeline.jpg"
+      ]
+    },
+    "unintended_static_action": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "still_fraction=0.3421; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0_g0/still.jpg",
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0_g0/timeline.jpg"
+      ]
+    },
+    "beverage_colour_family_review": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "wrong_hue_fraction=0.0000; fires when > 0.5; not a named reference beverage",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0_g0/timeline.jpg",
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0_g0/subject.jpg"
+      ]
+    },
+    "substance_continuity": {
+      "defect_kind": "material",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "same substance keeps colour/opacity across places and time",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0_g0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0_g0/substance_timeline.jpg"
+      ],
+      "source_url": "https://filmlifestyle.com/continuity-error-in-film/"
+    },
+    "substance_identity": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "named substances read as themselves",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0_g0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case2_vase_shatter_r0_g0/substance_timeline.jpg"
+      ]
+    }
+  },
+  "checks_a": 2,
+  "checks_b": 2
+}

@@ -1,0 +1,47 @@
+{
+  "scores": {
+    "look": 2,
+    "motion": 2,
+    "task": 0,
+    "overall": 2
+  },
+  "overall": 2,
+  "ab": {
+    "look": [
+      "B",
+      "B has cleaner fire-to-hearth contact and more distinct upward flame tongues, keeping the charred logs and foreground stones readable. A's 8.4-second close-up shows a conspicuous orange flame-like patch over the front hearth stone that weakens depth and material credibility. B preserves the warm illumination, cool forest depth, and unclipped highlights without introducing a comparable visible boundary defect."
+    ],
+    "motion": [
+      "B",
+      "The sampled timeline shows sustained variation in B's flame height, branching, and upward reach, with rising embers throughout. Its fire remains more convincingly anchored to the logs. A also has substantial motion, but its late low flame excursion across the front stone looks less physically credible. Actual playback smoothness and simulation-cache correctness remain unverified for both."
+    ],
+    "task": [
+      "same",
+      "Both report 240 frames and pass all supplied checks, while preserving an already-burning opening, sustained motion, volumetric shading, and controlled exposure. B visibly improves the targeted hearth-contact issue, but reduces the saved Cycles sample count from 64 to 48, so it does not strictly preserve every specified strength. Neither the images nor telemetry establish a working playback rig, portable VDB dependencies, or independence from corridor_base.blend."
+    ],
+    "overall": [
+      "B",
+      "B is closer to a convincing film shot because its flame structure and contact with the hearth are more coherent, especially in the close-ups, while the forest lighting and atmosphere remain strong. A's foreground flame overlap is a more distracting physical and compositing tell. This is a visual preference, not confirmation that B resolves the delivery-dependency issues."
+    ]
+  },
+  "ba": {
+    "look": [
+      "A",
+      "A keeps the burning logs and front hearth stones more clearly separated, with more restrained flame coverage and better readable charred wood. B's 8.4 s close-up shows a conspicuous orange flame/glow patch across the front stone and a low plume extending toward it, weakening the contact boundary. Both retain attractive warm firelight against the cool forest and zero measured white clipping."
+    ],
+    "motion": [
+      "A",
+      "The sampled timeline shows changing flame silhouettes and rising embers in both candidates. A's visible fire stays more convincingly attached to the log bed and rises upward; B's late low excursion toward and across the front hearth stone is less physically convincing. B's higher final-quartile motion does not establish better simulation, and continuous playback cannot be verified from these contact sheets."
+    ],
+    "task": [
+      "same",
+      "Both provide 240 frames and pass all supplied checks, preserving sustained burning, visible embers, volumetric shading, and controlled exposure. A visibly improves the targeted hearth-boundary issue but drops the specified retained 64-sample configuration to 48; B retains 64 samples but still exhibits the boundary defect. Neither supplied evidence verifies the actual playback rig, baked fire cache, or independence from the hard-coded VDB sequence and corridor_base.blend, so full fulfillment and the F5 repair remain unproven."
+    ],
+    "overall": [
+      "A",
+      "A is closer to a convincing film shot because its cleaner hearth contact and more restrained flames preserve the scene's material detail and physical coherence. B retains the higher sample setting, but its conspicuous late flame overlap at the front stone outweighs that advantage. A wins visually, with a sample-count regression and unresolved delivery verification still preventing an unqualified improvement verdict."
+    ]
+  },
+  "checks_a": 5,
+  "checks_b": 5
+}

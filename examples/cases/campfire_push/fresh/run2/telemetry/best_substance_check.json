@@ -1,0 +1,247 @@
+{
+ "version": "c1-1127-v2",
+ "selection": {
+  "action_window": [
+   7,
+   229
+  ],
+  "crop_box": [
+   0.2986,
+   0.0,
+   0.8795,
+   1.0
+  ],
+  "detail_frames": [
+   29,
+   89,
+   146,
+   206
+  ],
+  "timeline_frames": [
+   1,
+   48,
+   96,
+   144,
+   192,
+   240
+  ]
+ },
+ "continuity": {
+  "fires": false,
+  "breaks": []
+ },
+ "identity": {
+  "fires": false,
+  "mismatches": []
+ },
+ "description": {
+  "substances": [
+   {
+    "name": "Flame / luminous burning gas",
+    "appearances": [
+     {
+      "where": "Left and right flame lobes above the stacked logs, throughout the shot",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Pale peach-yellow interiors with orange edges and deeper orange wisps",
+      "opacity": "translucent",
+      "reads_as": "other"
+     },
+     {
+      "where": "Bright overlapping flame bases immediately above and between the upper logs",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Bright yellow-orange to pale cream-peach",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Glowing embers / airborne sparks",
+    "appearances": [
+     {
+      "where": "Small particles rising above the fire at varying heights throughout the shot",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Orange, orange-red and pale yellow-orange",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Small glowing points on and between the dark stacked logs",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Red-orange to bright orange",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Wood / bark",
+    "appearances": [
+     {
+      "where": "Exposed surfaces of the stacked firewood beneath the flames",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Dark brown, with orange-brown firelit edges and upper surfaces",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Long fallen branch or log in the left foreground",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Dark gray-brown, with muted reddish-brown illumination toward the fire",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Standing tree trunks and branches surrounding the clearing",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Very dark brown to near-black in shade; nearer exposed trunks have warmer reddish-brown surfaces",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Charred wood surfaces",
+    "appearances": [
+     {
+      "where": "Blackened faces of the stacked burning logs, especially across the front and beneath the flame bases",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Near-black and dark charcoal-brown, with localized reddish-orange illumination",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Stone",
+    "appearances": [
+     {
+      "where": "Rock ring around the fire, on faces directed toward the flames",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Rust-orange, warm brown and orange-gray",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Shaded faces of the same rock ring and scattered stones farther from the fire",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Dark gray-brown, muted gray and nearly black in deep shadow",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Soil / forest-floor debris",
+    "appearances": [
+     {
+      "where": "Ground directly beneath and around the fire ring",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Reddish-brown and orange-brown in the firelight, interrupted by dark shadows",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Foreground and background ground away from the brightest firelight",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Muted gray-brown, olive-brown and dark brown",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Low vegetation / grasses / moss-like ground cover",
+    "appearances": [
+     {
+      "where": "Tufts and patches close to the fire and across the foreground",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Dark olive-green and brown, with rusty orange-brown firelit tips",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Vegetation farther into the clearing",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Muted green-gray and dark olive",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Conifer foliage",
+    "appearances": [
+     {
+      "where": "Dense needle-covered branches on the trees beside and behind the fire",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Very dark green to near-black, with subdued blue-green areas in the background light",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Atmospheric haze / mist",
+    "appearances": [
+     {
+      "where": "Between distant trees and across the background clearing throughout the shot; no distinct fire-connected smoke plume is clearly resolved",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Muted blue-gray, becoming gray-green over the distant ground",
+      "opacity": "translucent",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   }
+  ]
+ },
+ "evidence": [
+  "$ARGUS_ARTIFACTS/case2_campfire_push_r0/substance_detail.jpg",
+  "$ARGUS_ARTIFACTS/case2_campfire_push_r0/substance_timeline.jpg"
+ ],
+ "sources": [
+  {
+   "url": "https://filmlifestyle.com/continuity-error-in-film/",
+   "quote": "A continuity error in film occurs when there's an inconsistency in the story or visual elements from one scene to the next."
+  },
+  {
+   "url": "https://blog.studiovity.com/script-supervisor-role-in-film-production/",
+   "quote": "Similarly, the level of liquid in a glass must remain consistent."
+  },
+  {
+   "url": "https://www.keheka.com/tech-check-checklist/",
+   "quote": "Check that the overall look, CG lineup, colour grading, positioning and timing of elements, haze level, and any other specific characteristics are all matching up with the hero/reference shot."
+  },
+  {
+   "url": "https://3dmodelingservice.com/material-and-texture-tips-for-realistic-renders/",
+   "quote": "Color liquids and tinted glass through absorption or volume color, not through the surface color, so thicker areas look deeper."
+  }
+ ]
+}

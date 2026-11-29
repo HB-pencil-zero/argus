@@ -119,6 +119,40 @@ def llm_json(prompt, images=(), max_tokens=16000, retries=4):
     raise RuntimeError(f"llm_json failed after {retries} retries: {last_err}")
 
 
+PAIR_KEYS = ("look", "motion", "task", "overall")
+
+
+def _norm_pair_verdict(v):
+    """Coerce a pairwise-judge reply to {key: [label, why]}; returns (verdict, missing_keys)."""
+    out, missing = {}, []
+    v = v if isinstance(v, dict) else {}
+    for k in PAIR_KEYS:
+        x = v.get(k, v.get(k.capitalize()))
+        if isinstance(x, dict):
+            x = [x.get("winner") or x.get("choice") or x.get("label") or "same", x.get("why", "")]
+        elif isinstance(x, str):
+            x = [x, ""]
+        if not isinstance(x, (list, tuple)) or not x or str(x[0]).strip() not in ("A", "B", "same"):
+            missing.append(k)
+            x = ["same", "judge reply missing/invalid for this key"]
+        out[k] = [str(x[0]).strip()] + list(x[1:2])
+    return out, missing
+
+
+def _pair_verdict_json(prompt, images, attempts=3):
+    """llm_json + schema check. A reply without all four keys used to crash the whole run (KeyError 'look',
+    C11 11-29 vase_shatter); retry with a schema reminder, then fall back to 'same' for the missing keys."""
+    v, missing = {}, list(PAIR_KEYS)
+    for i in range(attempts):
+        v, missing = _norm_pair_verdict(llm_json(prompt, images=images))
+        if not missing:
+            return v
+        prompt += ("\n\nIMPORTANT: your previous reply was missing or malformed for " + ", ".join(missing) +
+                   '. Return exactly {"look": [..], "motion": [..], "task": [..], "overall": [..]} with "A", "B" or "same" first.')
+    v["_missing_keys"] = missing
+    return v
+
+
 def infer_target_frames(task_text):
     m_rng = re.search(r"\b(\d{1,2})\s*(?:to|-|–|~)\s*(\d{1,2})\s*(?:s|sec|seconds)\b", task_text, re.I)
     if m_rng:
@@ -539,6 +573,7 @@ Evaluate ruthlessly across ALL 5 cinema axes:
 
 CRITICAL ANTI-LOCK-IN, MACRO-IMPACT RANKING & DIAGNOSIS RULES:
 - **NEVER lock in mediocre layout, flat 50/50 framing, cramped diorama depth, toy-proportioned hero props, flat smooth ground planes, exposed straight horizon seams, intrusive foreground bars, or muddy desaturated lighting into `preserved_strengths`!** Only put genuinely strong, studio-grade elements (or reliable working physics/render pipelines) in `preserved_strengths`. If camera framing, 3-plane depth, horizon occlusion, terrain relief, asset proportions, volumetric haze, or HDR mood are holding the shot back from 4.5-5/5 film quality, explicitly list them as top `failures` so the next gate is empowered to re-compose and elevate them!
+- **KEY-EVENT FIRST (overrides pixel-area ranking)**: identify the task's named key event (the break/shatter, pour, impact, topple, take-off, payoff). If that event reads weakly in `sheet.jpg` - e.g. pieces crumple like paper or foil instead of breaking into rigid shards, the event is tiny in frame at its key moment, the stream/debris is invisible, or the shot ends on an empty or near-empty frame after it - list it as `F1` even if it covers few pixels. Polishing floor, walls, lighting or glaze while the key event stays weak does not move the shot toward 5/5 (C11 11-29: vase_shatter adopted 3 look cards while the shatter stayed crumpled flakes).
 - **MACRO-IMPACT PIXEL-AREA RANKING (ANTI-MICRO-TWEAK)**: Rank `failures` (`F1, F2, F3...`) strictly by **Hero-Frame Visual Dominance (screen area x photorealism impact)** at 1280x720 delivery camera distance! NEVER waste top failure slots (`F1-F3`) on microscopic tweaks affecting `<5%` of hero pixels (e.g., subtle prop edge bevels, faint contact weathering, or tiny localized fill) while macro CG tells remain visible across `>15%` of the frame (such as an exposed flat/straight horizon seam, smooth featureless pancake ground/snow/water transitions, intrusive dark foreground bars, chunky/isolated volumetric clouds, sparse weather/particle/fluid density, or weak volumetric depth/halation).
 - List 2-4 true `preserved_strengths`, then list the top 3-5 highest-leverage `failures` holding this shot back from a true 5/5 studio film render.
 - For EVERY failure, include BOTH:
@@ -671,7 +706,7 @@ Judge carefully on four aspects ("A", "B", or "same") — PHOTOREALISM, ATMOSPHE
 CONTACT-BOUNDARY & CG-TELL ANTI-REGRESSION VETO: Carefully inspect material, terrain-water, ground-horizon, foliage-alpha, and object-ground contact boundaries in both the hero frames and 1:1 close-ups. If one candidate introduces a harsh/unblended CG seam, exposed bare terrain/shore lip, razor-straight horizon cutoff, dark black cutout artifacts, or blocky silhouette—even while attempting extra checklist variety—it MUST NOT win `look` or `overall` over the cleaner, more photographic candidate!
 Do NOT default to "same" when one candidate has a clear high-res improvement in lighting, materials, atmosphere, or physics!
 Return JSON: {{"look": ["A"|"B"|"same", "why"], "motion": ["A"|"B"|"same", "why"], "task": ["A"|"B"|"same", "why"], "overall": ["A"|"B"|"same", "why"]}}"""
-        return llm_json(p, images=first_imgs + sec_imgs)
+        return _pair_verdict_json(p, first_imgs + sec_imgs)
 
     imgs_a = [os.path.join(out_dir, "A_hero.jpg"), os.path.join(out_dir, "A.jpg"), os.path.join(out_dir, "A_detail.jpg")]
     imgs_b = [os.path.join(out_dir, "B_hero.jpg"), os.path.join(out_dir, "B.jpg"), os.path.join(out_dir, "B_detail.jpg")]
@@ -1089,6 +1124,7 @@ def run_gate_candidates(base_round, cand_cards, task_file, task_text, checks, di
             j = batch_start + idx
             gname = f"{base_round}_g{j}"
             card_file = os.path.join(exp_dir, f"search_r{round_idx}", f"card_{j}.md")
+            os.makedirs(os.path.dirname(card_file), exist_ok=True)  # --seed-mode gate skips the search that creates it
             open(card_file, "w").write(format_card_md(card))
             # Respect assigned GPU when running multi-scene experiments (only spread across GPUs if gate_parallel > 1 and user passed --spread-gpus)
             gpu = str(base_gpu)
@@ -1245,7 +1281,15 @@ def main():
                          "write the TASK.md / gate cards that would be handed to students, print the commands. "
                          "Enabled automatically when the chosen backend has no endpoint/credential.")
     ap.add_argument("--library", default="",
-                    help="dry-run only: seed skill library (skills.json) to show; default = the experiment's own library")
+                    help="seed skill library (skills.json), e.g. examples/cases/<case>/skill_library/skills.json. "
+                         "Live run: its verified cards are copied into the experiment library (if that is still empty) "
+                         "and handed to the zero-start round-0 student. Dry-run: the library to show.")
+    ap.add_argument("--seed-mode", choices=("round0", "gate"), default="round0",
+                    help="how --library cards are used in a live run. round0: all cards go into the zero-start round-0 "
+                         "student's brief. gate: round 0 is a plain zero-start round and the library cards are the "
+                         "round-0 gate candidates (each tested alone on round 0, then merged 1-by-1) instead of searched "
+                         "cards - the way the cards were verified originally. Use gate for heavy liquid shots, where "
+                         "several cards at once overload a 48-min round 0 (C11 11-29: red_wine_pour timed out, static pour).")
     args = ap.parse_args()
     ACTIVE_BACKEND = BACKENDS[args.backend]
     blind_review.argus_auto.ACTIVE_BACKEND = blind_review.argus_auto.BACKENDS[args.backend]
@@ -1283,9 +1327,21 @@ def main():
     target_frames = infer_target_frames(task_text)
     lib_path = os.path.join(exp_dir, "library", "skills.json")
     library = json.load(open(lib_path)) if os.path.exists(lib_path) else []
+    seeded_cards = []
+    if args.library and not library:
+        # Re-use a verified library from an earlier run of this (or a similar) shot: the cards go into round 0.
+        library = json.load(open(args.library))
+        seeded_cards = list(library)
+        library = [] if args.seed_mode == "gate" else library  # gate mode: cards must re-earn their place
+        if library:
+            json.dump(library, open(lib_path, "w"), indent=2, ensure_ascii=False)
+            open(os.path.join(exp_dir, "library", "verified_library.md"), "w").write("\n".join(format_card_md(c) for c in library))
     rejected_history = []
 
     log_fn(f"=== ARGUS v5 START: exp={args.exp}, backend={args.backend} ({ACTIVE_BACKEND['model']}), gpu={args.gpu}, gate_parallel={args.gate_parallel}, zero_start={not bool(args.seed_round)}, chain_gates={args.chain_gates}, warm_start={args.warm_start}, pareto_polish={args.pareto_polish}, rounds={args.rounds}, target_frames={target_frames} ===")
+    if seeded_cards:
+        log_fn(f"Seed skill library {args.library}: {len(seeded_cards)} verified cards -> "
+               + ("round-0 gate candidates" if args.seed_mode == "gate" else "round 0 student"))
     checks = run_check_first_search(task_text, exp_dir, log_fn)
 
     best_round = f"{args.exp}_r0"
@@ -1300,7 +1356,7 @@ def main():
         )
         log_fn(f"Seeded {best_round} from existing round {args.seed_round}.")
     elif not find_round_video(r0_dir):
-        run_fresh_round(best_round, args.task, [], gpu=args.gpu, minutes=args.r0_min, target_frames=target_frames, log_fn=log_fn)
+        run_fresh_round(best_round, args.task, seeded_cards if args.seed_mode == "round0" else [], gpu=args.gpu, minutes=args.r0_min, target_frames=target_frames, log_fn=log_fn)
 
     force_next_mode = None
     for r in range(args.rounds):
@@ -1309,12 +1365,16 @@ def main():
             log_fn(f"Task fully solved at {best_round} (5/5 Cinema Quality)! Stopping early.")
             break
 
-        cand_cards = search_mixed_sources_for_failures(
-            task_text, diag, exp_dir, r, log_fn,
-            existing_skill_names=[c["name"] for c in library],
-            rejected_cards=rejected_history,
-            force_mode=force_next_mode,
-        )
+        if r == 0 and seeded_cards and args.seed_mode == "gate":
+            cand_cards = [dict(c) for c in seeded_cards]
+            log_fn(f"Round 0 gate candidates = {len(cand_cards)} seed-library cards (no search): {[c['name'] for c in cand_cards]}")
+        else:
+            cand_cards = search_mixed_sources_for_failures(
+                task_text, diag, exp_dir, r, log_fn,
+                existing_skill_names=[c["name"] for c in library],
+                rejected_cards=rejected_history,
+                force_mode=force_next_mode,
+            )
         force_next_mode = None
         if not cand_cards:
             log_fn(f"No valid candidate cards produced at round {r}; stopping.")

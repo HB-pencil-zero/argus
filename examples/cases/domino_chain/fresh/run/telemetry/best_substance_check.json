@@ -1,0 +1,270 @@
+{
+ "version": "c1-1127-v2",
+ "selection": {
+  "action_window": [
+   43,
+   197
+  ],
+  "crop_box": [
+   0.0,
+   0.3229,
+   1.0,
+   0.9938
+  ],
+  "detail_frames": [
+   58,
+   99,
+   140,
+   181
+  ],
+  "timeline_frames": [
+   1,
+   48,
+   96,
+   144,
+   192,
+   240
+  ]
+ },
+ "continuity": {
+  "fires": false,
+  "breaks": []
+ },
+ "identity": {
+  "fires": false,
+  "mismatches": []
+ },
+ "description": {
+  "substances": [
+   {
+    "name": "Teal domino bodies",
+    "appearances": [
+     {
+      "where": "Standing dominoes before and ahead of the falling wave",
+      "panels": "image1 #1-#4; image2 #1-#5",
+      "colour": "Turquoise/teal, with lighter cyan-green edges and darker green shaded faces",
+      "opacity": "opaque",
+      "reads_as": "plastic"
+     },
+     {
+      "where": "Tilting and fallen dominoes",
+      "panels": "image1 #1-#4; image2 #2-#6",
+      "colour": "Teal upper faces; dark green to nearly black undersides and deeply shaded faces",
+      "opacity": "opaque",
+      "reads_as": "plastic"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Red domino bodies",
+    "appearances": [
+     {
+      "where": "Standing red sections and isolated red dominoes among the teal rows",
+      "panels": "image1 #1-#4; image2 #1-#3",
+      "colour": "Saturated red with darker crimson sides",
+      "opacity": "opaque",
+      "reads_as": "plastic"
+     },
+     {
+      "where": "Tilting and fallen red dominoes",
+      "panels": "image1 #1-#4; image2 #2-#6",
+      "colour": "Red to orange-red on illuminated faces, dark red on shaded edges",
+      "opacity": "opaque",
+      "reads_as": "plastic"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Domino pip markings",
+    "appearances": [
+     {
+      "where": "Dots on standing domino faces",
+      "panels": "image1 #1-#4; image2 #1-#5",
+      "colour": "White to warm ivory",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Dots on tilted and fallen domino faces",
+      "panels": "image1 #1-#4; image2 #2-#6",
+      "colour": "White, cream, or muted pale grey-green under shading",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "White ceramic mug",
+    "appearances": [
+     {
+      "where": "Mug exterior and handle, initially distant and later close",
+      "panels": "image1 #2, #4; image2 #1, #3, #5-#6",
+      "colour": "White to warm off-white, with grey shadows and bright white highlights",
+      "opacity": "opaque",
+      "reads_as": "ceramic"
+     },
+     {
+      "where": "Inner wall, rim, and interior base of the sideways mug",
+      "panels": "image1 #4; image2 #5-#6",
+      "colour": "Cream and beige in shadow, with a lighter ivory rim",
+      "opacity": "opaque",
+      "reads_as": "ceramic"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Clear glass-like marble shell",
+    "appearances": [
+     {
+      "where": "Small sphere outside the mug, beside the ends of the metal rails",
+      "panels": "image1 #4; image2 #5",
+      "colour": "Mostly colourless, with white highlights and brown/gold refracted surroundings",
+      "opacity": "transparent/colourless",
+      "reads_as": "glass"
+     },
+     {
+      "where": "Sphere resting inside the mug",
+      "panels": "image2 #6",
+      "colour": "Nearly colourless with a muted cream/beige cast from the surrounding mug interior",
+      "opacity": "transparent/colourless",
+      "reads_as": "glass"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Amber-brown marble insert",
+    "appearances": [
+     {
+      "where": "Visible internal shape in the sphere outside the mug",
+      "panels": "image1 #4; image2 #5",
+      "colour": "Amber, orange-brown, and dark brown",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Visible internal shape in the sphere inside the mug",
+      "panels": "image2 #6",
+      "colour": "Orange-brown with a darker brown edge",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Gold/brass-coloured rails",
+    "appearances": [
+     {
+      "where": "Two narrow rails leading toward the mug opening",
+      "panels": "image1 #4; image2 #5-#6",
+      "colour": "Golden brown and brass, with bright gold highlights and dark brown shaded sides",
+      "opacity": "opaque",
+      "reads_as": "metal"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Wooden tabletop",
+    "appearances": [
+     {
+      "where": "Exposed surface beneath all domino rows, rails, and mug throughout the shot",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Warm medium brown with reddish-brown grain, lighter amber illuminated areas, and dark brown cast shadows",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Lamp stem and base",
+    "appearances": [
+     {
+      "where": "Background table lamp support",
+      "panels": "image2 #1-#4",
+      "colour": "Warm gold/orange with bright illuminated edges and darker bronze shading",
+      "opacity": "opaque",
+      "reads_as": "metal"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Lamp shade",
+    "appearances": [
+     {
+      "where": "Background lamp shade near the upper frame edge",
+      "panels": "image2 #1, #3-#4",
+      "colour": "Cream/off-white with a warm peach glow along the lower edge",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Background book covers and page blocks",
+    "appearances": [
+     {
+      "where": "Small stack of books behind the domino layout",
+      "panels": "image2 #1",
+      "colour": "Muted green, terracotta, and blue-grey covers with pale grey page edges",
+      "opacity": "opaque",
+      "reads_as": "paper"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   }
+  ]
+ },
+ "evidence": [
+  "$ARGUS_ARTIFACTS/case_domino_chain_r0_m1/substance_detail.jpg",
+  "$ARGUS_ARTIFACTS/case_domino_chain_r0_m1/substance_timeline.jpg"
+ ],
+ "sources": [
+  {
+   "url": "https://filmlifestyle.com/continuity-error-in-film/",
+   "quote": "A continuity error in film occurs when there's an inconsistency in the story or visual elements from one scene to the next."
+  },
+  {
+   "url": "https://blog.studiovity.com/script-supervisor-role-in-film-production/",
+   "quote": "Similarly, the level of liquid in a glass must remain consistent."
+  },
+  {
+   "url": "https://www.keheka.com/tech-check-checklist/",
+   "quote": "Check that the overall look, CG lineup, colour grading, positioning and timing of elements, haze level, and any other specific characteristics are all matching up with the hero/reference shot."
+  },
+  {
+   "url": "https://3dmodelingservice.com/material-and-texture-tips-for-realistic-renders/",
+   "quote": "Color liquids and tinted glass through absorption or volume color, not through the surface color, so thicker areas look deeper."
+  }
+ ]
+}

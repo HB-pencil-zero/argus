@@ -115,6 +115,40 @@ def llm_json(prompt, images=(), max_tokens=16000, retries=4):
     raise RuntimeError(f"llm_json failed after {retries} retries: {last_err}")
 
 
+PAIR_KEYS = ("look", "motion", "task", "overall")
+
+
+def _norm_pair_verdict(v):
+    """Coerce a pairwise-judge reply to {key: [label, why]}; returns (verdict, missing_keys)."""
+    out, missing = {}, []
+    v = v if isinstance(v, dict) else {}
+    for k in PAIR_KEYS:
+        x = v.get(k, v.get(k.capitalize()))
+        if isinstance(x, dict):
+            x = [x.get("winner") or x.get("choice") or x.get("label") or "same", x.get("why", "")]
+        elif isinstance(x, str):
+            x = [x, ""]
+        if not isinstance(x, (list, tuple)) or not x or str(x[0]).strip() not in ("A", "B", "same"):
+            missing.append(k)
+            x = ["same", "judge reply missing/invalid for this key"]
+        out[k] = [str(x[0]).strip()] + list(x[1:2])
+    return out, missing
+
+
+def _pair_verdict_json(prompt, images, attempts=3):
+    """llm_json + schema check. A reply without all four keys used to crash the whole run (KeyError 'look',
+    C11 11-29 vase_shatter); retry with a schema reminder, then fall back to 'same' for the missing keys."""
+    v, missing = {}, list(PAIR_KEYS)
+    for i in range(attempts):
+        v, missing = _norm_pair_verdict(llm_json(prompt, images=images))
+        if not missing:
+            return v
+        prompt += ("\n\nIMPORTANT: your previous reply was missing or malformed for " + ", ".join(missing) +
+                   '. Return exactly {"look": [..], "motion": [..], "task": [..], "overall": [..]} with "A", "B" or "same" first.')
+    v["_missing_keys"] = missing
+    return v
+
+
 _PINNED = None
 
 
@@ -661,6 +695,7 @@ Evaluate ruthlessly across ALL 5 cinema axes:
 
 CRITICAL ANTI-LOCK-IN, MACRO-IMPACT RANKING & DIAGNOSIS RULES:
 - **NEVER lock in mediocre layout, flat 50/50 framing, cramped diorama depth, toy-proportioned hero props, flat smooth ground planes, exposed straight horizon seams, intrusive foreground bars, or muddy desaturated lighting into `preserved_strengths`!** Only put genuinely strong, studio-grade elements (or reliable working physics/render pipelines) in `preserved_strengths`. If camera framing, 3-plane depth, horizon occlusion, terrain relief, asset proportions, volumetric haze, or HDR mood are holding the shot back from 4.5-5/5 film quality, explicitly list them as top `failures` so the next gate is empowered to re-compose and elevate them!
+- **KEY-EVENT FIRST (overrides pixel-area ranking)**: identify the task's named key event (the break/shatter, pour, impact, topple, take-off, payoff). If that event reads weakly in `sheet.jpg` - e.g. pieces crumple like paper or foil instead of breaking into rigid shards, the event is tiny in frame at its key moment, the stream/debris is invisible, or the shot ends on an empty or near-empty frame after it - list it as `F1` even if it covers few pixels. Polishing floor, walls, lighting or glaze while the key event stays weak does not move the shot toward 5/5 (C11 11-29: vase_shatter adopted 3 look cards while the shatter stayed crumpled flakes).
 - **MACRO-IMPACT PIXEL-AREA RANKING (ANTI-MICRO-TWEAK)**: Rank `failures` (`F1, F2, F3...`) strictly by **Hero-Frame Visual Dominance (screen area x photorealism impact)** at 1280x720 delivery camera distance! NEVER waste top failure slots (`F1-F3`) on microscopic tweaks affecting `<5%` of hero pixels (e.g., subtle prop edge bevels, faint contact weathering, or tiny localized fill) while macro CG tells remain visible across `>15%` of the frame (such as an exposed flat/straight horizon seam, smooth featureless pancake ground/snow/water transitions, intrusive dark foreground bars, chunky/isolated volumetric clouds, sparse weather/particle/fluid density, or weak volumetric depth/halation).
 - List 2-4 true `preserved_strengths`, then list the top 3-5 highest-leverage `failures` holding this shot back from a true 5/5 studio film render.
 - For EVERY failure, include BOTH:
@@ -769,7 +804,7 @@ Judge carefully on four aspects ("A", "B", or "same") — PHOTOREALISM, ATMOSPHE
 CONTACT-BOUNDARY & CG-TELL ANTI-REGRESSION VETO: Carefully inspect material, terrain-water, ground-horizon, foliage-alpha, and object-ground contact boundaries in both the hero frames and 1:1 close-ups. If one candidate introduces a harsh/unblended CG seam, exposed bare terrain/shore lip, razor-straight horizon cutoff, dark black cutout artifacts, or blocky silhouette—even while attempting extra checklist variety—it MUST NOT win `look` or `overall` over the cleaner, more photographic candidate!
 Do NOT default to "same" when one candidate has a clear high-res improvement in lighting, materials, atmosphere, or physics!
 Return JSON: {{"look": ["A"|"B"|"same", "why"], "motion": ["A"|"B"|"same", "why"], "task": ["A"|"B"|"same", "why"], "overall": ["A"|"B"|"same", "why"]}}"""
-        return llm_json(p, images=first_imgs + sec_imgs)
+        return _pair_verdict_json(p, first_imgs + sec_imgs)
 
     imgs_a = [os.path.join(out_dir, "A_hero.jpg"), os.path.join(out_dir, "A.jpg"), os.path.join(out_dir, "A_detail.jpg")]
     imgs_b = [os.path.join(out_dir, "B_hero.jpg"), os.path.join(out_dir, "B.jpg"), os.path.join(out_dir, "B_detail.jpg")]
@@ -1167,6 +1202,7 @@ def run_gate_candidates(base_round, cand_cards, task_file, task_text, checks, di
             j = batch_start + idx
             gname = f"{base_round}_g{j}"
             card_file = os.path.join(exp_dir, f"search_r{round_idx}", f"card_{j}.md")
+            os.makedirs(os.path.dirname(card_file), exist_ok=True)  # --seed-mode gate skips the search that creates it
             open(card_file, "w").write(format_card_md(card))
             # Respect assigned GPU when running multi-scene experiments (only spread across GPUs if gate_parallel > 1 and user passed --spread-gpus)
             gpu = str(base_gpu)

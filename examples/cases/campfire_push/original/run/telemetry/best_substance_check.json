@@ -1,0 +1,268 @@
+{
+ "version": "c1-1127-v2",
+ "selection": {
+  "action_window": [
+   7,
+   239
+  ],
+  "crop_box": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "detail_frames": [
+   30,
+   92,
+   153,
+   215
+  ],
+  "timeline_frames": [
+   1,
+   48,
+   96,
+   144,
+   192,
+   240
+  ]
+ },
+ "continuity": {
+  "fires": false,
+  "breaks": []
+ },
+ "identity": {
+  "fires": false,
+  "mismatches": []
+ },
+ "description": {
+  "substances": [
+   {
+    "name": "Flame / burning gas",
+    "appearances": [
+     {
+      "where": "Bright flame cores above and between the logs throughout the shot",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Pale yellow-orange to bright creamy orange",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Outer tongues and upper wisps of flame, changing shape over time",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Orange to darker amber-orange",
+      "opacity": "translucent",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Smoke-like haze above the fire",
+    "appearances": [
+     {
+      "where": "Diffuse plume immediately above the flames",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Muted orange-brown, illuminated by the fire",
+      "opacity": "translucent",
+      "reads_as": "smoke"
+     },
+     {
+      "where": "Higher, more dispersed haze against the forest",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Faint reddish-brown blending into the dark blue background",
+      "opacity": "translucent",
+      "reads_as": "smoke"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Glowing sparks / embers",
+    "appearances": [
+     {
+      "where": "Small airborne points and short streaks rising above the fire at all sampled times",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Bright yellow-orange, with some pale cream centres",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Small glowing areas on and between the burning logs",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Orange to yellow-orange",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Wood / bark",
+    "appearances": [
+     {
+      "where": "Campfire logs, particularly the dark sides beneath the flames",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Dark brown to nearly black, with orange-brown illuminated ridges",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Standing tree trunks, exposed roots and background stump",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Dark brown and charcoal in shade; warmer brown on fire-facing surfaces",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Exposed root or weathered woody forms in the lower-right foreground",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Grey-brown with reddish-orange illumination on raised surfaces",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Stone",
+    "appearances": [
+     {
+      "where": "Ring of large stones around the logs, including the upright front stone",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Grey, olive-grey and brown-grey; fire-facing stones and faces appear orange or reddish tan",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Small scattered stones and darker rock surfaces outside the fire ring",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Charcoal, cool grey and muted brown, with occasional warm highlights",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Soil / fine ground material",
+    "appearances": [
+     {
+      "where": "Bare ground inside and immediately around the fire ring",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Rusty orange, reddish brown and warm tan under firelight",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Ground farther from the fire and between background trees",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Dark brown-grey with a cool blue-grey cast",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Low green ground cover / moss-like vegetation",
+    "appearances": [
+     {
+      "where": "Patchy ground cover around the fire and across the foreground",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Olive green and yellow-green, locally warmed to ochre by firelight",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Ground-cover patches farther into shadow",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Dark muted green to blue-green",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Grass / dry stalk vegetation",
+    "appearances": [
+     {
+      "where": "Sparse upright tufts around the clearing and foreground",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Olive-brown, tan and dark brown; warmer amber near the fire",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Tufts beyond the illuminated clearing",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Dark grey-green and brown",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Evergreen foliage",
+    "appearances": [
+     {
+      "where": "Needled branches along the left side and across the background trees",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Deep green to nearly black, with olive-brown highlights nearer the fire",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "More distant and cool-lit branches",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Dark blue-green to charcoal",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   }
+  ]
+ },
+ "evidence": [
+  "$ARGUS_ARTIFACTS/argus_v62_campfire_push_r1_m1/substance_detail.jpg",
+  "$ARGUS_ARTIFACTS/argus_v62_campfire_push_r1_m1/substance_timeline.jpg"
+ ],
+ "sources": [
+  {
+   "url": "https://filmlifestyle.com/continuity-error-in-film/",
+   "quote": "A continuity error in film occurs when there's an inconsistency in the story or visual elements from one scene to the next."
+  },
+  {
+   "url": "https://blog.studiovity.com/script-supervisor-role-in-film-production/",
+   "quote": "Similarly, the level of liquid in a glass must remain consistent."
+  },
+  {
+   "url": "https://www.keheka.com/tech-check-checklist/",
+   "quote": "Check that the overall look, CG lineup, colour grading, positioning and timing of elements, haze level, and any other specific characteristics are all matching up with the hero/reference shot."
+  },
+  {
+   "url": "https://3dmodelingservice.com/material-and-texture-tips-for-realistic-renders/",
+   "quote": "Color liquids and tinted glass through absorption or volume color, not through the surface color, so thicker areas look deeper."
+  }
+ ]
+}

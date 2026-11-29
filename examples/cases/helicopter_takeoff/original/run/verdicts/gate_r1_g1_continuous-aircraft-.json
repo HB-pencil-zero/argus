@@ -1,0 +1,309 @@
+{
+  "scores": {
+    "look": 2,
+    "motion": 0,
+    "task": 2,
+    "overall": 2
+  },
+  "overall": 2,
+  "ab": {
+    "look": [
+      "B",
+      "B makes a clear, if limited, improvement to the aircraft: the red/white stripe is more continuous, cockpit framing is thinner, and visible occupants and cabin depth replace A's nearly opaque windows. The body reads less inflated. B's glazing is still overly clear and the occupants mannequin-like, but this fixes a larger existing deficiency rather than introducing a worse boundary artifact. Lighting, dust and the conspicuously stylized vegetation remain broadly equivalent."
+    ],
+    "motion": [
+      "same",
+      "Both timelines show a similar level vertical lift, progressive top-edge exit and lingering ground haze. Neither establishes convincing multiscale dust turbulence, loose debris or strong localized grass response in the supplied samples. Rotor blur remains imperfect in both. The supplied physics foundation and passing continuity checks support both equally; the small telemetry differences do not establish better physical motion."
+    ],
+    "task": [
+      "B",
+      "B better fulfills the windows-with-interior and hard-surface presentation requirements, directly improving the targeted opaque cockpit and stepped paint boundaries. Both retain readable rescue markings, the ascent, dust atmosphere and reported 240-frame GPU delivery settings, with no fired veto checks or demonstrated regression in the existing physics foundation. Neither reaches the requested photorealistic vegetation, mechanical richness or visibly turbulent downwash."
+    ],
+    "overall": [
+      "B",
+      "B is closer to the requested film shot because its improved cockpit depth, cleaner livery boundaries and more restrained fuselage presentation address prominent foreground CG tells without a demonstrated regression in lighting, simulation or delivery. This is an incremental win: simplified scenery, clean materials, weakly articulated rotor wash and imperfect glazing still keep both candidates well short of studio-grade photorealism."
+    ]
+  },
+  "ba": {
+    "look": [
+      "A",
+      "A visibly improves the targeted helicopter defects: cockpit glazing reveals an occupant and cabin depth rather than B's nearly black window panels, and the red/white stripe is substantially cleaner and less stepped in the close-ups. The body remains somewhat inflated and simplified, but reads less like a sealed plastic shell. Lighting, dust atmosphere and stylized scenery are otherwise comparable."
+    ],
+    "motion": [
+      "same",
+      "Both timelines show broadly the same rotor-blurred spool-up, skid clearance, mostly level vertical climb and exit, with lingering ground haze. Neither demonstrates clearly superior turbulent dust structure, airborne debris or grass response in the supplied samples. Both pass temporal veto checks; the sampled imagery is insufficient to establish a meaningful difference in rotor or flight dynamics."
+    ],
+    "task": [
+      "A",
+      "Both retain the reported 240-frame Cycles GPU delivery, motion blur, volumes and passing veto checks, with no demonstrated loss of the stated physics foundation. A better fulfills the explicit windows-with-interior and hard-surface presentation requirements, while correcting B's visibly stepped paint boundary. Neither fully achieves photorealistic vegetation, detailed mechanical realism or clearly legible multiscale downwash."
+    ],
+    "overall": [
+      "A",
+      "A is the stronger film-shot candidate because its clearer cockpit depth and cleaner paint boundaries directly reduce prominent close-up CG tells without a visible regression in atmosphere, rescue identity or ascent continuity. Both remain noticeably stylized, especially in foliage, fuselage finish and diffuse dust, but A makes the more concrete improvement toward the requested realism."
+    ]
+  },
+  "blind_a": {
+    "description": {
+      "objects": [
+        {
+          "name": "Red-and-white rescue helicopter with dark windows and landing skids",
+          "percent_visible_typical": 95,
+          "cut_by_edge": "top during the later ascent; subsequently entirely out of frame"
+        },
+        {
+          "name": "Circular concrete helipad with faint markings",
+          "percent_visible_typical": 90,
+          "cut_by_edge": "left"
+        },
+        {
+          "name": "Dense foreground grass and surrounding field",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "left, right, bottom"
+        },
+        {
+          "name": "Scattered stylized trees",
+          "percent_visible_typical": 95,
+          "cut_by_edge": "left"
+        },
+        {
+          "name": "Low rolling terrain",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "left, right"
+        }
+      ],
+      "liquids": [],
+      "physically_wrong": [
+        "The main rotor's visible blur appears to contract to a small patch around the mast during ascent, despite the helicopter continuing to climb. This reads as an inconsistent rotor depiction rather than a convincing full-size rotating rotor.",
+        "The surrounding haze suggests rotor wash, but the grass remains conspicuously orderly without clearly visible localized flattening or turbulent disturbance. The sampled frames do not establish whether it moves between them."
+      ],
+      "first_half_events": "The helicopter initially sits on or very close to the helipad with its rotor blurred. A tan haze becomes more prominent around the pad. The skids lift clear, and the helicopter rises above the ground while keeping its nose pointed left and its fuselage approximately level.",
+      "second_half_new_events": "The helicopter climbs farther, becomes cropped by the upper frame edge, and exits above the shot. The final two views show the empty helipad and field with lingering low haze.",
+      "cg_tells": [
+        "The trees have conspicuously low-detail, clustered polygonal crowns and simplified trunks, resembling game scenery rather than photographed vegetation.",
+        "The helicopter's painted body is overly smooth and uniformly clean, with simplified surface detail and little convincing wear.",
+        "The windows read as nearly opaque dark surfaces with broad, simple reflections and little discernible cockpit depth.",
+        "Grass forms a repetitive carpet of similarly shaped blades, particularly noticeable across the foreground.",
+        "The rotor blur is sparse and changes apparent extent unconvincingly across the ascent.",
+        "The dust or haze reads as a broad, evenly spread translucent layer rather than complex, localized rotor-driven turbulence.",
+        "The smooth terrain, simplified distant vegetation, and uniformly soft atmosphere make the entire scene read as a stylized render, not real helicopter footage."
+      ]
+    },
+    "mismatches": []
+  },
+  "blind_b": {
+    "description": {
+      "objects": [
+        {
+          "name": "Red-and-white rescue helicopter",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "top during its exit"
+        },
+        {
+          "name": "Simplified pilot figure behind cockpit glazing",
+          "percent_visible_typical": 35,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Circular paved landing pad",
+          "percent_visible_typical": 90,
+          "cut_by_edge": "left"
+        },
+        {
+          "name": "Foreground grass",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "bottom, left and right"
+        },
+        {
+          "name": "Scattered stylized trees",
+          "percent_visible_typical": 95,
+          "cut_by_edge": "left and right"
+        },
+        {
+          "name": "Rolling grassy terrain",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "left and right"
+        }
+      ],
+      "liquids": [],
+      "physically_wrong": [
+        "The helicopter rises with an almost perfectly level attitude and little visible lateral drift or vibration, giving the movement a mechanically translated appearance rather than convincingly loaded flight.",
+        "The foreground grass shows little obvious response to the nearby rotor wash despite the broad dust-like haze spreading around the landing area."
+      ],
+      "first_half_events": "The helicopter initially sits with its skids on or immediately above the landing pad, its main rotor blurred. Tan haze develops around the ground. The helicopter lifts vertically, with an increasing gap between its skids and the pad while its nose remains pointed left.",
+      "second_half_new_events": "The helicopter climbs farther, becomes cropped by the upper edge, and then completely leaves the view. The final two sampled views show the empty landing pad and landscape with lingering low haze.",
+      "cg_tells": [
+        "Tree crowns are conspicuously faceted, repetitive polygonal clumps with simplified trunks.",
+        "The helicopter has overly smooth, clean surfaces, simplified fittings and broad, uniform material shading.",
+        "Cockpit glazing lacks convincing layered reflections and optical complexity; the occupant looks like a simplified mannequin.",
+        "Grass reads as dense, repetitive blades or cards rather than varied natural vegetation.",
+        "Rotor blur looks like a soft, translucent smear with little convincing blade structure.",
+        "The ground haze is a broad, even veil rather than detailed, turbulent dust interacting with the aircraft and terrain.",
+        "The landscape, lighting and object edges retain an unmistakable stylized rendered appearance rather than passing as real footage."
+      ]
+    },
+    "mismatches": []
+  },
+  "new_veto_failures": [],
+  "rubric_a": {
+    "abrupt_visual_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=1.1706; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0/pop.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0/timeline.jpg"
+      ]
+    },
+    "unintended_static_action": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "still_fraction=0.0000; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0/still.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0/timeline.jpg"
+      ]
+    },
+    "beverage_colour_family_review": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "wrong_hue_fraction=0.0000; fires when > 0.5; not a named reference beverage",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0/timeline.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0/subject.jpg"
+      ]
+    },
+    "temporal_discontinuity_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=1.1706; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0/pop.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0/timeline.jpg"
+      ]
+    },
+    "excessive_frozen_content": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "still_fraction=0.0000; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0/still.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0/timeline.jpg"
+      ]
+    },
+    "substance_continuity": {
+      "defect_kind": "material",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "same substance keeps colour/opacity across places and time",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0/substance_timeline.jpg"
+      ],
+      "source_url": "https://filmlifestyle.com/continuity-error-in-film/"
+    },
+    "substance_identity": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "named substances read as themselves",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0/substance_timeline.jpg"
+      ]
+    }
+  },
+  "rubric_b": {
+    "abrupt_visual_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=1.1406; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0_g1/pop.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0_g1/timeline.jpg"
+      ]
+    },
+    "unintended_static_action": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "still_fraction=0.0000; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0_g1/still.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0_g1/timeline.jpg"
+      ]
+    },
+    "beverage_colour_family_review": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "wrong_hue_fraction=0.0000; fires when > 0.5; not a named reference beverage",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0_g1/timeline.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0_g1/subject.jpg"
+      ]
+    },
+    "temporal_discontinuity_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=1.1406; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0_g1/pop.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0_g1/timeline.jpg"
+      ]
+    },
+    "excessive_frozen_content": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "still_fraction=0.0000; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0_g1/still.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0_g1/timeline.jpg"
+      ]
+    },
+    "substance_continuity": {
+      "defect_kind": "material",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "same substance keeps colour/opacity across places and time",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0_g1/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0_g1/substance_timeline.jpg"
+      ],
+      "source_url": "https://filmlifestyle.com/continuity-error-in-film/"
+    },
+    "substance_identity": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "named substances read as themselves",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0_g1/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_helicopter_r0_g0_g1/substance_timeline.jpg"
+      ]
+    }
+  },
+  "checks_a": 3,
+  "checks_b": 3
+}

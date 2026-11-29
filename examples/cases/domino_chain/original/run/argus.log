@@ -1,0 +1,91 @@
+[2026-11-28 14:27:03] === ARGUS v5 START: exp=argus_v64_domino, backend=astra_sub500 (gpt-6.1-sol), gpu=3, gate_parallel=2, zero_start=False, chain_gates=False, warm_start=True, pareto_polish=True, rounds=2, target_frames=240 ===
+[2026-11-28 14:27:03] Searching for shot-specific reviewer criteria; only real-dev-verified candidates may supplement the shared library.
+[2026-11-28 14:32:31] Seeded argus_v64_domino_r0 from existing round argus_v62_domino_r0.
+[2026-11-28 14:34:56] Teacher diagnosis on argus_v64_domino_r0: checks=1/2, quality=3/5, preserved=3, failures=['F1:Across the hero frames, timeline, and close-ups, broad ', 'F2:The sequence frequently reads as a tabletop demonstrati', 'F3:Most frames share a broadly orange-brown tabletop and w', 'F4:The tabletop occupies much of the image but reads as so', 'rubric_substance_continuity:Dark teal domino bodies (time): The initially dark teal']
+[2026-11-28 14:35:14]   [Agentic Search t1] web_search({"query": "wood walnut pores clear finish grazing reflection photography lacquer dark object white softbox ref) -> total_urls=5
+[2026-11-28 14:35:42]   [Agentic Search t2] read_url({"url": "https://www.canada.ca/en/conservation-institute/services/learning-activities/lighting-techniques.html) -> total_urls=5
+[2026-11-28 14:35:54]   [Agentic Search t3] read_url({"url": "https://www.woodworkerssource.com/blog/woodworking-101/tips-tricks/heres-a-secret-to-a-better-wood-fi) -> total_urls=5
+[2026-11-28 14:35:56]   [Agentic Search t3] read_url({"url": "https://digital-photography-school.com/how-to-photograph-reflective-surfaces/", "layer": "reality", ") -> total_urls=5
+[2026-11-28 14:36:13]   [Agentic Search t4] web_search({"query": "Blender product lighting black flags glossy reflections tutorial", "max_results": 4}) -> total_urls=9
+[2026-11-28 14:36:18]   [Agentic Search t4] web_search({"query": "80.lv procedural wood material pores Blender texture", "max_results": 4}) -> total_urls=9
+[2026-11-28 14:36:28]   [Agentic Search t4] web_search({"query": "cinematic Blender camera composition foreground background depth of field tracking tutorial", "max_) -> total_urls=12
+[2026-11-28 14:36:45]   [Agentic Search t4] search_stackexchange({"query": "camera world_to_camera_view bounding box projection python", "max_items": 2}) -> total_urls=12
+[2026-11-28 14:37:29]   [Agentic Search t5] read_url({"url": "https://www.foxrenderfarm.com/news/realistic-product-lighting-in-blender/", "layer": "craft", "max_ch) -> total_urls=12
+[2026-11-28 14:37:34]   [Agentic Search t5] read_url({"url": "https://www.strayspark.studio/blog/blender-cinematic-camera-rigs-dolly-crane-orbit", "layer": "craft") -> total_urls=12
+[2026-11-28 14:37:44]   [Agentic Search t5] web_search({"query": "Blender procedural wood material pores bump roughness tutorial", "max_results": 4}) -> total_urls=15
+[2026-11-28 14:37:45]   [Agentic Search t5] search_github({"query": "blender procedural wood", "max_repos": 2}) -> total_urls=17
+[2026-11-28 14:38:09]   [Agentic Search t6] read_url({"url": "https://jsabbott.artstation.com/blog/3ZAmn/making-a-procedural-wood-material-blender-4-0-2", "layer":) -> total_urls=17
+[2026-11-28 14:38:14]   [Agentic Search t6] read_url({"url": "https://sculpty.ai/blog/blender-depth-of-field", "layer": "craft", "max_chars": 9500}) -> total_urls=17
+[2026-11-28 14:38:14]   [Agentic Search t6] inspect_github_repo({"repo": "clarkx/ProceduralWood", "branch": "master", "path": "README.md"}) -> total_urls=18
+[2026-11-28 14:38:20]   [Agentic Search t6] read_url({"url": "https://rpwoodworks.com/how-to-fill-open-grain-before-lacquering-walnut/", "layer": "reality", "max_c) -> total_urls=18
+[2026-11-28 14:38:31]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html", "layer": "api", ") -> total_urls=19
+[2026-11-28 14:38:36]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/cycles/object_settings/light_linking.html", "layer": "c) -> total_urls=20
+[2026-11-28 14:38:37]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/api/4.5/bpy_extras.object_utils.html", "layer": "api", "max_chars": 8500}) -> total_urls=21
+[2026-11-28 14:38:40]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/bump.html", "layer": "api", "max_ch) -> total_urls=22
+[2026-11-28 14:38:42]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.CameraDOFSettings.html", "layer": "api", "max_chars": 7000) -> total_urls=23
+[2026-11-28 14:38:50]   [Agentic Search t8] read_url({"url": "https://whatmakeart.com/3d-modeling/blender/prodedural-wood-texture-blender/", "layer": "craft", "max) -> total_urls=23
+[2026-11-28 14:38:53]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html", "layer": "api", "max_chars": 650) -> total_urls=24
+[2026-11-28 14:38:55]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html", "layer": "api", ") -> total_urls=24
+[2026-11-28 14:38:57]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/image.html", "layer": "api", "max) -> total_urls=25
+[2026-11-28 14:42:04]   [Plan Critique] thin=False unbacked=0/15 extra_reads=0 rewritten=True
+[2026-11-28 14:42:53]   [API Repair] cards revised after Blender 4.5 RNA check (18 lines of findings)
+[2026-11-28 14:43:15]   [Card Audit PASS] orientation-stable-teal-reflection-design: 4/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://www.foxrenderfarm.com/news/realistic-product-lighting-in-blender/', 'https://digital-photography-school.com/how-to-photograph-reflective-surfaces/', 'https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html']
+[2026-11-28 14:43:39]   [Card Audit PASS] screen-space-wave-follow-and-trigger-payoff: 4/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://docs.blender.org/api/4.5/bpy_extras.object_utils.html', 'https://docs.blender.org/api/4.5/bpy.types.CameraDOFSettings.html']
+[2026-11-28 14:44:01]   [Card Audit PASS] macro-wood-correlated-pore-and-finish: 1/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/bump.html']
+[2026-11-28 14:44:01] Agentic 3D-Agent Search finished: 25 tool calls, 25 real URLs across {'web_tutorial': 15, 'official_doc': 7, 'code_repo': 3}, 3 audited cards.
+[2026-11-28 14:44:01]   [Gate Launch] Testing card 'orientation-stable-teal-reflection-design' on base 'argus_v64_domino_r0' -> argus_v64_domino_r0_g0 on GPU 3 (45 min)...
+[2026-11-28 14:44:01]   [Gate Launch] Testing card 'screen-space-wave-follow-and-trigger-payoff' on base 'argus_v64_domino_r0' -> argus_v64_domino_r0_g1 on GPU 3 (45 min)...
+[2026-11-28 15:07:01]   [Gate Verdict] 'screen-space-wave-follow-and-trigger-payoff' (argus_v64_domino_r0->argus_v64_domino_r0_g1, 0 fr): checks 1->0, scores={'look': -2, 'motion': -2, 'task': -2, 'overall': -2}, overall=-2 -> REJECT
+[2026-11-28 15:15:03]   [Gate Verdict] 'orientation-stable-teal-reflection-design' (argus_v64_domino_r0->argus_v64_domino_r0_g0, 240 fr): checks 1->2, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-28 15:15:03]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round argus_v64_domino_r0_g1 (kept video.mp4 & scripts).
+[2026-11-28 15:15:03]   [Gate Launch] Testing card 'macro-wood-correlated-pore-and-finish' on base 'argus_v64_domino_r0' -> argus_v64_domino_r0_g2 on GPU 3 (45 min)...
+[2026-11-28 15:45:55]   [Gate Verdict] 'macro-wood-correlated-pore-and-finish' (argus_v64_domino_r0->argus_v64_domino_r0_g2, 240 fr): checks 1->1, scores={'look': 0, 'motion': 0, 'task': 0, 'overall': 0}, overall=+0 -> REJECT
+[2026-11-28 15:45:55]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round argus_v64_domino_r0_g2 (kept video.mp4 & scripts).
+[2026-11-28 15:45:55] Library updated: now holds 1 verified skills! Best after gating = argus_v64_domino_r0_g0 (from 1 adopted gates)
+[2026-11-28 15:46:56] Teacher diagnosis on argus_v64_domino_r0_g0: checks=2/2, quality=3/5, preserved=3, failures=['F1:The tabletop dominates the images but reads as smooth, ', 'F2:The opening and middle frames feel like an elevated tab', 'F3:Lighting is clean but predominantly broad and diffuse: ', 'F4:The ending contains a cup and marble, but the causal pa']
+[2026-11-28 15:47:11]   [Agentic Search t1] web_search({"query": "walnut wood end grain diffuse porous figured grain macro photography", "max_results": 4}) -> total_urls=3
+[2026-11-28 15:47:47]   [Agentic Search t2] read_url({"url": "https://www.wood-database.com/black-walnut/", "layer": "reality", "max_chars": 6500}) -> total_urls=3
+[2026-11-28 15:48:11]   [Agentic Search t2] web_search({"query": "wood procedural shader Blender realistic grain varnish anisotropic 80.lv", "max_results": 5}) -> total_urls=8
+[2026-11-28 15:48:22]   [Agentic Search t2] web_search({"query": "cinematography macro miniature lighting negative fill practical warm cool product cinematography", ) -> total_urls=13
+[2026-11-28 15:48:31]   [Agentic Search t2] search_stackexchange({"query": "rigid body mesh concave cup collision margin blender python", "max_items": 3}) -> total_urls=16
+[2026-11-28 15:48:41]   [Agentic Search t3] read_url({"url": "https://www.cs.cornell.edu/projects/wood/", "layer": "craft", "max_chars": 11000}) -> total_urls=16
+[2026-11-28 15:48:50]   [Agentic Search t3] read_url({"url": "https://www.venuslens.net/negative-fill-product-photography/", "layer": "craft", "max_chars": 7500}) -> total_urls=16
+[2026-11-28 15:49:15]   [Agentic Search t3] read_url({"url": "https://www.cnomadic.com/blog/practicals", "layer": "craft", "max_chars": 7000}) -> total_urls=16
+[2026-11-28 15:49:45]   [Agentic Search t3] web_search({"query": "site:docs.blender.org/manual/en/4.5 rigid body tips collision mesh margin substeps", "max_results":) -> total_urls=16
+[2026-11-28 15:52:30]   [Agentic Search t3] web_search({"query": "site:docs.blender.org/manual/en/4.5 principled bsdf tangent coat roughness anisotropic", "max_resul) -> total_urls=16
+[2026-11-28 15:52:32]   [Agentic Search t3] search_github({"query": "blender rigid body", "max_repos": 2}) -> total_urls=18
+[2026-11-28 15:52:43]   [Agentic Search t4] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html", "layer": "api", ") -> total_urls=19
+[2026-11-28 15:52:45]   [Agentic Search t4] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/rigid_body/properties/collisions.html", "layer": "api") -> total_urls=20
+[2026-11-28 15:53:13]   [Agentic Search t4] read_url({"url": "https://www.indepthcine.com/videos/interview-lighting", "layer": "craft", "max_chars": 8500}) -> total_urls=20
+[2026-11-28 15:53:20]   [Agentic Search t4] read_url({"url": "https://tongal.com/blog/community-guest-post/filming-miniatures-dear-tongal", "layer": "craft", "max_) -> total_urls=20
+[2026-11-28 15:53:31]   [Agentic Search t4] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.RigidBodyWorld.html", "layer": "api", "max_chars": 6500}) -> total_urls=21
+[2026-11-28 15:53:33]   [Agentic Search t4] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/lights/light_linking.html", "layer": "api", "max_chars") -> total_urls=22
+[2026-11-28 15:54:01]   [Agentic Search t5] read_url({"url": "https://jsabbott.artstation.com/blog/agPvg/how-do-you-make-a-procedurally-generated-realistic-wood-ma) -> total_urls=22
+[2026-11-28 15:54:03]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html", "layer": "api", "max_chars": 400) -> total_urls=23
+[2026-11-28 15:54:05]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.RigidBodyObject.html", "layer": "api", "max_chars": 9000}) -> total_urls=24
+[2026-11-28 15:54:09]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/cameras.html", "layer": "api", "max_chars": 8500}) -> total_urls=25
+[2026-11-28 15:54:11]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/lights/light_object.html", "layer": "api", "max_chars":) -> total_urls=26
+[2026-11-28 15:54:24]   [Agentic Search t6] read_url({"url": "https://80.lv/articles/create-diverse-wood-assets-with-these-materials-nodes-generators", "layer": "c) -> total_urls=26
+[2026-11-28 15:54:38]   [Agentic Search t6] web_search({"query": "site:cs.cornell.edu/projects/wood supplemental fiber direction", "max_results": 3}) -> total_urls=27
+[2026-11-28 15:54:39]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.Light.html", "layer": "api", "max_chars": 10000}) -> total_urls=28
+[2026-11-28 15:54:41]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/bump.html", "layer": "api", "max_ch) -> total_urls=29
+[2026-11-28 15:58:14]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/rigid_body/world.html", "layer": "api", "max_chars": 7) -> total_urls=30
+[2026-11-28 15:58:16]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.Mesh.html", "layer": "api", "max_chars": 3000}) -> total_urls=31
+[2026-11-28 15:58:18]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.Depsgraph.html", "layer": "api", "max_chars": 8500}) -> total_urls=32
+[2026-11-28 15:58:21]   [Agentic Search t8] read_url({"url": "https://www.cs.cornell.edu/projects/wood/supplemental.html", "layer": "craft", "max_chars": 6000}) -> total_urls=32
+[2026-11-28 15:59:42]   [Plan Critique] thin=True unbacked=6/15 extra_reads=4 rewritten=True
+[2026-11-28 16:00:29]   [API Repair] cards revised after Blender 4.5 RNA check (11 lines of findings)
+[2026-11-28 16:01:00]   [Card Audit PASS] distorted-fiber-walnut-reflectance: 4/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 1 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://www.cs.cornell.edu/projects/wood/supplemental.html', 'https://www.cs.cornell.edu/projects/wood/', 'https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html']
+[2026-11-28 16:01:21]   [Card Audit PASS] motivated-depth-plane-lighting: 4/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 3 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://www.indepthcine.com/videos/interview-lighting', 'https://docs.blender.org/manual/en/4.5/render/lights/light_linking.html', 'https://docs.blender.org/manual/en/4.5/render/cameras.html']
+[2026-11-28 16:01:46]   [Card Audit PASS] supported-terminal-energy-transfer: 4/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://docs.blender.org/api/4.5/bpy.types.Depsgraph.html', 'https://docs.blender.org/manual/en/4.5/physics/rigid_body/properties/collisions.html', 'https://docs.blender.org/api/4.5/bpy.types.RigidBodyWorld.html']
+[2026-11-28 16:01:46] Agentic 3D-Agent Search finished: 30 tool calls, 32 real URLs across {'official_doc': 13, 'qa_forum': 3, 'web_tutorial': 14, 'code_repo': 2}, 3 audited cards.
+[2026-11-28 16:01:46]   [Gate Launch] Testing card 'distorted-fiber-walnut-reflectance' on base 'argus_v64_domino_r0_g0' -> argus_v64_domino_r0_g0_g0 on GPU 3 (45 min)...
+[2026-11-28 16:01:46]   [Gate Launch] Testing card 'motivated-depth-plane-lighting' on base 'argus_v64_domino_r0_g0' -> argus_v64_domino_r0_g0_g1 on GPU 3 (45 min)...
+[2026-11-28 16:16:20]   [Gate Verdict] 'motivated-depth-plane-lighting' (argus_v64_domino_r0_g0->argus_v64_domino_r0_g0_g1, 0 fr): checks 2->0, scores={'look': -2, 'motion': -2, 'task': -2, 'overall': -2}, overall=-2 -> REJECT
+[2026-11-28 17:09:01]   [Gate Verdict] 'distorted-fiber-walnut-reflectance' (argus_v64_domino_r0_g0->argus_v64_domino_r0_g0_g0, 240 fr): checks 2->2, scores={'look': 2, 'motion': 0, 'task': 1, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-28 17:09:01]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round argus_v64_domino_r0_g0_g1 (kept video.mp4 & scripts).
+[2026-11-28 17:09:01]   [Gate Launch] Testing card 'supported-terminal-energy-transfer' on base 'argus_v64_domino_r0_g0' -> argus_v64_domino_r0_g0_g2 on GPU 3 (45 min)...
+[2026-11-28 17:40:57]   [Gate Verdict] 'supported-terminal-energy-transfer' (argus_v64_domino_r0_g0->argus_v64_domino_r0_g0_g2, 240 fr): checks 2->2, scores={'look': 0, 'motion': -1, 'task': 0, 'overall': 0}, overall=+0 -> REJECT
+[2026-11-28 17:40:57]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round argus_v64_domino_r0_g0_g2 (kept video.mp4 & scripts).
+[2026-11-28 17:40:57] Library updated: now holds 2 verified skills! Best after gating = argus_v64_domino_r0_g0_g0 (from 1 adopted gates)
+[2026-11-28 17:40:57] === ARGUS v5.5 COMPLETE: BEST ROUND = argus_v64_domino_r0_g0_g0, VERIFIED SKILLS = 2, VERIFIED CHECKS = 4 ===

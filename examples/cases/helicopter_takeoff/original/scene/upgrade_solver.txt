@@ -1,0 +1,172 @@
+def smooth5(u):
+    u=np.clip(u,0.0,1.0)
+    return u*u*u*(10+u*(-15+6*u))
+
+
+def quintic(t,t0,t1,p0,p1,v0=0,v1=0,a0=0,a1=0):
+    """Hermite segment with matched position, velocity and acceleration (SI units)."""
+    d=t1-t0;u=(t-t0)/d
+    c0=p0;c1=v0*d;c2=a0*d*d/2
+    rhs=np.array([p1-c0-c1-c2,v1*d-c1-2*c2,a1*d*d-2*c2])
+    c3,c4,c5=np.array([[10,-4,.5],[-15,7,-1],[6,-3,.5]])@rhs
+    return float(c0+c1*u+c2*u*u+c3*u**3+c4*u**4+c5*u**5)
+
+
+def trajectory(frame):
+    t=(frame-1)/FPS
+    if t<=1.8:z=-.055
+    elif t<6.0:z=quintic(t,1.8,6.0,-.055,3.15,0,.85,0,0)
+    else:z=quintic(t,6.0,10.0,3.15,6.7,.85,.85,0,0)
+    # Lateral departure begins at .61 rotor radii after skid clearance.
+    if t<=6.0:x=y=0.
+    else:
+        x=quintic(t,6.,10.,0.,-30.,0.,-12.,0.,0.)
+        y=quintic(t,6.,10.,0.,5.,0.,2.,0.,0.)
+    return np.array([x,y,z],float)
+
+
+def climb(frame):
+    return float(trajectory(frame)[2])
+
+
+def rotor_power(t):
+    return .17+.83*min(1.,max(0.,t/3.1))**1.3
+
+
+ROTOR_RADIUS=5.1
+RING_CORE=.72
+SHED_INTERVAL=.72
+
+def airflow(points,t):
+    """Reduced-order moving wall jet plus advected streamfunction vortex rings; not rotor CFD."""
+    source=trajectory(t*FPS+1)
+    x=points[:,0]-source[0];y=points[:,1]-source[1]
+    r=np.sqrt(x*x+y*y+.0225);z=np.maximum(points[:,2],0)
+    strength=15*rotor_power(t)/(1+(max(source[2],0)/4.8)**2)
+    radial=strength*(1-np.exp(-r/1.3))*np.exp(-r/13)*np.exp(-z/1.25)
+    jet=np.zeros_like(points)
+    jet[:,0]=radial*x/r+1.05;jet[:,1]=radial*y/r+.42
+    jet[:,2]=strength*.12*np.exp(-((r-6.3)/2.8)**2)*np.exp(-z/2.4)-strength*.18*np.exp(-(r/3.5)**2)*np.minimum(z,1)
+    for birth in np.arange(.55,min(t,7.3)+.001,SHED_INTERVAL):
+        age=t-birth
+        if age>4.6:continue
+        src=trajectory(birth*FPS+1)
+        xx=points[:,0]-src[0]-1.05*age;yy=points[:,1]-src[1]-.42*age
+        rr=np.sqrt(xx*xx+yy*yy+.04);theta=np.arctan2(yy,xx)
+        radius=5.9+2.8*age
+        core=RING_CORE+.16*age
+        zc=.48+.20*age
+        dr=rr-radius-.25*np.sin(3*theta-.7*age)
+        dz=z-zc
+        asym=1+.28*np.sin(3*theta-.7*age)+.12*np.cos(5*theta+.4*age)
+        amplitude=2.0*rotor_power(birth)/(1+(max(src[2],0)/4.8)**2)*math.exp(-age/2.5)
+        e=np.exp(-(dr*dr+dz*dz)/(core*core))*amplitude*asym
+        ur=2*dz/(core*core)*e
+        uz=(1/rr-2*dr/(core*core))*e
+        jet[:,0]+=ur*xx/rr;jet[:,1]+=ur*yy/rr;jet[:,2]+=uz
+    # Correlated residual eddies are advected with the ambient crosswind.
+    jet[:,0]+=.35*np.sin((points[:,1]-.42*t)*.91+z*1.7)
+    jet[:,1]+=.32*np.sin((points[:,0]-1.05*t)*1.13-z*1.3)
+    jet[:,2]+=.20*np.sin((points[:,0]-1.05*t)*1.31+(points[:,1]-.42*t)*.73)*np.exp(-z/3)
+    return jet
+
+
+def terrain_z(x,y):
+    return (.13*np.sin(x*.081)*np.sin(y*.1)+.025*np.sin(x*.81+y*.7))*np.minimum(np.maximum((x*x+y*y)**.5-7,0)/9,1)
+
+
+def deposit_mass(p,m,origin,voxel,shape):
+    """One trilinear compact kernel, partition of unity, kg/m3; no Gaussian blur."""
+    xyz=(p-origin)/voxel;ijk=np.floor(xyz).astype(np.int32);frac=xyz-ijk
+    out=np.zeros(math.prod(shape),np.float32)
+    for dx in (0,1):
+      for dy in (0,1):
+       for dz in (0,1):
+        ii=ijk+np.array([dx,dy,dz]);w=m*np.prod(np.where(np.array([dx,dy,dz]),frac,1-frac),axis=1)
+        ok=np.all((ii>=0)&(ii<np.array(shape)),axis=1)
+        lin=(ii[ok,0]*shape[1]+ii[ok,1])*shape[2]+ii[ok,2]
+        out+=np.bincount(lin,weights=w[ok],minlength=len(out)).astype(np.float32)
+    return out.reshape(shape)/voxel**3
+
+
+def bake_physics():
+    import openvdb,hashlib
+    CACHE.mkdir(parents=True,exist_ok=True);(CACHE/'dust').mkdir(exist_ok=True)
+    rng=np.random.default_rng(81524)
+    xy=np.concatenate([rng.uniform((-34,-25),(34,45),(17000,2)),rng.uniform((-18,-25),(18,20),(160000,2))])
+    radius=np.linalg.norm(xy,axis=1);xy=xy[radius>6.4+rng.uniform(-.25,.3,len(xy))];n=len(xy)
+    base=np.column_stack((xy,terrain_z(xy[:,0],xy[:,1])+.035)).astype(np.float32)
+    lengths=rng.uniform(.15,.45,n).astype(np.float32);lengths+=np.clip((-base[:,1]-10)/18,0,1)*rng.uniform(.05,.30,n)
+    widths=rng.uniform(.004,.011,n).astype(np.float32);angles=rng.uniform(0,2*math.pi,n).astype(np.float32)
+    foreground=np.linalg.norm(base[:,:2]-np.array([-8.8,-12.5]),axis=1)<1.1
+    lengths[foreground]*=1.65;widths[foreground]*=.6
+    np.savez(CACHE/'grass_static.npz',base=base,lengths=lengths,widths=widths,angles=angles)
+    grass=np.lib.format.open_memmap(CACHE/'grass_bend.npy',mode='w+',dtype='float32',shape=(FRAMES,n,2))
+    bend=np.zeros((n,2),np.float32);bend_vel=np.zeros_like(bend)
+    debris_count=1100;debris=np.lib.format.open_memmap(CACHE/'debris.npy',mode='w+',dtype='float32',shape=(FRAMES,debris_count,6))
+    leaf_pos=np.zeros((debris_count,3),np.float32);leaf_vel=np.zeros_like(leaf_pos)
+    leaf_rot=rng.uniform(-math.pi,math.pi,(debris_count,3)).astype(np.float32);leaf_spin=rng.uniform(-7,7,(debris_count,3)).astype(np.float32)
+    ang=rng.uniform(0,2*math.pi,debris_count);rad=rng.uniform(5.9,8.4,debris_count)
+    leaf_pos[:,0]=rad*np.cos(ang);leaf_pos[:,1]=rad*np.sin(ang);leaf_pos[:,2]=terrain_z(leaf_pos[:,0],leaf_pos[:,1])+.04
+    release=rng.uniform(.6,4.5,debris_count);drag=rng.uniform(.8,2.1,(debris_count,1)).astype(np.float32)
+    capacity=100000;pos=np.zeros((capacity,3),np.float32);vel=np.zeros_like(pos);mass=np.zeros(capacity,np.float32)
+    rng.uniform(3.5,7.5,capacity) # Preserve the original random stream before new reservoir sampling.
+    # Calibration guess: a 1 m2 test patch holds .35 kg of mobilizable fine sediment.
+    gx,gy=np.meshgrid(np.arange(-12,12.1,.6),np.arange(-12,12.1,.6),indexing='ij')
+    cells=np.column_stack((gx.ravel(),gy.ravel(),np.full(gx.size,.08))).astype(np.float32)
+    rr=np.linalg.norm(cells[:,:2],axis=1);cells=cells[(rr>6.45)&(rr<11.5)];rr=np.linalg.norm(cells[:,:2],axis=1)
+    hetero=(.22+.78*(.5+.5*np.sin(cells[:,0]*1.3+np.cos(cells[:,1]*.8)))**2)
+    reservoir=.35*.36*hetero*np.exp(-(rr-6.45)/3.5);initial=float(reservoir.sum())
+    origin=np.array([-25,-21,-.2],np.float32);voxel=.20;shape=(270,240,48)
+    substeps=12;dt=1/(FPS*substeps);tau=.020;omega=7.;cursor=0
+    emitted=settled=escaped=0.;peak_speed=0.;records=[];started=time.monotonic()
+    for frame in range(1,FRAMES+1):
+        t=(frame-1)/FPS
+        ground_air=airflow(cells,t);speed=np.linalg.norm(ground_air[:,:2],axis=1)
+        rate=1.0*reservoir*np.maximum((speed/2.8)**2-1,0)
+        dm=np.minimum(reservoir,rate/FPS);reservoir-=dm;total=float(dm.sum())
+        amount=min(500,capacity-cursor) if total>1.e-7 else 0
+        if amount:
+            ids=np.arange(cursor,cursor+amount);cursor+=amount
+            pick=rng.choice(len(cells),amount,p=dm/dm.sum())
+            pos[ids]=cells[pick];pos[ids,:2]+=rng.uniform(-.28,.28,(amount,2));pos[ids,2]=terrain_z(pos[ids,0],pos[ids,1])+rng.uniform(.03,.11,amount)
+            vel[ids]=airflow(pos[ids],t)*.45;mass[ids]=total/amount;emitted+=total
+        elif total:reservoir+=dm
+        for step in range(substeps):
+            ts=t+step*dt;active=mass>0;p=pos[active];v=vel[active];m=mass[active]
+            air=airflow(p,ts);peak_speed=max(peak_speed,float(np.max(np.linalg.norm(air,axis=1))) if len(air) else 0)
+            v+=(air-v)*(dt/tau);v[:,2]-=.16*dt/tau;p+=v*dt
+            floor=terrain_z(p[:,0],p[:,1])+.025;hit=p[:,2]<floor
+            p[hit,2]=floor[hit];v[hit,2]=np.maximum(0,-v[hit,2]*.15)
+            # Real ground deposition and open-domain loss replace lifetime/global-opacity fading.
+            land=hit&(np.linalg.norm(air[:,:2],axis=1)<2.5)
+            settled+=float(m[land].sum());m[land]=0
+            outside=np.any((p<origin+voxel)|(p>origin+(np.array(shape)-2)*voxel),axis=1)
+            escaped+=float(m[outside].sum());m[outside]=0
+            pos[active]=p;vel[active]=v;mass[active]=m
+            if step%3==0:
+                force=airflow(base,ts)[:,:2];target=np.tanh(force/5.5)*.91
+            bend_vel+=(49*(target-bend)-8.3*bend_vel)*dt;bend+=bend_vel*dt
+            leaf_air=airflow(leaf_pos,ts);relative=leaf_air-leaf_vel
+            # Finite aerodynamic response, with turbulent vertical velocity and plate lift.
+            la=relative/.12;la[:,2]+=.26*np.sum(relative[:,:2]**2,axis=1)*np.exp(-np.maximum(leaf_pos[:,2],0)/2.2)-9.81
+            released=(release<=ts)&(np.linalg.norm(leaf_air,axis=1)>2.0)
+            la[~released]=0;leaf_vel+=la*dt;leaf_pos+=leaf_vel*dt
+            floor=terrain_z(leaf_pos[:,0],leaf_pos[:,1])+.025;hit=leaf_pos[:,2]<floor
+            leaf_pos[hit,2]=floor[hit];leaf_vel[hit,2]=np.maximum(0,-leaf_vel[hit,2]*.24);leaf_vel[hit,:2]*=.90
+            leaf_rot[released]+=leaf_spin[released]*dt
+        grass[frame-1]=bend;debris[frame-1,:,:3]=leaf_pos;debris[frame-1,:,3:]=leaf_rot
+        valid=mass>0;p=pos[valid];m=mass[valid];density=deposit_mass(p,m,origin,voxel,shape)
+        grid=openvdb.FloatGrid();grid.name='density';grid.gridClass=openvdb.GridClass.FOG_VOLUME
+        transform=openvdb.createLinearTransform(voxelSize=voxel);transform.postTranslate(tuple(float(v) for v in origin));grid.transform=transform;grid.copyFromArray(density)
+        openvdb.write(str(CACHE/'dust'/f'dust_{frame:04d}.vdb'),grids=[grid])
+        radial=np.linalg.norm(p[:,:2],axis=1)
+        hist=np.histogram(radial,bins=np.arange(0,40.5,.5),weights=m)[0]
+        order=np.argsort(p[:,2]);cdf=np.cumsum(m[order]);q=np.interp(np.array([.1,.5,.9])*cdf[-1],cdf,p[order,2]).tolist() if len(m) else [0,0,0]
+        record=dict(frame=frame,emission_kg=total,airborne_kg=float(m.sum()),grid_kg=float(density.sum(dtype=np.float64)*voxel**3),reservoir_kg=float(reservoir.sum()),emitted_kg=emitted,settled_kg=settled,escaped_kg=escaped,z_quantiles_m=q,radial_mass_kg=hist.tolist(),debris_above_20cm=int(np.sum(leaf_pos[:,2]-terrain_z(leaf_pos[:,0],leaf_pos[:,1])>.20)),checksum=hashlib.sha256(density.tobytes()).hexdigest()[:16])
+        records.append(record)
+        if frame in (48,80,120,160,180,200,225,240):np.savez(CACHE/f'upgraded_{frame:04d}.npz',positions=p,mass=m,density=density,origin=origin,voxel=voxel)
+        if frame%24==0:print('PHYSICS',frame,'mass',round(float(m.sum()),3),'seconds',round(time.monotonic()-started,1),flush=True)
+    grass.flush();debris.flush()
+    report=dict(solver='Reduced-order advected vortex rings; Newton/drag dust and leaves; damped spring grass. NOT full rotor CFD.',seed=81524,frames=FRAMES,timestep=dt,substeps=substeps,tau_min=tau,spring_omega=omega,voxel_m=voxel,ring_core_m=RING_CORE,ring_shed_seconds=SHED_INTERVAL,peak_speed=peak_speed,cfl_displacement_voxels=peak_speed*dt/voxel,dt_limits=dict(cfl=.5*voxel/peak_speed,drag=.25*tau,spring=.2/omega),initial_reservoir_kg=initial,loading_guess_kg_m2=.35,grass_blades=n,airborne_debris=debris_count,cache=str(CACHE),seconds=time.monotonic()-started,records=records)
+    (ROOT/'out/physics_audit.json').write_text(json.dumps(report,indent=2))

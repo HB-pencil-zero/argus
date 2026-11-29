@@ -1,0 +1,336 @@
+{
+ "version": "c1-1127-v2",
+ "selection": {
+  "action_window": [
+   5,
+   223
+  ],
+  "crop_box": [
+   0.0,
+   0.3164,
+   1.0,
+   1.0
+  ],
+  "detail_frames": [
+   26,
+   85,
+   142,
+   201
+  ],
+  "timeline_frames": [
+   1,
+   48,
+   96,
+   144,
+   192,
+   240
+  ]
+ },
+ "continuity": {
+  "fires": false,
+  "breaks": []
+ },
+ "identity": {
+  "fires": false,
+  "mismatches": []
+ },
+ "description": {
+  "substances": [
+   {
+    "name": "Teal domino bodies",
+    "appearances": [
+     {
+      "where": "Standing domino rows before and ahead of the falling wave",
+      "panels": "image1 #1-#4; image2 #1-#5",
+      "colour": "Dark blue-green/teal, with lighter teal edges",
+      "opacity": "opaque",
+      "reads_as": "plastic"
+     },
+     {
+      "where": "Tilting and fallen dominoes along the spiral",
+      "panels": "image1 #1-#4; image2 #2-#6",
+      "colour": "Blue-green/teal; some exposed faces and edges appear pale grey-green or nearly white",
+      "opacity": "opaque",
+      "reads_as": "plastic"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Orange-red domino bodies",
+    "appearances": [
+     {
+      "where": "Standing accent dominoes distributed among the teal rows",
+      "panels": "image1 #1-#4; image2 #1-#5",
+      "colour": "Orange-red, with brighter orange edges",
+      "opacity": "opaque",
+      "reads_as": "plastic"
+     },
+     {
+      "where": "Tilting and fallen accent dominoes within the moving wave",
+      "panels": "image1 #1-#4; image2 #2-#5",
+      "colour": "Orange-red to coral-orange on brighter faces",
+      "opacity": "opaque",
+      "reads_as": "plastic"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Light-coloured domino pips and face markings",
+    "appearances": [
+     {
+      "where": "Markings on upright teal and orange-red domino faces",
+      "panels": "image1 #1-#4; image2 #1-#5",
+      "colour": "White to pale cream or light grey",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Markings on tilted and fallen domino faces",
+      "panels": "image1 #1-#4; image2 #2-#6",
+      "colour": "White to pale cream, with shaded markings appearing grey",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Wooden tabletop",
+    "appearances": [
+     {
+      "where": "Surface beneath the standing and falling domino spirals",
+      "panels": "image1 #1-#4; image2 #1-#5",
+      "colour": "Warm medium brown with reddish-orange tones and darker wood grain",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Final view around the cup and fallen dominoes",
+      "panels": "image2 #6",
+      "colour": "Warm orange-brown, with darker brown shaded areas",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Gold-coloured cup body",
+    "appearances": [
+     {
+      "where": "Cup lying on its side beside the domino layout",
+      "panels": "image1 #3; image2 #4",
+      "colour": "Golden yellow exterior with cream-white highlights and brown shaded edges",
+      "opacity": "opaque",
+      "reads_as": "metal"
+     },
+     {
+      "where": "Final close view of the cup exterior, rim and open interior",
+      "panels": "image2 #6",
+      "colour": "Gold exterior and rim; interior appears dark brown to nearly black",
+      "opacity": "opaque",
+      "reads_as": "metal"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Small reflective ball",
+    "appearances": [
+     {
+      "where": "On the tabletop near the gold cup",
+      "panels": "image1 #3; image2 #4",
+      "colour": "Silver-grey with a bright white highlight and dark reflected areas",
+      "opacity": "opaque",
+      "reads_as": "metal"
+     },
+     {
+      "where": "Visible at the lower part of the cup opening",
+      "panels": "image2 #6",
+      "colour": "Dark silver-grey with a small bright highlight",
+      "opacity": "opaque",
+      "reads_as": "metal"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Thin gold-coloured rods or rails",
+    "appearances": [
+     {
+      "where": "Near the cup on the tabletop",
+      "panels": "image1 #3; image2 #4",
+      "colour": "Muted gold/yellow-brown",
+      "opacity": "opaque",
+      "reads_as": "metal"
+     },
+     {
+      "where": "Two thin lengths extending from the cup area toward the fallen dominoes",
+      "panels": "image2 #6",
+      "colour": "Gold to pale yellow along illuminated edges",
+      "opacity": "opaque",
+      "reads_as": "metal"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Book page blocks",
+    "appearances": [
+     {
+      "where": "Stacked books behind the domino layout",
+      "panels": "image1 #4; image2 #1-#5",
+      "colour": "White, ivory and pale cream, with grey shaded edges",
+      "opacity": "opaque",
+      "reads_as": "paper"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Grey book covers",
+    "appearances": [
+     {
+      "where": "Upper book in the background stack",
+      "panels": "image2 #1-#5",
+      "colour": "Light grey with blue-grey shaded edges",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Book lying on the tabletop behind the cup",
+      "panels": "image2 #6",
+      "colour": "Grey upper surface and dark blue-grey edge",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Orange book cover",
+    "appearances": [
+     {
+      "where": "Middle book in the background stack",
+      "panels": "image2 #1-#5",
+      "colour": "Muted orange/coral with darker orange edges",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Pale cream book cover",
+    "appearances": [
+     {
+      "where": "Lower book in the background stack",
+      "panels": "image1 #4; image2 #1-#5",
+      "colour": "Pale cream to light beige, with slightly green-grey shaded areas",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Background wooden shelf",
+    "appearances": [
+     {
+      "where": "Horizontal shelf behind the tabletop",
+      "panels": "image2 #1-#4",
+      "colour": "Warm reddish brown with a darker underside",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Dark shelf supports",
+    "appearances": [
+     {
+      "where": "Vertical supports beneath the background shelf",
+      "panels": "image2 #1-#4",
+      "colour": "Dark charcoal to nearly black",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Background wall surface",
+    "appearances": [
+     {
+      "where": "Wall behind the shelf and tabletop",
+      "panels": "image2 #1-#5",
+      "colour": "Muted blue-grey to green-grey, darker in shadow",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Background beyond the tabletop in the final view",
+      "panels": "image2 #6",
+      "colour": "Very dark grey-brown in shadow",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   }
+  ]
+ },
+ "evidence": [
+  "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0_g0/substance_detail.jpg",
+  "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0_g0/substance_timeline.jpg"
+ ],
+ "sources": [
+  {
+   "url": "https://filmlifestyle.com/continuity-error-in-film/",
+   "quote": "A continuity error in film occurs when there's an inconsistency in the story or visual elements from one scene to the next."
+  },
+  {
+   "url": "https://blog.studiovity.com/script-supervisor-role-in-film-production/",
+   "quote": "Similarly, the level of liquid in a glass must remain consistent."
+  },
+  {
+   "url": "https://www.keheka.com/tech-check-checklist/",
+   "quote": "Check that the overall look, CG lineup, colour grading, positioning and timing of elements, haze level, and any other specific characteristics are all matching up with the hero/reference shot."
+  },
+  {
+   "url": "https://3dmodelingservice.com/material-and-texture-tips-for-realistic-renders/",
+   "quote": "Color liquids and tinted glass through absorption or volume color, not through the surface color, so thicker areas look deeper."
+  }
+ ]
+}
