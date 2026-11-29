@@ -1,0 +1,6 @@
+# C22 11-29: key-event fix test. Same fresh setup as C11 (zero-start round 0 + the case's verified seed cards), one per GPU.
+# gpu exp task backend seed-round seed-library seed-mode r0-min gate-min
+0 c22_vase_shatter       vase_shatter.md       astra_sub500 - examples/cases/vase_shatter/skill_library/skills.json       round0 48 45
+1 c22_campfire_push      campfire_push.md      astra_sub500 - examples/cases/campfire_push/skill_library/skills.json      round0 90 75
+2 c22_domino_chain       domino_chain.md       astra_sub500 - examples/cases/domino_chain/skill_library/skills.json       round0 48 45
+3 c22_helicopter_takeoff helicopter_takeoff.md astra_sub500 - examples/cases/helicopter_takeoff/skill_library/skills.json round0 48 45

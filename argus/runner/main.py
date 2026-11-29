@@ -23,6 +23,7 @@ from argus.search import agentic_search as AS
 from argus.teacher import blind_review
 from argus.teacher.common import task_brief
 from argus.teacher import substance_check  # Claude C1 11-27: substance continuity/identity (veto if validated)
+from argus.teacher import key_event as KE  # Claude C22 11-29: full-video motion sheet + key-event strip + key-event gate
 from argus.library.rubric_integration import review_round, failure_images, veto_regressions, public_checks, gate_counts
 
 W = str(config.WORKSPACE)          # env ARGUS_WORKSPACE: rounds/, argus_auto_runs/, codex_home*/
@@ -537,8 +538,12 @@ def teacher_diagnose(round_name, task_text, checks, exp_dir, round_idx, log_fn):
         out_hero=os.path.join(ddir, "hero_4k.jpg"),
     )
     code_summary = extract_code_summary(rdir, max_chars=7500)
+    fdir = os.path.join(rdir, "out", "frames")
+    has_motion = KE.build_motion_sheet(fdir, os.path.join(ddir, "motion.jpg"))
+    has_key = has_motion and KE.build_key_strip(fdir, os.path.join(ddir, "key_event.jpg"), KE.auto_key_window(fdir))
 
     imgs = [os.path.join(ddir, "hero_4k.jpg"), os.path.join(ddir, "sheet.jpg"), os.path.join(ddir, "detail.jpg")] if has_sheets else []
+    imgs += [os.path.join(ddir, n) for n, ok in (("motion.jpg", has_motion), ("key_event.jpg", has_key)) if ok]
     imgs += failure_images(chk_res)
     prompt = f"""You are a ruthless, Reference-Free Feature-Film VFX Supervisor & Technical Director in Argus v5.
 Your standard is an award-winning Blender Cycles photorealistic short film (comparable to top human / frontier-agent studio builds).
@@ -563,6 +568,9 @@ Inspect ALL THREE visual artifacts together:
 1. `hero_4k.jpg` (high-resolution 2x2 keyframes at f001, 33%, 66%, final — inspect micro-textures, lighting, atmosphere, sky/cloud/water/snow/material realism!)
 2. `sheet.jpg` (16-frame timeline — inspect temporal arc, motion continuity, physics progression, opening frame stability)
 3. `detail.jpg` (6-panel 1:1 close-up strip — inspect surface shading, contact realism, artifacts, faceting, clipping)
+4. `motion.jpg` (EVERY 4th frame of the full video) and 5. `key_event.jpg` (12 dense frames of the most active window).
+
+{KE.DIAG_RULES}
 
 Evaluate ruthlessly across ALL 5 cinema axes:
 1. 3-Plane Composition, Real-World Scale & Depth Layering: Does the shot feature a true asymmetric foreground framing anchor, an accurately proportioned off-center midground hero, and an unobstructed receding background vista? Immediately flag flat 50/50 horizon splits, cramped "closed diorama" backdrops, symmetrical toy-like props, oversized/chunky procedural hero assets, or awkward opening frames (f001)!
@@ -589,11 +597,18 @@ Return JSON:
   "solved": bool,
   "search_mode": "symptom" | "method",
   "preserved_strengths": ["specific working strength 1", "..."],
+  {KE.KEY_EVENT_SCHEMA},
   "failures": [
     {{"id": "F1", "symptom": "concise visual/physical defect", "code_root_cause": "exact parameter/node/setup cause in make_scene.py"}}
   ]
 }}"""
     diag = llm_json(prompt, images=imgs)
+    ke = diag.get("key_event") if isinstance(diag.get("key_event"), dict) else {}
+    ke.setdefault("weak", False)
+    ke["weak"] = bool(ke.get("weak"))
+    nfr = len(load_clean_frames(fdir))
+    ke["frames"] = KE.clamp_window(ke.get("frames") or [], nfr, pad=0.0) or KE.auto_key_window(fdir)
+    diag["key_event"] = ke
     for rule_id, result in chk_res.items():
         if not result['passed']:
             diag.setdefault('failures', []).append({'id': 'rubric_' + rule_id, 'symptom': result['reason'], 'rule_id':rule_id, 'severity':result['severity'],
@@ -620,6 +635,8 @@ Return JSON:
     ]
     for s in diag.get("preserved_strengths", []):
         md_lines.append(f"- {s}")
+    md_lines += ["", "## Key Event", f"- {ke.get('name', '?')} (frames {ke.get('frames')}): {'WEAK' if ke.get('weak') else 'ok'}",
+                 f"- Real reference: {ke.get('real_reference', '')}"] + [f"- defect: {d}" for d in (ke.get('defects') or [])]
     md_lines.append("")
     md_lines.append("## Diagnosed Visual Gaps & Code Root Causes To Fix")
     for f in diag.get("failures", []):
@@ -628,11 +645,12 @@ Return JSON:
         md_lines.append(f"- **{f.get('id')}**{advisory}: {f.get('symptom')}" + (f"\n  - *Code Root Cause*: {rc}" if rc else ""))
     open(os.path.join(ddir, "diagnosis.md"), "w").write("\n".join(md_lines) + "\n")
 
+    log_fn(f"Teacher diagnosis on {round_name}: key_event='{str(ke.get('name', ''))[:60]}' frames={ke.get('frames')} weak={ke.get('weak')} ids={ke.get('failure_ids')}")
     log_fn(f"Teacher diagnosis on {round_name}: checks={passed}/{total}, quality={diag.get('visual_quality_1_to_5')}/5, preserved={len(diag.get('preserved_strengths',[]))}, failures={[f['id']+':'+f['symptom'][:55] for f in diag.get('failures',[])]}")
     return diag
 
 
-def pair_judge_noref(task_text, checks, round_a, round_b, out_dir, target_fix="", preserved_strengths=()):
+def pair_judge_noref(task_text, checks, round_a, round_b, out_dir, target_fix="", preserved_strengths=(), key_event=None):
     """Position-swapped High-Res Tri-View Blind Pairwise Judge (hero_4k + sheet + detail)."""
     os.makedirs(out_dir, exist_ok=True)
     ta = inspect_round_telemetry(os.path.join(W, "rounds", round_a))
@@ -690,8 +708,9 @@ def pair_judge_noref(task_text, checks, round_a, round_b, out_dir, target_fix=""
 ---{focus_note}{pres_note}
 
 Compare Candidate A (first {len(first_imgs)} images) vs Candidate B (next {len(sec_imgs)} images).
-Each group begins with hero keyframes, timeline and close-ups, followed by rubric evidence in this order:
-A: {[os.path.basename(path) for path in first_imgs[3:]]}; B: {[os.path.basename(path) for path in sec_imgs[3:]]}.
+Each group begins with hero keyframes, timeline, close-ups and a full-video motion sheet (every 4th frame; judge `motion` from it),
+followed by rubric evidence in this order:
+A: {[os.path.basename(path) for path in first_imgs[4:]]}; B: {[os.path.basename(path) for path in sec_imgs[4:]]}.
 Candidate A telemetry & checks: {json.dumps(compact_t(first_t, first_c))}
 Candidate B telemetry & checks: {json.dumps(compact_t(sec_t, sec_c))}
 Candidate A independent blind description and brief mismatches: {json.dumps(first_blind, ensure_ascii=False)}
@@ -708,21 +727,28 @@ Do NOT default to "same" when one candidate has a clear high-res improvement in 
 Return JSON: {{"look": ["A"|"B"|"same", "why"], "motion": ["A"|"B"|"same", "why"], "task": ["A"|"B"|"same", "why"], "overall": ["A"|"B"|"same", "why"]}}"""
         return _pair_verdict_json(p, first_imgs + sec_imgs)
 
-    imgs_a = [os.path.join(out_dir, "A_hero.jpg"), os.path.join(out_dir, "A.jpg"), os.path.join(out_dir, "A_detail.jpg")]
-    imgs_b = [os.path.join(out_dir, "B_hero.jpg"), os.path.join(out_dir, "B.jpg"), os.path.join(out_dir, "B_detail.jpg")]
+    fa, fb = (os.path.join(W, "rounds", r, "out", "frames") for r in (round_a, round_b))
+    KE.build_motion_sheet(fa, os.path.join(out_dir, "A_motion.jpg"))
+    KE.build_motion_sheet(fb, os.path.join(out_dir, "B_motion.jpg"))
+    imgs_a = [os.path.join(out_dir, "A_hero.jpg"), os.path.join(out_dir, "A.jpg"), os.path.join(out_dir, "A_detail.jpg"), os.path.join(out_dir, "A_motion.jpg")]
+    imgs_b = [os.path.join(out_dir, "B_hero.jpg"), os.path.join(out_dir, "B.jpg"), os.path.join(out_dir, "B_detail.jpg"), os.path.join(out_dir, "B_motion.jpg")]
     imgs_a += failure_images(ca)
     imgs_b += failure_images(cb)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
         fut_ab = ex.submit(ask_one, ta, ca, imgs_a, blind_a, tb, cb, imgs_b, blind_b)
         fut_ba = ex.submit(ask_one, tb, cb, imgs_b, blind_b, ta, ca, imgs_a, blind_a)
+        # Claude C22 11-29: separate key-event judge (full-video motion sheet + dense key-event strip, both orders)
+        fut_ke = ex.submit(KE.judge_key_event, llm_json, task_text, key_event, fa, fb, os.path.join(out_dir, "key_event"),
+                           min(ta["frame_count"], tb["frame_count"]))
         ab = fut_ab.result()
         ba = fut_ba.result()
+        ke_v = fut_ke.result()
     scores = {}
     for k in ("look", "motion", "task", "overall"):
         scores[k] = {"B": 1, "A": -1}.get(ab[k][0], 0) + {"A": 1, "B": -1}.get(ba[k][0], 0)
     res = {
         "scores": scores, "overall": scores["overall"], "ab": ab, "ba": ba,
-        "blind_a": blind_a, "blind_b": blind_b,
+        "blind_a": blind_a, "blind_b": blind_b, "key_event": ke_v,
     }
     return finish(res)
 
@@ -758,6 +784,7 @@ def search_mixed_sources_for_failures(task_text, diag, exp_dir, round_idx, log_f
         code_context=diag.get("code_summary", ""),
         visual_quality=int(diag.get("visual_quality_1_to_5", 1) or 1),
         rejected_cards=rejected_cards,
+        key_event=diag.get("key_event"),
     )
 
 
@@ -1033,8 +1060,31 @@ FIRST inspect `teacher_feedback/diagnosis.md`, `teacher_feedback/hero_4k.jpg`, `
     return nf
 
 
+# Claude C22 11-29: wall clock. C11's runs were killed by the 3.5 h runner timeout mid-merge / mid-gate; every launch now
+# checks that the student budget + judging still fits before it starts (--wall-min; 0 = no limit).
+DEADLINE = [0.0]
+JUDGE_MIN = 10      # sheets + blind review + 2 pair judges + 2 key-event judges, typical 5-9 min
+SEARCH_MIN = 25     # diagnosis + agentic search + audit, typical 12-22 min
+
+
+def time_left_min():
+    return float("inf") if not DEADLINE[0] else (DEADLINE[0] - time.time()) / 60.0
+
+
+def fits(minutes, what, log_fn):
+    left = time_left_min()
+    if left >= minutes:
+        return True
+    log_fn(f"  [Wall Clock] skip {what}: needs ~{minutes:.0f} min, {left:.0f} min left")
+    return False
+
+
 def _should_adopt(verdict):
     if verdict.get('new_veto_failures'):
+        return False
+    # Claude C22 11-29: per-event check. A weak key event must visibly improve (key-event judge, both orders); a fine one
+    # must not regress. C11: vase cards were adopted +2 for 'incremental material-detail gain' while the shatter stayed bad.
+    if not KE.key_event_gate(verdict.get("key_event"))[0]:
         return False
     ov = verdict.get("overall", -2)
     sc = verdict.get("scores") or {}
@@ -1054,6 +1104,8 @@ def _should_adopt(verdict):
 def _is_pareto_candidate(verdict):
     if verdict.get('new_veto_failures'):
         return False
+    if int((verdict.get("key_event") or {}).get("score", 0)) < 0:
+        return False        # made the key event worse: polishing the same card will not fix that
     sc = verdict.get("scores") or {}
     ca, cb = verdict.get("checks_a", 0), verdict.get("checks_b", 0)
     if cb < ca:
@@ -1085,14 +1137,16 @@ def run_gate_candidates(base_round, cand_cards, task_file, task_text, checks, di
             task_text, checks, tested_base, gname, vdir,
             target_fix=card.get("fixes", ""),
             preserved_strengths=base_diag.get("preserved_strengths", []),
+            key_event=base_diag.get("key_event"),
         )
         ov = verdict["overall"]
         sc = verdict.get("scores", {})
         ca, cb = verdict.get("checks_a", 0), verdict.get("checks_b", 0)
         adopt = _should_adopt(verdict)
         winner_round = gname
+        card["key_event_score"] = int((verdict.get("key_event") or {}).get("score", 0))
 
-        if pareto_polish and (not adopt) and _is_pareto_candidate(verdict):
+        if pareto_polish and (not adopt) and _is_pareto_candidate(verdict) and fits(max(22, gate_minutes // 2) + JUDGE_MIN, f"Pareto polish of '{cname}'", log_fn):
             log_fn(f"  [Gate Pareto Hit] '{cname}' ({gname}, {nf} fr): scores={sc} -> triggering 1-shot Pareto Auto-Polish!")
             pname = f"{gname}_p"
             nf_p = run_pareto_polish(
@@ -1104,21 +1158,27 @@ def run_gate_candidates(base_round, cand_cards, task_file, task_text, checks, di
                 task_text, checks, tested_base, pname, pvdir,
                 target_fix=card.get("fixes", ""),
                 preserved_strengths=base_diag.get("preserved_strengths", []),
+                key_event=base_diag.get("key_event"),
             )
             ov_p = pverdict["overall"]
             sc_p = pverdict.get("scores", {})
             ca_p, cb_p = pverdict.get("checks_a", 0), pverdict.get("checks_b", 0)
             adopt_p = _should_adopt(pverdict)
-            log_fn(f"  [Pareto Verdict] '{cname}' ({tested_base}->{pname}, {nf_p} fr): checks {ca_p}->{cb_p}, scores={sc_p}, overall={ov_p:+d} -> {'ADOPT' if adopt_p else 'REJECT'}")
+            log_fn(f"  [Pareto Verdict] '{cname}' ({tested_base}->{pname}, {nf_p} fr): checks {ca_p}->{cb_p}, scores={sc_p}, overall={ov_p:+d}, "
+                   f"key_event: {KE.key_event_gate(pverdict.get('key_event'))[1]} -> {'ADOPT' if adopt_p else 'REJECT'}")
             if adopt_p:
                 adopt, ov, sc, ca, cb, nf, winner_round = True, ov_p, sc_p, ca_p, cb_p, nf_p, pname
+                card["key_event_score"] = int((pverdict.get("key_event") or {}).get("score", 0))
         else:
             status_str = "ADOPT" if adopt else "REJECT"
-            log_fn(f"  [Gate Verdict] '{cname}' ({tested_base}->{gname}, {nf} fr): checks {ca}->{cb}, scores={sc}, overall={ov:+d} -> {status_str}")
+            log_fn(f"  [Gate Verdict] '{cname}' ({tested_base}->{gname}, {nf} fr): checks {ca}->{cb}, scores={sc}, overall={ov:+d}, "
+                   f"key_event: {KE.key_event_gate(verdict.get('key_event'))[1]} -> {status_str}")
         return j, adopt, card, tested_base, winner_round, ov, sc, ca, cb
 
     for batch_start in range(0, len(cand_cards), step):
         batch = cand_cards[batch_start:batch_start + step]
+        if not fits(gate_minutes + JUDGE_MIN, f"gate batch {[c['name'] for c in batch]}", log_fn):
+            break
         procs = []
         for idx, card in enumerate(batch):
             j = batch_start + idx
@@ -1149,7 +1209,8 @@ def run_gate_candidates(base_round, cand_cards, task_file, task_text, checks, di
         for j, adopt, card, tested_base, winner_round, ov, sc, ca, cb in results:
             if adopt:
                 card["verified_on"] = winner_round
-                card["gate_verdict"] = {"base": tested_base, "checks_before": ca, "checks_after": cb, "scores": sc, "pairwise_overall": ov}
+                card["gate_verdict"] = {"base": tested_base, "checks_before": ca, "checks_after": cb, "scores": sc, "pairwise_overall": ov,
+                                        "key_event_score": card.get("key_event_score", 0)}
                 axis_sum = sum((sc or {}).get(k, 0) for k in ("look", "motion", "task"))
                 kept.append((card, winner_round, ov, cb, axis_sum))
                 if chain_gates:
@@ -1276,6 +1337,9 @@ def main():
     ap.add_argument("--r0-min", type=int, default=45)
     ap.add_argument("--gate-min", type=int, default=36)
     ap.add_argument("--improve-min", type=int, default=48)
+    ap.add_argument("--wall-min", type=int, default=0,
+                    help="wall-clock budget of the whole run in minutes (0 = none). Gates, Pareto polishes, merges and extra "
+                         "rounds are only launched when their student budget + judging still fits (C22 11-29).")
     ap.add_argument("--dry-run", action="store_true",
                     help="no model calls, no students/renders: resolve config, load task + rubric/skill libraries, "
                          "write the TASK.md / gate cards that would be handed to students, print the commands. "
@@ -1325,6 +1389,8 @@ def main():
 
     task_text = open(args.task).read()
     target_frames = infer_target_frames(task_text)
+    if args.wall_min > 0:
+        DEADLINE[0] = time.time() + 60.0 * args.wall_min
     lib_path = os.path.join(exp_dir, "library", "skills.json")
     library = json.load(open(lib_path)) if os.path.exists(lib_path) else []
     seeded_cards = []
@@ -1338,7 +1404,7 @@ def main():
             open(os.path.join(exp_dir, "library", "verified_library.md"), "w").write("\n".join(format_card_md(c) for c in library))
     rejected_history = []
 
-    log_fn(f"=== ARGUS v5 START: exp={args.exp}, backend={args.backend} ({ACTIVE_BACKEND['model']}), gpu={args.gpu}, gate_parallel={args.gate_parallel}, zero_start={not bool(args.seed_round)}, chain_gates={args.chain_gates}, warm_start={args.warm_start}, pareto_polish={args.pareto_polish}, rounds={args.rounds}, target_frames={target_frames} ===")
+    log_fn(f"=== ARGUS v5 START: exp={args.exp}, wall_min={args.wall_min or 'none'}, backend={args.backend} ({ACTIVE_BACKEND['model']}), gpu={args.gpu}, gate_parallel={args.gate_parallel}, zero_start={not bool(args.seed_round)}, chain_gates={args.chain_gates}, warm_start={args.warm_start}, pareto_polish={args.pareto_polish}, rounds={args.rounds}, target_frames={target_frames} ===")
     if seeded_cards:
         log_fn(f"Seed skill library {args.library}: {len(seeded_cards)} verified cards -> "
                + ("round-0 gate candidates" if args.seed_mode == "gate" else "round 0 student"))
@@ -1360,6 +1426,8 @@ def main():
 
     force_next_mode = None
     for r in range(args.rounds):
+        if r > 0 and not fits(SEARCH_MIN + args.gate_min + JUDGE_MIN, f"round {r}", log_fn):
+            break
         diag = teacher_diagnose(best_round, task_text, checks, exp_dir, r, log_fn)
         if diag.get("solved") and diag.get("all_checks_passed") and diag.get("visual_quality_1_to_5", 0) >= 5:
             log_fn(f"Task fully solved at {best_round} (5/5 Cinema Quality)! Stopping early.")
@@ -1396,7 +1464,8 @@ def main():
         open(os.path.join(exp_dir, "library", "verified_library.md"), "w").write("\n".join(format_card_md(c) for c in library))
 
         # Rank winning gates by (checks_after, overall, axis_sum)
-        ranked_wins = sorted(kept_tuples, key=lambda x: (x[3], x[2], x[4]), reverse=True)
+        # Claude C22 11-29: the key-event improvement ranks before the overall vote
+        ranked_wins = sorted(kept_tuples, key=lambda x: (x[3], x[0].get("key_event_score", 0), x[2], x[4]), reverse=True)
         best_after_gates = chained_best if args.chain_gates else ranked_wins[0][1]
         log_fn(f"Library updated: now holds {len(library)} verified skills! Best after gating = {best_after_gates} (from {len(kept_tuples)} adopted gates)")
 
@@ -1407,6 +1476,8 @@ def main():
             log_fn(f"=== Incremental 1-by-1 Surgical Merge of {len(ranked_wins) - 1} runner-up winning card(s) onto {best_round} ===")
             for mi, (m_card, m_wround, m_ov, m_cb, m_asum) in enumerate(ranked_wins[1:], start=1):
                 merge_name = f"{args.exp}_r{r}_m{mi}"
+                if not fits(args.gate_min + JUDGE_MIN + 6, f"merge {mi} ('{m_card['name']}')", log_fn):
+                    break
                 m_diag = teacher_diagnose(best_round, task_text, checks, exp_dir, f"{r}_premerge_{mi}", log_fn)
                 if m_diag.get("solved") and m_diag.get("all_checks_passed") and m_diag.get("visual_quality_1_to_5", 0) >= 5:
                     log_fn(f"Champion {best_round} already reached 5/5! Skipping remaining merges.")
@@ -1428,7 +1499,7 @@ def main():
                 subprocess.run(cmd, cwd=W, env=dict(os.environ, OMP_NUM_THREADS="16"))
                 nf_m = wait_blender_settled(merge_name, target_frames=target_frames)
                 cmp_dir = os.path.join(exp_dir, f"merge_cmp_{best_round}_vs_{merge_name}")
-                verdict = pair_judge_noref(task_text, checks, best_round, merge_name, cmp_dir, target_fix=m_card.get("fixes", ""), preserved_strengths=m_diag.get("preserved_strengths", []))
+                verdict = pair_judge_noref(task_text, checks, best_round, merge_name, cmp_dir, target_fix=m_card.get("fixes", ""), preserved_strengths=m_diag.get("preserved_strengths", []), key_event=m_diag.get("key_event"))
                 ov_m, sc_m = verdict["overall"], verdict.get("scores", {})
                 ca_m, cb_m = verdict.get("checks_a", 0), verdict.get("checks_b", 0)
                 if _should_adopt(verdict):

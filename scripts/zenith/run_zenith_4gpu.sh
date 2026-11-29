@@ -73,25 +73,27 @@ LOGDIR=$W/argus_auto_runs/_launch; mkdir -p "$LOGDIR"
 cd "$ARGUS_REPO"
 export OMP_NUM_THREADS=18
 PIDS=""
-# One run per line of $ARGUS_RUNS_FILE: "<gpu> <exp> <task.md> <backend> <seed-round|-> <seed-library.json|-> [round0|gate]"
+# One run per line of $ARGUS_RUNS_FILE: "<gpu> <exp> <task.md> <backend> <seed-round|-> <seed-library.json|-> [round0|gate|-] [r0-min gate-min]"
+# ARGUS_WALL_MIN (minutes) = --wall-min of every run: launches that no longer fit are skipped instead of being killed by the timeout.
 # (paths relative to the repo). Runs get stdin=/dev/null: a student (codex) that reads stdin would otherwise eat the
 # remaining lines of the runs file. Without a runs file, the four seeded v6.4 runs below are launched.
 # ARGUS_RUN_TIMEOUT (s, default 23400) and ARGUS_ROUNDS (default 2) bound each run.
-launch() { # gpu exp task backend seed library [seed-mode]
+launch() { # gpu exp task backend seed library [seed-mode] [r0-min] [gate-min]
   local extra=()
-  [ -n "${7:-}" ] && extra+=(--seed-mode "$7")
+  [ -n "${7:-}" ] && [ "$7" != "-" ] && extra+=(--seed-mode "$7")
+  [ -n "${ARGUS_WALL_MIN:-}" ] && extra+=(--wall-min "$ARGUS_WALL_MIN")
   [ "${5:--}" != "-" ] && extra+=(--seed-round "$5")
   [ "${6:--}" != "-" ] && extra+=(--library "$6")
   timeout "${ARGUS_RUN_TIMEOUT:-23400}" "$ARGUS_PYTHON" -u -m argus.runner.main --exp "$2" --task "${ARGUS_TASKS:-$ARGUS_REPO/tasks}/$3" \
     --backend "$4" --gpu "$1" "${extra[@]}" --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish \
-    --rounds "${ARGUS_ROUNDS:-2}" --r0-min "${ARGUS_R0_MIN:-48}" --gate-min "${ARGUS_GATE_MIN:-45}" \
+    --rounds "${ARGUS_ROUNDS:-2}" --r0-min "${8:-${ARGUS_R0_MIN:-48}}" --gate-min "${9:-${ARGUS_GATE_MIN:-45}}" \
     --improve-min "${ARGUS_IMPROVE_MIN:-45}" < /dev/null > "$LOGDIR/$2.out" 2>&1 &
   echo "Launched GPU $1: $2 (PID=$!)"; PIDS="$PIDS $!"; sleep 20
 }
 if [ -n "${ARGUS_RUNS_FILE:-}" ]; then
-  while read -r g e t b s l m; do
+  while read -r g e t b s l m r0 gm; do
     case "$g" in ''|'#'*) continue;; esac
-    launch "$g" "$e" "$t" "$b" "$s" "$l" "$m"
+    launch "$g" "$e" "$t" "$b" "$s" "$l" "$m" "$r0" "$gm"
   done < "$ARGUS_RUNS_FILE"
 else
   launch 0 argus_v64_helicopter    helicopter_takeoff.md   astra_sub2   argus_v62_helicopter_r0
