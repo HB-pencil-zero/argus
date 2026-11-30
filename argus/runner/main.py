@@ -944,11 +944,16 @@ def _prune_round_frames(round_name, log_fn=None):
         p = os.path.join(rdir, sub)
         if os.path.isdir(p):
             shutil.rmtree(p, ignore_errors=True)
+    for tmp in (os.path.join("/dev/shm/argus_tmp", round_name), os.path.join(W, "tmp", round_name)):
+        shutil.rmtree(tmp, ignore_errors=True)        # its simulation bake (kept until now for gates / merges)
     if log_fn:
         log_fn(f"  [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round {round_name} (kept video.mp4 & scripts).")
 
 
-def wait_blender_settled(round_name, target_frames=240, max_wait=900):
+def wait_blender_settled(round_name, target_frames=240, max_wait=180):
+    # Claude C24: max_wait 900 -> 180 s. The student's timeout is already its budget + 15 min; C24 vase g1's detached
+    # Blender workers kept re-rendering 16 min past that deadline. The gate.sh budget rule must hold: what is not
+    # finished ~3 min after the deadline is killed (a cut video is not judged).
     rdir = os.path.join(W, "rounds", round_name)
     fdir = os.path.join(rdir, "out", "frames")
     t0 = time.time()
@@ -986,7 +991,9 @@ def wait_blender_settled(round_name, target_frames=240, max_wait=900):
                 ],
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
-    shutil.rmtree(os.path.join("/dev/shm/argus_tmp", round_name), ignore_errors=True)
+    # Claude C24: do NOT delete the round's TMPDIR here. This line removed every round's simulation bake the moment the
+    # round settled, so no gate / merge could ever reuse its base's bake (scripts/share_cache.sh found it empty in C24).
+    # Caches of rejected / superseded rounds are removed in _prune_round_frames instead.
     return len(fs)
 
 
