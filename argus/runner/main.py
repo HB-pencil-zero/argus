@@ -31,6 +31,16 @@ from argus.teacher import fire_check as FI  # Claude C24 11-29: measured fire si
 _FIRE_RE = re.compile(r"\b(fire|flame|campfire|bonfire|blaze|burning|embers?)\b", re.I)
 
 
+_FALL_RE = re.compile(r"\b(fall\w*|fell|drop\w*|topple\w*|tip\w*|tumbl\w*|shatter\w*|collaps\w*|plung\w*|crash\w*|land\w*)\b", re.I)
+
+
+def measure_fall(task_text, round_dir):
+    """Claude C24: fall_check only when the task has something that falls (a campfire's ember meshes are no falling body)."""
+    if not _FALL_RE.search(task_text or ""):
+        return {"falls": [], "flag": False, "summary": "not a fall task", "skipped": True}
+    return FC.fall_check(round_dir, blender=config.BLENDER)
+
+
 def measure_fire(task_text, round_dir):
     """Claude C24: fire_check only for fire tasks (else {'skipped': True})."""
     if not _FIRE_RE.search(task_text or ""):
@@ -593,7 +603,7 @@ def teacher_diagnose(round_name, task_text, checks, exp_dir, round_idx, log_fn):
         out_hero=os.path.join(ddir, "hero_4k.jpg"),
     )
     code_summary = extract_code_summary(rdir, max_chars=7500)
-    fall = FC.fall_check(rdir, blender=config.BLENDER)
+    fall = measure_fall(task_text, rdir)
     telem["measured_fall"] = fall.get("summary")
     fire = measure_fire(task_text, rdir)
     if not fire.get("skipped"):
@@ -808,8 +818,8 @@ Return JSON: {{"look": ["A"|"B"|"same", "why"], "motion": ["A"|"B"|"same", "why"
     imgs_b += failure_images(cb)
     with concurrent.futures.ThreadPoolExecutor(max_workers=7) as ex:
         # Claude C22 11-29: measured fall of both candidates (scene.blend, every frame) decides hover / weight defects
-        fut_fa = ex.submit(FC.fall_check, os.path.join(W, "rounds", round_a), config.BLENDER)
-        fut_fb = ex.submit(FC.fall_check, os.path.join(W, "rounds", round_b), config.BLENDER)
+        fut_fa = ex.submit(measure_fall, task_text, os.path.join(W, "rounds", round_a))
+        fut_fb = ex.submit(measure_fall, task_text, os.path.join(W, "rounds", round_b))
         fut_xa = ex.submit(measure_fire, task_text, os.path.join(W, "rounds", round_a))
         fut_xb = ex.submit(measure_fire, task_text, os.path.join(W, "rounds", round_b))
         fut_ab = ex.submit(ask_one, ta, ca, imgs_a, blind_a, tb, cb, imgs_b, blind_b)
