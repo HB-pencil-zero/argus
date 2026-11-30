@@ -10,7 +10,8 @@ air does not). Deterministic, cheap (keyframed / cached motion), and generic for
 fall_check(round_dir) -> {"falls": [...], "flag": bool, "summary": str}
   each fall: object, start/contact frame, drop_m, accel_ratio = mean descent speed in the last third / first third
   (free fall from rest ~5, constant glide 1, mid-air deceleration < 1), mid_air_slowdown = largest relative speed
-  drop before contact. flag = accel_ratio < 2 or mid_air_slowdown > 0.35.
+  drop before contact, gravity_ramp = apparent gravity in the 2nd / 1st half of the flight (Claude C24).
+  flag = accel_ratio < 2 or mid_air_slowdown > 0.35 or gravity_ramp > 1.6.
 """
 import glob
 import json
@@ -21,26 +22,47 @@ import tempfile
 import numpy as np
 
 PROBE = r'''
-import bpy, json, sys
+import bpy, bmesh, json, sys
 from mathutils import Vector
+from bpy_extras.object_utils import world_to_camera_view
 out = sys.argv[sys.argv.index("--") + 1]
 sc = bpy.context.scene
+cam = sc.camera
 f0, f1 = sc.frame_start, sc.frame_end
 cands = [o for o in sc.objects if o.type == "MESH"
          and (o.animation_data or o.rigid_body or (o.parent is not None and o.parent.animation_data))]
 def center(o):
     m = o.matrix_world
-    return sum(((m @ Vector(c)).z for c in o.bound_box)) / 8.0
-res = {o.name: {"z": [], "vis": [], "vol": max(1e-9, o.dimensions.x * o.dimensions.y * o.dimensions.z)} for o in cands}
+    return sum((m @ Vector(c) for c in o.bound_box), Vector()) / 8.0
+res = {o.name: {"z": [], "x": [], "y": [], "sx": [], "sy": [], "vis": [],
+                "vol": max(1e-9, o.dimensions.x * o.dimensions.y * o.dimensions.z)} for o in cands}
+camtr = []
 # ONE sequential pass: un-baked rigid-body caches only evaluate when frames are stepped in order
 for f in range(f0, f1 + 1):
     sc.frame_set(f)
+    if cam is not None:
+        mw = cam.matrix_world
+        camtr.append([round(v, 5) for v in list(mw.translation) + list(mw.col[2].xyz)])   # position + view axis (-Z)
     for o in cands:
         r = res[o.name]
-        r["z"].append(round(center(o), 5))
+        c = center(o)
+        r["z"].append(round(c.z, 5)); r["x"].append(round(c.x, 5)); r["y"].append(round(c.y, 5))
+        if cam is not None:
+            p = world_to_camera_view(sc, cam, c)
+            r["sx"].append(round(p.x, 4)); r["sy"].append(round(p.y, 4))
         r["vis"].append(0 if o.hide_render else 1)
-res = {k: v for k, v in res.items() if max(v["z"]) - min(v["z"]) >= 0.2}
-json.dump({"frame_start": f0, "frame_end": f1, "objects": res}, open(out, "w"))
+res = {k: v for k, v in res.items() if max(v["z"]) - min(v["z"]) >= 0.2 or
+       (max(v["x"]) - min(v["x"]) + max(v["y"]) - min(v["y"])) >= 0.2}
+dg = bpy.context.evaluated_depsgraph_get()
+for k in res:                                     # true mesh volume at the last frame (curled thin shells: << bbox volume)
+    try:
+        o = sc.objects[k]
+        bm = bmesh.new(); bm.from_object(o, dg); bm.transform(o.matrix_world)
+        res[k]["mvol"] = abs(bm.calc_volume(signed=False)); bm.free()
+        res[k]["dims_end"] = sorted(round(d, 4) for d in o.dimensions)
+    except Exception:
+        pass
+json.dump({"probe": 2, "frame_start": f0, "frame_end": f1, "objects": res, "camera": camtr}, open(out, "w"))
 '''
 
 
@@ -104,10 +126,28 @@ def analyse_series(z, vis=None, min_drop=0.25, min_frames=6):
         after = v[k + 4:k + 12]
         if len(after) >= 4 and float(np.mean(after)) > 1.08 * v[k]:
             slow, slow_at = s, k
+    # Claude C24: GRAVITY RAMP. Constant slow motion keeps ONE apparent gravity for the whole flight. Fit z(t) with a
+    # parabola over the first and second half of the 10%..75% part of the drop (after tipping, before impact) and compare
+    # the accelerations. C22 vase g1 (adopted, passed the checks above): 0.36 -> 0.75 mm/frame^2 (x2.1): the vase drifts
+    # out beyond the pedestal edge at almost constant height for ~25 frames, then speeds up (monotone cubic retime that
+    # starts slow) = "reads as floating". Original best: 1.21 -> 1.16 (x0.96).
+    ramp, a_early, a_late, slowmo = None, None, None, None
+    dc = z[start] - z[contact]                            # drop to first contact (not the later settling)
+    i10 = start + int(np.argmax(z[start:contact + 1] <= z[start] - 0.10 * dc))
+    i75 = start + int(np.argmax(z[start:contact + 1] <= z[start] - 0.75 * dc))
+    if i75 - i10 >= 12:
+        mid = (i10 + i75) // 2
+        acc = lambda i, j: float(-2.0 * np.polyfit(np.arange(i, j + 1), z[i:j + 1], 2)[0])
+        a_early, a_late, a_all = acc(i10, mid), acc(mid, i75), acc(i10, i75)
+        ramp = (a_late / a_early) if a_early > 1e-6 else 99.0
+        slowmo = float(np.sqrt(9.81 / 576.0 / a_all)) if a_all > 1e-6 else None
+    ramp_flag = ramp is not None and ramp > 1.6
     return {"start": start + 1, "contact": contact + 1, "frames": int(contact - start), "drop_m": round(drop, 3),
             "accel_ratio": round(ratio, 2), "mid_air_slowdown": round(float(slow), 2),
             "slowdown_frame": (start + 1 + slow_at) if slow_at is not None else None,
-            "flag": bool(ratio < 2.0 or slow > 0.35)}
+            "gravity_ramp": round(ramp, 2) if ramp is not None else None,
+            "gravity_window": [i10 + 1, i75 + 1], "slowmo_x": round(slowmo, 1) if slowmo else None,
+            "flag": bool(ratio < 2.0 or slow > 0.35 or ramp_flag)}
 
 
 def fall_check(round_dir, blender=None, timeout=600):
@@ -120,7 +160,7 @@ def fall_check(round_dir, blender=None, timeout=600):
     data = None
     try:
         c = json.load(open(cache))
-        if c.get("key") == key and "data" in c:
+        if c.get("key") == key and "data" in c and c["data"].get("probe") == 2:
             data = c["data"]                         # raw per-frame heights cached; the analysis is always re-run
     except Exception:
         pass
@@ -141,7 +181,7 @@ def fall_check(round_dir, blender=None, timeout=600):
             json.dump({"key": key, "data": data}, open(cache, "w"))
         except Exception:
             pass
-    objs = data.get("objects", {})
+    objs = {k: v for k, v in data.get("objects", {}).items() if max(v["z"]) - min(v["z"]) >= 0.2}   # falling bodies only
     falls = []
     if objs:
         # volume-weighted centroid of the VISIBLE moving objects = the falling body before impact (intact proxy or
@@ -165,9 +205,23 @@ def fall_check(round_dir, blender=None, timeout=600):
     summ = "; ".join(
         f"{a['object']}: falls {a['drop_m']} m over f{a['start']}-f{a['contact']} ({a['frames']} fr), speed last/first third "
         f"x{a['accel_ratio']} (free fall ~x5), max mid-air speed loss {int(a['mid_air_slowdown'] * 100)}%"
-        f"{' at f' + str(a['slowdown_frame']) if a['slowdown_frame'] else ''} -> {'WEIGHTLESS / DECELERATES IN AIR' if a['flag'] else 'ok'}"
+        f"{' at f' + str(a['slowdown_frame']) if a['slowdown_frame'] else ''}"
+        + (f", apparent gravity late/early in the flight x{a['gravity_ramp']} over f{a['gravity_window'][0]}-f{a['gravity_window'][1]}"
+           f" (constant slow motion ~x1; slow-motion factor ~{a['slowmo_x']}x)" if a.get("gravity_ramp") is not None else "")
+        + f" -> {_verdict(a)}"
         for a in falls) or "no falling object (>= 0.25 m drop) found"
     return {"falls": falls, "flag": flag, "summary": summ}
+
+
+def _verdict(a):
+    if not a["flag"]:
+        return "ok"
+    why = []
+    if a["accel_ratio"] < 2.0 or a["mid_air_slowdown"] > 0.35:
+        why.append("WEIGHTLESS / DECELERATES IN AIR")
+    if (a.get("gravity_ramp") or 0) > 1.6:
+        why.append("FLOATY START: drifts at near-constant height, then speeds up (sim-time retime ramps up mid-air)")
+    return "; ".join(why)
 
 
 def worst(fc):
@@ -175,7 +229,7 @@ def worst(fc):
     fs = (fc or {}).get("falls") or []
     if not fs:
         return None
-    return min(a["accel_ratio"] * (1.0 - a["mid_air_slowdown"]) for a in fs)
+    return min(a["accel_ratio"] * (1.0 - a["mid_air_slowdown"]) / max(1.0, a.get("gravity_ramp") or 1.0) for a in fs)
 
 
 if __name__ == "__main__":

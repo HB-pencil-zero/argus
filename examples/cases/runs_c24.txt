@@ -1,0 +1,6 @@
+# C24 11-29: Argus round 2. vase + campfire continue from C22's best rounds (seed-round) with C22's verified library;
+# domino fresh (no-regression of the code). Campfire gates run one per GPU (1,2) and get the base's bake cache.
+# gpu exp task backend seed-round seed-library seed-mode r0-min gate-min gate-gpus
+0 c24_vase_shatter       vase_shatter.md       astra_sub500 c22_vase_shatter_r0_g1 $ARGUS_WORKSPACE/argus_auto_runs/c22_vase_shatter/library/skills.json round0 48 45 0,2
+1 c24_campfire_push      campfire_push.md      astra_sub500 c22_campfire_push_r0   $ARGUS_WORKSPACE/argus_auto_runs/c22_campfire_push/library/skills.json round0 90 65 1,2
+3 c24_domino_chain       domino_chain.md       astra_sub500 - examples/cases/domino_chain/skill_library/skills.json round0 48 45 -

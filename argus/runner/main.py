@@ -25,6 +25,20 @@ from argus.teacher.common import task_brief
 from argus.teacher import substance_check  # Claude C1 11-27: substance continuity/identity (veto if validated)
 from argus.teacher import key_event as KE  # Claude C22 11-29: full-video motion sheet + key-event strip + key-event gate
 from argus.teacher import fall_check as FC  # Claude C22 11-29: measured free-fall check from scene.blend
+from argus.teacher import fire_check as FI  # Claude C24 11-29: measured fire size / ember glitter / flicker from the frames
+
+
+_FIRE_RE = re.compile(r"\b(fire|flame|campfire|bonfire|blaze|burning|embers?)\b", re.I)
+
+
+def measure_fire(task_text, round_dir):
+    """Claude C24: fire_check only for fire tasks (else {'skipped': True})."""
+    if not _FIRE_RE.search(task_text or ""):
+        return {"skipped": True, "summary": "not a fire task"}
+    try:
+        return FI.fire_check(find_round_video(round_dir))
+    except Exception as e:
+        return {"skipped": True, "summary": f"fire_check failed: {type(e).__name__}"}
 from argus.library.rubric_integration import review_round, failure_images, veto_regressions, public_checks, gate_counts
 
 W = str(config.WORKSPACE)          # env ARGUS_WORKSPACE: rounds/, argus_auto_runs/, codex_home*/
@@ -34,6 +48,7 @@ config.export_env()
 
 BACKENDS = config.backends()  # endpoints/keys from env, see argus/config.py
 ACTIVE_BACKEND = BACKENDS["astra_sub500"]
+GATE_GPUS = []   # Claude C24: --gate-gpus
 
 
 def api_key():
@@ -580,6 +595,9 @@ def teacher_diagnose(round_name, task_text, checks, exp_dir, round_idx, log_fn):
     code_summary = extract_code_summary(rdir, max_chars=7500)
     fall = FC.fall_check(rdir, blender=config.BLENDER)
     telem["measured_fall"] = fall.get("summary")
+    fire = measure_fire(task_text, rdir)
+    if not fire.get("skipped"):
+        telem["measured_fire"] = fire.get("summary")
     fdir = os.path.join(rdir, "out", "frames")
     has_motion = KE.build_motion_sheet(fdir, os.path.join(ddir, "motion.jpg"))
     has_key = has_motion and KE.build_key_strip(fdir, os.path.join(ddir, "key_event.jpg"), KE.auto_key_window(fdir))
@@ -654,8 +672,14 @@ Return JSON:
         # Claude C22 11-29: a measured mid-air deceleration / glide is a key-event defect whatever the LLM wrote.
         ke["weak"] = True
         ke["defects"] = ["MEASURED in scene.blend (every frame): " + fall["summary"] +
-                         ". A real falling object keeps accelerating until contact; check any sim-time retime / time_scale keys."] + list(ke.get("defects") or [])
+                         ". A real falling object keeps accelerating until contact, with ONE constant apparent gravity in slow "
+                         "motion; check any sim-time retime / time_scale keys."] + list(ke.get("defects") or [])
+    if fire.get("flag"):
+        # Claude C24 11-29: measured fire defects (fire_check.py) are key-event defects whatever the LLM wrote.
+        ke["weak"] = True
+        ke["defects"] = [f"MEASURED fire[{kind}] in every 2nd frame: {txt}" for kind, txt in fire["defects"]] + list(ke.get("defects") or [])
     diag["fall_check"] = fall
+    diag["fire_check"] = fire
     diag["key_event"] = ke
     for rule_id, result in chk_res.items():
         if not result['passed']:
@@ -782,10 +806,12 @@ Return JSON: {{"look": ["A"|"B"|"same", "why"], "motion": ["A"|"B"|"same", "why"
     imgs_b = [os.path.join(out_dir, "B_hero.jpg"), os.path.join(out_dir, "B.jpg"), os.path.join(out_dir, "B_detail.jpg"), os.path.join(out_dir, "B_motion.jpg")]
     imgs_a += failure_images(ca)
     imgs_b += failure_images(cb)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=7) as ex:
         # Claude C22 11-29: measured fall of both candidates (scene.blend, every frame) decides hover / weight defects
         fut_fa = ex.submit(FC.fall_check, os.path.join(W, "rounds", round_a), config.BLENDER)
         fut_fb = ex.submit(FC.fall_check, os.path.join(W, "rounds", round_b), config.BLENDER)
+        fut_xa = ex.submit(measure_fire, task_text, os.path.join(W, "rounds", round_a))
+        fut_xb = ex.submit(measure_fire, task_text, os.path.join(W, "rounds", round_b))
         fut_ab = ex.submit(ask_one, ta, ca, imgs_a, blind_a, tb, cb, imgs_b, blind_b)
         fut_ba = ex.submit(ask_one, tb, cb, imgs_b, blind_b, ta, ca, imgs_a, blind_a)
         # Claude C22 11-29: separate key-event judge (full-video motion sheet + dense key-event strip, both orders)
@@ -795,6 +821,7 @@ Return JSON: {{"look": ["A"|"B"|"same", "why"], "motion": ["A"|"B"|"same", "why"
         ba = fut_ba.result()
         ke_v = fut_ke.result()
         ke_v = KE.apply_fall_measure(ke_v, key_event, fut_fa.result(), fut_fb.result(), FC.worst)
+        ke_v = KE.apply_fire_measure(ke_v, key_event, fut_xa.result(), fut_xb.result(), FI.compare)
     scores = {}
     for k in ("look", "motion", "task", "overall"):
         scores[k] = {"B": 1, "A": -1}.get(ab[k][0], 0) + {"A": 1, "B": -1}.get(ba[k][0], 0)
@@ -994,6 +1021,28 @@ def run_fresh_round(round_name, task_file, library_cards, gpu, minutes, target_f
     return nf
 
 
+def _share_cache(base_round, round_name, log_fn=None):
+    """Claude C24: copy the base's simulation bake (its TMPDIR) to the new round (scripts/share_cache.sh)."""
+    try:
+        r = subprocess.run(["bash", os.path.join(SCRIPTS_DIR, "share_cache.sh"), base_round, round_name],
+                           capture_output=True, text=True, timeout=1800)
+        line = (r.stdout.strip().splitlines() or ["SHARED_CACHE none"])[-1]
+    except Exception as e:
+        line = f"SHARED_CACHE none ({type(e).__name__})"
+    if log_fn:
+        log_fn(f"  [Cache] {base_round} -> {round_name}: {line}")
+    return line
+
+
+def cache_rule(line, minutes):
+    """Same rule text as gate.sh step 5/6 (Claude C24)."""
+    return (f"SIMULATION CACHE (read before any bake): {line}. This is a copy of the base attempt's complete bake; your $TMPDIR "
+            f"is that copy and text paths were rewritten to it. If you do not change simulation inputs (sources, colliders, "
+            f"domain, resolution, forces, seeds, fracture), do NOT re-bake. If you must, bake AT MOST ONCE for delivery at the "
+            f"base's resolution and frame range (never raise resolution / substeps / particle counts here), after one short "
+            f"timed test bake. HARD BUDGET: all frames inside ~{minutes} minutes; a cut video is not judged.")
+
+
 def run_warm_round(base_round, round_name, task_file, library_cards, diag, gpu, minutes, target_frames, log_fn, sibling_win_notes=()):
     """Warm-start Consolidation merging the best gate scene + ALL sibling winning gate notes + remaining Teacher gaps."""
     bdir = os.path.join(W, "rounds", base_round)
@@ -1010,6 +1059,7 @@ def run_warm_round(base_round, round_name, task_file, library_cards, diag, gpu, 
     subprocess.run(
         ["bash", "-c", f"grep -rlI --exclude-dir=out --exclude-dir=tmp --exclude-dir=_log 'rounds/{base_round}\\b' '{rdir}' 2>/dev/null | xargs -r sed -i 's#rounds/{base_round}\\b#rounds/{round_name}#g'"]
     )
+    cache_line = _share_cache(base_round, round_name, log_fn)
     shutil.copy2(task_file, os.path.join(rdir, "TASK_original.md"))
     _copy_feedback(diag.get("diag_dir"), rdir)
 
@@ -1038,6 +1088,7 @@ Do NOT rewrite working geometry/pipeline from scratch. FIRST inspect `teacher_fe
 1. Synergistically integrate ALL relevant verified skills below (plus any sibling gate breakthroughs above) on top of the existing working `make_scene.py`, elevating realism, lighting separation, atmosphere, material micro-detail, and physical legibility to feature-film 5/5 quality.
 2. Render 3-4 diagnostic keyframes into `out/preview/`, run `{config.PYTHON} lookdev_inspect.py out/preview --out out/preview`, visually compare against `teacher_feedback/hero_4k.jpg`, and iterate at least once until the look-dev leap is unmistakable!
 3. Render ALL {target_frames} frames on Cycles OPTIX GPU (`CUDA_VISIBLE_DEVICES`, >=48-64 samples with denoising, 4-6 parallel GPU workers), encode `out/video.mp4`, inspect final keyframes, verify `out/scene.blend` + `out/video.mp4`, and append a Consolidation section to `NOTES.md`.
+4. {cache_rule(cache_line, minutes)}
 
 # Verified Argus v5 Skill Library ({len(library_cards)} verified cards)
 
@@ -1067,6 +1118,7 @@ def run_pareto_polish(base_gate, polish_name, task_file, card, verdict, preserve
     subprocess.run(
         ["bash", "-c", f"grep -rlI --exclude-dir=out --exclude-dir=tmp --exclude-dir=_log 'rounds/{base_gate}\\b' '{pdir}' 2>/dev/null | xargs -r sed -i 's#rounds/{base_gate}\\b#rounds/{polish_name}#g'"]
     )
+    cache_line = _share_cache(base_gate, polish_name, log_fn)
     shutil.copy2(task_file, os.path.join(pdir, "TASK_original.md"))
     fb = os.path.join(pdir, "teacher_feedback")
     os.makedirs(fb, exist_ok=True)
@@ -1103,6 +1155,7 @@ FIRST inspect `teacher_feedback/diagnosis.md`, `teacher_feedback/hero_4k.jpg`, `
 1. Keep the breakthrough that already won.
 2. Fix ONLY the specific localized flaw cited by the judge above; verify on 3-4 preview keyframes via `lookdev_inspect.py` before full render.
 3. Render all {target_frames} frames on Cycles OPTIX GPU (`CUDA_VISIBLE_DEVICES`, >=48-64 samples with denoising, 4-6 parallel GPU workers), encode `out/video.mp4`, inspect final frames, and append a "Pareto Polish" note to `NOTES.md`.
+4. {cache_rule(cache_line, minutes)}
 """
     open(os.path.join(pdir, "TASK.md"), "w").write(polish_task)
     log_fn(f"  [Pareto Auto-Polish] Launching surgical polish {polish_name} on top of breakthrough {base_gate} (scores={sc}, {minutes} min)...")
@@ -1115,6 +1168,7 @@ FIRST inspect `teacher_feedback/diagnosis.md`, `teacher_feedback/hero_4k.jpg`, `
 # Claude C22 11-29: wall clock. C11's runs were killed by the 3.5 h runner timeout mid-merge / mid-gate; every launch now
 # checks that the student budget + judging still fits before it starts (--wall-min; 0 = no limit).
 DEADLINE = [0.0]
+STUDENT_GRACE = 15  # Claude C24: student.sh/gate.sh timeout is (budget + 15) min; C22 campfire gates used all of it (75 -> 90 min)
 JUDGE_MIN = 10      # sheets + blind review + 2 pair judges + 2 key-event judges, typical 5-9 min
 SEARCH_MIN = 25     # diagnosis + agentic search + audit, typical 12-22 min
 
@@ -1182,7 +1236,8 @@ def run_gate_candidates(base_round, cand_cards, task_file, task_text, checks, di
     cur_base = base_round
     cur_diag = diag
     step = 1 if chain_gates else max(1, gate_parallel)
-    gate_env = dict(os.environ, OMP_NUM_THREADS="8" if step > 1 else "16")
+    shared_gpu = step > 1 and len(set(GATE_GPUS or [base_gpu])) < step
+    gate_env = dict(os.environ, OMP_NUM_THREADS="8" if shared_gpu else "16")
 
     def _finish_one(item, base_diag):
         j, card, tested_base, gname, gpu, p = item
@@ -1211,7 +1266,7 @@ def run_gate_candidates(base_round, cand_cards, task_file, task_text, checks, di
         winner_round = gname
         card["key_event_score"] = int((verdict.get("key_event") or {}).get("score", 0))
 
-        if pareto_polish and (not adopt) and _is_pareto_candidate(verdict) and fits(max(22, gate_minutes // 2) + JUDGE_MIN, f"Pareto polish of '{cname}'", log_fn):
+        if pareto_polish and (not adopt) and _is_pareto_candidate(verdict) and fits(max(22, gate_minutes // 2) + STUDENT_GRACE + JUDGE_MIN, f"Pareto polish of '{cname}'", log_fn):
             log_fn(f"  [Gate Pareto Hit] '{cname}' ({gname}, {nf} fr): scores={sc} -> triggering 1-shot Pareto Auto-Polish!")
             pname = f"{gname}_p"
             nf_p = run_pareto_polish(
@@ -1242,7 +1297,7 @@ def run_gate_candidates(base_round, cand_cards, task_file, task_text, checks, di
 
     for batch_start in range(0, len(cand_cards), step):
         batch = cand_cards[batch_start:batch_start + step]
-        if not fits(gate_minutes + JUDGE_MIN, f"gate batch {[c['name'] for c in batch]}", log_fn):
+        if not fits(gate_minutes + STUDENT_GRACE + JUDGE_MIN, f"gate batch {[c['name'] for c in batch]}", log_fn):
             break
         procs = []
         for idx, card in enumerate(batch):
@@ -1251,8 +1306,8 @@ def run_gate_candidates(base_round, cand_cards, task_file, task_text, checks, di
             card_file = os.path.join(exp_dir, f"search_r{round_idx}", f"card_{j}.md")
             os.makedirs(os.path.dirname(card_file), exist_ok=True)  # --seed-mode gate skips the search that creates it
             open(card_file, "w").write(format_card_md(card))
-            # Respect assigned GPU when running multi-scene experiments (only spread across GPUs if gate_parallel > 1 and user passed --spread-gpus)
-            gpu = str(base_gpu)
+            # Claude C24: --gate-gpus spreads a batch over several GPUs (campfire: one Mantaflow gate per GPU); default = base GPU
+            gpu = str(GATE_GPUS[idx % len(GATE_GPUS)]) if GATE_GPUS else str(base_gpu)
             cname = card["name"]
             fb_dir = cur_diag.get("diag_dir", "")
             log_fn(f"  [Gate Launch] Testing card '{cname}' on base '{cur_base}' -> {gname} on GPU {gpu} ({gate_minutes} min)...")
@@ -1395,6 +1450,8 @@ def main():
     ap.add_argument("--backend", choices=list(BACKENDS.keys()), default="astra_sub500")
     ap.add_argument("--gpu", type=int, default=0)
     ap.add_argument("--gate-parallel", type=int, default=3)
+    ap.add_argument("--gate-gpus", default="",
+                    help="comma list of GPUs for the parallel gates of a batch (e.g. 1,2: one gate per GPU); default = --gpu")
     ap.add_argument("--chain-gates", action=argparse.BooleanOptionalAction, default=False,
                     help="Progressive greedy gating (sequential) vs parallel multi-win gating")
     ap.add_argument("--warm-start", action=argparse.BooleanOptionalAction, default=True,
@@ -1425,6 +1482,8 @@ def main():
                          "cards - the way the cards were verified originally. Use gate for heavy liquid shots, where "
                          "several cards at once overload a 48-min round 0 (C11 11-29: red_wine_pour timed out, static pour).")
     args = ap.parse_args()
+    global GATE_GPUS
+    GATE_GPUS = [int(x) for x in args.gate_gpus.split(",") if x.strip() != ""]
     ACTIVE_BACKEND = BACKENDS[args.backend]
     blind_review.argus_auto.ACTIVE_BACKEND = blind_review.argus_auto.BACKENDS[args.backend]
     ready, why = config.backend_ready(ACTIVE_BACKEND, BACKENDS)
@@ -1490,13 +1549,14 @@ def main():
         subprocess.run(
             ["bash", "-c", f"grep -rlI --exclude-dir=out --exclude-dir=tmp --exclude-dir=_log 'rounds/{args.seed_round}\\b' '{r0_dir}' 2>/dev/null | xargs -r sed -i 's#rounds/{args.seed_round}\\b#rounds/{best_round}#g'"]
         )
+        _share_cache(args.seed_round, best_round, log_fn)   # Claude C24: also rewrites the seed's hard-coded TMPDIR paths
         log_fn(f"Seeded {best_round} from existing round {args.seed_round}.")
     elif not find_round_video(r0_dir):
         run_fresh_round(best_round, args.task, seeded_cards if args.seed_mode == "round0" else [], gpu=args.gpu, minutes=args.r0_min, target_frames=target_frames, log_fn=log_fn)
 
     force_next_mode = None
     for r in range(args.rounds):
-        if r > 0 and not fits(SEARCH_MIN + args.gate_min + JUDGE_MIN, f"round {r}", log_fn):
+        if r > 0 and not fits(SEARCH_MIN + args.gate_min + STUDENT_GRACE + JUDGE_MIN, f"round {r}", log_fn):
             break
         diag = teacher_diagnose(best_round, task_text, checks, exp_dir, r, log_fn)
         if diag.get("solved") and diag.get("all_checks_passed") and diag.get("visual_quality_1_to_5", 0) >= 5:
@@ -1546,7 +1606,7 @@ def main():
             log_fn(f"=== Incremental 1-by-1 Surgical Merge of {len(ranked_wins) - 1} runner-up winning card(s) onto {best_round} ===")
             for mi, (m_card, m_wround, m_ov, m_cb, m_asum) in enumerate(ranked_wins[1:], start=1):
                 merge_name = f"{args.exp}_r{r}_m{mi}"
-                if not fits(args.gate_min + JUDGE_MIN + 6, f"merge {mi} ('{m_card['name']}')", log_fn):
+                if not fits(args.gate_min + STUDENT_GRACE + JUDGE_MIN + 6, f"merge {mi} ('{m_card['name']}')", log_fn):
                     break
                 m_diag = teacher_diagnose(best_round, task_text, checks, exp_dir, f"{r}_premerge_{mi}", log_fn)
                 if m_diag.get("solved") and m_diag.get("all_checks_passed") and m_diag.get("visual_quality_1_to_5", 0) >= 5:

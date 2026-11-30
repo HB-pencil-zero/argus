@@ -129,6 +129,16 @@ row); `key_event.jpg` = 12 dense frames across the most active window. Judge the
   of sim frames), check the rate: it must not DROP while the object is still in the air before contact (that makes the object
   decelerate mid-fall = hover). Real slow motion is one constant rate, or a ramp that starts at/after contact. If the motion sheet
   shows hover/drift and the code has such a remap, name the remap as the `code_root_cause` of the key-event failure.
+  A remap that starts SLOW and speeds up mid-air (monotone cubic / ease-in) also breaks it: the object drifts out at almost constant
+  height, then drops (MEASURED gravity ramp > 1.6) - one constant rate across the whole flight is the fix.
+- Camera on the key event (Claude C24): a camera that descends / tilts WITH the falling object keeps it at the same screen height,
+  so the fall reads as floating even when the physics is right. Real slow-motion destruction is shot locked-off (or with a slow
+  move that does not follow the fall) so the object visibly crosses the frame toward the floor.
+- Break ending: a real dropped vase/bowl usually leaves its thick base / lower bowl as one big standing or rocking remnant among
+  smaller shards; pieces settle within a few bounces - debris that jumps up again long after the impact (a 2nd burst) is a defect.
+- Fire (Claude C24): the fire is the subject: opaque, bright yellow-orange core with separate licking tongues that change every
+  frame, tall enough to read (MEASURED flame height), sparks sparse and in short bursts (MEASURED embers/frame), logs dark/charred
+  with glowing cracks, not lit white. MEASURED defects come first and are decided by the numbers.
 - Framing: the key event must be large and readable at its key moment; the shot must not end on a long empty / near-empty stretch.
 Fill `key_event` truthfully. If it is weak, the failure that names it is F1 and its `failure_ids` list every F that is about it."""
 
@@ -252,7 +262,7 @@ def apply_fall_measure(ke_v, key_event, fc_a, fc_b, worst):
     if not ke_v or not fc_a or not fc_a.get("flag"):
         return ke_v
     defects = (key_event or {}).get("defects") or []
-    idx = [i + 1 for i, d in enumerate(defects) if str(d).startswith("MEASURED") or any(w in str(d).lower() for w in _HOVER_WORDS)]
+    idx = [i + 1 for i, d in enumerate(defects) if str(d).startswith("MEASURED in scene.blend") or (not str(d).startswith("MEASURED fire") and any(w in str(d).lower() for w in _HOVER_WORDS))]
     sa, sb = worst(fc_a), worst(fc_b) if fc_b else None
     better = fc_b is not None and not fc_b.get("skipped") and (not fc_b.get("flag") or (sa is not None and sb is not None and sb >= 1.5 * sa))
     worse = sa is not None and sb is not None and sb < 0.8 * sa
@@ -265,4 +275,27 @@ def apply_fall_measure(ke_v, key_event, fc_a, fc_b, worst):
     ke_v["defects_improved"], ke_v["defects_regressed"] = sorted(set(imp)), sorted(set(reg))
     ke_v["fall_measure"] = {"base": fc_a.get("summary"), "cand": (fc_b or {}).get("summary"), "base_score": sa, "cand_score": sb,
                             "gravity_defects": idx, "measured_better": better, "measured_worse": worse}
+    return ke_v
+
+
+def apply_fire_measure(ke_v, key_event, fx_a, fx_b, compare):
+    """Claude C24 11-29: decide every MEASURED fire[kind] defect from the numbers (teacher/fire_check.py), like
+    apply_fall_measure does for gravity: reduced/gone -> improved, worse -> regressed, whatever the LLM wrote."""
+    if not ke_v or not fx_a or fx_a.get("skipped") or not fx_a.get("defects"):
+        return ke_v
+    defects = (key_event or {}).get("defects") or []
+    st = compare(fx_a, fx_b) if fx_b else {}
+    imp, reg = list(ke_v.get("defects_improved") or []), list(ke_v.get("defects_regressed") or [])
+    for i, d in enumerate(defects, 1):
+        m = re.match(r"MEASURED fire\[(\w+)\]", str(d))
+        if not m:
+            continue
+        imp, reg = [x for x in imp if x != i], [x for x in reg if x != i]
+        s = st.get(m.group(1), "kept")
+        if s in ("reduced", "gone"):
+            imp.append(i)
+        elif s == "worse":
+            reg.append(i)
+    ke_v["defects_improved"], ke_v["defects_regressed"] = sorted(set(imp)), sorted(set(reg))
+    ke_v["fire_measure"] = {"base": fx_a.get("summary"), "cand": (fx_b or {}).get("summary"), "status": st}
     return ke_v

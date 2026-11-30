@@ -73,13 +73,14 @@ LOGDIR=$W/argus_auto_runs/_launch; mkdir -p "$LOGDIR"
 cd "$ARGUS_REPO"
 export OMP_NUM_THREADS=18
 PIDS=""
-# One run per line of $ARGUS_RUNS_FILE: "<gpu> <exp> <task.md> <backend> <seed-round|-> <seed-library.json|-> [round0|gate|-] [r0-min gate-min]"
+# One run per line of $ARGUS_RUNS_FILE: "<gpu> <exp> <task.md> <backend> <seed-round|-> <seed-library.json|-> [round0|gate|-] [r0-min gate-min] [gate-gpus e.g. 1,2]"
 # ARGUS_WALL_MIN (minutes) = --wall-min of every run: launches that no longer fit are skipped instead of being killed by the timeout.
 # (paths relative to the repo). Runs get stdin=/dev/null: a student (codex) that reads stdin would otherwise eat the
 # remaining lines of the runs file. Without a runs file, the four seeded v6.4 runs below are launched.
 # ARGUS_RUN_TIMEOUT (s, default 23400) and ARGUS_ROUNDS (default 2) bound each run.
-launch() { # gpu exp task backend seed library [seed-mode] [r0-min] [gate-min]
+launch() { # gpu exp task backend seed library [seed-mode] [r0-min] [gate-min] [gate-gpus]
   local extra=()
+  [ -n "${10:-}" ] && [ "${10}" != "-" ] && extra+=(--gate-gpus "${10}")
   [ -n "${7:-}" ] && [ "$7" != "-" ] && extra+=(--seed-mode "$7")
   [ -n "${ARGUS_WALL_MIN:-}" ] && extra+=(--wall-min "$ARGUS_WALL_MIN")
   [ "${5:--}" != "-" ] && extra+=(--seed-round "$5")
@@ -91,9 +92,9 @@ launch() { # gpu exp task backend seed library [seed-mode] [r0-min] [gate-min]
   echo "Launched GPU $1: $2 (PID=$!)"; PIDS="$PIDS $!"; sleep 20
 }
 if [ -n "${ARGUS_RUNS_FILE:-}" ]; then
-  while read -r g e t b s l m r0 gm; do
+  while read -r g e t b s l m r0 gm gg; do
     case "$g" in ''|'#'*) continue;; esac
-    launch "$g" "$e" "$t" "$b" "$s" "$l" "$m" "$r0" "$gm"
+    launch "$g" "$e" "$t" "$b" "$s" "$l" "$m" "$r0" "$gm" "${gg:-}"
   done < "$ARGUS_RUNS_FILE"
 else
   launch 0 argus_v64_helicopter    helicopter_takeoff.md   astra_sub2   argus_v62_helicopter_r0
