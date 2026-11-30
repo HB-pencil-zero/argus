@@ -27,17 +27,25 @@ def validate(rule):
 
 def call_json(purpose, prompt, imgs, limit):
     """Keep the verified reviewer on its original model, independent of the CLI blind reviewer."""
+    import os
     from argus.runner import base_v62 as parent
-    if parent.ACTIVE_BACKEND is not parent.BACKENDS['astra_sub500']:
-        # a second, untouched instance of the client module whose ACTIVE_BACKEND is still the default (astra_sub500)
-        from argus.runner.base_v62 import pinned_instance
-        parent = pinned_instance()
+    # C26: follow ARGUS_CHECK_BACKEND env or the run's active backend (not hardcoded sub500) for the check wallet
+    check_backend_name = os.environ.get('ARGUS_CHECK_BACKEND')
+    if check_backend_name:
+        check_backend = parent.BACKENDS.get(check_backend_name, parent.ACTIVE_BACKEND)
+    else:
+        check_backend = parent.ACTIVE_BACKEND
+    # but keep cache keys identical (the original sub500 key) for offline re-scoring
+    _original_active = parent.ACTIVE_BACKEND
+    parent.ACTIVE_BACKEND = check_backend
     def record(status):
         with LOCK:
             ART.mkdir(parents=True,exist_ok=True)
             with (ART/'llm_calls.jsonl').open('a') as log:
                 print(json.dumps(dict(purpose=purpose,status=status,max_tokens=limit,chars=len(prompt),images=len(imgs),request=digest(prompt))),file=log)
-    record('start'); result=parent.llm_json(prompt,images=[str(path) for path in imgs],max_tokens=limit,retries=1); record('ok');return result
+    record('start'); result=parent.llm_json(prompt,images=[str(path) for path in imgs],max_tokens=limit,retries=1); record('ok');
+    parent.ACTIVE_BACKEND = _original_active
+    return result
 
 
 def metric(rule, telemetry):
