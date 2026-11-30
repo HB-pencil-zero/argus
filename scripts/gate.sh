@@ -43,8 +43,8 @@ Make targeted, high-leverage surgical upgrades to apply the skill card below so 
 3. Regenerate full \`out/scene.blend\`, ALL \`out/frames/\` (Cycles OPTIX GPU, >=48-64 samples + denoising, 4-6 parallel GPU workers), and \`out/video.mp4\`.
 4. Append a concise "Repair & Measured Delta" section to \`NOTES.md\`.
 5. SIMULATION CACHE (read before any bake): ${CACHE_LINE}.
-   This is a copy of the base attempt's complete bake (Mantaflow / rigid-body / particle caches it wrote to its TMPDIR); your
-   \$TMPDIR is that copy, and paths inside text files were rewritten to it. If the card does NOT change simulation inputs
+   $(case "$CACHE_LINE" in "SHARED_CACHE none"*) echo "No bake of the base is available here, so you must bake once.";; *) echo "This is a copy of the base attempt's complete bake (Mantaflow / rigid-body / particle caches it wrote to its TMPDIR); your \$TMPDIR is that copy, and paths inside text files were rewritten to it.";; esac)
+   If the card does NOT change simulation inputs
    (sources, colliders, domain, resolution, forces, seeds, fracture), do NOT re-bake: reuse this cache and spend the budget
    on the change itself. If the card DOES change them, bake AT MOST ONCE for delivery, at the base's resolution and frame
    range (never raise resolution / substeps / particle counts in a gate), after one short timed test bake.
