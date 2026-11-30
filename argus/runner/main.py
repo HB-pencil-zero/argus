@@ -38,7 +38,8 @@ def measure_fall(task_text, round_dir):
     """Claude C24: fall_check only when the task has something that falls (a campfire's ember meshes are no falling body)."""
     if not _FALL_RE.search(task_text or ""):
         return {"falls": [], "flag": False, "summary": "not a fall task", "skipped": True}
-    return FC.fall_check(round_dir, blender=config.BLENDER)
+    real_time = re.search(r"real[ -]time only|no slow[ -]motion|normal speed", task_text or "", re.I)
+    return FC.fall_check(round_dir, blender=config.BLENDER, max_slowmo=1.5 if real_time else 5.0)
 
 
 def measure_fire(task_text, round_dir):
