@@ -40,7 +40,7 @@ fi
 export PATH="/root/.nvm/versions/node/v26.13.1/bin:$PATH"
 
 echo "=== [$(date +"%F %T")] PRE-FLIGHT CHECKS ==="
-/root/opt/blender-4.5.10-linux-x64/blender --version | head -n 2
+"${BLENDER_SRC:-/opt/blender-4.5.10-linux-x64}"/blender --version | head -n 2
 ffmpeg -version | head -n 1
 node --version
 "$ARGUS_PYTHON" -c "import cv2, PIL, numpy; print(\"PY_DEPS_OK\")"
@@ -54,7 +54,7 @@ devs = [d.name for d in prefs.devices if d.type == "OPTIX"]
 print("OPTIX_DEVICES:", devs)
 assert len(devs) >= 1, "No OPTIX GPU detected!"
 PYEOF
-CUDA_VISIBLE_DEVICES=0 /root/opt/blender-4.5.10-linux-x64/blender -b --python-exit-code 1 -P /tmp/check_optix.py
+CUDA_VISIBLE_DEVICES=0 "${BLENDER_SRC:-/opt/blender-4.5.10-linux-x64}"/blender -b --python-exit-code 1 -P /tmp/check_optix.py
 
 (
   . "$W/codex_home/key.env"
