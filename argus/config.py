@@ -122,6 +122,18 @@ def backends():
             "gate_sh": "gate.sh",
             "max_tokens": 16000,
         },
+        # old sub wallet key (same as astra_sub2) on gpt-6.1-sol: same model as astra_sub500, separate balance
+        "sol_sub2": {
+            "base": RELAY_BASE,
+            "model": "gpt-6.1-sol",
+            "env_file": os.path.join(ws, "codex_home_sub2sol", "key.env"),
+            "env_var": "SUB2API_OPENAI_API_KEY",
+            "codex_home": "codex_home_sub2sol",
+            "runner": "codex",
+            "student_sh": "student.sh",
+            "gate_sh": "gate.sh",
+            "max_tokens": 16000,
+        },
         "deepseek": {
             "base": DEEPSEEK_BASE,
             "model": "deepseek-flash",
