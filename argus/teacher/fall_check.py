@@ -74,7 +74,7 @@ def _find_blend(round_dir):
     return named[0] if named else sorted(bl, key=os.path.getsize, reverse=True)[0]
 
 
-def analyse_series(z, vis=None, min_drop=0.25, min_frames=6):
+def analyse_series(z, vis=None, min_drop=0.25, min_frames=6, max_slowmo=5.0):
     """One descent per object: from the last frame at the top to first contact. Returns dict or None."""
     z = np.asarray(z, float)
     if vis is not None and len(vis) == len(z) and sum(vis) >= min_frames:
@@ -146,17 +146,18 @@ def analyse_series(z, vis=None, min_drop=0.25, min_frames=6):
     # needs 72 frames to fall 1 m and still hangs beside the pedestal (judge: base preferred, my own watch: floatier).
     # Real slow-motion destruction plays the fall near real time and ramps into the high frame rate AT contact.
     # Calibration: original best 3.8x (ok); C22 r0 4.9x; C22 g1 6.0x, C11 6.5x, C24 g0 8.1x (all read as floating).
-    slow_flag = slowmo is not None and slowmo > 5.0
+    # 11-30 user: "要真实就好了" -> real-time tasks pass max_slowmo=1.5 (measure_fall reads it from the task text).
+    slow_flag = slowmo is not None and slowmo > max_slowmo
     return {"start": start + 1, "contact": contact + 1, "frames": int(contact - start), "drop_m": round(drop, 3),
             "accel_ratio": round(ratio, 2), "mid_air_slowdown": round(float(slow), 2),
             "slowdown_frame": (start + 1 + slow_at) if slow_at is not None else None,
             "gravity_ramp": round(ramp, 2) if ramp is not None else None,
             "gravity_window": [i10 + 1, i75 + 1], "slowmo_x": round(slowmo, 1) if slowmo else None,
-            "slow_flight": bool(slow_flag),
+            "slow_flight": bool(slow_flag), "max_slowmo": max_slowmo,
             "flag": bool(ratio < 2.0 or slow > 0.35 or ramp_flag or slow_flag)}
 
 
-def fall_check(round_dir, blender=None, timeout=600):
+def fall_check(round_dir, blender=None, timeout=600, max_slowmo=5.0):
     blend = _find_blend(round_dir)
     if not blend:
         return {"falls": [], "flag": False, "summary": "no scene.blend", "skipped": True}
@@ -200,12 +201,12 @@ def fall_check(round_dir, blender=None, timeout=600):
         wsum = V.sum(0)
         if (wsum > 0).all():
             gz = (Z * V).sum(0) / wsum
-            a = analyse_series(gz)
+            a = analyse_series(gz, max_slowmo=max_slowmo)
             if a:
                 a["object"] = f"centroid of {len(names)} moving objects"
                 falls.append(a)
         big = max(names, key=lambda k: objs[k]["vol"])
-        a = analyse_series(objs[big]["z"], objs[big]["vis"])
+        a = analyse_series(objs[big]["z"], objs[big]["vis"], max_slowmo=max_slowmo)
         if a and (not falls or a["drop_m"] > 1.5 * falls[0]["drop_m"]):
             a["object"] = big
             falls.append(a)
@@ -230,8 +231,12 @@ def _verdict(a):
     if (a.get("gravity_ramp") or 0) > 1.6:
         why.append("FLOATY START: drifts at near-constant height, then speeds up (sim-time retime ramps up mid-air)")
     if a.get("slow_flight"):
-        why.append(f"SLOW FLIGHT: the fall before contact plays ~{a['slowmo_x']}x slower than real time (> 5x reads as floating; "
-                   f"play the flight near real time, <= ~4x, and ramp into slow motion at contact)")
+        if a.get("max_slowmo", 5.0) < 2.0:
+            why.append(f"NOT REAL TIME: the fall plays ~{a['slowmo_x']}x slower than real time, but the task asks for real "
+                       f"speed (a 1 m fall is ~11 frames at 24 fps; no slow motion or retime)")
+        else:
+            why.append(f"SLOW FLIGHT: the fall before contact plays ~{a['slowmo_x']}x slower than real time (> 5x reads as floating; "
+                       f"play the flight near real time, <= ~4x, and ramp into slow motion at contact)")
     return "; ".join(why)
 
 
