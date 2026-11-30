@@ -8,7 +8,7 @@ B=$W/rounds/$1; G=$W/rounds/$3; MIN=${5:-38}; FB=${6:-}
 chmod a-w "$B/out/"*.blend "$B/out/"*.mp4 2>/dev/null || true
 rm -rf "$G"; mkdir -p "$G"; cp -a "$B/." "$G/"
 chmod -R u+w "$G/out" "$G/make_scene.py" 2>/dev/null || true
-rm -rf "$G/out/preview" "$G/out/"*.blend1 "$G/_log" "$G/teacher_feedback"; rm -f "$G/student.log" "$G/last_message.md"
+rm -rf "$G/out/preview" "$G/out/frames" "$G/out/"*.blend* "$G/_log" "$G/teacher_feedback"; rm -f "$G/out/video.mp4" "$G/student.log" "$G/last_message.md"
 grep -rlI --exclude-dir=out --exclude-dir=tmp --exclude-dir=_log "rounds/$1\b" "$G" 2>/dev/null | xargs -r sed -i "s#rounds/$1\b#rounds/$3#g"
 if [ -f "$G/TASK_original.md" ]; then rm -f "$G/TASK.md"; else mv "$G/TASK.md" "$G/TASK_original.md"; fi
 if [ -n "$FB" ] && [ -d "$FB" ]; then
