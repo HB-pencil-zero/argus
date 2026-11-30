@@ -1,0 +1,232 @@
+{
+ "version": "c1-1127-v2",
+ "selection": {
+  "action_window": [
+   139,
+   235
+  ],
+  "crop_box": [
+   0.0445,
+   0.0,
+   0.8773,
+   1.0
+  ],
+  "detail_frames": [
+   148,
+   174,
+   199,
+   225
+  ],
+  "timeline_frames": [
+   1,
+   48,
+   96,
+   144,
+   192,
+   240
+  ]
+ },
+ "continuity": {
+  "fires": false,
+  "breaks": []
+ },
+ "identity": {
+  "fires": false,
+  "mismatches": []
+ },
+ "description": {
+  "substances": [
+   {
+    "name": "Red liquid",
+    "appearances": [
+     {
+      "where": "Inside the tilted pouring bottle while liquid remains",
+      "panels": "image1 #1-#3; image2 #1-#5",
+      "colour": "Deep red with bright scarlet highlights and darker burgundy regions",
+      "opacity": "translucent",
+      "reads_as": "liquid"
+     },
+     {
+      "where": "Falling stream between bottle mouth and glass",
+      "panels": "image1 #1-#2; image2 #1-#4",
+      "colour": "Dark ruby red with brighter red edges and small pale highlights",
+      "opacity": "translucent",
+      "reads_as": "liquid"
+     },
+     {
+      "where": "Small initial pool in the drinking glass",
+      "panels": "image2 #1",
+      "colour": "Ruby red, brighter along the edges and surface",
+      "opacity": "translucent",
+      "reads_as": "liquid"
+     },
+     {
+      "where": "Rising pool and disturbed surface in the drinking glass during pouring",
+      "panels": "image1 #1-#2; image2 #2-#4",
+      "colour": "Saturated ruby/scarlet red with dark burgundy depths and pale reflected highlights",
+      "opacity": "translucent",
+      "reads_as": "liquid"
+     },
+     {
+      "where": "Filled drinking glass after the stream stops, including remaining surface ripples",
+      "panels": "image1 #3-#4; image2 #5-#6",
+      "colour": "Saturated red with dark central regions and bright red-to-pale surface reflections",
+      "opacity": "translucent",
+      "reads_as": "liquid"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Clear glass of the drinking vessel",
+    "appearances": [
+     {
+      "where": "Bowl above the liquid, stem, and foot throughout filling",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Colourless with white highlights, dark background reflections, and warm reflections at the base",
+      "opacity": "transparent/colourless",
+      "reads_as": "glass"
+     },
+     {
+      "where": "Bowl surrounding the red liquid",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Colourless glass showing red liquid through it, with bright white reflective streaks",
+      "opacity": "transparent/colourless",
+      "reads_as": "glass"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Clear glass of the pouring bottle",
+    "appearances": [
+     {
+      "where": "Visible neck and bottle body while containing red liquid",
+      "panels": "image1 #1-#3; image2 #1-#5",
+      "colour": "Colourless glass with red visible contents and white-to-warm edge reflections",
+      "opacity": "transparent/colourless",
+      "reads_as": "glass"
+     },
+     {
+      "where": "Tilted bottle after pouring has stopped and most visible liquid has left",
+      "panels": "image1 #4; image2 #6",
+      "colour": "Predominantly colourless with dark background showing through, white reflections, and small reddish traces",
+      "opacity": "transparent/colourless",
+      "reads_as": "glass"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Cork",
+    "appearances": [
+     {
+      "where": "Short cylindrical stopper resting on the rectangular platform throughout the shot",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Tan to light brown on the lit surface, darker brown underneath",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Dark metallic-looking platform",
+    "appearances": [
+     {
+      "where": "Rectangular surface beneath the glass and cork, including its thin front edge",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Charcoal grey with broad warm silver reflections and a bright narrow edge",
+      "opacity": "opaque",
+      "reads_as": "metal"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Wooden counter",
+    "appearances": [
+     {
+      "where": "Horizontal surface surrounding and behind the platform",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Warm amber-brown with darker grain lines and shaded brown regions",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Dark bottle glass",
+    "appearances": [
+     {
+      "where": "Out-of-focus standing bottles on the background shelves",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Very dark green to near-black, with muted olive, brown, and pale vertical reflections",
+      "opacity": "translucent",
+      "reads_as": "glass"
+     },
+     {
+      "where": "Partially cropped bottle-like form at the left foreground edge",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Near-black with dark green-brown shading and a bright warm edge reflection",
+      "opacity": "translucent",
+      "reads_as": "glass"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Dark shelving and background surfaces",
+    "appearances": [
+     {
+      "where": "Shelf rails, vertical supports, and recessed background behind the bottles",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Dark brown to near-black supports against dark blue-grey recesses",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   }
+  ]
+ },
+ "evidence": [
+  "$ARGUS_ARTIFACTS/argus_v62_red_wine_pour_r0_g0/substance_detail.jpg",
+  "$ARGUS_ARTIFACTS/argus_v62_red_wine_pour_r0_g0/substance_timeline.jpg"
+ ],
+ "sources": [
+  {
+   "url": "https://filmlifestyle.com/continuity-error-in-film/",
+   "quote": "A continuity error in film occurs when there's an inconsistency in the story or visual elements from one scene to the next."
+  },
+  {
+   "url": "https://blog.studiovity.com/script-supervisor-role-in-film-production/",
+   "quote": "Similarly, the level of liquid in a glass must remain consistent."
+  },
+  {
+   "url": "https://www.keheka.com/tech-check-checklist/",
+   "quote": "Check that the overall look, CG lineup, colour grading, positioning and timing of elements, haze level, and any other specific characteristics are all matching up with the hero/reference shot."
+  },
+  {
+   "url": "https://3dmodelingservice.com/material-and-texture-tips-for-realistic-renders/",
+   "quote": "Color liquids and tinted glass through absorption or volume color, not through the surface color, so thicker areas look deeper."
+  }
+ ]
+}

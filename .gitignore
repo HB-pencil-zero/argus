@@ -12,3 +12,5 @@ configs/local.env
 key.env
 *.key
 .*_key
+# packaged case evidence is committed on purpose
+!examples/cases/**/*argus.log

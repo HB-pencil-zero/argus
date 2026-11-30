@@ -1,0 +1,53 @@
+[2026-11-29 18:15:02] === ARGUS v5 START: exp=case3_vase_shatter, backend=astra_sub500 (gpt-6.1-sol), gpu=0, gate_parallel=2, zero_start=False, chain_gates=False, warm_start=True, pareto_polish=True, rounds=1, target_frames=240 ===
+[2026-11-29 18:15:02] Seed skill library $ARGUS_WORKSPACE/argus_auto_runs/case2_vase_shatter/library/skills.json: 7 verified cards -> round 0 student
+[2026-11-29 18:15:02] Searching for shot-specific reviewer criteria; only real-dev-verified candidates may supplement the shared library.
+[2026-11-29 18:22:07] Seeded case3_vase_shatter_r0 from existing round case2_vase_shatter_r0_m2.
+[2026-11-29 18:23:12] Teacher diagnosis on case3_vase_shatter_r0: checks=3/3, quality=3/5, preserved=3, failures=['F1:The named payoff is not convincingly brittle porcelain ', 'F2:The environment remains visibly procedural over most of', 'F3:The detail strip exposes clean, smooth shard edges and ', 'F4:The impact has almost no legible dust impulse or suspen']
+[2026-11-29 18:23:47]   [Agentic Search t1] web_search({"query": "porcelain broken shard fracture surface granular ceramic impact dust photography", "max_results": 5) -> total_urls=3
+[2026-11-29 18:24:02]   [Agentic Search t2] read_url({"url": "https://www.martin-klimas.de/en/figures.html", "layer": "reality", "max_chars": 3500}) -> total_urls=3
+[2026-11-29 18:24:16]   [Agentic Search t3] read_url({"url": "https://mymodernmet.com/martin-klimas-high-speed-photography/", "layer": "reality", "max_chars": 4500) -> total_urls=3
+[2026-11-29 18:24:25]   [Agentic Search t3] read_url({"url": "https://pocketdentistry.com/strength-and-fracture-origins-of-a-feldspathic-porcelain/", "layer": "rea) -> total_urls=3
+[2026-11-29 18:24:40]   [Agentic Search t3] web_search({"query": "Houdini destruction debris dust impact velocity emission tutorial ceramic fracture", "max_results":) -> total_urls=8
+[2026-11-29 18:25:35]   [Agentic Search t4] read_url({"url": "https://www.sidefx.com/docs/houdini/nodes/sop/debrissource.html", "layer": "craft", "max_chars": 1000) -> total_urls=8
+[2026-11-29 18:25:39]   [Agentic Search t4] read_url({"url": "https://www.sidefx.com/tutorials/mastering-destruction-simplified/", "layer": "craft", "max_chars": 7) -> total_urls=8
+[2026-11-29 18:25:41]   [Agentic Search t4] read_url({"url": "https://www.sidefx.com/forum/topic/71609/", "layer": "craft", "max_chars": 8000}) -> total_urls=8
+[2026-11-29 18:25:50]   [Agentic Search t4] search_stackexchange({"query": "rigid body animated release velocity collision margin thin shards", "max_items": 3}) -> total_urls=11
+[2026-11-29 18:25:53]   [Agentic Search t4] search_github({"query": "blender fracture rigidbody", "max_repos": 3}) -> total_urls=14
+[2026-11-29 18:26:14]   [Agentic Search t5] web_search({"query": "site:docs.blender.org/api/4.5 RigidBodyWorld substeps_per_frame RigidBodyObject collision_margin ki) -> total_urls=14
+[2026-11-29 18:26:38]   [Agentic Search t5] web_search({"query": "site:docs.blender.org/manual/en/4.5 shader volume principled noise bump light linking", "max_result) -> total_urls=18
+[2026-11-29 18:26:38]   [Agentic Search t5] inspect_github_repo({"repo": "squarednob/fracture_cell", "branch": "master", "path": ""}) -> total_urls=18
+[2026-11-29 18:26:52]   [Agentic Search t5] web_search({"query": "site:docs.blender.org/manual/en/4.5 rigid body animation velocity animated release", "max_results":) -> total_urls=18
+[2026-11-29 18:27:01]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.RigidBodyWorld.html", "layer": "api", "max_chars": 12000}) -> total_urls=19
+[2026-11-29 18:27:03]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.RigidBodyObject.html", "layer": "api", "max_chars": 15000}) -> total_urls=20
+[2026-11-29 18:27:05]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/materials/components/volume.html", "layer": "api", "max) -> total_urls=20
+[2026-11-29 18:27:07]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/bump.html", "layer": "api", "max_ch) -> total_urls=20
+[2026-11-29 18:27:09]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/lights/light_linking.html", "layer": "api", "max_chars") -> total_urls=20
+[2026-11-29 18:27:19]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/rigid_body/tips.html", "layer": "api", "max_chars": 10) -> total_urls=21
+[2026-11-29 18:27:20]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html", "layer": "api", "max_chars": 400) -> total_urls=22
+[2026-11-29 18:27:22]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.DisplaceModifier.html", "layer": "api", "max_chars": 6000}) -> total_urls=23
+[2026-11-29 18:27:23]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/noise.html", "layer": "api", "max) -> total_urls=24
+[2026-11-29 18:27:29]   [Agentic Search t7] read_url({"url": "https://raw.githubusercontent.com/squarednob/fracture_cell/master/fracture_cell_setup.py", "layer": ") -> total_urls=25
+[2026-11-29 18:32:41]   [Plan Critique] thin=False unbacked=5/15 extra_reads=0 rewritten=True
+[2026-11-29 18:33:28]   [API Repair] cards revised after Blender 4.5 RNA check (13 lines of findings)
+[2026-11-29 18:34:03]   [Card Audit PASS] bullet-contact-and-velocity-handoff-convergence: 2/4 steps sourced, 0 unsourced numeric-fact sentences dropped, 1 settings tagged as guesses, quotes ok/rejected=4/0, sources=['https://docs.blender.org/manual/en/4.5/physics/rigid_body/tips.html', 'https://docs.blender.org/api/4.5/bpy.types.RigidBodyWorld.html']
+[2026-11-29 18:34:29]   [Card Audit PASS] shared-rest-space-ceramic-fracture-surfaces: 2/4 steps sourced, 0 unsourced numeric-fact sentences dropped, 1 settings tagged as guesses, quotes ok/rejected=4/0, sources=['https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/bump.html', 'https://docs.blender.org/api/4.5/bpy.types.DisplaceModifier.html']
+[2026-11-29 18:35:07]   [Card Audit PASS] event-coupled-ceramic-dust-with-a-shared-clock: 2/4 steps sourced, 1 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=4/0, sources=['https://www.sidefx.com/docs/houdini/nodes/sop/debrissource.html', 'https://docs.blender.org/manual/en/4.5/render/materials/components/volume.html']
+[2026-11-29 18:35:07] Agentic 3D-Agent Search finished: 24 tool calls, 25 real URLs across {'official_doc': 10, 'web_tutorial': 8, 'code_repo': 4, 'qa_forum': 3}, 3 audited cards.
+[2026-11-29 18:35:07]   [Gate Launch] Testing card 'bullet-contact-and-velocity-handoff-convergence' on base 'case3_vase_shatter_r0' -> case3_vase_shatter_r0_g0 on GPU 0 (45 min)...
+[2026-11-29 18:35:07]   [Gate Launch] Testing card 'shared-rest-space-ceramic-fracture-surfaces' on base 'case3_vase_shatter_r0' -> case3_vase_shatter_r0_g1 on GPU 0 (45 min)...
+[2026-11-29 19:17:59]   [Gate Verdict] 'shared-rest-space-ceramic-fracture-surfaces' (case3_vase_shatter_r0->case3_vase_shatter_r0_g1, 240 fr): checks 3->3, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-29 19:30:34]   [Gate Pareto Hit] 'bullet-contact-and-velocity-handoff-convergence' (case3_vase_shatter_r0_g0, 240 fr): scores={'look': -1, 'motion': 2, 'task': 2, 'overall': 0} -> triggering 1-shot Pareto Auto-Polish!
+[2026-11-29 19:31:12]   [Pareto Auto-Polish] Launching surgical polish case3_vase_shatter_r0_g0_p on top of breakthrough case3_vase_shatter_r0_g0 (scores={'look': -1, 'motion': 2, 'task': 2, 'overall': 0}, 22 min)...
+[2026-11-29 19:53:00]   [Pareto Auto-Polish] case3_vase_shatter_r0_g0_p settled with 240 frames.
+[2026-11-29 19:56:33]   [Pareto Verdict] 'bullet-contact-and-velocity-handoff-convergence' (case3_vase_shatter_r0->case3_vase_shatter_r0_g0_p, 240 fr): checks 3->3, scores={'look': 0, 'motion': 2, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-29 19:56:34]   [Gate Launch] Testing card 'event-coupled-ceramic-dust-with-a-shared-clock' on base 'case3_vase_shatter_r0' -> case3_vase_shatter_r0_g2 on GPU 0 (45 min)...
+[2026-11-29 20:45:58]   [Gate Verdict] 'event-coupled-ceramic-dust-with-a-shared-clock' (case3_vase_shatter_r0->case3_vase_shatter_r0_g2, 240 fr): checks 3->3, scores={'look': 0, 'motion': 2, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-29 20:45:58] Library updated: now holds 10 verified skills! Best after gating = case3_vase_shatter_r0_g0_p (from 3 adopted gates)
+[2026-11-29 20:45:58] === Incremental 1-by-1 Surgical Merge of 2 runner-up winning card(s) onto case3_vase_shatter_r0_g0_p ===
+[2026-11-29 20:46:53] Teacher diagnosis on case3_vase_shatter_r0_g0_p: checks=3/3, quality=3/5, preserved=4, failures=['F1:The destruction payoff is substantially less convincing', 'F2:The floor dominates the frame but looks like an unusual', 'F3:The hall provides some recession, but the broad blank b']
+[2026-11-29 20:46:53]   [Incremental Merge 1] Applying 'shared-rest-space-ceramic-fracture-surfaces' onto 'case3_vase_shatter_r0_g0_p' -> case3_vase_shatter_r0_m1 on GPU 0 (45 min)...
+[2026-11-29 21:09:18]   [Incremental Merge 1] REJECTED case3_vase_shatter_r0_m1 (checks 3->3, scores={'look': 0, 'motion': 0, 'task': 0, 'overall': 0}, overall=+0); keeping case3_vase_shatter_r0_g0_p.
+[2026-11-29 21:09:18]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round case3_vase_shatter_r0_m1 (kept video.mp4 & scripts).
+[2026-11-29 21:09:18]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round case3_vase_shatter_r0_g1 (kept video.mp4 & scripts).
+[2026-11-29 21:10:13] Teacher diagnosis on case3_vase_shatter_r0_g0_p: checks=3/3, quality=3/5, preserved=3, failures=['F1:The central payoff is not convincingly brittle porcelai', 'F2:The destruction becomes visually subordinate to the ped', 'F3:The floor and surrounding hall retain a clean procedura']
+[2026-11-29 21:10:13]   [Incremental Merge 2] Applying 'event-coupled-ceramic-dust-with-a-shared-clock' onto 'case3_vase_shatter_r0_g0_p' -> case3_vase_shatter_r0_m2 on GPU 0 (45 min)...

@@ -1,0 +1,255 @@
+{
+ "version": "c1-1127-v2",
+ "selection": {
+  "action_window": [
+   9,
+   219
+  ],
+  "crop_box": [
+   0.0,
+   0.3228,
+   1.0,
+   1.0
+  ],
+  "detail_frames": [
+   30,
+   86,
+   141,
+   198
+  ],
+  "timeline_frames": [
+   1,
+   48,
+   96,
+   144,
+   192,
+   240
+  ]
+ },
+ "continuity": {
+  "fires": false,
+  "breaks": []
+ },
+ "identity": {
+  "fires": false,
+  "mismatches": []
+ },
+ "description": {
+  "substances": [
+   {
+    "name": "Teal domino bodies",
+    "appearances": [
+     {
+      "where": "Upright dominoes before and ahead of the falling wave",
+      "panels": "image1 #1-#4; image2 #1-#5",
+      "colour": "Blue-green/teal, with lighter turquoise edges and darker shaded faces",
+      "opacity": "opaque",
+      "reads_as": "plastic"
+     },
+     {
+      "where": "Tilting and fallen dominoes along the moving chain",
+      "panels": "image1 #1-#4; image2 #2-#6",
+      "colour": "Teal on illuminated faces; deep green-blue to nearly black on shaded faces, especially image1 #2 and image2 #3",
+      "opacity": "opaque",
+      "reads_as": "plastic"
+     },
+     {
+      "where": "Fallen dominoes near the tipped cup and narrow rails",
+      "panels": "image2 #6",
+      "colour": "Turquoise/teal with pale highlights",
+      "opacity": "opaque",
+      "reads_as": "plastic"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Red domino bodies",
+    "appearances": [
+     {
+      "where": "Standing red accents within the teal arrangement and the long red row",
+      "panels": "image1 #1; image2 #1-#2",
+      "colour": "Saturated red, with dark crimson shaded sides",
+      "opacity": "opaque",
+      "reads_as": "plastic"
+     },
+     {
+      "where": "Tilting red accents and fallen red rows in the background",
+      "panels": "image1 #3-#4; image2 #2-#6",
+      "colour": "Red to orange-red on lit surfaces and deeper red in shadow",
+      "opacity": "opaque",
+      "reads_as": "plastic"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Pale domino pips and face markings",
+    "appearances": [
+     {
+      "where": "Visible faces of upright teal and red dominoes",
+      "panels": "image1 #1-#4; image2 #1-#5",
+      "colour": "White to pale cream, sometimes muted gray-green in shadow",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Visible faces of tilting and fallen dominoes",
+      "panels": "image1 #1-#4; image2 #2-#6",
+      "colour": "White, cream, or pale turquoise under the surrounding light",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Cup ceramic",
+    "appearances": [
+     {
+      "where": "Cup exterior and handle within the domino arrangement",
+      "panels": "image2 #1 and #3",
+      "colour": "Ivory/off-white with pale gray and beige shading",
+      "opacity": "opaque",
+      "reads_as": "ceramic"
+     },
+     {
+      "where": "Tipped cup exterior, handle, rim, and exposed interior",
+      "panels": "image2 #6",
+      "colour": "Off-white exterior and rim; warm cream/beige interior, darker toward the recessed bottom",
+      "opacity": "opaque",
+      "reads_as": "ceramic"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Small circular object visible inside the cup",
+    "appearances": [
+     {
+      "where": "At the recessed bottom of the tipped cup",
+      "panels": "image2 #6",
+      "colour": "Muted gray-beige circular surround with a copper-brown central detail",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Wooden tabletop",
+    "appearances": [
+     {
+      "where": "Exposed tabletop beneath the standing and falling dominoes",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Warm medium brown, varying from orange-brown in lit areas to dark brown beneath objects",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Tabletop around the tipped cup",
+      "panels": "image2 #6",
+      "colour": "Warm brown with visible grain and a dark cast shadow beside the cup",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Gold/brass-colored lamp hardware",
+    "appearances": [
+     {
+      "where": "Background lamp stems and bases",
+      "panels": "image1 #1; image2 #1-#6",
+      "colour": "Warm gold, amber, and copper-brown, with brighter reflective edges",
+      "opacity": "opaque",
+      "reads_as": "metal"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Pale lampshades",
+    "appearances": [
+     {
+      "where": "Background lampshades, sometimes cropped by the frame",
+      "panels": "image2 #1 and #3-#5",
+      "colour": "Cream/off-white with warm peach illumination",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Narrow rails or strips leading toward the cup",
+    "appearances": [
+     {
+      "where": "On the tabletop beneath the foreground dominoes and beside the cup opening",
+      "panels": "image2 #6",
+      "colour": "Golden tan upper surfaces with dark brown edges",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Background book covers and page blocks",
+    "appearances": [
+     {
+      "where": "Small stack behind the domino arrangement",
+      "panels": "image2 #1",
+      "colour": "Muted green and reddish-brown covers with a pale gray page block",
+      "opacity": "opaque",
+      "reads_as": "paper"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   }
+  ]
+ },
+ "evidence": [
+  "$ARGUS_ARTIFACTS/case_domino_chain_r0/substance_detail.jpg",
+  "$ARGUS_ARTIFACTS/case_domino_chain_r0/substance_timeline.jpg"
+ ],
+ "sources": [
+  {
+   "url": "https://filmlifestyle.com/continuity-error-in-film/",
+   "quote": "A continuity error in film occurs when there's an inconsistency in the story or visual elements from one scene to the next."
+  },
+  {
+   "url": "https://blog.studiovity.com/script-supervisor-role-in-film-production/",
+   "quote": "Similarly, the level of liquid in a glass must remain consistent."
+  },
+  {
+   "url": "https://www.keheka.com/tech-check-checklist/",
+   "quote": "Check that the overall look, CG lineup, colour grading, positioning and timing of elements, haze level, and any other specific characteristics are all matching up with the hero/reference shot."
+  },
+  {
+   "url": "https://3dmodelingservice.com/material-and-texture-tips-for-realistic-renders/",
+   "quote": "Color liquids and tinted glass through absorption or volume color, not through the surface color, so thicker areas look deeper."
+  }
+ ]
+}

@@ -38,7 +38,7 @@ def color_measure(image, objects, roles, box_only=False):
         samples=obj.get('samples',[])
         if not box_only and role=='domain' and obj.get('vertices',0)<=8:
             continue
-        if not box_only and role=='vessel' and not re.search(r'tumbler|goblet|coupe|highball|beaker|tank|glass|cup',name,re.I):
+        if not box_only and role=='vessel' and not re.search(r'tumbler|goblet|coupe|highball|beaker|tank|glass|cup|crystal|bordeaux|chalice|snifter|mug',name,re.I):
             continue
         if re.search('dew|handle|engraving|aperture|foil|label|dipper',name,re.I):
             continue

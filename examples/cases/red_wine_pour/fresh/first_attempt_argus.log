@@ -1,0 +1,50 @@
+[2026-11-29 08:54:26] === ARGUS v5 START: exp=case_red_wine_pour, backend=astra_sub500 (gpt-6.1-sol), gpu=0, gate_parallel=2, zero_start=True, chain_gates=False, warm_start=True, pareto_polish=True, rounds=1, target_frames=240 ===
+[2026-11-29 08:54:26] Seed skill library examples/cases/red_wine_pour/skill_library/skills.json: 3 verified cards -> round 0 student
+[2026-11-29 08:54:26] Searching for shot-specific reviewer criteria; only real-dev-verified candidates may supplement the shared library.
+[2026-11-29 08:55:11] Shot-specific candidates unavailable ($ARGUS_WORKSPACE/rounds/argus_v62_campfire_push_r1_m1: missing sequence or duplicate frame numbers); retaining the verified shared library only.
+[2026-11-29 08:55:11] Launching Fresh Student Round case_red_wine_pour_r0 (gpt-6.1-sol) on GPU 0 with 3 verified cards (48 min)...
+[2026-11-29 10:00:47] Round case_red_wine_pour_r0 settled with 240 frames.
+[2026-11-29 10:07:11] Teacher diagnosis on case_red_wine_pour_r0: checks=2/2, quality=2/5, preserved=3, failures=['F1:A large, hard-edged rectangular ruby-black block enclos', 'F2:The timeline is essentially a held tableau. There is no', 'F3:Most of the bowl reads as opaque black with red outline', 'F4:Across the hero frames, the broad tabletop and backgrou', 'rubric_unintended_static_action:still_fraction=0.9956; fires when > 0.4', 'blind_static:Nothing new. The same arrangement persists, with slight', 'blind_material:The red material is extremely dark and visually solid, ']
+[2026-11-29 10:07:30]   [Agentic Search t1] web_search({"query": "wine pouring stream glass slow motion swirling liquid photography backlighting", "max_results": 4}) -> total_urls=4
+[2026-11-29 10:08:12]   [Agentic Search t2] read_url({"url": "https://schooloftraveljournalism.com/drink-photography/", "layer": "reality", "max_chars": 7000}) -> total_urls=4
+[2026-11-29 10:08:18]   [Agentic Search t3] read_url({"url": "https://foodshot.ai/blog/wine-photography", "layer": "reality", "max_chars": 9000}) -> total_urls=4
+[2026-11-29 10:08:35]   [Agentic Search t4] web_search({"query": "Blender liquid domain renders cube cache mesh bake final liquid troubleshooting", "max_results": 5}) -> total_urls=7
+[2026-11-29 10:08:50]   [Agentic Search t4] web_search({"query": "Blender mantaflow liquid viscosity wine surface tension mesh particle radius tutorial", "max_result) -> total_urls=11
+[2026-11-29 10:08:55]   [Agentic Search t4] search_github({"query": "blender mantaflow cache", "max_repos": 3}) -> total_urls=14
+[2026-11-29 10:08:58]   [Agentic Search t4] search_stackexchange({"query": "liquid domain cube render cache mesh", "max_items": 3}) -> total_urls=15
+[2026-11-29 10:09:07]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/cache.html", "layer": "craft", "max_) -> total_urls=16
+[2026-11-29 10:09:08]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/liquid/mesh.html", "layer": "craft",) -> total_urls=17
+[2026-11-29 10:09:10]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/settings.html", "layer": "craft", "m) -> total_urls=18
+[2026-11-29 10:09:16]   [Agentic Search t5] read_url({"url": "https://blender.stackexchange.com/questions/172639/fluid-simulation-domain-visible", "layer": "api", ) -> total_urls=18
+[2026-11-29 10:09:27]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html", "layer": "api", "max_chars": 26) -> total_urls=19
+[2026-11-29 10:09:29]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/flow.html", "layer": "api", "max_chars": 15) -> total_urls=20
+[2026-11-29 10:09:30]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/volume_absorption.html", "layer": ") -> total_urls=21
+[2026-11-29 10:09:32]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/input/light_path.html", "layer": "api", "m) -> total_urls=22
+[2026-11-29 10:09:33]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/effector.html", "layer": "api", "max_chars") -> total_urls=23
+[2026-11-29 10:09:55]   [Agentic Search t7] web_search({"query": "Blender procedural aged wood grain texture object coordinates noise wave bump tutorial", "max_resul) -> total_urls=27
+[2026-11-29 10:09:59]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/api/4.5/bpy.ops.fluid.html", "layer": "api", "max_chars": 8000}) -> total_urls=28
+[2026-11-29 10:10:00]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.Depsgraph.html", "layer": "api", "max_chars": 16000}) -> total_urls=29
+[2026-11-29 10:10:06]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/liquid/settings.html", "layer": "api) -> total_urls=30
+[2026-11-29 10:10:39]   [Agentic Search t8] read_url({"url": "https://artisticrender.com/how-do-you-make-procedural-wood-texture-in-blender/", "layer": "craft", "m) -> total_urls=30
+[2026-11-29 10:10:40]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/wave.html", "layer": "api", "max_) -> total_urls=31
+[2026-11-29 10:10:42]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/bump.html", "layer": "api", "max_ch) -> total_urls=32
+[2026-11-29 10:10:43]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidFlowSettings.html", "layer": "api", "max_chars": 1200) -> total_urls=33
+[2026-11-29 10:13:05]   [Agentic Search t10] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidEffectorSettings.html", "layer": "api", "max_chars": ) -> total_urls=34
+[2026-11-29 10:13:07]   [Agentic Search t10] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html", "layer": "api", "max_chars": 65) -> total_urls=34
+[2026-11-29 10:14:10]   [Plan Critique] thin=False unbacked=3/14 extra_reads=1 rewritten=True
+[2026-11-29 10:14:53]   [API Repair] cards revised after Blender 4.5 RNA check (10 lines of findings)
+[2026-11-29 10:15:10]   [Card Audit PASS] fail-closed-mantaflow-cache-delivery: 5/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/liquid/mesh.html', 'https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/cache.html', 'https://docs.blender.org/api/4.5/bpy.ops.fluid.html']
+[2026-11-29 10:15:34]   [Card Audit PASS] feature-scaled-liquid-convergence: 4/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/settings.html', 'https://docs.blender.org/api/4.5/bpy.types.FluidFlowSettings.html', 'https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/liquid/mesh.html']
+[2026-11-29 10:15:53]   [Card Audit PASS] metre-scaled-tabletop-craftsmanship: 3/4 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=4/0, sources=['https://artisticrender.com/how-do-you-make-procedural-wood-texture-in-blender/', 'https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/wave.html', 'https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/bump.html']
+[2026-11-29 10:15:53] Agentic 3D-Agent Search finished: 26 tool calls, 34 real URLs across {'official_doc': 19, 'qa_forum': 2, 'web_tutorial': 10, 'code_repo': 3}, 3 audited cards.
+[2026-11-29 10:15:53]   [Gate Launch] Testing card 'fail-closed-mantaflow-cache-delivery' on base 'case_red_wine_pour_r0' -> case_red_wine_pour_r0_g0 on GPU 0 (45 min)...
+[2026-11-29 10:15:53]   [Gate Launch] Testing card 'feature-scaled-liquid-convergence' on base 'case_red_wine_pour_r0' -> case_red_wine_pour_r0_g1 on GPU 0 (45 min)...
+[2026-11-29 11:18:07]   [Gate Verdict] 'fail-closed-mantaflow-cache-delivery' (case_red_wine_pour_r0->case_red_wine_pour_r0_g0, 0 fr): checks 2->0, scores={'look': -2, 'motion': -2, 'task': -2, 'overall': -2}, overall=-2 -> REJECT
+[2026-11-29 11:29:48]   [Gate Verdict] 'feature-scaled-liquid-convergence' (case_red_wine_pour_r0->case_red_wine_pour_r0_g1, 240 fr): checks 2->0, scores={'look': 2, 'motion': 2, 'task': 2, 'overall': 2}, overall=+2 -> REJECT
+[2026-11-29 11:29:48]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round case_red_wine_pour_r0_g0 (kept video.mp4 & scripts).
+[2026-11-29 11:29:50]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round case_red_wine_pour_r0_g1 (kept video.mp4 & scripts).
+[2026-11-29 11:29:50]   [Gate Launch] Testing card 'metre-scaled-tabletop-craftsmanship' on base 'case_red_wine_pour_r0' -> case_red_wine_pour_r0_g2 on GPU 0 (45 min)...
+[2026-11-29 12:14:20]   [Gate Verdict] 'metre-scaled-tabletop-craftsmanship' (case_red_wine_pour_r0->case_red_wine_pour_r0_g2, 240 fr): checks 2->0, scores={'look': 2, 'motion': 2, 'task': 2, 'overall': 2}, overall=+2 -> REJECT
+[2026-11-29 12:14:20]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round case_red_wine_pour_r0_g2 (kept video.mp4 & scripts).
+[2026-11-29 12:14:20] 0/3 candidate cards passed Teacher Gate at round 0; pivoting to deeper 'method' search next round.
+[2026-11-29 12:14:20] === ARGUS v5.5 COMPLETE: BEST ROUND = case_red_wine_pour_r0, VERIFIED SKILLS = 3, VERIFIED CHECKS = 3 ===

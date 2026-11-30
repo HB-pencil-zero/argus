@@ -1,0 +1,384 @@
+{
+  "scores": {
+    "look": 0,
+    "motion": 0,
+    "task": -2,
+    "overall": 0
+  },
+  "overall": 0,
+  "ab": {
+    "look": [
+      "A",
+      "A retains a luminous red stream consistent with the wine. B adds a readable amber tabletop light pattern and reduces the dark central reflection, but its cream-colored stream, pale surface band, and flatter scarlet bowl introduce conspicuous material mismatches. Both retain sculpted, resin-like liquid highlights."
+    ],
+    "motion": [
+      "same",
+      "Both timelines show continuous filling and a clean pour cutoff without a verified temporal pop. Both also show an overly uniform cord-like stream and persistent coarse bowl texture after cutoff; neither demonstrates clearly superior splash detail or settling dynamics."
+    ],
+    "task": [
+      "A",
+      "A preserves the verified substance continuity and existing delivery strengths. B retains the 240-frame GPU-rendered pipeline and recognizable crystal optics, but introduces a concrete continuity failure: crimson wine in the decanter and bowl connected by a nearly colorless amber stream. Its tabletop-light improvement does not outweigh this regression."
+    ],
+    "overall": [
+      "A",
+      "A is the more coherent wine-pouring shot, despite exaggerated pink-black reflections and weak readable transmitted tabletop light. B improves the tabletop lighting and central reflection, but the newly mismatched stream and pale liquid surface undermine physical authenticity and the requested luminous ruby-wine identity."
+    ]
+  },
+  "ba": {
+    "look": [
+      "A",
+      "A has more cohesive low-key cellar lighting and a fuller ruby body color. B improves the stream’s red tint, but its near-black bowl regions, metallic pink highlights, blue neck reflections, and broad white tabletop hotspot make the shot look less photographic. Neither shows convincing transmitted ruby-amber caustics."
+    ],
+    "motion": [
+      "same",
+      "Both timelines show progressive filling, an uninterrupted pour, and a clean cutoff without a verified temporal pop. Both streams remain cord-like, and neither convincingly demonstrates fine splashes or smooth post-pour settling. B’s higher motion measurements do not establish better fluid physics."
+    ],
+    "task": [
+      "B",
+      "B fixes the concrete substance-continuity failure: the decanter contents, stream, and receiving wine now share a readable red identity. It retains 240 frames, GPU rendering, thin-glass cues, and clean cutoff. However, its persistent craggy liquid appearance and unreadable transmitted tabletop light remain substantial shortcomings; genuine Mantaflow provenance cannot be verified from these images."
+    ],
+    "overall": [
+      "A",
+      "A is the more visually cohesive commercial shot, although its pale stream is a serious defect. B’s continuity improvement does not outweigh the harsher black-and-pink, resin-like bowl optics and spotlighted tabletop. Neither reaches studio-grade photorealistic wine simulation."
+    ]
+  },
+  "blind_a": {
+    "description": {
+      "objects": [
+        {
+          "name": "Tall, narrow stemmed glass",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Tilted bottle, with neck and part of body visible",
+          "percent_visible_typical": 25,
+          "cut_by_edge": "top"
+        },
+        {
+          "name": "Small tan cork-like cylinder",
+          "percent_visible_typical": 95,
+          "cut_by_edge": "bottom in some views"
+        },
+        {
+          "name": "Rectangular gray placemat or board",
+          "percent_visible_typical": 80,
+          "cut_by_edge": "bottom"
+        },
+        {
+          "name": "Wooden tabletop",
+          "percent_visible_typical": 70,
+          "cut_by_edge": "left, right, and bottom"
+        },
+        {
+          "name": "Small lit candle in the background",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        }
+      ],
+      "liquids": [
+        {
+          "where": "Inside the bottle, in the pouring stream, and accumulating in the glass",
+          "looks_like_drink_or_substance": "Red wine-like drink, though its texture often resembles crumpled translucent resin",
+          "colour": "Bright pink-red highlights with dark red to nearly black areas",
+          "reads_as": "liquid",
+          "photoreal_1_to_5": 2,
+          "what_breaks_realism": "The contents have exaggerated, sharply defined pits and folds throughout the glass. These look more like a textured solid than ordinary wine. The pouring stream is unusually smooth and uniform, while the filled glass retains a heavily wrinkled appearance even after pouring stops."
+        }
+      ],
+      "physically_wrong": [
+        "The pronounced folded or pitted texture persists through the filled volume after the stream stops, rather than visibly settling into a smoother body of liquid."
+      ],
+      "first_half_events": "A bottle is tilted above the glass and pours a thin red stream into it. The level rises from the lower bowl to well above halfway. The surface is uneven, with bright reflective ridges and dark cavities.",
+      "second_half_new_events": "The liquid rises close to the rim. The stream then stops while the bottle neck remains suspended above and to the left of the glass. The final views hold on the nearly full glass, whose contents remain visibly craggy.",
+      "cg_tells": [
+        "The red contents resemble glossy, crumpled resin more than wine.",
+        "Strong black-and-pink contrast makes the internal texture look artificially sculpted.",
+        "The pouring stream has an overly clean, consistent outline.",
+        "The glass and its reflections are exceptionally pristine, reinforcing the rendered appearance."
+      ]
+    },
+    "mismatches": [
+      {
+        "kind": "static",
+        "evidence": "The pronounced folded or pitted texture persists through the filled volume after the stream stops, rather than visibly settling into a smoother body of liquid."
+      },
+      {
+        "kind": "framing",
+        "evidence": "Tilted bottle, with neck and part of body visible"
+      },
+      {
+        "kind": "material",
+        "evidence": "The red contents resemble glossy, crumpled resin more than wine."
+      }
+    ]
+  },
+  "blind_b": {
+    "description": {
+      "objects": [
+        {
+          "name": "Clear stemmed glass",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Tilted bottle above the glass",
+          "percent_visible_typical": 25,
+          "cut_by_edge": "top"
+        },
+        {
+          "name": "Dark wooden tabletop",
+          "percent_visible_typical": 65,
+          "cut_by_edge": "left, right, bottom"
+        },
+        {
+          "name": "Blue-gray rectangular mat beneath the glass",
+          "percent_visible_typical": 80,
+          "cut_by_edge": "bottom"
+        },
+        {
+          "name": "Small orange-brown rectangular block on the mat",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Distant lit candle",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        }
+      ],
+      "liquids": [
+        {
+          "where": "Inside the stemmed glass",
+          "looks_like_drink_or_substance": "A translucent red drink",
+          "colour": "Bright ruby red with pink-white highlights",
+          "reads_as": "liquid",
+          "photoreal_1_to_5": 2,
+          "what_breaks_realism": "The red volume has conspicuous crumpled, shard-like highlights along its sides. The surface looks like a thick, irregular pale rim rather than a convincingly thin liquid surface, and the drink appears excessively glossy and sculpted."
+        },
+        {
+          "where": "Stream from the bottle mouth into the glass",
+          "looks_like_drink_or_substance": "A narrow stream of poured liquid",
+          "colour": "Pale amber-pink",
+          "reads_as": "liquid",
+          "photoreal_1_to_5": 2,
+          "what_breaks_realism": "The stream resembles a smooth, nearly uniform cord. Its appearance is oddly pale compared with the saturated red contents, and its contact with the surface produces little clearly resolved splash detail."
+        }
+      ],
+      "physically_wrong": [
+        "No unequivocal solid-through-glass intersection or floating object is visible in these samples.",
+        "The pouring stream stays unusually smooth and cord-like while the receiving surface has coarse, sculpted-looking irregularities."
+      ],
+      "first_half_events": "The tilted bottle pours a continuous narrow stream into the glass. Across the four views, the red liquid level rises from the lower portion of the bowl to well above its midpoint. The glass, mat, and small rectangular block remain in place.",
+      "second_half_new_events": "The drink rises closer to the rim. The stream then disappears, leaving a gap between the bottle mouth and the glass. The bottle withdraws upward and left while the filled glass remains standing; a pale, uneven surface band remains visible.",
+      "cg_tells": [
+        "Crumpled, hard-edged reflections make the drink look more like molded glossy material than natural wine.",
+        "The stream is overly clean and tubular.",
+        "Glass edges and reflections have a conspicuously polished rendered appearance.",
+        "The mat and orange-brown block are unusually plain and geometrically clean.",
+        "The dramatic lighting and smooth, dark background do not compensate for the synthetic-looking liquid behavior."
+      ]
+    },
+    "mismatches": [
+      {
+        "kind": "framing",
+        "evidence": "top"
+      },
+      {
+        "kind": "colour",
+        "evidence": "Pale amber-pink"
+      },
+      {
+        "kind": "material",
+        "evidence": "Crumpled, hard-edged reflections make the drink look more like molded glossy material than natural wine."
+      }
+    ]
+  },
+  "new_veto_failures": [
+    "substance_continuity"
+  ],
+  "rubric_a": {
+    "abrupt_visual_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=1.3040; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/pop.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/timeline.jpg"
+      ]
+    },
+    "unintended_static_action": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": true,
+      "passed": false,
+      "reason": "still_fraction=1.0000; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/still.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/timeline.jpg"
+      ]
+    },
+    "beverage_colour_family_review": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "wrong_hue_fraction=0.0000; fires when > 0.5; not a named reference beverage",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/timeline.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/subject.jpg"
+      ]
+    },
+    "abrupt_temporal_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=1.3040; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/pop.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/timeline.jpg"
+      ]
+    },
+    "excessive_static_content": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": true,
+      "passed": false,
+      "reason": "still_fraction=1.0000; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/still.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/timeline.jpg"
+      ]
+    },
+    "named_drink_colour_mismatch": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "Outside named reference families",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/subject.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/timeline.jpg"
+      ]
+    },
+    "substance_continuity": {
+      "defect_kind": "material",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "same substance keeps colour/opacity across places and time",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/substance_timeline.jpg"
+      ],
+      "source_url": "https://filmlifestyle.com/continuity-error-in-film/"
+    },
+    "substance_identity": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "named substances read as themselves",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/substance_timeline.jpg"
+      ]
+    }
+  },
+  "rubric_b": {
+    "abrupt_visual_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=1.2925; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g2/pop.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g2/timeline.jpg"
+      ]
+    },
+    "unintended_static_action": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": true,
+      "passed": false,
+      "reason": "still_fraction=1.0000; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g2/still.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g2/timeline.jpg"
+      ]
+    },
+    "beverage_colour_family_review": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "wrong_hue_fraction=0.0000; fires when > 0.5; not a named reference beverage",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g2/timeline.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g2/subject.jpg"
+      ]
+    },
+    "abrupt_temporal_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=1.2925; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g2/pop.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g2/timeline.jpg"
+      ]
+    },
+    "excessive_static_content": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": true,
+      "passed": false,
+      "reason": "still_fraction=1.0000; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g2/still.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g2/timeline.jpg"
+      ]
+    },
+    "named_drink_colour_mismatch": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "Outside named reference families",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g2/subject.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g2/timeline.jpg"
+      ]
+    },
+    "substance_continuity": {
+      "defect_kind": "material",
+      "severity": "veto",
+      "fired": true,
+      "passed": false,
+      "reason": "Red drink (space): During pouring, the liquid in the bottle and receiving glass is distinctly crimson-red, while the connecting stream reads nearly colourless to pale amber rather than a lighter red.",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g2/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g2/substance_timeline.jpg"
+      ],
+      "source_url": "https://filmlifestyle.com/continuity-error-in-film/"
+    },
+    "substance_identity": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": true,
+      "passed": false,
+      "reason": "ruby red wine: described as \"Nearly colourless to pale peach/amber, with a cream-white highlight; no clear crimson body colour\"",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g2/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g2/substance_timeline.jpg"
+      ]
+    }
+  },
+  "checks_a": 3,
+  "checks_b": 2
+}

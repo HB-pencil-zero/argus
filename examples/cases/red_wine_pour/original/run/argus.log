@@ -1,0 +1,45 @@
+[2026-11-26 19:11:46] === ARGUS v5 START: exp=argus_v62_red_wine_pour, backend=astra (gpt-6-astra), gpu=1, gate_parallel=3, zero_start=True, chain_gates=False, warm_start=True, pareto_polish=True, rounds=2, target_frames=240 ===
+[2026-11-26 19:11:46] === STEP 0: TASK-ADAPTIVE CHECK-FIRST SEARCH (target_frames=240) ===
+[2026-11-26 19:14:31]   [Check Gate] complete_duration_and_sustained_motion: catch_rate=1.00, false_alarm=0.00 -> KEEP
+[2026-11-26 19:14:31]   [Check Gate] nonblank_controlled_exposure: catch_rate=1.00, false_alarm=0.00 -> KEEP
+[2026-11-26 19:14:31]   [Check Gate] cycles_gpu_render_quality: catch_rate=1.00, false_alarm=0.00 -> KEEP
+[2026-11-26 19:14:31]   [Check Gate] mantaflow_liquid_domain_and_source: catch_rate=1.00, false_alarm=0.00 -> KEEP
+[2026-11-26 19:14:31]   [Check Gate] evolving_liquid_mesh_and_volume_optics: catch_rate=1.00, false_alarm=0.00 -> KEEP
+[2026-11-26 19:14:31] Check-First Search kept 5 verified checks.
+[2026-11-26 19:14:31] Launching Fresh Student Round argus_v62_red_wine_pour_r0 (gpt-6-astra) on GPU 1 with 0 verified cards (48 min)...
+[2026-11-26 20:07:11] Round argus_v62_red_wine_pour_r0 settled with 240 frames.
+[2026-11-26 20:08:05] Teacher diagnosis on argus_v62_red_wine_pour_r0: checks=4/5, quality=3/5, preserved=4, failures=['F1:Across the hero frames and timeline, a broad amber tabl', 'F2:The detail strip shows the wine becoming a densely corr', 'F3:The close-ups show intensely scarlet, almost metallic-l', 'F4:The large visible oak surface has uniformly stretched, ', 'F5:The images show changing liquid, but the delivered scen']
+[2026-11-26 20:08:14]   [Agentic Search t0] web_search({"query": "site.docs.blender.org manual 4.5 liquid mesh particle radius smoothing FLIP ratio"}) -> total_urls=6
+[2026-11-26 20:08:18]   [Agentic Search t0] search_stackexchange({"query": "cycles shadow caustics glass light refractive caustics"}) -> total_urls=7
+[2026-11-26 20:08:21]   [Agentic Search t0] search_github({"query": "blender camera composition", "max_repos": 2}) -> total_urls=9
+[2026-11-26 20:08:27]   [Agentic Search t1] web_search({"query": "site:docs.blender.org/manual/en/4.5 liquid mesh particle radius smoothing", "max_results": 3}) -> total_urls=12
+[2026-11-26 20:08:28]   [Agentic Search t1] web_search({"query": "site:docs.blender.org shadow caustics limitations volume absorption", "max_results": 3}) -> total_urls=15
+[2026-11-26 20:08:29]   [Agentic Search t1] inspect_github_repo({"repo": "josemarinfarina/SciBlend-Compositor", "path": ""}) -> total_urls=15
+[2026-11-26 20:08:30]   [Agentic Search t1] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html", "max_chars": 23000}) -> total_urls=16
+[2026-11-26 20:08:40]   [Agentic Search t2] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/liquid.html", "max_chars": 14000}) -> total_urls=17
+[2026-11-26 20:08:45]   [Agentic Search t2] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/mesh.html", "max_chars": 7000}) -> total_urls=18
+[2026-11-26 20:08:47]   [Agentic Search t2] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/cycles/object_settings/object_data.html", "max_chars": ) -> total_urls=19
+[2026-11-26 20:08:48]   [Agentic Search t2] read_url({"url": "https://blender.stackexchange.com/questions/2558/how-to-illuminate-the-darkness-inside-glass-objects-) -> total_urls=19
+[2026-11-26 20:08:49]   [Agentic Search t2] read_url({"url": "https://github.com/josemarinfarina/SciBlend-Compositor", "max_chars": 6000}) -> total_urls=19
+[2026-11-26 20:08:58]   [Agentic Search t3] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/liquid/mesh.html", "max_chars": 6500) -> total_urls=20
+[2026-11-26 20:08:58]   [Agentic Search t3] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/liquid/settings.html", "max_chars": ) -> total_urls=21
+[2026-11-26 20:09:00]   [Agentic Search t3] read_url({"url": "https://docs.blender.org/api/4.5/bpy_extras.object_utils.html", "max_chars": 4000}) -> total_urls=22
+[2026-11-26 20:09:01]   [Agentic Search t3] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.CameraDOFSettings.html", "max_chars": 4000}) -> total_urls=23
+[2026-11-26 20:09:05]   [Agentic Search t3] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html", "max_chars": 48000}) -> total_urls=23
+[2026-11-26 20:11:01]   [Card Audit PASS] hero-scale-composition-with-layered-cellar-depth (method) kinds=['code_repo', 'official_doc'] sources=['https://docs.blender.org/api/4.5/bpy_extras.object_utils.html', 'https://docs.blender.org/api/4.5/bpy.types.CameraDOFSettings.html']
+[2026-11-26 20:11:01]   [Card Audit PASS] resolved-tangential-pour-and-auditable-settling (method) kinds=['official_doc'] sources=['https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html', 'https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/liquid/mesh.html']
+[2026-11-26 20:11:01]   [Card Audit PASS] neutral-wine-interface-and-verified-caustic-lighting (method) kinds=['official_doc', 'qa_forum'] sources=['https://docs.blender.org/manual/en/4.5/render/cycles/object_settings/object_data.html', 'https://blender.stackexchange.com/questions/2558/how-to-illuminate-the-darkness-inside-glass-objects-in-cycles']
+[2026-11-26 20:11:01] Agentic 3D-Agent Search finished: 17 tool calls, 23 real URLs across {'official_doc': 8, 'web_tutorial': 12, 'code_repo': 2, 'qa_forum': 1}, 3 audited cards.
+[2026-11-26 20:11:01]   [Gate Launch] Testing card 'hero-scale-composition-with-layered-cellar-depth' on base 'argus_v62_red_wine_pour_r0' -> argus_v62_red_wine_pour_r0_g0 on GPU 1 (38 min)...
+[2026-11-26 20:11:01]   [Gate Launch] Testing card 'resolved-tangential-pour-and-auditable-settling' on base 'argus_v62_red_wine_pour_r0' -> argus_v62_red_wine_pour_r0_g1 on GPU 1 (38 min)...
+[2026-11-26 20:11:01]   [Gate Launch] Testing card 'neutral-wine-interface-and-verified-caustic-lighting' on base 'argus_v62_red_wine_pour_r0' -> argus_v62_red_wine_pour_r0_g2 on GPU 1 (38 min)...
+[2026-11-26 20:55:20]   [Gate Verdict] 'hero-scale-composition-with-layered-cellar-depth' (argus_v62_red_wine_pour_r0->argus_v62_red_wine_pour_r0_g0, 240 fr): checks 4->4, scores={'look': 2, 'motion': 0, 'task': 0, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-26 20:57:57]   [Gate Verdict] 'neutral-wine-interface-and-verified-caustic-lighting' (argus_v62_red_wine_pour_r0->argus_v62_red_wine_pour_r0_g2, 240 fr): checks 4->4, scores={'look': 2, 'motion': 0, 'task': 1, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-26 21:07:04]   [Gate Verdict] 'resolved-tangential-pour-and-auditable-settling' (argus_v62_red_wine_pour_r0->argus_v62_red_wine_pour_r0_g1, 240 fr): checks 4->4, scores={'look': 2, 'motion': 2, 'task': 0, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-26 21:07:04] Library updated: now holds 3 verified skills! Best after gating = argus_v62_red_wine_pour_r0_g1 (from 3 adopted gates)
+[2026-11-26 21:07:04] === Incremental 1-by-1 Surgical Merge of 2 runner-up winning card(s) onto argus_v62_red_wine_pour_r0_g1 ===
+[2026-11-26 21:08:04] Teacher diagnosis on argus_v62_red_wine_pour_r0_g1: checks=4/5, quality=3/5, preserved=3, failures=['F1:Across the hero frames and timeline, the large tabletop', 'F2:The composition remains a small, nearly centered glass ', 'F3:The close-up strip exposes a granular, heavily corrugat', 'F4:The detail panels show conspicuous blue-gray rectangula', 'F5:The images depict changing liquid, but the delivered ev']
+[2026-11-26 21:08:04]   [Incremental Merge 1] Applying 'neutral-wine-interface-and-verified-caustic-lighting' onto 'argus_v62_red_wine_pour_r0_g1' -> argus_v62_red_wine_pour_r0_m1 on GPU 1 (38 min)...
+[2026-11-26 21:27:46]   [Incremental Merge 1] REJECTED argus_v62_red_wine_pour_r0_m1 (checks 4->2, scores={'look': -2, 'motion': -2, 'task': -2, 'overall': -2}, overall=-2); keeping argus_v62_red_wine_pour_r0_g1.
+[2026-11-26 21:27:46]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round argus_v62_red_wine_pour_r0_m1 (kept video.mp4 & scripts).
+[2026-11-26 21:27:46]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round argus_v62_red_wine_pour_r0_g2 (kept video.mp4 & scripts).

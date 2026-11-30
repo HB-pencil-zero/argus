@@ -1,0 +1,7001 @@
+{
+ "fps": 24.0,
+ "objects": {
+  "Depth stratified twilight mist": "mesh",
+  "Scattered fallen pine needle carpet": "mesh",
+  "Composition grove 2 tree 02": "mesh",
+  "Composition grove 3 tree 06": "mesh",
+  "Composition grove 1 tree 03": "mesh",
+  "Composition grove 5 tree 07": "mesh",
+  "Composition grove 1 tree 01": "mesh",
+  "Composition grove 5 tree 06": "mesh"
+ },
+ "samples": {
+  "1": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -42.36698,
+     -48.66391,
+     41.56566,
+     0.87421
+    ],
+    "visible_fraction": 0.00021,
+    "screen_area": 0.874213,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -5.2084,
+     0.22455,
+     96.94824,
+     47.0041
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.77545,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21386,
+     -9.31464,
+     1.98346,
+     0.63858
+    ],
+    "visible_fraction": 0.0285,
+    "screen_area": 0.502016,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38712,
+     -3.08162,
+     1.16832,
+     0.34764
+    ],
+    "visible_fraction": 0.07953,
+    "screen_area": 0.213062,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.71756,
+     -9.03264,
+     0.83519,
+     0.66347
+    ],
+    "visible_fraction": 0.0368,
+    "screen_area": 0.554123,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01288,
+     -0.56736,
+     0.22759,
+     0.15028
+    ],
+    "visible_fraction": 0.20941,
+    "screen_area": 0.032267,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.45073,
+     -7.82016,
+     0.73036,
+     0.64932
+    ],
+    "visible_fraction": 0.02567,
+    "screen_area": 0.474234,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16536,
+     -0.69782,
+     0.43103,
+     0.16514
+    ],
+    "visible_fraction": 0.19136,
+    "screen_area": 0.043872,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "5": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -42.36698,
+     -48.66391,
+     41.56566,
+     0.87421
+    ],
+    "visible_fraction": 0.00021,
+    "screen_area": 0.874213,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -5.2084,
+     0.22455,
+     96.94824,
+     47.0041
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.77545,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21386,
+     -9.31464,
+     1.98346,
+     0.63858
+    ],
+    "visible_fraction": 0.0285,
+    "screen_area": 0.502016,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38712,
+     -3.08162,
+     1.16832,
+     0.34764
+    ],
+    "visible_fraction": 0.07953,
+    "screen_area": 0.213062,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.71756,
+     -9.03264,
+     0.83519,
+     0.66347
+    ],
+    "visible_fraction": 0.0368,
+    "screen_area": 0.554123,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01288,
+     -0.56736,
+     0.22759,
+     0.15028
+    ],
+    "visible_fraction": 0.20941,
+    "screen_area": 0.032267,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.45073,
+     -7.82016,
+     0.73036,
+     0.64932
+    ],
+    "visible_fraction": 0.02567,
+    "screen_area": 0.474234,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16536,
+     -0.69782,
+     0.43103,
+     0.16514
+    ],
+    "visible_fraction": 0.19136,
+    "screen_area": 0.043872,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "9": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -42.36698,
+     -48.66391,
+     41.56566,
+     0.87421
+    ],
+    "visible_fraction": 0.00021,
+    "screen_area": 0.874213,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -5.2084,
+     0.22455,
+     96.94824,
+     47.0041
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.77545,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21386,
+     -9.31464,
+     1.98346,
+     0.63858
+    ],
+    "visible_fraction": 0.0285,
+    "screen_area": 0.502016,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38712,
+     -3.08162,
+     1.16832,
+     0.34764
+    ],
+    "visible_fraction": 0.07953,
+    "screen_area": 0.213062,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.71756,
+     -9.03264,
+     0.83519,
+     0.66347
+    ],
+    "visible_fraction": 0.0368,
+    "screen_area": 0.554123,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01288,
+     -0.56736,
+     0.22759,
+     0.15028
+    ],
+    "visible_fraction": 0.20941,
+    "screen_area": 0.032267,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.45073,
+     -7.82016,
+     0.73036,
+     0.64932
+    ],
+    "visible_fraction": 0.02567,
+    "screen_area": 0.474234,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16536,
+     -0.69782,
+     0.43103,
+     0.16514
+    ],
+    "visible_fraction": 0.19136,
+    "screen_area": 0.043872,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "13": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -42.36698,
+     -48.66391,
+     41.56566,
+     0.87421
+    ],
+    "visible_fraction": 0.00021,
+    "screen_area": 0.874213,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -5.2084,
+     0.22455,
+     96.94824,
+     47.0041
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.77545,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21386,
+     -9.31464,
+     1.98346,
+     0.63858
+    ],
+    "visible_fraction": 0.0285,
+    "screen_area": 0.502016,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38712,
+     -3.08162,
+     1.16832,
+     0.34764
+    ],
+    "visible_fraction": 0.07953,
+    "screen_area": 0.213062,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.71756,
+     -9.03264,
+     0.83519,
+     0.66347
+    ],
+    "visible_fraction": 0.0368,
+    "screen_area": 0.554123,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01288,
+     -0.56736,
+     0.22759,
+     0.15028
+    ],
+    "visible_fraction": 0.20941,
+    "screen_area": 0.032267,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.45073,
+     -7.82016,
+     0.73036,
+     0.64932
+    ],
+    "visible_fraction": 0.02567,
+    "screen_area": 0.474234,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16536,
+     -0.69782,
+     0.43103,
+     0.16514
+    ],
+    "visible_fraction": 0.19136,
+    "screen_area": 0.043872,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "17": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -42.36698,
+     -48.66391,
+     41.56566,
+     0.87421
+    ],
+    "visible_fraction": 0.00021,
+    "screen_area": 0.874213,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -5.2084,
+     0.22455,
+     96.94824,
+     47.0041
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.77545,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21386,
+     -9.31464,
+     1.98346,
+     0.63858
+    ],
+    "visible_fraction": 0.0285,
+    "screen_area": 0.502016,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38712,
+     -3.08162,
+     1.16832,
+     0.34764
+    ],
+    "visible_fraction": 0.07953,
+    "screen_area": 0.213062,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.71756,
+     -9.03264,
+     0.83519,
+     0.66347
+    ],
+    "visible_fraction": 0.0368,
+    "screen_area": 0.554123,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01288,
+     -0.56736,
+     0.22759,
+     0.15028
+    ],
+    "visible_fraction": 0.20941,
+    "screen_area": 0.032267,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.45073,
+     -7.82016,
+     0.73036,
+     0.64932
+    ],
+    "visible_fraction": 0.02567,
+    "screen_area": 0.474234,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16536,
+     -0.69782,
+     0.43103,
+     0.16514
+    ],
+    "visible_fraction": 0.19136,
+    "screen_area": 0.043872,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "21": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -42.36698,
+     -48.66391,
+     41.56566,
+     0.87421
+    ],
+    "visible_fraction": 0.00021,
+    "screen_area": 0.874213,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -5.2084,
+     0.22455,
+     96.94824,
+     47.0041
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.77545,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21386,
+     -9.31464,
+     1.98346,
+     0.63858
+    ],
+    "visible_fraction": 0.0285,
+    "screen_area": 0.502016,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38712,
+     -3.08162,
+     1.16832,
+     0.34764
+    ],
+    "visible_fraction": 0.07953,
+    "screen_area": 0.213062,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.71756,
+     -9.03264,
+     0.83519,
+     0.66347
+    ],
+    "visible_fraction": 0.0368,
+    "screen_area": 0.554123,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01288,
+     -0.56736,
+     0.22759,
+     0.15028
+    ],
+    "visible_fraction": 0.20941,
+    "screen_area": 0.032267,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.45073,
+     -7.82016,
+     0.73036,
+     0.64932
+    ],
+    "visible_fraction": 0.02567,
+    "screen_area": 0.474234,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16536,
+     -0.69782,
+     0.43103,
+     0.16514
+    ],
+    "visible_fraction": 0.19136,
+    "screen_area": 0.043872,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "25": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -42.36698,
+     -48.66391,
+     41.56566,
+     0.87421
+    ],
+    "visible_fraction": 0.00021,
+    "screen_area": 0.874213,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -5.2084,
+     0.22455,
+     96.94824,
+     47.0041
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.77545,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21386,
+     -9.31464,
+     1.98346,
+     0.63858
+    ],
+    "visible_fraction": 0.0285,
+    "screen_area": 0.502016,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38712,
+     -3.08162,
+     1.16832,
+     0.34764
+    ],
+    "visible_fraction": 0.07953,
+    "screen_area": 0.213062,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.71756,
+     -9.03264,
+     0.83519,
+     0.66347
+    ],
+    "visible_fraction": 0.0368,
+    "screen_area": 0.554123,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01288,
+     -0.56736,
+     0.22759,
+     0.15028
+    ],
+    "visible_fraction": 0.20941,
+    "screen_area": 0.032267,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.45073,
+     -7.82016,
+     0.73036,
+     0.64932
+    ],
+    "visible_fraction": 0.02567,
+    "screen_area": 0.474234,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16536,
+     -0.69782,
+     0.43103,
+     0.16514
+    ],
+    "visible_fraction": 0.19136,
+    "screen_area": 0.043872,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "29": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -42.36698,
+     -48.66391,
+     41.56566,
+     0.87421
+    ],
+    "visible_fraction": 0.00021,
+    "screen_area": 0.874213,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -5.2084,
+     0.22455,
+     96.94824,
+     47.0041
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.77545,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21386,
+     -9.31464,
+     1.98346,
+     0.63858
+    ],
+    "visible_fraction": 0.0285,
+    "screen_area": 0.502016,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38712,
+     -3.08162,
+     1.16832,
+     0.34764
+    ],
+    "visible_fraction": 0.07953,
+    "screen_area": 0.213062,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.71756,
+     -9.03264,
+     0.83519,
+     0.66347
+    ],
+    "visible_fraction": 0.0368,
+    "screen_area": 0.554123,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01288,
+     -0.56736,
+     0.22759,
+     0.15028
+    ],
+    "visible_fraction": 0.20941,
+    "screen_area": 0.032267,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.45073,
+     -7.82016,
+     0.73036,
+     0.64932
+    ],
+    "visible_fraction": 0.02567,
+    "screen_area": 0.474234,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16536,
+     -0.69782,
+     0.43103,
+     0.16514
+    ],
+    "visible_fraction": 0.19136,
+    "screen_area": 0.043872,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "33": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -42.36698,
+     -48.66391,
+     41.56566,
+     0.87421
+    ],
+    "visible_fraction": 0.00021,
+    "screen_area": 0.874213,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -5.2084,
+     0.22455,
+     96.94824,
+     47.0041
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.77545,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21386,
+     -9.31464,
+     1.98346,
+     0.63858
+    ],
+    "visible_fraction": 0.0285,
+    "screen_area": 0.502016,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38712,
+     -3.08162,
+     1.16832,
+     0.34764
+    ],
+    "visible_fraction": 0.07953,
+    "screen_area": 0.213062,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.71756,
+     -9.03264,
+     0.83519,
+     0.66347
+    ],
+    "visible_fraction": 0.0368,
+    "screen_area": 0.554123,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01288,
+     -0.56736,
+     0.22759,
+     0.15028
+    ],
+    "visible_fraction": 0.20941,
+    "screen_area": 0.032267,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.45073,
+     -7.82016,
+     0.73036,
+     0.64932
+    ],
+    "visible_fraction": 0.02567,
+    "screen_area": 0.474234,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16536,
+     -0.69782,
+     0.43103,
+     0.16514
+    ],
+    "visible_fraction": 0.19136,
+    "screen_area": 0.043872,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "37": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -42.36698,
+     -48.66391,
+     41.56566,
+     0.87421
+    ],
+    "visible_fraction": 0.00021,
+    "screen_area": 0.874213,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -5.2084,
+     0.22455,
+     96.94824,
+     47.0041
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.77545,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21386,
+     -9.31464,
+     1.98346,
+     0.63858
+    ],
+    "visible_fraction": 0.0285,
+    "screen_area": 0.502016,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38712,
+     -3.08162,
+     1.16832,
+     0.34764
+    ],
+    "visible_fraction": 0.07953,
+    "screen_area": 0.213062,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.71756,
+     -9.03264,
+     0.83519,
+     0.66347
+    ],
+    "visible_fraction": 0.0368,
+    "screen_area": 0.554123,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01288,
+     -0.56736,
+     0.22759,
+     0.15028
+    ],
+    "visible_fraction": 0.20941,
+    "screen_area": 0.032267,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.45073,
+     -7.82016,
+     0.73036,
+     0.64932
+    ],
+    "visible_fraction": 0.02567,
+    "screen_area": 0.474234,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16536,
+     -0.69782,
+     0.43103,
+     0.16514
+    ],
+    "visible_fraction": 0.19136,
+    "screen_area": 0.043872,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "41": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -42.36698,
+     -48.66391,
+     41.56566,
+     0.87421
+    ],
+    "visible_fraction": 0.00021,
+    "screen_area": 0.874213,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -5.2084,
+     0.22455,
+     96.94824,
+     47.0041
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.77545,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21386,
+     -9.31464,
+     1.98346,
+     0.63858
+    ],
+    "visible_fraction": 0.0285,
+    "screen_area": 0.502016,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38712,
+     -3.08162,
+     1.16832,
+     0.34764
+    ],
+    "visible_fraction": 0.07953,
+    "screen_area": 0.213062,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.71756,
+     -9.03264,
+     0.83519,
+     0.66347
+    ],
+    "visible_fraction": 0.0368,
+    "screen_area": 0.554123,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01288,
+     -0.56736,
+     0.22759,
+     0.15028
+    ],
+    "visible_fraction": 0.20941,
+    "screen_area": 0.032267,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.45073,
+     -7.82016,
+     0.73036,
+     0.64932
+    ],
+    "visible_fraction": 0.02567,
+    "screen_area": 0.474234,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16536,
+     -0.69782,
+     0.43103,
+     0.16514
+    ],
+    "visible_fraction": 0.19136,
+    "screen_area": 0.043872,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "45": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -42.36698,
+     -48.66391,
+     41.56566,
+     0.87421
+    ],
+    "visible_fraction": 0.00021,
+    "screen_area": 0.874213,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -5.2084,
+     0.22455,
+     96.94824,
+     47.0041
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.77545,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21386,
+     -9.31464,
+     1.98346,
+     0.63858
+    ],
+    "visible_fraction": 0.0285,
+    "screen_area": 0.502016,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38712,
+     -3.08162,
+     1.16832,
+     0.34764
+    ],
+    "visible_fraction": 0.07953,
+    "screen_area": 0.213062,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.71756,
+     -9.03264,
+     0.83519,
+     0.66347
+    ],
+    "visible_fraction": 0.0368,
+    "screen_area": 0.554123,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01288,
+     -0.56736,
+     0.22759,
+     0.15028
+    ],
+    "visible_fraction": 0.20941,
+    "screen_area": 0.032267,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.45073,
+     -7.82016,
+     0.73036,
+     0.64932
+    ],
+    "visible_fraction": 0.02567,
+    "screen_area": 0.474234,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16536,
+     -0.69782,
+     0.43103,
+     0.16514
+    ],
+    "visible_fraction": 0.19136,
+    "screen_area": 0.043872,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "49": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -42.36698,
+     -48.66391,
+     41.56566,
+     0.87421
+    ],
+    "visible_fraction": 0.00021,
+    "screen_area": 0.874213,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -5.2084,
+     0.22455,
+     96.94824,
+     47.0041
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.77545,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21386,
+     -9.31464,
+     1.98346,
+     0.63858
+    ],
+    "visible_fraction": 0.0285,
+    "screen_area": 0.502016,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38712,
+     -3.08162,
+     1.16832,
+     0.34764
+    ],
+    "visible_fraction": 0.07953,
+    "screen_area": 0.213062,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.71756,
+     -9.03264,
+     0.83519,
+     0.66347
+    ],
+    "visible_fraction": 0.0368,
+    "screen_area": 0.554123,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01288,
+     -0.56736,
+     0.22759,
+     0.15028
+    ],
+    "visible_fraction": 0.20941,
+    "screen_area": 0.032267,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.45073,
+     -7.82016,
+     0.73036,
+     0.64932
+    ],
+    "visible_fraction": 0.02567,
+    "screen_area": 0.474234,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16536,
+     -0.69782,
+     0.43103,
+     0.16514
+    ],
+    "visible_fraction": 0.19136,
+    "screen_area": 0.043872,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "53": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -42.36698,
+     -48.66391,
+     41.56566,
+     0.87421
+    ],
+    "visible_fraction": 0.00021,
+    "screen_area": 0.874213,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -5.2084,
+     0.22455,
+     96.94824,
+     47.0041
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.77545,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21386,
+     -9.31464,
+     1.98346,
+     0.63858
+    ],
+    "visible_fraction": 0.0285,
+    "screen_area": 0.502016,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38712,
+     -3.08162,
+     1.16832,
+     0.34764
+    ],
+    "visible_fraction": 0.07953,
+    "screen_area": 0.213062,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.71756,
+     -9.03264,
+     0.83519,
+     0.66347
+    ],
+    "visible_fraction": 0.0368,
+    "screen_area": 0.554123,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01288,
+     -0.56736,
+     0.22759,
+     0.15028
+    ],
+    "visible_fraction": 0.20941,
+    "screen_area": 0.032267,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.45073,
+     -7.82016,
+     0.73036,
+     0.64932
+    ],
+    "visible_fraction": 0.02567,
+    "screen_area": 0.474234,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16536,
+     -0.69782,
+     0.43103,
+     0.16514
+    ],
+    "visible_fraction": 0.19136,
+    "screen_area": 0.043872,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "57": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -42.36698,
+     -48.66391,
+     41.56566,
+     0.87421
+    ],
+    "visible_fraction": 0.00021,
+    "screen_area": 0.874213,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -5.2084,
+     0.22455,
+     96.94824,
+     47.0041
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.77545,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21386,
+     -9.31464,
+     1.98346,
+     0.63858
+    ],
+    "visible_fraction": 0.0285,
+    "screen_area": 0.502016,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38712,
+     -3.08162,
+     1.16832,
+     0.34764
+    ],
+    "visible_fraction": 0.07953,
+    "screen_area": 0.213062,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.71756,
+     -9.03264,
+     0.83519,
+     0.66347
+    ],
+    "visible_fraction": 0.0368,
+    "screen_area": 0.554123,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01288,
+     -0.56736,
+     0.22759,
+     0.15028
+    ],
+    "visible_fraction": 0.20941,
+    "screen_area": 0.032267,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.45073,
+     -7.82016,
+     0.73036,
+     0.64932
+    ],
+    "visible_fraction": 0.02567,
+    "screen_area": 0.474234,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16536,
+     -0.69782,
+     0.43103,
+     0.16514
+    ],
+    "visible_fraction": 0.19136,
+    "screen_area": 0.043872,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "61": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -42.36698,
+     -48.66391,
+     41.56566,
+     0.87421
+    ],
+    "visible_fraction": 0.00021,
+    "screen_area": 0.874213,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -5.2084,
+     0.22455,
+     96.94824,
+     47.0041
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.77545,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21386,
+     -9.31464,
+     1.98346,
+     0.63858
+    ],
+    "visible_fraction": 0.0285,
+    "screen_area": 0.502016,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38712,
+     -3.08162,
+     1.16832,
+     0.34764
+    ],
+    "visible_fraction": 0.07953,
+    "screen_area": 0.213062,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.71756,
+     -9.03264,
+     0.83519,
+     0.66347
+    ],
+    "visible_fraction": 0.0368,
+    "screen_area": 0.554123,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01288,
+     -0.56736,
+     0.22759,
+     0.15028
+    ],
+    "visible_fraction": 0.20941,
+    "screen_area": 0.032267,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.45073,
+     -7.82016,
+     0.73036,
+     0.64932
+    ],
+    "visible_fraction": 0.02567,
+    "screen_area": 0.474234,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16536,
+     -0.69782,
+     0.43103,
+     0.16514
+    ],
+    "visible_fraction": 0.19136,
+    "screen_area": 0.043872,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "65": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -43.39788,
+     -49.84182,
+     41.78403,
+     0.87676
+    ],
+    "visible_fraction": 0.0002,
+    "screen_area": 0.87676,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -6.0768,
+     0.22427,
+     97.08501,
+     46.91059
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.775733,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21299,
+     -9.36575,
+     1.98733,
+     0.63896
+    ],
+    "visible_fraction": 0.02833,
+    "screen_area": 0.502862,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38664,
+     -3.08779,
+     1.16869,
+     0.34735
+    ],
+    "visible_fraction": 0.0793,
+    "screen_area": 0.213047,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.72116,
+     -9.0857,
+     0.83562,
+     0.664
+    ],
+    "visible_fraction": 0.03656,
+    "screen_area": 0.554852,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01228,
+     -0.56793,
+     0.22714,
+     0.15008
+    ],
+    "visible_fraction": 0.20902,
+    "screen_area": 0.032247,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.46115,
+     -7.86367,
+     0.73121,
+     0.64986
+    ],
+    "visible_fraction": 0.02546,
+    "screen_area": 0.475189,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16483,
+     -0.6985,
+     0.43066,
+     0.16492
+    ],
+    "visible_fraction": 0.191,
+    "screen_area": 0.04384,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "69": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -44.47975,
+     -51.078,
+     42.0047,
+     0.87933
+    ],
+    "visible_fraction": 0.0002,
+    "screen_area": 0.879332,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -6.9465,
+     0.22398,
+     97.22061,
+     46.81738
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.776018,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21213,
+     -9.4174,
+     1.99122,
+     0.63933
+    ],
+    "visible_fraction": 0.02815,
+    "screen_area": 0.503711,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38617,
+     -3.09399,
+     1.16906,
+     0.34705
+    ],
+    "visible_fraction": 0.07908,
+    "screen_area": 0.213032,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.72478,
+     -9.13937,
+     0.83605,
+     0.66454
+    ],
+    "visible_fraction": 0.03631,
+    "screen_area": 0.555587,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01168,
+     -0.56851,
+     0.22669,
+     0.14988
+    ],
+    "visible_fraction": 0.20864,
+    "screen_area": 0.032227,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.47167,
+     -7.90764,
+     0.73208,
+     0.65041
+    ],
+    "visible_fraction": 0.02525,
+    "screen_area": 0.476154,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.1643,
+     -0.69919,
+     0.43029,
+     0.1647
+    ],
+    "visible_fraction": 0.19065,
+    "screen_area": 0.043809,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "73": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -45.61603,
+     -52.37635,
+     42.22779,
+     0.88193
+    ],
+    "visible_fraction": 0.00019,
+    "screen_area": 0.88193,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -7.81752,
+     0.2237,
+     97.3585,
+     46.72397
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.776303,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.21126,
+     -9.46958,
+     1.99513,
+     0.63971
+    ],
+    "visible_fraction": 0.02798,
+    "screen_area": 0.504565,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38569,
+     -3.1002,
+     1.16943,
+     0.34676
+    ],
+    "visible_fraction": 0.07885,
+    "screen_area": 0.213016,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.72842,
+     -9.19363,
+     0.83648,
+     0.66508
+    ],
+    "visible_fraction": 0.03606,
+    "screen_area": 0.556327,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01108,
+     -0.56908,
+     0.22624,
+     0.14968
+    ],
+    "visible_fraction": 0.20825,
+    "screen_area": 0.032207,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.48231,
+     -7.95208,
+     0.73296,
+     0.65097
+    ],
+    "visible_fraction": 0.02504,
+    "screen_area": 0.477131,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16376,
+     -0.69987,
+     0.42993,
+     0.16447
+    ],
+    "visible_fraction": 0.19029,
+    "screen_area": 0.043777,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "77": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -46.81131,
+     -53.74214,
+     42.45335,
+     0.88455
+    ],
+    "visible_fraction": 0.00018,
+    "screen_area": 0.884554,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -8.68983,
+     0.22341,
+     97.49336,
+     46.63041
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.776588,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.2104,
+     -9.52233,
+     1.99907,
+     0.6401
+    ],
+    "visible_fraction": 0.02781,
+    "screen_area": 0.505422,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38521,
+     -3.10644,
+     1.16981,
+     0.34646
+    ],
+    "visible_fraction": 0.07862,
+    "screen_area": 0.213,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.73208,
+     -9.24851,
+     0.83692,
+     0.66562
+    ],
+    "visible_fraction": 0.03581,
+    "screen_area": 0.557074,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.01047,
+     -0.56965,
+     0.2258,
+     0.14948
+    ],
+    "visible_fraction": 0.20786,
+    "screen_area": 0.032186,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.49305,
+     -7.99699,
+     0.73385,
+     0.65152
+    ],
+    "visible_fraction": 0.02483,
+    "screen_area": 0.478119,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16323,
+     -0.70055,
+     0.42956,
+     0.16425
+    ],
+    "visible_fraction": 0.18993,
+    "screen_area": 0.043746,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "81": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -48.06982,
+     -55.18018,
+     42.68119,
+     0.88721
+    ],
+    "visible_fraction": 0.00017,
+    "screen_area": 0.887205,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -9.56353,
+     0.22313,
+     97.63028,
+     46.53705
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.776873,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.20952,
+     -9.57562,
+     2.00304,
+     0.64048
+    ],
+    "visible_fraction": 0.02763,
+    "screen_area": 0.506284,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38473,
+     -3.11269,
+     1.17018,
+     0.34616
+    ],
+    "visible_fraction": 0.0784,
+    "screen_area": 0.212983,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.73575,
+     -9.30401,
+     0.83736,
+     0.66617
+    ],
+    "visible_fraction": 0.03557,
+    "screen_area": 0.557827,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.00987,
+     -0.57022,
+     0.22535,
+     0.14928
+    ],
+    "visible_fraction": 0.20748,
+    "screen_area": 0.032166,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.5039,
+     -8.04238,
+     0.73475,
+     0.65208
+    ],
+    "visible_fraction": 0.02462,
+    "screen_area": 0.479118,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.1627,
+     -0.70124,
+     0.4292,
+     0.16403
+    ],
+    "visible_fraction": 0.18957,
+    "screen_area": 0.043714,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "85": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -49.39737,
+     -56.69713,
+     42.91167,
+     0.88988
+    ],
+    "visible_fraction": 0.00017,
+    "screen_area": 0.889884,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -10.43853,
+     0.22284,
+     97.766,
+     46.44341
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.777159,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.20865,
+     -9.62949,
+     2.00702,
+     0.64087
+    ],
+    "visible_fraction": 0.02746,
+    "screen_area": 0.50715,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38425,
+     -3.11897,
+     1.17056,
+     0.34586
+    ],
+    "visible_fraction": 0.07817,
+    "screen_area": 0.212965,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.73944,
+     -9.36015,
+     0.83781,
+     0.66672
+    ],
+    "visible_fraction": 0.03532,
+    "screen_area": 0.558585,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.00927,
+     -0.5708,
+     0.2249,
+     0.14908
+    ],
+    "visible_fraction": 0.20709,
+    "screen_area": 0.032146,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.51487,
+     -8.08826,
+     0.73566,
+     0.65265
+    ],
+    "visible_fraction": 0.02441,
+    "screen_area": 0.480129,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16216,
+     -0.70193,
+     0.42883,
+     0.16381
+    ],
+    "visible_fraction": 0.18921,
+    "screen_area": 0.043683,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "89": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -50.79942,
+     -58.29923,
+     43.14474,
+     0.89259
+    ],
+    "visible_fraction": 0.00016,
+    "screen_area": 0.892589,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -11.3149,
+     0.22256,
+     97.90241,
+     46.35006
+    ],
+    "visible_fraction": 0.00015,
+    "screen_area": 0.777445,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.20778,
+     -9.68393,
+     2.01104,
+     0.64126
+    ],
+    "visible_fraction": 0.02729,
+    "screen_area": 0.508021,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38377,
+     -3.12527,
+     1.17094,
+     0.34557
+    ],
+    "visible_fraction": 0.07794,
+    "screen_area": 0.212947,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.74315,
+     -9.41694,
+     0.83825,
+     0.66728
+    ],
+    "visible_fraction": 0.03508,
+    "screen_area": 0.559351,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.00867,
+     -0.57137,
+     0.22445,
+     0.14888
+    ],
+    "visible_fraction": 0.2067,
+    "screen_area": 0.032126,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.52596,
+     -8.13464,
+     0.73659,
+     0.65322
+    ],
+    "visible_fraction": 0.0242,
+    "screen_area": 0.481152,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16163,
+     -0.70261,
+     0.42847,
+     0.16359
+    ],
+    "visible_fraction": 0.18885,
+    "screen_area": 0.043651,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "93": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -52.28209,
+     -59.99345,
+     43.38002,
+     0.89532
+    ],
+    "visible_fraction": 0.00015,
+    "screen_area": 0.895321,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -12.19262,
+     0.22227,
+     98.03857,
+     46.25663
+    ],
+    "visible_fraction": 0.00015,
+    "screen_area": 0.777731,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.2069,
+     -9.73897,
+     2.01507,
+     0.64165
+    ],
+    "visible_fraction": 0.02711,
+    "screen_area": 0.508895,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38329,
+     -3.13159,
+     1.17132,
+     0.34527
+    ],
+    "visible_fraction": 0.07772,
+    "screen_area": 0.212929,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.74688,
+     -9.47438,
+     0.83871,
+     0.66784
+    ],
+    "visible_fraction": 0.03483,
+    "screen_area": 0.560122,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.00806,
+     -0.57194,
+     0.224,
+     0.14868
+    ],
+    "visible_fraction": 0.20632,
+    "screen_area": 0.032105,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.53716,
+     -8.18152,
+     0.73753,
+     0.65379
+    ],
+    "visible_fraction": 0.02399,
+    "screen_area": 0.482187,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.1611,
+     -0.7033,
+     0.4281,
+     0.16336
+    ],
+    "visible_fraction": 0.1885,
+    "screen_area": 0.043619,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "97": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -53.85335,
+     -61.78891,
+     43.61826,
+     0.89808
+    ],
+    "visible_fraction": 0.00015,
+    "screen_area": 0.898083,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -13.07163,
+     0.22198,
+     98.17493,
+     46.16338
+    ],
+    "visible_fraction": 0.00015,
+    "screen_area": 0.778018,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.20602,
+     -9.7946,
+     2.01914,
+     0.64205
+    ],
+    "visible_fraction": 0.02694,
+    "screen_area": 0.509774,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38281,
+     -3.13793,
+     1.1717,
+     0.34497
+    ],
+    "visible_fraction": 0.07749,
+    "screen_area": 0.21291,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.75063,
+     -9.53249,
+     0.83916,
+     0.66841
+    ],
+    "visible_fraction": 0.03459,
+    "screen_area": 0.5609,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.00746,
+     -0.57252,
+     0.22355,
+     0.14848
+    ],
+    "visible_fraction": 0.20593,
+    "screen_area": 0.032085,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.54848,
+     -8.22891,
+     0.73847,
+     0.65437
+    ],
+    "visible_fraction": 0.02379,
+    "screen_area": 0.483233,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16056,
+     -0.70399,
+     0.42774,
+     0.16314
+    ],
+    "visible_fraction": 0.18814,
+    "screen_area": 0.043587,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "101": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -55.52104,
+     -63.69459,
+     43.8593,
+     0.90087
+    ],
+    "visible_fraction": 0.00014,
+    "screen_area": 0.900873,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -13.95203,
+     0.22169,
+     98.31174,
+     46.06974
+    ],
+    "visible_fraction": 0.00015,
+    "screen_area": 0.778305,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.20514,
+     -9.85083,
+     2.02322,
+     0.64245
+    ],
+    "visible_fraction": 0.02677,
+    "screen_area": 0.510657,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38233,
+     -3.1443,
+     1.17208,
+     0.34467
+    ],
+    "visible_fraction": 0.07726,
+    "screen_area": 0.21289,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.7544,
+     -9.59128,
+     0.83962,
+     0.66897
+    ],
+    "visible_fraction": 0.03434,
+    "screen_area": 0.561684,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.00685,
+     -0.57309,
+     0.22311,
+     0.14827
+    ],
+    "visible_fraction": 0.20554,
+    "screen_area": 0.032064,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.55992,
+     -8.27682,
+     0.73944,
+     0.65495
+    ],
+    "visible_fraction": 0.02358,
+    "screen_area": 0.484292,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.16003,
+     -0.70468,
+     0.42737,
+     0.16292
+    ],
+    "visible_fraction": 0.18778,
+    "screen_area": 0.043555,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "105": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -57.29428,
+     -65.72089,
+     44.10289,
+     0.90369
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.903694,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -14.83371,
+     0.22141,
+     98.44756,
+     45.97632
+    ],
+    "visible_fraction": 0.00015,
+    "screen_area": 0.778593,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.20426,
+     -9.90768,
+     2.02734,
+     0.64285
+    ],
+    "visible_fraction": 0.0266,
+    "screen_area": 0.511545,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38185,
+     -3.15068,
+     1.17247,
+     0.34437
+    ],
+    "visible_fraction": 0.07704,
+    "screen_area": 0.212871,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.75819,
+     -9.65076,
+     0.84008,
+     0.66955
+    ],
+    "visible_fraction": 0.0341,
+    "screen_area": 0.562474,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.00625,
+     -0.57367,
+     0.22266,
+     0.14807
+    ],
+    "visible_fraction": 0.20516,
+    "screen_area": 0.032044,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.57148,
+     -8.32527,
+     0.74041,
+     0.65553
+    ],
+    "visible_fraction": 0.02338,
+    "screen_area": 0.485364,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.15949,
+     -0.70536,
+     0.42701,
+     0.16269
+    ],
+    "visible_fraction": 0.18742,
+    "screen_area": 0.043523,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "109": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -59.18303,
+     -67.87923,
+     44.34923,
+     0.90654
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.906543,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -15.7168,
+     0.22112,
+     98.5827,
+     45.8829
+    ],
+    "visible_fraction": 0.00015,
+    "screen_area": 0.77888,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.20337,
+     -9.96516,
+     2.03148,
+     0.64326
+    ],
+    "visible_fraction": 0.02642,
+    "screen_area": 0.512437,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38137,
+     -3.15709,
+     1.17285,
+     0.34407
+    ],
+    "visible_fraction": 0.07681,
+    "screen_area": 0.21285,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.762,
+     -9.71095,
+     0.84055,
+     0.67013
+    ],
+    "visible_fraction": 0.03386,
+    "screen_area": 0.563271,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.00565,
+     -0.57425,
+     0.22221,
+     0.14787
+    ],
+    "visible_fraction": 0.20477,
+    "screen_area": 0.032023,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.58317,
+     -8.37425,
+     0.7414,
+     0.65612
+    ],
+    "visible_fraction": 0.02317,
+    "screen_area": 0.486448,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.15896,
+     -0.70605,
+     0.42664,
+     0.16247
+    ],
+    "visible_fraction": 0.18707,
+    "screen_area": 0.043491,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "113": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -61.19906,
+     -70.18299,
+     44.59805,
+     0.90942
+    ],
+    "visible_fraction": 0.00012,
+    "screen_area": 0.909422,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -16.60127,
+     0.22083,
+     98.7185,
+     45.78965
+    ],
+    "visible_fraction": 0.00015,
+    "screen_area": 0.779168,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.20248,
+     -10.02328,
+     2.03564,
+     0.64366
+    ],
+    "visible_fraction": 0.02625,
+    "screen_area": 0.513333,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38089,
+     -3.16352,
+     1.17324,
+     0.34377
+    ],
+    "visible_fraction": 0.07658,
+    "screen_area": 0.212829,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.76582,
+     -9.77185,
+     0.84102,
+     0.67071
+    ],
+    "visible_fraction": 0.03362,
+    "screen_area": 0.564075,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.00504,
+     -0.57482,
+     0.22176,
+     0.14767
+    ],
+    "visible_fraction": 0.20439,
+    "screen_area": 0.032003,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.59498,
+     -8.42378,
+     0.7424,
+     0.65672
+    ],
+    "visible_fraction": 0.02297,
+    "screen_area": 0.487545,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.15842,
+     -0.70674,
+     0.42628,
+     0.16225
+    ],
+    "visible_fraction": 0.18671,
+    "screen_area": 0.043459,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "117": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -63.35664,
+     -72.64854,
+     44.85021,
+     0.91233
+    ],
+    "visible_fraction": 0.00011,
+    "screen_area": 0.912331,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -17.48702,
+     0.22054,
+     98.85474,
+     45.69606
+    ],
+    "visible_fraction": 0.00015,
+    "screen_area": 0.779457,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.20159,
+     -10.08204,
+     2.03983,
+     0.64407
+    ],
+    "visible_fraction": 0.02608,
+    "screen_area": 0.514234,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.38041,
+     -3.16997,
+     1.17363,
+     0.34346
+    ],
+    "visible_fraction": 0.07636,
+    "screen_area": 0.212807,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.76967,
+     -9.83349,
+     0.84149,
+     0.67129
+    ],
+    "visible_fraction": 0.03338,
+    "screen_area": 0.564885,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.00443,
+     -0.5754,
+     0.22131,
+     0.14747
+    ],
+    "visible_fraction": 0.204,
+    "screen_area": 0.031982,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.60693,
+     -8.47386,
+     0.74341,
+     0.65732
+    ],
+    "visible_fraction": 0.02277,
+    "screen_area": 0.488655,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.15789,
+     -0.70744,
+     0.42591,
+     0.16203
+    ],
+    "visible_fraction": 0.18635,
+    "screen_area": 0.043427,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "121": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -65.67004,
+     -75.29218,
+     45.10506,
+     0.91527
+    ],
+    "visible_fraction": 0.00011,
+    "screen_area": 0.915272,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -18.37419,
+     0.22025,
+     98.99025,
+     45.60269
+    ],
+    "visible_fraction": 0.00015,
+    "screen_area": 0.779746,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.2007,
+     -10.14146,
+     2.04405,
+     0.64449
+    ],
+    "visible_fraction": 0.02591,
+    "screen_area": 0.515139,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37993,
+     -3.17645,
+     1.17402,
+     0.34316
+    ],
+    "visible_fraction": 0.07613,
+    "screen_area": 0.212785,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.77354,
+     -9.89587,
+     0.84196,
+     0.67188
+    ],
+    "visible_fraction": 0.03314,
+    "screen_area": 0.565702,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.00383,
+     -0.57598,
+     0.22086,
+     0.14726
+    ],
+    "visible_fraction": 0.20362,
+    "screen_area": 0.031961,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.619,
+     -8.52451,
+     0.74443,
+     0.65792
+    ],
+    "visible_fraction": 0.02257,
+    "screen_area": 0.489779,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.15735,
+     -0.70813,
+     0.42555,
+     0.1618
+    ],
+    "visible_fraction": 0.18599,
+    "screen_area": 0.043394,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "125": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -68.15741,
+     -78.13461,
+     45.36282,
+     0.91825
+    ],
+    "visible_fraction": 0.0001,
+    "screen_area": 0.918245,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -19.26271,
+     0.21997,
+     99.12668,
+     45.50942
+    ],
+    "visible_fraction": 0.00015,
+    "screen_area": 0.780035,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.19981,
+     -10.20154,
+     2.0483,
+     0.64491
+    ],
+    "visible_fraction": 0.02574,
+    "screen_area": 0.516049,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37944,
+     -3.18294,
+     1.17442,
+     0.34286
+    ],
+    "visible_fraction": 0.07591,
+    "screen_area": 0.212763,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.77742,
+     -9.959,
+     0.84244,
+     0.67248
+    ],
+    "visible_fraction": 0.0329,
+    "screen_area": 0.566526,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.00322,
+     -0.57656,
+     0.22041,
+     0.14706
+    ],
+    "visible_fraction": 0.20323,
+    "screen_area": 0.03194,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.63121,
+     -8.57573,
+     0.74547,
+     0.65853
+    ],
+    "visible_fraction": 0.02237,
+    "screen_area": 0.490915,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.15682,
+     -0.70882,
+     0.42518,
+     0.16158
+    ],
+    "visible_fraction": 0.18564,
+    "screen_area": 0.043362,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "129": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -70.83882,
+     -81.19881,
+     45.62379,
+     0.92125
+    ],
+    "visible_fraction": 0.0001,
+    "screen_area": 0.921249,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -20.15257,
+     0.21968,
+     99.26262,
+     45.41584
+    ],
+    "visible_fraction": 0.00014,
+    "screen_area": 0.780324,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.19891,
+     -10.26232,
+     2.05257,
+     0.64533
+    ],
+    "visible_fraction": 0.02557,
+    "screen_area": 0.516963,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37896,
+     -3.18946,
+     1.17481,
+     0.34255
+    ],
+    "visible_fraction": 0.07568,
+    "screen_area": 0.21274,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.78133,
+     -10.02291,
+     0.84293,
+     0.67308
+    ],
+    "visible_fraction": 0.03266,
+    "screen_area": 0.567357,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.00262,
+     -0.57714,
+     0.21996,
+     0.14686
+    ],
+    "visible_fraction": 0.20285,
+    "screen_area": 0.03192,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.64356,
+     -8.62755,
+     0.74652,
+     0.65914
+    ],
+    "visible_fraction": 0.02217,
+    "screen_area": 0.492066,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.15628,
+     -0.70951,
+     0.42481,
+     0.16136
+    ],
+    "visible_fraction": 0.18528,
+    "screen_area": 0.043329,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "133": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -73.73847,
+     -84.51243,
+     45.88756,
+     0.92428
+    ],
+    "visible_fraction": 9e-05,
+    "screen_area": 0.924285,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -21.04382,
+     0.21939,
+     99.39948,
+     45.32242
+    ],
+    "visible_fraction": 0.00014,
+    "screen_area": 0.780614,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.19801,
+     -10.32378,
+     2.05686,
+     0.64575
+    ],
+    "visible_fraction": 0.0254,
+    "screen_area": 0.517883,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37848,
+     -3.196,
+     1.17521,
+     0.34225
+    ],
+    "visible_fraction": 0.07546,
+    "screen_area": 0.212716,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.78526,
+     -10.0876,
+     0.84342,
+     0.67368
+    ],
+    "visible_fraction": 0.03242,
+    "screen_area": 0.568194,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.00201,
+     -0.57772,
+     0.21951,
+     0.14666
+    ],
+    "visible_fraction": 0.20246,
+    "screen_area": 0.031899,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.65604,
+     -8.67996,
+     0.74759,
+     0.65976
+    ],
+    "visible_fraction": 0.02197,
+    "screen_area": 0.49323,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.15574,
+     -0.71021,
+     0.42445,
+     0.16113
+    ],
+    "visible_fraction": 0.18492,
+    "screen_area": 0.043297,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "137": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -76.8834,
+     -88.10636,
+     46.15472,
+     0.92735
+    ],
+    "visible_fraction": 8e-05,
+    "screen_area": 0.927355,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -21.93644,
+     0.2191,
+     99.53535,
+     45.22892
+    ],
+    "visible_fraction": 0.00014,
+    "screen_area": 0.780904,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.19711,
+     -10.38595,
+     2.06119,
+     0.64617
+    ],
+    "visible_fraction": 0.02523,
+    "screen_area": 0.518806,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37799,
+     -3.20257,
+     1.1756,
+     0.34195
+    ],
+    "visible_fraction": 0.07523,
+    "screen_area": 0.212692,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.78921,
+     -10.1531,
+     0.84391,
+     0.67429
+    ],
+    "visible_fraction": 0.03218,
+    "screen_area": 0.569038,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.0014,
+     -0.5783,
+     0.21906,
+     0.14646
+    ],
+    "visible_fraction": 0.20208,
+    "screen_area": 0.031878,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.66867,
+     -8.73297,
+     0.74867,
+     0.66038
+    ],
+    "visible_fraction": 0.02177,
+    "screen_area": 0.494408,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.15521,
+     -0.7109,
+     0.42408,
+     0.16091
+    ],
+    "visible_fraction": 0.18457,
+    "screen_area": 0.043264,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "141": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -80.30738,
+     -92.01924,
+     46.42504,
+     0.93046
+    ],
+    "visible_fraction": 8e-05,
+    "screen_area": 0.930459,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -22.83049,
+     0.21881,
+     99.671,
+     45.13561
+    ],
+    "visible_fraction": 0.00014,
+    "screen_area": 0.781194,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.19621,
+     -10.44884,
+     2.06554,
+     0.6466
+    ],
+    "visible_fraction": 0.02506,
+    "screen_area": 0.519735,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37751,
+     -3.20915,
+     1.176,
+     0.34164
+    ],
+    "visible_fraction": 0.07501,
+    "screen_area": 0.212667,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.79317,
+     -10.2194,
+     0.8444,
+     0.6749
+    ],
+    "visible_fraction": 0.03194,
+    "screen_area": 0.56989,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.00079,
+     -0.57888,
+     0.21861,
+     0.14625
+    ],
+    "visible_fraction": 0.20169,
+    "screen_area": 0.031857,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.68143,
+     -8.7866,
+     0.74976,
+     0.66101
+    ],
+    "visible_fraction": 0.02158,
+    "screen_area": 0.4956,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.15467,
+     -0.7116,
+     0.42372,
+     0.16068
+    ],
+    "visible_fraction": 0.18421,
+    "screen_area": 0.043232,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "145": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -84.04715,
+     -96.29296,
+     46.69823,
+     0.9336
+    ],
+    "visible_fraction": 7e-05,
+    "screen_area": 0.933596,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -23.72593,
+     0.21851,
+     99.8059,
+     45.04216
+    ],
+    "visible_fraction": 0.00014,
+    "screen_area": 0.781485,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.1953,
+     -10.51246,
+     2.06993,
+     0.64704
+    ],
+    "visible_fraction": 0.02489,
+    "screen_area": 0.520668,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37703,
+     -3.21576,
+     1.17641,
+     0.34133
+    ],
+    "visible_fraction": 0.07478,
+    "screen_area": 0.212642,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.79716,
+     -10.28654,
+     0.8449,
+     0.67552
+    ],
+    "visible_fraction": 0.03171,
+    "screen_area": 0.570748,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     0.00019,
+     -0.57946,
+     0.21816,
+     0.14605
+    ],
+    "visible_fraction": 0.20131,
+    "screen_area": 0.031836,
+    "edges": [
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.69435,
+     -8.84086,
+     0.75087,
+     0.66164
+    ],
+    "visible_fraction": 0.02138,
+    "screen_area": 0.496807,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.15413,
+     -0.71229,
+     0.42335,
+     0.16046
+    ],
+    "visible_fraction": 0.18385,
+    "screen_area": 0.043199,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "149": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -88.15054,
+     -100.9823,
+     46.97522,
+     0.93677
+    ],
+    "visible_fraction": 7e-05,
+    "screen_area": 0.936767,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -24.62266,
+     0.21822,
+     99.94267,
+     44.94875
+    ],
+    "visible_fraction": 0.00014,
+    "screen_area": 0.781776,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.19439,
+     -10.57681,
+     2.07433,
+     0.64747
+    ],
+    "visible_fraction": 0.02472,
+    "screen_area": 0.521607,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37654,
+     -3.2224,
+     1.17681,
+     0.34103
+    ],
+    "visible_fraction": 0.07456,
+    "screen_area": 0.212616,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.80118,
+     -10.35452,
+     0.8454,
+     0.67614
+    ],
+    "visible_fraction": 0.03147,
+    "screen_area": 0.571614,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.00042,
+     -0.58004,
+     0.21771,
+     0.14585
+    ],
+    "visible_fraction": 0.20053,
+    "screen_area": 0.031753,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.70741,
+     -8.89576,
+     0.752,
+     0.66228
+    ],
+    "visible_fraction": 0.02119,
+    "screen_area": 0.498029,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.1536,
+     -0.71299,
+     0.42299,
+     0.16024
+    ],
+    "visible_fraction": 0.1835,
+    "screen_area": 0.043166,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "153": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -92.67128,
+     -106.14859,
+     47.25515,
+     0.93997
+    ],
+    "visible_fraction": 6e-05,
+    "screen_area": 0.939974,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -25.52081,
+     0.21793,
+     100.07869,
+     44.85516
+    ],
+    "visible_fraction": 0.00014,
+    "screen_area": 0.782068,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.19348,
+     -10.64193,
+     2.07877,
+     0.64791
+    ],
+    "visible_fraction": 0.02455,
+    "screen_area": 0.522549,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37606,
+     -3.22905,
+     1.17721,
+     0.34072
+    ],
+    "visible_fraction": 0.07433,
+    "screen_area": 0.21259,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.80521,
+     -10.42337,
+     0.84591,
+     0.67677
+    ],
+    "visible_fraction": 0.03124,
+    "screen_area": 0.572487,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.00103,
+     -0.58063,
+     0.21726,
+     0.14564
+    ],
+    "visible_fraction": 0.19959,
+    "screen_area": 0.031643,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.72062,
+     -8.95131,
+     0.75313,
+     0.66292
+    ],
+    "visible_fraction": 0.02099,
+    "screen_area": 0.499265,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.15306,
+     -0.71369,
+     0.42262,
+     0.16001
+    ],
+    "visible_fraction": 0.18314,
+    "screen_area": 0.043133,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "157": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -97.67887,
+     -111.87129,
+     47.53854,
+     0.94322
+    ],
+    "visible_fraction": 6e-05,
+    "screen_area": 0.943217,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -26.42037,
+     0.21764,
+     100.21376,
+     44.76219
+    ],
+    "visible_fraction": 0.00014,
+    "screen_area": 0.78236,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.19257,
+     -10.7078,
+     2.08324,
+     0.64835
+    ],
+    "visible_fraction": 0.02438,
+    "screen_area": 0.523497,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37557,
+     -3.23573,
+     1.17762,
+     0.34041
+    ],
+    "visible_fraction": 0.07411,
+    "screen_area": 0.212563,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.80926,
+     -10.49309,
+     0.84642,
+     0.6774
+    ],
+    "visible_fraction": 0.031,
+    "screen_area": 0.573367,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.00164,
+     -0.58121,
+     0.21681,
+     0.14544
+    ],
+    "visible_fraction": 0.19865,
+    "screen_area": 0.031534,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.73399,
+     -9.00751,
+     0.75429,
+     0.66356
+    ],
+    "visible_fraction": 0.0208,
+    "screen_area": 0.500517,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.15252,
+     -0.71439,
+     0.42226,
+     0.15979
+    ],
+    "visible_fraction": 0.18279,
+    "screen_area": 0.0431,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "161": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -103.25379,
+     -118.24235,
+     47.82539,
+     0.9465
+    ],
+    "visible_fraction": 5e-05,
+    "screen_area": 0.946496,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -27.32135,
+     0.21735,
+     100.3495,
+     44.66834
+    ],
+    "visible_fraction": 0.00014,
+    "screen_area": 0.782652,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.19166,
+     -10.77447,
+     2.08773,
+     0.6488
+    ],
+    "visible_fraction": 0.02421,
+    "screen_area": 0.52445,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37508,
+     -3.24244,
+     1.17803,
+     0.3401
+    ],
+    "visible_fraction": 0.07388,
+    "screen_area": 0.212536,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.81334,
+     -10.56371,
+     0.84693,
+     0.67804
+    ],
+    "visible_fraction": 0.03077,
+    "screen_area": 0.574255,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.00225,
+     -0.58179,
+     0.21636,
+     0.14524
+    ],
+    "visible_fraction": 0.19772,
+    "screen_area": 0.031424,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.74751,
+     -9.06439,
+     0.75546,
+     0.66421
+    ],
+    "visible_fraction": 0.02061,
+    "screen_area": 0.501784,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.15198,
+     -0.71509,
+     0.42189,
+     0.15956
+    ],
+    "visible_fraction": 0.18243,
+    "screen_area": 0.043067,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "165": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -109.50098,
+     -125.38168,
+     48.11589,
+     0.94981
+    ],
+    "visible_fraction": 5e-05,
+    "screen_area": 0.949812,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -28.22372,
+     0.21706,
+     100.48477,
+     44.5751
+    ],
+    "visible_fraction": 0.00014,
+    "screen_area": 0.782945,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.19074,
+     -10.84192,
+     2.09226,
+     0.64924
+    ],
+    "visible_fraction": 0.02405,
+    "screen_area": 0.525408,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.3746,
+     -3.24916,
+     1.17844,
+     0.33979
+    ],
+    "visible_fraction": 0.07366,
+    "screen_area": 0.212508,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.81743,
+     -10.63524,
+     0.84745,
+     0.67868
+    ],
+    "visible_fraction": 0.03053,
+    "screen_area": 0.57515,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.00286,
+     -0.58238,
+     0.21591,
+     0.14504
+    ],
+    "visible_fraction": 0.19678,
+    "screen_area": 0.031315,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.76119,
+     -9.12196,
+     0.75664,
+     0.66487
+    ],
+    "visible_fraction": 0.02042,
+    "screen_area": 0.503066,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.15144,
+     -0.71578,
+     0.42152,
+     0.15934
+    ],
+    "visible_fraction": 0.18207,
+    "screen_area": 0.043034,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "169": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -116.5477,
+     -133.43478,
+     48.40972,
+     0.95317
+    ],
+    "visible_fraction": 4e-05,
+    "screen_area": 0.953165,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -29.12741,
+     0.21676,
+     100.62116,
+     44.48152
+    ],
+    "visible_fraction": 0.00014,
+    "screen_area": 0.783238,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.18982,
+     -10.9102,
+     2.09681,
+     0.6497
+    ],
+    "visible_fraction": 0.02388,
+    "screen_area": 0.526371,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37411,
+     -3.25591,
+     1.17885,
+     0.33948
+    ],
+    "visible_fraction": 0.07344,
+    "screen_area": 0.212479,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.82155,
+     -10.7077,
+     0.84797,
+     0.67933
+    ],
+    "visible_fraction": 0.0303,
+    "screen_area": 0.576053,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.00347,
+     -0.58296,
+     0.21546,
+     0.14483
+    ],
+    "visible_fraction": 0.19585,
+    "screen_area": 0.031206,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.77503,
+     -9.18022,
+     0.75784,
+     0.66553
+    ],
+    "visible_fraction": 0.02022,
+    "screen_area": 0.504365,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.1509,
+     -0.71649,
+     0.42116,
+     0.15911
+    ],
+    "visible_fraction": 0.18172,
+    "screen_area": 0.043,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "173": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -124.55965,
+     -142.59099,
+     48.70753,
+     0.95656
+    ],
+    "visible_fraction": 4e-05,
+    "screen_area": 0.956557,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -30.03263,
+     0.21647,
+     100.75756,
+     44.38807
+    ],
+    "visible_fraction": 0.00014,
+    "screen_area": 0.783531,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.1889,
+     -10.97929,
+     2.10139,
+     0.65015
+    ],
+    "visible_fraction": 0.02371,
+    "screen_area": 0.527339,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37362,
+     -3.26269,
+     1.17926,
+     0.33917
+    ],
+    "visible_fraction": 0.07321,
+    "screen_area": 0.21245,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.8257,
+     -10.78111,
+     0.8485,
+     0.67998
+    ],
+    "visible_fraction": 0.03007,
+    "screen_area": 0.576963,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.00408,
+     -0.58355,
+     0.21501,
+     0.14463
+    ],
+    "visible_fraction": 0.19492,
+    "screen_area": 0.031097,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.78904,
+     -9.2392,
+     0.75906,
+     0.66619
+    ],
+    "visible_fraction": 0.02003,
+    "screen_area": 0.505679,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.15037,
+     -0.71719,
+     0.42079,
+     0.15889
+    ],
+    "visible_fraction": 0.18136,
+    "screen_area": 0.042967,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "177": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -133.74761,
+     -153.09121,
+     49.00881,
+     0.95999
+    ],
+    "visible_fraction": 3e-05,
+    "screen_area": 0.959988,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -30.93918,
+     0.21618,
+     100.8925,
+     44.295
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.783824,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.18797,
+     -11.04922,
+     2.10601,
+     0.65061
+    ],
+    "visible_fraction": 0.02354,
+    "screen_area": 0.528312,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37313,
+     -3.26949,
+     1.17968,
+     0.33886
+    ],
+    "visible_fraction": 0.07299,
+    "screen_area": 0.212421,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.82986,
+     -10.85548,
+     0.84903,
+     0.68064
+    ],
+    "visible_fraction": 0.02984,
+    "screen_area": 0.577881,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.00469,
+     -0.58413,
+     0.21456,
+     0.14443
+    ],
+    "visible_fraction": 0.194,
+    "screen_area": 0.030988,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.80321,
+     -9.2989,
+     0.76029,
+     0.66687
+    ],
+    "visible_fraction": 0.01985,
+    "screen_area": 0.50701,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.14983,
+     -0.71789,
+     0.42043,
+     0.15866
+    ],
+    "visible_fraction": 0.18101,
+    "screen_area": 0.042934,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "181": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -144.39453,
+     -165.25881,
+     49.31422,
+     0.96346
+    ],
+    "visible_fraction": 3e-05,
+    "screen_area": 0.963458,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -31.84717,
+     0.21588,
+     101.02815,
+     44.2012
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.784119,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.18705,
+     -11.12002,
+     2.11065,
+     0.65107
+    ],
+    "visible_fraction": 0.02338,
+    "screen_area": 0.52929,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37265,
+     -3.27631,
+     1.1801,
+     0.33855
+    ],
+    "visible_fraction": 0.07277,
+    "screen_area": 0.212391,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.83405,
+     -10.93085,
+     0.84956,
+     0.6813
+    ],
+    "visible_fraction": 0.02961,
+    "screen_area": 0.578807,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.0053,
+     -0.58472,
+     0.21411,
+     0.14422
+    ],
+    "visible_fraction": 0.19307,
+    "screen_area": 0.030879,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.81756,
+     -9.35933,
+     0.76154,
+     0.66754
+    ],
+    "visible_fraction": 0.01966,
+    "screen_area": 0.508358,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.14929,
+     -0.71859,
+     0.42006,
+     0.15844
+    ],
+    "visible_fraction": 0.18065,
+    "screen_area": 0.0429,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "185": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -156.87626,
+     -179.52328,
+     49.62335,
+     0.96697
+    ],
+    "visible_fraction": 3e-05,
+    "screen_area": 0.966969,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -32.75656,
+     0.21559,
+     101.16375,
+     44.10771
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.784413,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.18612,
+     -11.19167,
+     2.11532,
+     0.65154
+    ],
+    "visible_fraction": 0.02321,
+    "screen_area": 0.530274,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37216,
+     -3.28315,
+     1.18051,
+     0.33824
+    ],
+    "visible_fraction": 0.07254,
+    "screen_area": 0.21236,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.83826,
+     -11.00722,
+     0.8501,
+     0.68197
+    ],
+    "visible_fraction": 0.02938,
+    "screen_area": 0.57974,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.00591,
+     -0.58531,
+     0.21366,
+     0.14402
+    ],
+    "visible_fraction": 0.19215,
+    "screen_area": 0.030771,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.83208,
+     -9.42052,
+     0.7628,
+     0.66822
+    ],
+    "visible_fraction": 0.01947,
+    "screen_area": 0.509722,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.14875,
+     -0.71929,
+     0.4197,
+     0.15821
+    ],
+    "visible_fraction": 0.1803,
+    "screen_area": 0.042867,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "189": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -171.70606,
+     -196.47127,
+     49.93648,
+     0.97052
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 0.970519,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -33.66744,
+     0.21529,
+     101.29887,
+     44.01443
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.784708,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.18519,
+     -11.26423,
+     2.12003,
+     0.65201
+    ],
+    "visible_fraction": 0.02304,
+    "screen_area": 0.531263,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37167,
+     -3.29002,
+     1.18093,
+     0.33793
+    ],
+    "visible_fraction": 0.07232,
+    "screen_area": 0.212329,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.84249,
+     -11.08461,
+     0.85064,
+     0.68264
+    ],
+    "visible_fraction": 0.02915,
+    "screen_area": 0.580682,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.00652,
+     -0.58589,
+     0.21321,
+     0.14381
+    ],
+    "visible_fraction": 0.19124,
+    "screen_area": 0.030662,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.84678,
+     -9.48247,
+     0.76408,
+     0.66891
+    ],
+    "visible_fraction": 0.01928,
+    "screen_area": 0.511104,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.14821,
+     -0.72,
+     0.41933,
+     0.15798
+    ],
+    "visible_fraction": 0.17994,
+    "screen_area": 0.042833,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "193": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -189.61919,
+     -216.94302,
+     50.25312,
+     0.97411
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 0.974112,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -34.57966,
+     0.215,
+     101.4349,
+     43.92102
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.785003,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.18425,
+     -11.33768,
+     2.12476,
+     0.65248
+    ],
+    "visible_fraction": 0.02288,
+    "screen_area": 0.532257,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37118,
+     -3.29692,
+     1.18136,
+     0.33761
+    ],
+    "visible_fraction": 0.0721,
+    "screen_area": 0.212297,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.84675,
+     -11.16306,
+     0.85119,
+     0.68331
+    ],
+    "visible_fraction": 0.02892,
+    "screen_area": 0.581631,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.00713,
+     -0.58648,
+     0.21276,
+     0.14361
+    ],
+    "visible_fraction": 0.19032,
+    "screen_area": 0.030554,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.86166,
+     -9.5452,
+     0.76538,
+     0.6696
+    ],
+    "visible_fraction": 0.0191,
+    "screen_area": 0.512503,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.14767,
+     -0.7207,
+     0.41896,
+     0.15776
+    ],
+    "visible_fraction": 0.17959,
+    "screen_area": 0.042799,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "197": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -211.70495,
+     -242.18352,
+     50.57475,
+     0.97775
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 0.977747,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -35.49332,
+     0.2147,
+     101.5707,
+     43.82748
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.785298,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.18332,
+     -11.41206,
+     2.12953,
+     0.65295
+    ],
+    "visible_fraction": 0.02271,
+    "screen_area": 0.533256,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.37069,
+     -3.30384,
+     1.18178,
+     0.3373
+    ],
+    "visible_fraction": 0.07187,
+    "screen_area": 0.212265,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.85103,
+     -11.24257,
+     0.85174,
+     0.684
+    ],
+    "visible_fraction": 0.02869,
+    "screen_area": 0.582589,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.00775,
+     -0.58707,
+     0.21231,
+     0.14341
+    ],
+    "visible_fraction": 0.18941,
+    "screen_area": 0.030446,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.87672,
+     -9.60873,
+     0.7667,
+     0.6703
+    ],
+    "visible_fraction": 0.01891,
+    "screen_area": 0.513919,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.14713,
+     -0.72141,
+     0.4186,
+     0.15753
+    ],
+    "visible_fraction": 0.17923,
+    "screen_area": 0.042766,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "201": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -239.57104,
+     -274.03,
+     50.89955,
+     0.98142
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 0.981423,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -36.40837,
+     0.21441,
+     101.70669,
+     43.73393
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.785594,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.18238,
+     -11.48736,
+     2.13432,
+     0.65343
+    ],
+    "visible_fraction": 0.02254,
+    "screen_area": 0.534261,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.3702,
+     -3.31078,
+     1.18221,
+     0.33698
+    ],
+    "visible_fraction": 0.07165,
+    "screen_area": 0.212232,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.85533,
+     -11.32317,
+     0.8523,
+     0.68469
+    ],
+    "visible_fraction": 0.02846,
+    "screen_area": 0.583555,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.00836,
+     -0.58766,
+     0.21185,
+     0.1432
+    ],
+    "visible_fraction": 0.1885,
+    "screen_area": 0.030338,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.89198,
+     -9.67307,
+     0.76804,
+     0.671
+    ],
+    "visible_fraction": 0.01873,
+    "screen_area": 0.515354,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.14659,
+     -0.72211,
+     0.41823,
+     0.15731
+    ],
+    "visible_fraction": 0.17888,
+    "screen_area": 0.042732,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "205": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -275.89663,
+     -315.54442,
+     51.22968,
+     0.98515
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 0.985146,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -37.32488,
+     0.21411,
+     101.84172,
+     43.64053
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.78589,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.18144,
+     -11.56364,
+     2.13915,
+     0.65392
+    ],
+    "visible_fraction": 0.02238,
+    "screen_area": 0.535271,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.36971,
+     -3.31775,
+     1.18263,
+     0.33667
+    ],
+    "visible_fraction": 0.07143,
+    "screen_area": 0.212198,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.85966,
+     -11.40489,
+     0.85285,
+     0.68538
+    ],
+    "visible_fraction": 0.02823,
+    "screen_area": 0.584529,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.00897,
+     -0.58825,
+     0.2114,
+     0.143
+    ],
+    "visible_fraction": 0.18759,
+    "screen_area": 0.03023,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.90742,
+     -9.73823,
+     0.76939,
+     0.67171
+    ],
+    "visible_fraction": 0.01855,
+    "screen_area": 0.516807,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.14605,
+     -0.72282,
+     0.41787,
+     0.15708
+    ],
+    "visible_fraction": 0.17852,
+    "screen_area": 0.042698,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "209": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -325.12915,
+     -371.80963,
+     51.56303,
+     0.98891
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 0.988909,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -38.24294,
+     0.21381,
+     101.97671,
+     43.54719
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.786186,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.18049,
+     -11.64088,
+     2.14402,
+     0.6544
+    ],
+    "visible_fraction": 0.02221,
+    "screen_area": 0.536287,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.36922,
+     -3.32475,
+     1.18306,
+     0.33635
+    ],
+    "visible_fraction": 0.07121,
+    "screen_area": 0.212164,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.86401,
+     -11.48774,
+     0.85342,
+     0.68608
+    ],
+    "visible_fraction": 0.028,
+    "screen_area": 0.585511,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.00958,
+     -0.58884,
+     0.21095,
+     0.14279
+    ],
+    "visible_fraction": 0.18669,
+    "screen_area": 0.030122,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.92306,
+     -9.80423,
+     0.77076,
+     0.67242
+    ],
+    "visible_fraction": 0.01836,
+    "screen_area": 0.518279,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.1455,
+     -0.72353,
+     0.4175,
+     0.15685
+    ],
+    "visible_fraction": 0.17817,
+    "screen_area": 0.042664,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "213": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -395.73309,
+     -452.49902,
+     51.90146,
+     0.99272
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.992721,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -39.16233,
+     0.21352,
+     102.11288,
+     43.45368
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.786483,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.17955,
+     -11.71913,
+     2.14891,
+     0.65489
+    ],
+    "visible_fraction": 0.02205,
+    "screen_area": 0.537309,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.36873,
+     -3.33177,
+     1.18349,
+     0.33603
+    ],
+    "visible_fraction": 0.07098,
+    "screen_area": 0.212129,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.86839,
+     -11.57177,
+     0.85398,
+     0.68678
+    ],
+    "visible_fraction": 0.02778,
+    "screen_area": 0.586502,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.0102,
+     -0.58943,
+     0.2105,
+     0.14259
+    ],
+    "visible_fraction": 0.18579,
+    "screen_area": 0.030015,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.9389,
+     -9.87109,
+     0.77215,
+     0.67314
+    ],
+    "visible_fraction": 0.01818,
+    "screen_area": 0.519769,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.14496,
+     -0.72424,
+     0.41714,
+     0.15663
+    ],
+    "visible_fraction": 0.17781,
+    "screen_area": 0.04263,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "217": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -505.43177,
+     -577.86781,
+     52.24432,
+     0.99658
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.99658,
+    "edges": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -40.08317,
+     0.21322,
+     102.24783,
+     43.36024
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.78678,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.1786,
+     -11.79838,
+     2.15384,
+     0.65539
+    ],
+    "visible_fraction": 0.02188,
+    "screen_area": 0.538336,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.36823,
+     -3.33881,
+     1.18393,
+     0.33572
+    ],
+    "visible_fraction": 0.07076,
+    "screen_area": 0.212094,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.87279,
+     -11.65696,
+     0.85456,
+     0.68749
+    ],
+    "visible_fraction": 0.02755,
+    "screen_area": 0.587501,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.01081,
+     -0.59002,
+     0.21005,
+     0.14238
+    ],
+    "visible_fraction": 0.18489,
+    "screen_area": 0.029907,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.95494,
+     -9.93883,
+     0.77356,
+     0.67387
+    ],
+    "visible_fraction": 0.018,
+    "screen_area": 0.521279,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.14442,
+     -0.72494,
+     0.41677,
+     0.1564
+    ],
+    "visible_fraction": 0.17746,
+    "screen_area": 0.042596,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "221": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -699.12209,
+     -799.22647,
+     52.59188,
+     1.00048
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -41.00549,
+     0.21292,
+     102.38274,
+     43.26679
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.787078,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.17765,
+     -11.87866,
+     2.1588,
+     0.65588
+    ],
+    "visible_fraction": 0.02172,
+    "screen_area": 0.539369,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.36774,
+     -3.34588,
+     1.18436,
+     0.3354
+    ],
+    "visible_fraction": 0.07054,
+    "screen_area": 0.212058,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.87721,
+     -11.74337,
+     0.85513,
+     0.68821
+    ],
+    "visible_fraction": 0.02733,
+    "screen_area": 0.588509,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.01143,
+     -0.59062,
+     0.2096,
+     0.14218
+    ],
+    "visible_fraction": 0.18399,
+    "screen_area": 0.0298,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.97118,
+     -10.00745,
+     0.77499,
+     0.6746
+    ],
+    "visible_fraction": 0.01782,
+    "screen_area": 0.522808,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.14388,
+     -0.72565,
+     0.4164,
+     0.15617
+    ],
+    "visible_fraction": 0.1771,
+    "screen_area": 0.042561,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "225": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -789.41978,
+     -902.48925,
+     52.94417,
+     1.00443
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -41.92928,
+     0.21262,
+     102.51886,
+     43.17343
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.787376,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.17669,
+     -11.96,
+     2.16379,
+     0.65639
+    ],
+    "visible_fraction": 0.02156,
+    "screen_area": 0.540408,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.36725,
+     -3.35298,
+     1.1848,
+     0.33508
+    ],
+    "visible_fraction": 0.07032,
+    "screen_area": 0.212022,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.88167,
+     -11.83102,
+     0.85571,
+     0.68893
+    ],
+    "visible_fraction": 0.0271,
+    "screen_area": 0.589526,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.01204,
+     -0.59121,
+     0.20914,
+     0.14197
+    ],
+    "visible_fraction": 0.1831,
+    "screen_area": 0.029693,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -1.98764,
+     -10.07699,
+     0.77644,
+     0.67534
+    ],
+    "visible_fraction": 0.01764,
+    "screen_area": 0.524358,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.14334,
+     -0.72636,
+     0.41604,
+     0.15595
+    ],
+    "visible_fraction": 0.17675,
+    "screen_area": 0.042527,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "229": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -789.41628,
+     -902.58857,
+     53.30095,
+     1.00843
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -42.85445,
+     0.21233,
+     102.65422,
+     43.07998
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.787675,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.17574,
+     -12.04241,
+     2.16882,
+     0.65689
+    ],
+    "visible_fraction": 0.02139,
+    "screen_area": 0.541452,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.36676,
+     -3.3601,
+     1.18523,
+     0.33476
+    ],
+    "visible_fraction": 0.0701,
+    "screen_area": 0.211985,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.88614,
+     -11.91993,
+     0.8563,
+     0.68966
+    ],
+    "visible_fraction": 0.02688,
+    "screen_area": 0.590552,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.01265,
+     -0.5918,
+     0.20869,
+     0.14177
+    ],
+    "visible_fraction": 0.18221,
+    "screen_area": 0.029586,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -2.00432,
+     -10.14745,
+     0.77791,
+     0.67608
+    ],
+    "visible_fraction": 0.01746,
+    "screen_area": 0.525927,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.14279,
+     -0.72708,
+     0.41567,
+     0.15572
+    ],
+    "visible_fraction": 0.17639,
+    "screen_area": 0.042493,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "233": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -789.41391,
+     -902.68761,
+     53.66292,
+     1.01248
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -43.78109,
+     0.21203,
+     102.78909,
+     42.98638
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.787973,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.17478,
+     -12.12592,
+     2.17388,
+     0.6574
+    ],
+    "visible_fraction": 0.02123,
+    "screen_area": 0.542502,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.36626,
+     -3.36724,
+     1.18567,
+     0.33444
+    ],
+    "visible_fraction": 0.06988,
+    "screen_area": 0.211947,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.89064,
+     -12.01013,
+     0.85689,
+     0.69039
+    ],
+    "visible_fraction": 0.02665,
+    "screen_area": 0.591586,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.01327,
+     -0.5924,
+     0.20824,
+     0.14156
+    ],
+    "visible_fraction": 0.18132,
+    "screen_area": 0.029479,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -2.02121,
+     -10.21886,
+     0.7794,
+     0.67683
+    ],
+    "visible_fraction": 0.01729,
+    "screen_area": 0.527517,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.14225,
+     -0.72779,
+     0.41531,
+     0.15549
+    ],
+    "visible_fraction": 0.17604,
+    "screen_area": 0.042458,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "237": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -789.45778,
+     -902.80872,
+     54.02963,
+     1.01658
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -44.70909,
+     0.21173,
+     102.92439,
+     42.89302
+    ],
+    "visible_fraction": 0.00013,
+    "screen_area": 0.788272,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.17381,
+     -12.21054,
+     2.17897,
+     0.65791
+    ],
+    "visible_fraction": 0.02107,
+    "screen_area": 0.543559,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.36577,
+     -3.37442,
+     1.18611,
+     0.33412
+    ],
+    "visible_fraction": 0.06965,
+    "screen_area": 0.211909,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.89517,
+     -12.10165,
+     0.85748,
+     0.69113
+    ],
+    "visible_fraction": 0.02643,
+    "screen_area": 0.59263,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.01389,
+     -0.59299,
+     0.20779,
+     0.14136
+    ],
+    "visible_fraction": 0.18044,
+    "screen_area": 0.029372,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -2.03833,
+     -10.29123,
+     0.78091,
+     0.67758
+    ],
+    "visible_fraction": 0.01711,
+    "screen_area": 0.529128,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.14171,
+     -0.7285,
+     0.41494,
+     0.15527
+    ],
+    "visible_fraction": 0.17569,
+    "screen_area": 0.042424,
+    "edges": [
+     "top"
+    ]
+   }
+  },
+  "240": {
+   "Depth stratified twilight mist": {
+    "box": [
+     -789.46265,
+     -902.88367,
+     54.30819,
+     1.01969
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Scattered fallen pine needle carpet": {
+    "box": [
+     -45.40636,
+     0.2115,
+     103.02586,
+     42.82278
+    ],
+    "visible_fraction": 0.00012,
+    "screen_area": 0.788497,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "Composition grove 2 tree 02": {
+    "box": [
+     0.17309,
+     -12.27476,
+     2.18282,
+     0.6583
+    ],
+    "visible_fraction": 0.02094,
+    "screen_area": 0.544355,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 3 tree 06": {
+    "box": [
+     0.3654,
+     -3.37981,
+     1.18645,
+     0.33388
+    ],
+    "visible_fraction": 0.06949,
+    "screen_area": 0.21188,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Composition grove 1 tree 03": {
+    "box": [
+     -0.89858,
+     -12.17117,
+     0.85793,
+     0.69169
+    ],
+    "visible_fraction": 0.02626,
+    "screen_area": 0.593418,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 07": {
+    "box": [
+     -0.01435,
+     -0.59344,
+     0.20745,
+     0.1412
+    ],
+    "visible_fraction": 0.17978,
+    "screen_area": 0.029292,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 1 tree 01": {
+    "box": [
+     -2.05131,
+     -10.34616,
+     0.78205,
+     0.67815
+    ],
+    "visible_fraction": 0.01698,
+    "screen_area": 0.530351,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Composition grove 5 tree 06": {
+    "box": [
+     0.1413,
+     -0.72903,
+     0.41467,
+     0.1551
+    ],
+    "visible_fraction": 0.17542,
+    "screen_area": 0.042398,
+    "edges": [
+     "top"
+    ]
+   }
+  }
+ },
+ "signature": "12d3e6455362340f7586a9d59554ea15d562a0388e43ccd26c46302feb4821e3",
+ "blend": "scene.blend"
+}

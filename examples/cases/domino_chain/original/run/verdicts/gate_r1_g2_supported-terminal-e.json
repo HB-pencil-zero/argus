@@ -1,0 +1,313 @@
+{
+  "scores": {
+    "look": 0,
+    "motion": -1,
+    "task": 0,
+    "overall": 0
+  },
+  "overall": 0,
+  "ab": {
+    "look": [
+      "B",
+      "The cup’s raised rim and visible wooden supports establish a more convincing tabletop contact than A’s partly embedded-looking rim. The closer final framing also makes its metallic shading more readable. Both retain attractive teal lacquer, warm lighting and shallow focus, though simplified props and pristine surfaces remain CG tells."
+    ],
+    "motion": [
+      "same",
+      "Both show sustained, sequential toppling across multiple spiral lanes without a verified abrupt pop. Neither sampled sequence clearly establishes the complete domino-to-marble-to-cup interaction: A ends with the marble at the opening, while B’s marble disappears without a clearly visible entry."
+    ],
+    "task": [
+      "B",
+      "B improves the targeted contact defect by supporting the cup above the table, while preserving the long progressing chain, material identity and reported 240-frame GPU delivery. The improvement is partial: final containment and its causal connection to the last dominoes remain insufficiently demonstrated."
+    ],
+    "overall": [
+      "B",
+      "B is the stronger revision because its final cup placement is physically better grounded and more clearly presented, without an evident regression in the main domino sequence or rendering quality. It still falls short of a fully convincing finale: the marble’s impact and entry need to remain visible rather than merely inferred."
+    ]
+  },
+  "ba": {
+    "look": [
+      "B",
+      "The main spiral retains comparable warm lighting, lacquer reflections, white pips and shallow focus. B's finale has a more credible cup–table contact and a visible marble at the opening, whereas A's supported cup leaves its lower rim/contact less convincing. Both still exhibit very uniform assets and simplified background detail."
+    ],
+    "motion": [
+      "B",
+      "B preserves the progressive multi-lane collapse and shows the outer wave continuing later into the timeline. Its visible marble at the cup mouth makes the endpoint more legible than A's disappearing ball. The sampled frames still do not conclusively show the actual domino-to-marble impact or complete entry."
+    ],
+    "task": [
+      "B",
+      "Both report all 240 frames, matching GPU render settings and passing veto checks. B better addresses the targeted finale defect without visibly sacrificing the established domino identity or continuous reaction. The gold guides and visible marble clarify the intended destination, although full causal transfer and containment remain insufficiently demonstrated."
+    ],
+    "overall": [
+      "B",
+      "A modest but meaningful improvement: B retains the strongest visual and simulation qualities while making the final contact and outcome more readable. It remains a polished CG demonstration rather than fully studio-grade photorealism, but the supplied evidence shows no new contact-boundary regression that outweighs its improved finale."
+    ]
+  },
+  "blind_a": {
+    "description": {
+      "objects": [
+        {
+          "name": "Many teal domino tiles with white pips, arranged in concentric curved tracks",
+          "percent_visible_typical": 75,
+          "cut_by_edge": "left, right and bottom"
+        },
+        {
+          "name": "Occasional red domino tiles with white pips",
+          "percent_visible_typical": 90,
+          "cut_by_edge": "bottom in some views"
+        },
+        {
+          "name": "Wood-grain tabletop",
+          "percent_visible_typical": 80,
+          "cut_by_edge": "all edges"
+        },
+        {
+          "name": "Stacks of three books with pale blue, orange and cream covers",
+          "percent_visible_typical": 85,
+          "cut_by_edge": "left or right in some views"
+        },
+        {
+          "name": "Small gold-colored cup or bell-shaped object lying on its side",
+          "percent_visible_typical": 90,
+          "cut_by_edge": "left or right in some views"
+        },
+        {
+          "name": "Small reflective metallic ball",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Thin gold-colored rods beside the cup-shaped object",
+          "percent_visible_typical": 90,
+          "cut_by_edge": "left in some views"
+        },
+        {
+          "name": "Background shelf with upright books",
+          "percent_visible_typical": 45,
+          "cut_by_edge": "top and right"
+        },
+        {
+          "name": "Flat gray rectangular book or slab in the final view",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        }
+      ],
+      "liquids": [],
+      "physically_wrong": [
+        "Some falling dominoes appear to overlap or merge into thick continuous bands around the curves, rather than remaining clearly separated rigid tiles. Actual interpenetration cannot be confirmed from these sampled frames."
+      ],
+      "first_half_events": "A moving camera follows teal and red dominoes arranged in nested loops on a wooden table. Sections topple sequentially while neighboring sections remain upright. The views move between the curved runs, with stacked books and a small gold-colored object visible nearby.",
+      "second_half_new_events": "Wider views reveal more of the concentric layout and longer toppled runs. The cascade reaches additional outer sections, including red tiles. The final view shifts toward the gold cup-shaped object, now clearly showing a reflective ball at its opening and thin rods extending toward a fallen domino run; a flat gray rectangular object is also visible behind it.",
+      "cg_tells": [
+        "The dominoes have exceptionally uniform thickness, rounded edges and smooth teal surfaces, with little visible wear or manufacturing variation.",
+        "Falling sections read as neatly repeated, overlapping ribbons rather than a messy physical collapse.",
+        "The tabletop grain is unusually smooth and broad, with limited fine surface texture.",
+        "Book covers and page blocks look simplified, with soft, indistinct markings and almost no individual page detail.",
+        "The gold object and metallic ball have very clean, synthetic-looking reflections.",
+        "Strong selective blur and uniformly soft lighting obscure contact details. Taken together, these frames read as a polished CG demonstration rather than convincing real footage."
+      ]
+    },
+    "mismatches": []
+  },
+  "blind_b": {
+    "description": {
+      "objects": [
+        {
+          "name": "Teal dominoes with white pips, arranged in several curved or spiral rows",
+          "percent_visible_typical": 85,
+          "cut_by_edge": "left, right and bottom"
+        },
+        {
+          "name": "Occasional red dominoes among the teal rows",
+          "percent_visible_typical": 95,
+          "cut_by_edge": "bottom in some views"
+        },
+        {
+          "name": "Stacks of pale grey, orange and cream books",
+          "percent_visible_typical": 90,
+          "cut_by_edge": "top or left in some views"
+        },
+        {
+          "name": "Wood-grain tabletop",
+          "percent_visible_typical": 75,
+          "cut_by_edge": "all edges"
+        },
+        {
+          "name": "Small reflective silver ball",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Gold-coloured cylindrical cup lying on its side, with its opening facing across the table",
+          "percent_visible_typical": 95,
+          "cut_by_edge": "right in one wider view"
+        },
+        {
+          "name": "Small wooden blocks supporting the gold cup",
+          "percent_visible_typical": 90,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Background wooden shelf or ledge and upright books",
+          "percent_visible_typical": 50,
+          "cut_by_edge": "top and right"
+        }
+      ],
+      "liquids": [],
+      "physically_wrong": [
+        "Some falling dominoes appear to overlap or crowd into one another at the curved collapse fronts. These sampled frames do not establish definite solid interpenetration.",
+        "No clearly impossible interaction involving the ball or cup is visible."
+      ],
+      "first_half_events": "Successive views show teal and red dominoes toppling around curved rows on the wooden table. Fallen sections lie behind fronts of leaning and still-upright pieces. A small silver ball is visible beside one row. The framing moves between portions of the arrangement, with stacked books behind it.",
+      "second_half_new_events": "Wider views reveal more of the concentric arrangement and the gold cup near its outer edge. The shot then moves close to the cup, its wooden supports, the silver ball and the end of a domino row. In the last view, the nearby dominoes are down and the ball is no longer visible; its destination is not shown clearly enough to confirm that it entered the cup.",
+      "cg_tells": [
+        "The dominoes have unusually uniform rounded edges, surface finish and pip markings, with little visible manufacturing variation or wear.",
+        "The tabletop grain looks exceptionally clean and evenly finished, while the books and background furnishings have simplified surface detail.",
+        "The gold cup has smooth, nearly spotless shading; the silver ball's reflections look highly polished but provide limited convincing environmental detail.",
+        "Strong shallow-focus blur softens contact points and falling pieces, making the physical interactions harder to inspect.",
+        "Repeated domino shapes and similarly staged leaning poses give the collapse a synthetic, arranged appearance rather than the irregularity expected from real footage."
+      ]
+    },
+    "mismatches": []
+  },
+  "new_veto_failures": [],
+  "rubric_a": {
+    "abrupt_visual_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=1.6554; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0/pop.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0/timeline.jpg"
+      ]
+    },
+    "unintended_static_action": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "still_fraction=0.0000; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0/still.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0/timeline.jpg"
+      ]
+    },
+    "beverage_colour_family_review": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "wrong_hue_fraction=0.0000; fires when > 0.5; not a named reference beverage",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0/timeline.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0/subject.jpg"
+      ]
+    },
+    "excessive_static_content": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "still_fraction=0.0000; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0/still.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0/timeline.jpg"
+      ]
+    },
+    "substance_continuity": {
+      "defect_kind": "material",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "same substance keeps colour/opacity across places and time",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0/substance_timeline.jpg"
+      ],
+      "source_url": "https://filmlifestyle.com/continuity-error-in-film/"
+    },
+    "substance_identity": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "named substances read as themselves",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0/substance_timeline.jpg"
+      ]
+    }
+  },
+  "rubric_b": {
+    "abrupt_visual_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=3.1610; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0_g2/pop.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0_g2/timeline.jpg"
+      ]
+    },
+    "unintended_static_action": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "still_fraction=0.0351; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0_g2/still.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0_g2/timeline.jpg"
+      ]
+    },
+    "beverage_colour_family_review": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "wrong_hue_fraction=0.0000; fires when > 0.5; not a named reference beverage",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0_g2/timeline.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0_g2/subject.jpg"
+      ]
+    },
+    "excessive_static_content": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "still_fraction=0.0351; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0_g2/still.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0_g2/timeline.jpg"
+      ]
+    },
+    "substance_continuity": {
+      "defect_kind": "material",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "same substance keeps colour/opacity across places and time",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0_g2/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0_g2/substance_timeline.jpg"
+      ],
+      "source_url": "https://filmlifestyle.com/continuity-error-in-film/"
+    },
+    "substance_identity": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "named substances read as themselves",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0_g2/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/argus_v64_domino_r0_g0_g2/substance_timeline.jpg"
+      ]
+    }
+  },
+  "checks_a": 2,
+  "checks_b": 2
+}

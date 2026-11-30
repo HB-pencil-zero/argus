@@ -1,0 +1,31 @@
+        rig=bpy.data.objects['RESCUE 07 • aircraft motion rig • metres'];black=bpy.data.materials['Graphite composite'];silver=bpy.data.materials['Brushed stainless fittings']
+        p=bpy.data.materials['F2 ivory pilot helmet'].node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(.26,.29,.27,1)
+        p=bpy.data.materials['F2 smoke visor'].node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(.055,.075,.078,1)
+        for ob in bpy.data.objects:
+            if ob.name.startswith('F2 pilot flight helmet'):ob.scale=(.14,.13,.16);ob.location.z=2.58
+            if ob.name.startswith('F2 helmet visor'):ob.scale=(.035,.118,.07);ob.location.x=-1.685;ob.location.z=2.60
+            if ob.name.startswith('F2 helmet earcup'):
+                ob.scale*=.80;ob.location.z=2.59;ob.data.materials.clear();ob.data.materials.append(bpy.data.materials['F2 ivory pilot helmet'])
+            if ob.name.startswith('F2 microphone boom'):
+                for spline in ob.data.splines:
+                    for pt in spline.points:pt.co.z-=.04
+        cylinder('F2 searchlight articulated mount',(-2.24,0,1.12),(-2.24,0,1.43),.055,black,rig)
+        cylinder('F2 searchlight pivot crosspin',(-2.24,-.095,1.15),(-2.24,.095,1.15),.04,silver,rig)
+        for side in [-1,1]:
+            for x in [-.12,.62]:
+                tube('F2 boarding step support',[(x,side*.86,1.36),(x,side*.97,1.17),(x,side*1.03,1.17)],.018,silver,rig)
+        # Close the nose and tail loft ends, preserving the exact longitudinal limits.
+        paint=bpy.data.materials['F2 continuous red ivory livery']
+        for x,label,reverse in [(-3.05,'nose',True),(2.42,'tail transition',False)]:
+            vv=[aircraft_surf(x,a) for a in np.linspace(0,math.tau,128,endpoint=False)]
+            ids=list(range(len(vv)));ids=ids[::-1] if reverse else ids
+            mesh('F2 closed '+label+' end',vv,[ids],paint,rig)
+        # Shared metre-space coating also removes coarse face assignment on the boom.
+        anchor=bpy.data.objects['Aircraft metre paint coordinates']
+        tail=aircraft_panel_material('F2 continuous tail livery',anchor,.27,False,color=(.84,.86,.83))
+        n=tail.node_tree.nodes;l=tail.node_tree.links;g=next(q for q in n if q.type=='GROUP')
+        tc=n.new('ShaderNodeTexCoord');tc.object=anchor;sep=n.new('ShaderNodeSeparateXYZ');l.new(tc.outputs['Object'],sep.inputs[0])
+        mask=n.new('ShaderNodeMapRange');mask.inputs['From Min'].default_value=6.18;mask.inputs['From Max'].default_value=6.195;l.new(sep.outputs['X'],mask.inputs[0])
+        mix=n.new('ShaderNodeMixRGB');mix.inputs[1].default_value=(.84,.86,.83,1);mix.inputs[2].default_value=(.55,.017,.022,1);l.new(mask.outputs[0],mix.inputs[0]);l.new(mix.outputs[0],g.inputs['Color'])
+        boom=bpy.data.objects['Tapered monocoque tail boom'];boom.data.materials.clear();boom.data.materials.append(tail)
+        for p in boom.data.polygons:p.material_index=0

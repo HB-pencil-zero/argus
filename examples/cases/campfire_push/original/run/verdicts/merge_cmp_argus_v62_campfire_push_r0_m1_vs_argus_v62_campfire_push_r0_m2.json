@@ -1,0 +1,47 @@
+{
+  "scores": {
+    "look": 2,
+    "motion": 0,
+    "task": 2,
+    "overall": 2
+  },
+  "overall": 2,
+  "ab": {
+    "look": [
+      "B",
+      "B provides more readable bark, moss, grass and ground detail while retaining the warm hearth illumination and cool twilight background. The left evergreen branches and irregular right foreground roots give the clearing asymmetric framing, with distinct foreground, middle-distance trees and mist-softened background trunks. The added roots are somewhat visually busy, but no clear new hard seam or cutout artifact warrants the veto."
+    ],
+    "motion": [
+      "same",
+      "Both timelines show sustained changing flame silhouettes, rising embers and a gradual push-in. The close-ups show essentially matching flame behavior, including the broad low flare around 8.4 seconds. B's higher image-motion measurements do not establish better simulation physics; its additional visible detail can also increase those measurements. Neither set establishes a clear advantage in smoke turbulence or wind drift."
+    ],
+    "task": [
+      "B",
+      "Both candidates pass the supplied duration, exposure, render-setting and gas-domain checks. B more clearly fulfills the targeted improvement through asymmetric foreground vegetation and roots, readable middle-distance trees and a cooler distant forest plane. The coherent warm light pool, controlled flame highlights and sustained fire-and-ember activity remain intact. The telemetry supports simulation setup for both but does not independently verify baked fire caches."
+    ],
+    "overall": [
+      "B",
+      "B is closer to a finished cinematic forest shot because its stronger environmental material readability and depth organization make the campfire feel situated within a populated clearing. It preserves A's fire lighting and apparent animation quality without introducing a clearly disqualifying contact-boundary defect. Both retain somewhat soft, billowing flames and limited distinctly readable smoke, so B's advantage is primarily environmental rather than a demonstrated improvement in fire physics."
+    ]
+  },
+  "ba": {
+    "look": [
+      "A",
+      "A has more readable moss, needles, grass and bark, with asymmetric foreground branches and rooted terrain framing the hearth. Near foliage, middle-distance trunks and mist-softened background trees establish clearer depth planes. The warm pool and controlled flame highlights remain intact against the cool forest. Some angular hearth stones persist in both candidates, but A does not introduce a clearly worse contact seam or cutout artifact."
+    ],
+    "motion": [
+      "same",
+      "Both timelines show sustained changing flame silhouettes and rising embers, with comparable gradual camera progression. The close-ups show very similar flame evolution, including the larger late-shot flare. A's higher image-motion measurements do not independently establish better simulation physics; the supplied samples support comparable motion quality."
+    ],
+    "task": [
+      "A",
+      "Both pass the supplied duration, exposure, GPU configuration, gas-domain/emitter and volume checks. A more fully addresses the targeted forest improvement through asymmetric foreground framing, richer ground cover and three more legible forest depth planes, while preserving the coherent warm illumination, sustained fire activity and delivery settings. The telemetry does not independently verify a baked fire cache for either candidate."
+    ],
+    "overall": [
+      "A",
+      "A is closer to a finished film environment because its material detail, foreground composition and layered forest depth make the clearing feel more situated and photographic. B retains effective warm-versus-cool atmosphere but has a comparatively empty clearing and less readable perimeter. A improves the environment without an evident regression in fire behavior, exposure or contact-boundary quality."
+    ]
+  },
+  "checks_a": 5,
+  "checks_b": 5
+}

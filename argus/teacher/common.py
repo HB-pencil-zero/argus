@@ -12,6 +12,9 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / 'library' / 'data'   # frozen rubric library, labels, substance-check validation
 ROOT = config.WORKSPACE                    # env ARGUS_WORKSPACE
 ROUNDS = config.ROUNDS                     # $ARGUS_WORKSPACE/rounds
+# Labelled rounds (library/data/labels.json) used to validate shot-specific rubric rules. A fresh workspace has none of
+# them; point ARGUS_LABELLED_ROUNDS at a rounds/ folder that holds them, otherwise only the frozen shared rules run.
+LABELLED = Path(os.environ.get('ARGUS_LABELLED_ROUNDS') or ROUNDS)
 ART = config.ARTIFACTS                     # env ARGUS_ARTIFACTS (teacher cache)
 
 

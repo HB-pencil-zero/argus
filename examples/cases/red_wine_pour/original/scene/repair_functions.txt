@@ -1,0 +1,106 @@
+
+# Surgical F1/F4 upgrade: all solver geometry and optical key lights are retained.
+def cinema_repair(iteration=1):
+ from bpy_extras.object_utils import world_to_camera_view
+ s=bpy.context.scene;cam=s.camera
+ # This task's RAM disk is the sole physics cache location.
+ for ob in bpy.data.objects:
+  for md in ob.modifiers:
+   if md.type=='FLUID' and md.fluid_type=='DOMAIN':
+    md.domain_settings.cache_directory=os.path.join(CACHE,'wine_final_144' if ob.name.startswith('WINE') else 'decanter_final_72')
+ cam.animation_data_clear();cam.data.lens=75;cam.data.dof.use_dof=True;cam.data.dof.aperture_fstop=5.0;cam.data.dof.aperture_blades=9
+ bpy.data.objects['Optical focus • stream and wine bowl'].location=(.032,-.006,.205)
+ glass=bpy.data.objects['Bordeaux • hand-blown crystal • 239 mm']
+ points=[glass.matrix_world@v.co for v in glass.data.vertices]
+ foot=[Vector((.035+.0355*cos(a*2*pi/64),.0355*sin(a*2*pi/64),.008)) for a in range(64)]
+ rim=[Vector((.035+.030*cos(a*2*pi/64),.030*sin(a*2*pi/64),.245)) for a in range(64)]
+ # Joint camera/target solve. Whole glass occupies 70–72.5%, never clipping its foot.
+ rows=[]
+ for f in range(1,241):
+  t=(f-1)/239;az=math.radians(21-3*t);direction=Vector((sin(az),-cos(az),.16)).normalized();right=Vector((cos(az),sin(az),0));target=Vector((.035,0,.14));dist=1.2;want=.70+.025*t
+  for it in range(14):
+   cam.location=target+direction*dist;aim(cam,target);bpy.context.view_layer.update()
+   p=[world_to_camera_view(s,cam,v) for v in foot+rim];bottom=min(v.y for v in p);top=max(v.y for v in p);cx=sum(world_to_camera_view(s,cam,Vector((.035,0,z))).x for z in [.14,.20,.24])/3
+   h=top-bottom;vieww=dist*36/75;viewh=vieww*720/1280
+   target+=right*((cx-.62)*vieww)+Vector((0,0,(bottom-.082)*viewh));dist*=h/want
+  cam.location=target+direction*dist;aim(cam,target);cam.keyframe_insert('location',frame=f);cam.keyframe_insert('rotation_euler',frame=f)
+  bpy.context.view_layer.update()
+  pfoot=[world_to_camera_view(s,cam,v) for v in foot];prim=[world_to_camera_view(s,cam,v) for v in rim]
+  lip=world_to_camera_view(s,cam,Vector((-.012,-.006,.293)))
+  slate=bpy.data.objects['Dark slate serving stone'];sp=[world_to_camera_view(s,cam,slate.matrix_world@Vector(v)) for v in slate.bound_box]
+  rows.append({'frame':f,'glass_height_fraction':max(v.y for v in prim)-min(v.y for v in pfoot),'foot_clearance_px':min(v.y for v in pfoot)*720,'foot_x':[min(v.x for v in pfoot),max(v.x for v in pfoot)],'foot_y':[min(v.y for v in pfoot),max(v.y for v in pfoot)],'rim_xy':[[v.x,v.y] for v in prim[::8]],'lip_xy':[lip.x,lip.y],'slate_xy':[[v.x,v.y] for v in sp],'distance_m':dist,'target':list(target)})
+ assert min(r['foot_clearance_px'] for r in rows)>35
+ assert all(.04<=r['foot_x'][0]<r['foot_x'][1]<=.96 for r in rows)
+ json.dump(rows,open(os.path.join(OUT,'camera_projection_audit.json'),'w'),indent=2)
+ # Broad oak extends past every primary camera ray and behind the distant wall.
+ table=bpy.data.objects['Aged oak tabletop'];table.dimensions=(12,12,.035);table.location=(0,2,-.018)
+ # Preserve the initial grain's world scale despite the larger table.
+ mat=bpy.data.materials['Oak • quarter-sawn grain and open pores'];n=mat.node_tree.nodes;l=mat.node_tree.links;p=n.get('Principled BSDF')
+ ref=bpy.data.objects.get('Oak roughness • metric coordinate frame')
+ if ref is None:
+  ref=bpy.data.objects.new('Oak roughness • metric coordinate frame',None);s.collection.objects.link(ref)
+ tc=n.new('ShaderNodeTexCoord');tc.object=ref;tc.name='Independent metric oak coordinates'
+ grain=next(q for q in n if q.type=='VECT_MATH');grain.inputs[1].default_value=(2/3.2,180/3.4,42/.035);l.new(tc.outputs['Object'],grain.inputs[0])
+ broad=n.new('ShaderNodeTexNoise');broad.name='Broad independent finish variation • 12 per meter';broad.inputs['Scale'].default_value=12;broad.inputs['Detail'].default_value=2.5;l.new(tc.outputs['Object'],broad.inputs[0])
+ ramp=n.new('ShaderNodeValToRGB');ramp.name='Oak roughness • 0.28–0.52';ramp.color_ramp.elements[0].color=(.28,.28,.28,1);ramp.color_ramp.elements[1].color=(.52,.52,.52,1);l.new(broad.outputs['Fac'],ramp.inputs[0]);l.new(ramp.outputs['Color'],p.inputs['Roughness'])
+ for q in n:
+  if q.type=='BUMP':q.inputs['Strength'].default_value=.10
+ # Existing foreground cork still masks the slate contact, at a deliberately asymmetric edge.
+ bpy.data.objects['Foreground • wine-stained natural cork'].location=(-.125,-.035,.013)
+ bpy.data.objects['Wine on cork end'].location=(-.124,-.035,.013)
+ # Set depth uses a metric coordinate frame aligned with the optical axis.
+ az=math.radians(19.5);R=Vector((cos(az),sin(az),0));D=Vector((-sin(az),cos(az),0))
+ def pos(x,d,z):return R*x+D*d+Vector((.035,0,z))
+ def block(name,x,d,z,w,depth,h,material,bevel=.003):
+  q=cube(name,pos(x,d,z),(w,depth,h),material,bevel);q.rotation_euler.z=az;return q
+ # Remove only the repeated distant dressing; keep hero lighting and all physics.
+ for ob in list(bpy.data.objects):
+  if ob.name.startswith(('Distant bronze','Beeswax candle','Distant warm flame','Candle halo','Cellar reserve bottle','Gold reserve capsule','Soft background bottle label','CELLAR •')):bpy.data.objects.remove(ob,do_unlink=True)
+ oldoak=mat_principled('CELLAR • smoked oak joinery',(.022,.014,.009),.57)
+ stone=mat_principled('CELLAR • cool limestone',(.054,.062,.068),.82)
+ nt=stone.node_tree;pp=nt.nodes.get('Principled BSDF');no=nt.nodes.new('ShaderNodeTexNoise');no.inputs['Scale'].default_value=13;no.inputs['Detail'].default_value=3;bu=nt.nodes.new('ShaderNodeBump');bu.inputs['Strength'].default_value=.22;bu.inputs['Distance'].default_value=.006;nt.links.new(no.outputs['Fac'],bu.inputs['Height']);nt.links.new(bu.outputs[0],pp.inputs['Normal'])
+ rear=mat_principled('CELLAR • rear charcoal plaster',(.022,.029,.037),.88)
+ block('CELLAR • distant rear plaster',0,2.75,.9,5,.10,2.6,rear,.01)
+ # Real separate piers and a curved recessed arch, leaving an open central vista.
+ for x in [-.57,.74]:block('CELLAR • recessed limestone pier',x,1.55,.48,.17,.24,1.45,stone,.018)
+ vs=[];fs=[]
+ for i in range(65):
+  a=i*pi/64
+  for rad,d in [(.57,1.42),(.73,1.42),(.57,1.67),(.73,1.67)]:vs.append(tuple(pos(.085+rad*cos(a),d,.72+rad*sin(a))))
+ for i in range(64):
+  for j,k in [(0,1),(1,3),(3,2),(2,0)]:fs.append((4*i+j,4*i+k,4*(i+1)+k,4*(i+1)+j))
+ mesh_obj('CELLAR • deep masonry arch',vs,fs,stone)
+ bottle=mat_principled('CELLAR • aged dark olive bottles',(.012,.020,.010),.26);bp=bottle.node_tree.nodes.get('Principled BSDF');bp.inputs['Coat Weight'].default_value=.25
+ capsule=mat_principled('CELLAR • muted foil capsules',(.075,.036,.012),.36,.48)
+ prof=[(0,0),(.028,0),(.035,.008),(.035,.18),(.033,.205),(.024,.23),(.013,.243),(.013,.29),(.014,.295),(0,.295)]
+ # Irregular rack groups at two separate depths, never an identical single row.
+ random.seed(34)
+ for group,(cx,depth,zbase,count) in enumerate([(-.32,.68,.0,4),(.35,.84,.015,3),(-.40,.82,.35,4),(.39,1.07,.38,3),(-.20,2.25,.1,4)]):
+  block('CELLAR • rack shelf '+str(group),cx,depth,zbase-.015,.40,.15,.025,oldoak)
+  for i in range(count):
+   x=cx+(i-(count-1)/2)*.084+random.uniform(-.008,.008);d=depth+random.uniform(-.035,.035);z=zbase
+   q=lathe('CELLAR • reserve cluster %d %d'%(group,i),prof,bottle,64,sub=1);q.location=pos(x,d,z);q.scale.z=random.uniform(.9,1.08)
+   if i%2==0:
+    q=lathe('CELLAR • foil %d %d'%(group,i),[(.013,.268),(.014,.27),(.014,.294),(0,.297)],capsule,40,sub=1);q.location=pos(x,d,z)
+ for x,d,h in [(-.55,.69,.78),(-.12,.75,.79),(.18,.89,.86),(.57,.96,.86)]:block('CELLAR • rack upright',x,d,h/2,.028,.11,h,oldoak)
+ # Defocused foreground bottle shoulder, outside the stream/foot projection.
+ q=lathe('CELLAR • foreground shoulder',prof,bottle,96,sub=1);q.location=pos(-.275,-.27,-.08);q.rotation_euler=(.06,-.16,az)
+ # Four blackbody practicals in distinct depth layers, physically glowing surfaces.
+ for i,(x,d,z,r,temp) in enumerate([(-.21,.88,.33,.007,2350),(.37,1.25,.42,.010,2550),(-.28,1.95,.59,.011,2250),(.56,2.45,.27,.013,2700)]):
+  em=bpy.data.materials.new('CELLAR • blackbody practical '+str(i));em.use_nodes=True;nn=em.node_tree.nodes;ll=em.node_tree.links;nn.clear();bb=nn.new('ShaderNodeBlackbody');bb.inputs[0].default_value=temp;ee=nn.new('ShaderNodeEmission');ee.inputs[1].default_value=4;oo=nn.new('ShaderNodeOutputMaterial');ll.new(bb.outputs[0],ee.inputs[0]);ll.new(ee.outputs[0],oo.inputs['Surface'])
+  bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=r,location=pos(x,d,z));q=bpy.context.object;q.name='CELLAR • warm practical '+str(i);q.scale.z=1.3;q.data.materials.append(em)
+  ld=bpy.data.lights.new('CELLAR • practical pool '+str(i),'POINT');ld.energy=.22;ld.color=(1,.40,.14);ld.shadow_soft_size=.03;ob=bpy.data.objects.new(ld.name,ld);s.collection.objects.link(ob);ob.location=pos(x,d,z)
+ # Grazing background light reveals planes without altering hero softbox reflections.
+ q=area('CELLAR • cool grazing skylight',pos(-.7,.55,1.0),pos(.1,1.5,.40),10,(.42,.57,1),.8,.5);q.data.specular_factor=.0
+ q=area('CELLAR • warm stone wash',pos(.7,1.05,.8),pos(-.3,1.55,.5),6,(1,.55,.27),.4,.6);q.data.specular_factor=0
+ # True volume with broad/fine noise erosion in the receding air only.
+ fog=bpy.data.materials['Cellar air • feathered low-density haze'];nn=fog.node_tree.nodes;ll=fog.node_tree.links;v=next(q for q in nn if q.type=='PRINCIPLED_VOLUME');no=nn.new('ShaderNodeTexNoise');no.inputs['Scale'].default_value=2.2;no.inputs['Detail'].default_value=4;mul=nn.new('ShaderNodeMath');mul.operation='MULTIPLY';mul.inputs[1].default_value=.035;ll.new(no.outputs['Fac'],mul.inputs[0]);ll.new(mul.outputs[0],v.inputs['Density'])
+ s.cycles.volume_step_rate=1;s.cycles.samples=64;s.cycles.adaptive_threshold=.018;s.cycles.transparent_max_bounces=32
+ s['Repair']='F1/F4: jointly solved 75mm camera, complete foot, layered cellar, independent metric oak roughness.'
+ s['Cache policy']='All physics caches only in '+CACHE
+ s.frame_set(1);bpy.ops.wm.save_as_mainfile(filepath=BLEND,relative_remap=False)
+ print('REPAIR_CAMERA',min(r['foot_clearance_px'] for r in rows),rows[0]['glass_height_fraction'],rows[-1]['glass_height_fraction'],flush=True)
+
+def repair():
+ bpy.ops.wm.open_mainfile(filepath=os.path.join(OUT,'scene_base.blend'));cinema_repair()
+

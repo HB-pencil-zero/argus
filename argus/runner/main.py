@@ -23,6 +23,32 @@ from argus.search import agentic_search as AS
 from argus.teacher import blind_review
 from argus.teacher.common import task_brief
 from argus.teacher import substance_check  # substance continuity/identity (veto if validated)
+from argus.teacher import key_event as KE  # full-video motion sheet + key-event strip + key-event gate
+from argus.teacher import fall_check as FC  # measured free-fall check from scene.blend
+from argus.teacher import fire_check as FI  # measured fire size / ember glitter / flicker from the frames
+
+
+_FIRE_RE = re.compile(r"\b(fire|flame|campfire|bonfire|blaze|burning|embers?)\b", re.I)
+
+
+_FALL_RE = re.compile(r"\b(fall\w*|fell|drop\w*|topple\w*|tip\w*|tumbl\w*|shatter\w*|collaps\w*|plung\w*|crash\w*|land\w*)\b", re.I)
+
+
+def measure_fall(task_text, round_dir):
+    """fall_check only when the task has something that falls (a campfire's ember meshes are no falling body)."""
+    if not _FALL_RE.search(task_text or ""):
+        return {"falls": [], "flag": False, "summary": "not a fall task", "skipped": True}
+    return FC.fall_check(round_dir, blender=config.BLENDER)
+
+
+def measure_fire(task_text, round_dir):
+    """fire_check only for fire tasks (else {'skipped': True})."""
+    if not _FIRE_RE.search(task_text or ""):
+        return {"skipped": True, "summary": "not a fire task"}
+    try:
+        return FI.fire_check(find_round_video(round_dir))
+    except Exception as e:
+        return {"skipped": True, "summary": f"fire_check failed: {type(e).__name__}"}
 from argus.library.rubric_integration import review_round, failure_images, veto_regressions, public_checks, gate_counts
 
 W = str(config.WORKSPACE)          # env ARGUS_WORKSPACE: rounds/, argus_auto_runs/, codex_home*/
@@ -32,6 +58,7 @@ config.export_env()
 
 BACKENDS = config.backends()  # endpoints/keys from env, see argus/config.py
 ACTIVE_BACKEND = BACKENDS["astra_sub500"]
+GATE_GPUS = []   # --gate-gpus
 
 
 def api_key():
@@ -119,6 +146,40 @@ def llm_json(prompt, images=(), max_tokens=16000, retries=4):
     raise RuntimeError(f"llm_json failed after {retries} retries: {last_err}")
 
 
+PAIR_KEYS = ("look", "motion", "task", "overall")
+
+
+def _norm_pair_verdict(v):
+    """Coerce a pairwise-judge reply to {key: [label, why]}; returns (verdict, missing_keys)."""
+    out, missing = {}, []
+    v = v if isinstance(v, dict) else {}
+    for k in PAIR_KEYS:
+        x = v.get(k, v.get(k.capitalize()))
+        if isinstance(x, dict):
+            x = [x.get("winner") or x.get("choice") or x.get("label") or "same", x.get("why", "")]
+        elif isinstance(x, str):
+            x = [x, ""]
+        if not isinstance(x, (list, tuple)) or not x or str(x[0]).strip() not in ("A", "B", "same"):
+            missing.append(k)
+            x = ["same", "judge reply missing/invalid for this key"]
+        out[k] = [str(x[0]).strip()] + list(x[1:2])
+    return out, missing
+
+
+def _pair_verdict_json(prompt, images, attempts=3):
+    """llm_json + schema check. A reply without all four keys used to crash the whole run (KeyError 'look',
+    C11 11-29 vase_shatter); retry with a schema reminder, then fall back to 'same' for the missing keys."""
+    v, missing = {}, list(PAIR_KEYS)
+    for i in range(attempts):
+        v, missing = _norm_pair_verdict(llm_json(prompt, images=images))
+        if not missing:
+            return v
+        prompt += ("\n\nIMPORTANT: your previous reply was missing or malformed for " + ", ".join(missing) +
+                   '. Return exactly {"look": [..], "motion": [..], "task": [..], "overall": [..]} with "A", "B" or "same" first.')
+    v["_missing_keys"] = missing
+    return v
+
+
 def infer_target_frames(task_text):
     m_rng = re.search(r"\b(\d{1,2})\s*(?:to|-|–|~)\s*(\d{1,2})\s*(?:s|sec|seconds)\b", task_text, re.I)
     if m_rng:
@@ -145,7 +206,43 @@ def find_round_video(round_dir):
     return sorted(mp4s, key=os.path.getsize, reverse=True)[0] if mp4s else ""
 
 
-def extract_code_summary(round_dir, max_chars=8000):
+_TIMING_PAT = re.compile(
+    r"(time_scale|retim|rawtime|raw_time|frame_map|time_remap|timewarp|time_warp|speed_ramp|slow[ _-]?mo|"
+    r"presentation_(frame|impact)|frame_offset|playback|np\.interp\(|fps_base|frame_step)",
+    re.I,
+)
+
+
+def _timing_excerpt(lines, max_hits=6, ctx=8, max_chars=2400):
+    """how simulation time is mapped to the delivered frames. The C22 vase hover came from a
+    piecewise-linear retime (presentation f42-90 = 2.4 raw frames/frame, f90-145 = 0.55 raw/frame): sim time slowed
+    ~4x while the vase was still falling, so it decelerated in mid-air. In a 1600-line script that block never reached
+    the teacher (5500-char generic excerpt), so the diagnosis said 'suspended' without a code root cause and the
+    cards were told to PRESERVE the retime. Listed first so the cap cannot cut it."""
+    def is_code(ln):
+        t = ln.strip()
+        return t and len(t) < 160 and not t.startswith(("#", "\"", "'")) and any(c in t for c in "=([")
+    hits = [i for i, ln in enumerate(lines) if _TIMING_PAT.search(ln) and is_code(ln)]
+    strong = re.compile(r"np\.interp\(|time_scale\s*=|retim\w*\s*=|raw_?times?\s*=|frame_map\s*=|time_remap|speed_ramp", re.I)
+    hits = sorted(hits, key=lambda i: (0 if strong.search(lines[i]) else 1, i))
+    if not hits:
+        return ""
+    seen, out, used = set(), [], 0
+    for i in hits:                                       # strongest blocks first, so the cap cannot cut them
+        if used >= max_hits or i in seen:
+            continue
+        back = 12 if strong.search(lines[i]) else 3      # np.interp(...) usually follows its knot list
+        block = [k for k in range(max(0, i - back), min(len(lines), i + ctx)) if k not in seen]
+        seen.update(block)
+        out.append("  ...\n")
+        out += [f"{k+1:4d}: {lines[k].rstrip()[:160]}\n" for k in block]
+        used += 1
+    return ("### Simulation-time -> frame mapping (retime / time_scale / slow motion) in the main script\n"
+            "A falling or thrown object must keep accelerating until contact: any remap whose rate DROPS before contact "
+            "makes it decelerate in mid-air (reads as hover / weightless drift).\n" + "".join(out))[:max_chars]
+
+
+def extract_code_summary(round_dir, max_chars=10500):
     """Extract compact, high-signal summary of student build scripts + NOTES.md for Code-Aware Teacher Diagnosis."""
     chunks = []
     notes_p = os.path.join(round_dir, "NOTES.md")
@@ -194,6 +291,9 @@ def extract_code_summary(round_dir, max_chars=8000):
                     out_lns.append(f"{i+1:4d}: {lines[i]}")
                     prev_i = i
                 code_s = "".join(out_lns)
+            timing = _timing_excerpt(lines)
+            if timing:
+                chunks.append(timing)
             chunks.append(f"### Main Script: {os.path.basename(main_py)} ({total} lines)\n{code_s[:5500]}")
         except Exception:
             pass
@@ -503,8 +603,17 @@ def teacher_diagnose(round_name, task_text, checks, exp_dir, round_idx, log_fn):
         out_hero=os.path.join(ddir, "hero_4k.jpg"),
     )
     code_summary = extract_code_summary(rdir, max_chars=7500)
+    fall = measure_fall(task_text, rdir)
+    telem["measured_fall"] = fall.get("summary")
+    fire = measure_fire(task_text, rdir)
+    if not fire.get("skipped"):
+        telem["measured_fire"] = fire.get("summary")
+    fdir = os.path.join(rdir, "out", "frames")
+    has_motion = KE.build_motion_sheet(fdir, os.path.join(ddir, "motion.jpg"))
+    has_key = has_motion and KE.build_key_strip(fdir, os.path.join(ddir, "key_event.jpg"), KE.auto_key_window(fdir))
 
     imgs = [os.path.join(ddir, "hero_4k.jpg"), os.path.join(ddir, "sheet.jpg"), os.path.join(ddir, "detail.jpg")] if has_sheets else []
+    imgs += [os.path.join(ddir, n) for n, ok in (("motion.jpg", has_motion), ("key_event.jpg", has_key)) if ok]
     imgs += failure_images(chk_res)
     prompt = f"""You are a ruthless, Reference-Free Feature-Film VFX Supervisor & Technical Director in Argus v5.
 Your standard is an award-winning Blender Cycles photorealistic short film (comparable to top human / frontier-agent studio builds).
@@ -529,6 +638,9 @@ Inspect ALL THREE visual artifacts together:
 1. `hero_4k.jpg` (high-resolution 2x2 keyframes at f001, 33%, 66%, final — inspect micro-textures, lighting, atmosphere, sky/cloud/water/snow/material realism!)
 2. `sheet.jpg` (16-frame timeline — inspect temporal arc, motion continuity, physics progression, opening frame stability)
 3. `detail.jpg` (6-panel 1:1 close-up strip — inspect surface shading, contact realism, artifacts, faceting, clipping)
+4. `motion.jpg` (EVERY 4th frame of the full video) and 5. `key_event.jpg` (12 dense frames of the most active window).
+
+{KE.DIAG_RULES}
 
 Evaluate ruthlessly across ALL 5 cinema axes:
 1. 3-Plane Composition, Real-World Scale & Depth Layering: Does the shot feature a true asymmetric foreground framing anchor, an accurately proportioned off-center midground hero, and an unobstructed receding background vista? Immediately flag flat 50/50 horizon splits, cramped "closed diorama" backdrops, symmetrical toy-like props, oversized/chunky procedural hero assets, or awkward opening frames (f001)!
@@ -539,6 +651,7 @@ Evaluate ruthlessly across ALL 5 cinema axes:
 
 CRITICAL ANTI-LOCK-IN, MACRO-IMPACT RANKING & DIAGNOSIS RULES:
 - **NEVER lock in mediocre layout, flat 50/50 framing, cramped diorama depth, toy-proportioned hero props, flat smooth ground planes, exposed straight horizon seams, intrusive foreground bars, or muddy desaturated lighting into `preserved_strengths`!** Only put genuinely strong, studio-grade elements (or reliable working physics/render pipelines) in `preserved_strengths`. If camera framing, 3-plane depth, horizon occlusion, terrain relief, asset proportions, volumetric haze, or HDR mood are holding the shot back from 4.5-5/5 film quality, explicitly list them as top `failures` so the next gate is empowered to re-compose and elevate them!
+- **KEY-EVENT FIRST (overrides pixel-area ranking)**: identify the task's named key event (the break/shatter, pour, impact, topple, take-off, payoff). If that event reads weakly in `sheet.jpg` - e.g. pieces crumple like paper or foil instead of breaking into rigid shards, the event is tiny in frame at its key moment, the stream/debris is invisible, or the shot ends on an empty or near-empty frame after it - list it as `F1` even if it covers few pixels. Polishing floor, walls, lighting or glaze while the key event stays weak does not move the shot toward 5/5 (C11 11-29: vase_shatter adopted 3 look cards while the shatter stayed crumpled flakes).
 - **MACRO-IMPACT PIXEL-AREA RANKING (ANTI-MICRO-TWEAK)**: Rank `failures` (`F1, F2, F3...`) strictly by **Hero-Frame Visual Dominance (screen area x photorealism impact)** at 1280x720 delivery camera distance! NEVER waste top failure slots (`F1-F3`) on microscopic tweaks affecting `<5%` of hero pixels (e.g., subtle prop edge bevels, faint contact weathering, or tiny localized fill) while macro CG tells remain visible across `>15%` of the frame (such as an exposed flat/straight horizon seam, smooth featureless pancake ground/snow/water transitions, intrusive dark foreground bars, chunky/isolated volumetric clouds, sparse weather/particle/fluid density, or weak volumetric depth/halation).
 - List 2-4 true `preserved_strengths`, then list the top 3-5 highest-leverage `failures` holding this shot back from a true 5/5 studio film render.
 - For EVERY failure, include BOTH:
@@ -554,11 +667,30 @@ Return JSON:
   "solved": bool,
   "search_mode": "symptom" | "method",
   "preserved_strengths": ["specific working strength 1", "..."],
+  {KE.KEY_EVENT_SCHEMA},
   "failures": [
     {{"id": "F1", "symptom": "concise visual/physical defect", "code_root_cause": "exact parameter/node/setup cause in make_scene.py"}}
   ]
 }}"""
     diag = llm_json(prompt, images=imgs)
+    ke = diag.get("key_event") if isinstance(diag.get("key_event"), dict) else {}
+    ke.setdefault("weak", False)
+    ke["weak"] = bool(ke.get("weak"))
+    nfr = len(load_clean_frames(fdir))
+    ke["frames"] = KE.clamp_window(ke.get("frames") or [], nfr, pad=0.0) or KE.auto_key_window(fdir)
+    if fall.get("flag"):
+        # a measured mid-air deceleration / glide is a key-event defect whatever the LLM wrote.
+        ke["weak"] = True
+        ke["defects"] = ["MEASURED in scene.blend (every frame): " + fall["summary"] +
+                         ". A real falling object keeps accelerating until contact, with ONE constant apparent gravity in slow "
+                         "motion; check any sim-time retime / time_scale keys."] + list(ke.get("defects") or [])
+    if fire.get("flag"):
+        # measured fire defects (fire_check.py) are key-event defects whatever the LLM wrote.
+        ke["weak"] = True
+        ke["defects"] = [f"MEASURED fire[{kind}] in every 2nd frame: {txt}" for kind, txt in fire["defects"]] + list(ke.get("defects") or [])
+    diag["fall_check"] = fall
+    diag["fire_check"] = fire
+    diag["key_event"] = ke
     for rule_id, result in chk_res.items():
         if not result['passed']:
             diag.setdefault('failures', []).append({'id': 'rubric_' + rule_id, 'symptom': result['reason'], 'rule_id':rule_id, 'severity':result['severity'],
@@ -585,6 +717,8 @@ Return JSON:
     ]
     for s in diag.get("preserved_strengths", []):
         md_lines.append(f"- {s}")
+    md_lines += ["", "## Key Event", f"- {ke.get('name', '?')} (frames {ke.get('frames')}): {'WEAK' if ke.get('weak') else 'ok'}",
+                 f"- Real reference: {ke.get('real_reference', '')}"] + [f"- defect: {d}" for d in (ke.get('defects') or [])]
     md_lines.append("")
     md_lines.append("## Diagnosed Visual Gaps & Code Root Causes To Fix")
     for f in diag.get("failures", []):
@@ -593,11 +727,12 @@ Return JSON:
         md_lines.append(f"- **{f.get('id')}**{advisory}: {f.get('symptom')}" + (f"\n  - *Code Root Cause*: {rc}" if rc else ""))
     open(os.path.join(ddir, "diagnosis.md"), "w").write("\n".join(md_lines) + "\n")
 
+    log_fn(f"Teacher diagnosis on {round_name}: key_event='{str(ke.get('name', ''))[:60]}' frames={ke.get('frames')} weak={ke.get('weak')} ids={ke.get('failure_ids')}")
     log_fn(f"Teacher diagnosis on {round_name}: checks={passed}/{total}, quality={diag.get('visual_quality_1_to_5')}/5, preserved={len(diag.get('preserved_strengths',[]))}, failures={[f['id']+':'+f['symptom'][:55] for f in diag.get('failures',[])]}")
     return diag
 
 
-def pair_judge_noref(task_text, checks, round_a, round_b, out_dir, target_fix="", preserved_strengths=()):
+def pair_judge_noref(task_text, checks, round_a, round_b, out_dir, target_fix="", preserved_strengths=(), key_event=None):
     """Position-swapped High-Res Tri-View Blind Pairwise Judge (hero_4k + sheet + detail)."""
     os.makedirs(out_dir, exist_ok=True)
     ta = inspect_round_telemetry(os.path.join(W, "rounds", round_a))
@@ -655,8 +790,9 @@ def pair_judge_noref(task_text, checks, round_a, round_b, out_dir, target_fix=""
 ---{focus_note}{pres_note}
 
 Compare Candidate A (first {len(first_imgs)} images) vs Candidate B (next {len(sec_imgs)} images).
-Each group begins with hero keyframes, timeline and close-ups, followed by rubric evidence in this order:
-A: {[os.path.basename(path) for path in first_imgs[3:]]}; B: {[os.path.basename(path) for path in sec_imgs[3:]]}.
+Each group begins with hero keyframes, timeline, close-ups and a full-video motion sheet (every 4th frame; judge `motion` from it),
+followed by rubric evidence in this order:
+A: {[os.path.basename(path) for path in first_imgs[4:]]}; B: {[os.path.basename(path) for path in sec_imgs[4:]]}.
 Candidate A telemetry & checks: {json.dumps(compact_t(first_t, first_c))}
 Candidate B telemetry & checks: {json.dumps(compact_t(sec_t, sec_c))}
 Candidate A independent blind description and brief mismatches: {json.dumps(first_blind, ensure_ascii=False)}
@@ -671,23 +807,37 @@ Judge carefully on four aspects ("A", "B", or "same") — PHOTOREALISM, ATMOSPHE
 CONTACT-BOUNDARY & CG-TELL ANTI-REGRESSION VETO: Carefully inspect material, terrain-water, ground-horizon, foliage-alpha, and object-ground contact boundaries in both the hero frames and 1:1 close-ups. If one candidate introduces a harsh/unblended CG seam, exposed bare terrain/shore lip, razor-straight horizon cutoff, dark black cutout artifacts, or blocky silhouette—even while attempting extra checklist variety—it MUST NOT win `look` or `overall` over the cleaner, more photographic candidate!
 Do NOT default to "same" when one candidate has a clear high-res improvement in lighting, materials, atmosphere, or physics!
 Return JSON: {{"look": ["A"|"B"|"same", "why"], "motion": ["A"|"B"|"same", "why"], "task": ["A"|"B"|"same", "why"], "overall": ["A"|"B"|"same", "why"]}}"""
-        return llm_json(p, images=first_imgs + sec_imgs)
+        return _pair_verdict_json(p, first_imgs + sec_imgs)
 
-    imgs_a = [os.path.join(out_dir, "A_hero.jpg"), os.path.join(out_dir, "A.jpg"), os.path.join(out_dir, "A_detail.jpg")]
-    imgs_b = [os.path.join(out_dir, "B_hero.jpg"), os.path.join(out_dir, "B.jpg"), os.path.join(out_dir, "B_detail.jpg")]
+    fa, fb = (os.path.join(W, "rounds", r, "out", "frames") for r in (round_a, round_b))
+    KE.build_motion_sheet(fa, os.path.join(out_dir, "A_motion.jpg"))
+    KE.build_motion_sheet(fb, os.path.join(out_dir, "B_motion.jpg"))
+    imgs_a = [os.path.join(out_dir, "A_hero.jpg"), os.path.join(out_dir, "A.jpg"), os.path.join(out_dir, "A_detail.jpg"), os.path.join(out_dir, "A_motion.jpg")]
+    imgs_b = [os.path.join(out_dir, "B_hero.jpg"), os.path.join(out_dir, "B.jpg"), os.path.join(out_dir, "B_detail.jpg"), os.path.join(out_dir, "B_motion.jpg")]
     imgs_a += failure_images(ca)
     imgs_b += failure_images(cb)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=7) as ex:
+        # measured fall of both candidates (scene.blend, every frame) decides hover / weight defects
+        fut_fa = ex.submit(measure_fall, task_text, os.path.join(W, "rounds", round_a))
+        fut_fb = ex.submit(measure_fall, task_text, os.path.join(W, "rounds", round_b))
+        fut_xa = ex.submit(measure_fire, task_text, os.path.join(W, "rounds", round_a))
+        fut_xb = ex.submit(measure_fire, task_text, os.path.join(W, "rounds", round_b))
         fut_ab = ex.submit(ask_one, ta, ca, imgs_a, blind_a, tb, cb, imgs_b, blind_b)
         fut_ba = ex.submit(ask_one, tb, cb, imgs_b, blind_b, ta, ca, imgs_a, blind_a)
+        # separate key-event judge (full-video motion sheet + dense key-event strip, both orders)
+        fut_ke = ex.submit(KE.judge_key_event, llm_json, task_text, key_event, fa, fb, os.path.join(out_dir, "key_event"),
+                           min(ta["frame_count"], tb["frame_count"]))
         ab = fut_ab.result()
         ba = fut_ba.result()
+        ke_v = fut_ke.result()
+        ke_v = KE.apply_fall_measure(ke_v, key_event, fut_fa.result(), fut_fb.result(), FC.worst)
+        ke_v = KE.apply_fire_measure(ke_v, key_event, fut_xa.result(), fut_xb.result(), FI.compare)
     scores = {}
     for k in ("look", "motion", "task", "overall"):
         scores[k] = {"B": 1, "A": -1}.get(ab[k][0], 0) + {"A": 1, "B": -1}.get(ba[k][0], 0)
     res = {
         "scores": scores, "overall": scores["overall"], "ab": ab, "ba": ba,
-        "blind_a": blind_a, "blind_b": blind_b,
+        "blind_a": blind_a, "blind_b": blind_b, "key_event": ke_v,
     }
     return finish(res)
 
@@ -723,6 +873,7 @@ def search_mixed_sources_for_failures(task_text, diag, exp_dir, round_idx, log_f
         code_context=diag.get("code_summary", ""),
         visual_quality=int(diag.get("visual_quality_1_to_5", 1) or 1),
         rejected_cards=rejected_cards,
+        key_event=diag.get("key_event"),
     )
 
 
@@ -793,11 +944,16 @@ def _prune_round_frames(round_name, log_fn=None):
         p = os.path.join(rdir, sub)
         if os.path.isdir(p):
             shutil.rmtree(p, ignore_errors=True)
+    for tmp in (os.path.join("/dev/shm/argus_tmp", round_name), os.path.join(W, "tmp", round_name)):
+        shutil.rmtree(tmp, ignore_errors=True)        # its simulation bake (kept until now for gates / merges)
     if log_fn:
         log_fn(f"  [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round {round_name} (kept video.mp4 & scripts).")
 
 
-def wait_blender_settled(round_name, target_frames=240, max_wait=900):
+def wait_blender_settled(round_name, target_frames=240, max_wait=180):
+    # max_wait 900 -> 180 s. The student's timeout is already its budget + 15 min; C24 vase g1's detached
+    # Blender workers kept re-rendering 16 min past that deadline. The gate.sh budget rule must hold: what is not
+    # finished ~3 min after the deadline is killed (a cut video is not judged).
     rdir = os.path.join(W, "rounds", round_name)
     fdir = os.path.join(rdir, "out", "frames")
     t0 = time.time()
@@ -835,7 +991,9 @@ def wait_blender_settled(round_name, target_frames=240, max_wait=900):
                 ],
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
-    shutil.rmtree(os.path.join("/dev/shm/argus_tmp", round_name), ignore_errors=True)
+    # do NOT delete the round's TMPDIR here. This line removed every round's simulation bake the moment the
+    # round settled, so no gate / merge could ever reuse its base's bake (scripts/share_cache.sh found it empty in C24).
+    # Caches of rejected / superseded rounds are removed in _prune_round_frames instead.
     return len(fs)
 
 
@@ -880,6 +1038,28 @@ def run_fresh_round(round_name, task_file, library_cards, gpu, minutes, target_f
     return nf
 
 
+def _share_cache(base_round, round_name, log_fn=None):
+    """copy the base's simulation bake (its TMPDIR) to the new round (scripts/share_cache.sh)."""
+    try:
+        r = subprocess.run(["bash", os.path.join(SCRIPTS_DIR, "share_cache.sh"), base_round, round_name],
+                           capture_output=True, text=True, timeout=1800)
+        line = (r.stdout.strip().splitlines() or ["SHARED_CACHE none"])[-1]
+    except Exception as e:
+        line = f"SHARED_CACHE none ({type(e).__name__})"
+    if log_fn:
+        log_fn(f"  [Cache] {base_round} -> {round_name}: {line}")
+    return line
+
+
+def cache_rule(line, minutes):
+    """Same rule text as gate.sh step 5/6."""
+    return (f"SIMULATION CACHE (read before any bake): {line}. This is a copy of the base attempt's complete bake; your $TMPDIR "
+            f"is that copy and text paths were rewritten to it. If you do not change simulation inputs (sources, colliders, "
+            f"domain, resolution, forces, seeds, fracture), do NOT re-bake. If you must, bake AT MOST ONCE for delivery at the "
+            f"base's resolution and frame range (never raise resolution / substeps / particle counts here), after one short "
+            f"timed test bake. HARD BUDGET: all frames inside ~{minutes} minutes; a cut video is not judged.")
+
+
 def run_warm_round(base_round, round_name, task_file, library_cards, diag, gpu, minutes, target_frames, log_fn, sibling_win_notes=()):
     """Warm-start Consolidation merging the best gate scene + ALL sibling winning gate notes + remaining Teacher gaps."""
     bdir = os.path.join(W, "rounds", base_round)
@@ -896,6 +1076,7 @@ def run_warm_round(base_round, round_name, task_file, library_cards, diag, gpu, 
     subprocess.run(
         ["bash", "-c", f"grep -rlI --exclude-dir=out --exclude-dir=tmp --exclude-dir=_log 'rounds/{base_round}\\b' '{rdir}' 2>/dev/null | xargs -r sed -i 's#rounds/{base_round}\\b#rounds/{round_name}#g'"]
     )
+    cache_line = _share_cache(base_round, round_name, log_fn)
     shutil.copy2(task_file, os.path.join(rdir, "TASK_original.md"))
     _copy_feedback(diag.get("diag_dir"), rdir)
 
@@ -924,6 +1105,7 @@ Do NOT rewrite working geometry/pipeline from scratch. FIRST inspect `teacher_fe
 1. Synergistically integrate ALL relevant verified skills below (plus any sibling gate breakthroughs above) on top of the existing working `make_scene.py`, elevating realism, lighting separation, atmosphere, material micro-detail, and physical legibility to feature-film 5/5 quality.
 2. Render 3-4 diagnostic keyframes into `out/preview/`, run `{config.PYTHON} lookdev_inspect.py out/preview --out out/preview`, visually compare against `teacher_feedback/hero_4k.jpg`, and iterate at least once until the look-dev leap is unmistakable!
 3. Render ALL {target_frames} frames on Cycles OPTIX GPU (`CUDA_VISIBLE_DEVICES`, >=48-64 samples with denoising, 4-6 parallel GPU workers), encode `out/video.mp4`, inspect final keyframes, verify `out/scene.blend` + `out/video.mp4`, and append a Consolidation section to `NOTES.md`.
+4. {cache_rule(cache_line, minutes)}
 
 # Verified Argus v5 Skill Library ({len(library_cards)} verified cards)
 
@@ -953,6 +1135,7 @@ def run_pareto_polish(base_gate, polish_name, task_file, card, verdict, preserve
     subprocess.run(
         ["bash", "-c", f"grep -rlI --exclude-dir=out --exclude-dir=tmp --exclude-dir=_log 'rounds/{base_gate}\\b' '{pdir}' 2>/dev/null | xargs -r sed -i 's#rounds/{base_gate}\\b#rounds/{polish_name}#g'"]
     )
+    cache_line = _share_cache(base_gate, polish_name, log_fn)
     shutil.copy2(task_file, os.path.join(pdir, "TASK_original.md"))
     fb = os.path.join(pdir, "teacher_feedback")
     os.makedirs(fb, exist_ok=True)
@@ -989,6 +1172,7 @@ FIRST inspect `teacher_feedback/diagnosis.md`, `teacher_feedback/hero_4k.jpg`, `
 1. Keep the breakthrough that already won.
 2. Fix ONLY the specific localized flaw cited by the judge above; verify on 3-4 preview keyframes via `lookdev_inspect.py` before full render.
 3. Render all {target_frames} frames on Cycles OPTIX GPU (`CUDA_VISIBLE_DEVICES`, >=48-64 samples with denoising, 4-6 parallel GPU workers), encode `out/video.mp4`, inspect final frames, and append a "Pareto Polish" note to `NOTES.md`.
+4. {cache_rule(cache_line, minutes)}
 """
     open(os.path.join(pdir, "TASK.md"), "w").write(polish_task)
     log_fn(f"  [Pareto Auto-Polish] Launching surgical polish {polish_name} on top of breakthrough {base_gate} (scores={sc}, {minutes} min)...")
@@ -998,8 +1182,32 @@ FIRST inspect `teacher_feedback/diagnosis.md`, `teacher_feedback/hero_4k.jpg`, `
     return nf
 
 
+# wall clock. C11's runs were killed by the 3.5 h runner timeout mid-merge / mid-gate; every launch now
+# checks that the student budget + judging still fits before it starts (--wall-min; 0 = no limit).
+DEADLINE = [0.0]
+STUDENT_GRACE = 15  # student.sh/gate.sh timeout is (budget + 15) min; C22 campfire gates used all of it (75 -> 90 min)
+JUDGE_MIN = 10      # sheets + blind review + 2 pair judges + 2 key-event judges, typical 5-9 min
+SEARCH_MIN = 25     # diagnosis + agentic search + audit, typical 12-22 min
+
+
+def time_left_min():
+    return float("inf") if not DEADLINE[0] else (DEADLINE[0] - time.time()) / 60.0
+
+
+def fits(minutes, what, log_fn):
+    left = time_left_min()
+    if left >= minutes:
+        return True
+    log_fn(f"  [Wall Clock] skip {what}: needs ~{minutes:.0f} min, {left:.0f} min left")
+    return False
+
+
 def _should_adopt(verdict):
     if verdict.get('new_veto_failures'):
+        return False
+    # per-event check. A weak key event must visibly improve (key-event judge, both orders); a fine one
+    # must not regress. C11: vase cards were adopted +2 for 'incremental material-detail gain' while the shatter stayed bad.
+    if not KE.key_event_gate(verdict.get("key_event"))[0]:
         return False
     ov = verdict.get("overall", -2)
     sc = verdict.get("scores") or {}
@@ -1007,6 +1215,11 @@ def _should_adopt(verdict):
     if cb < ca:
         return False
     if ov >= 1:
+        return True
+    # key event first. A weak key event that the key-event judge finds clearly better in BOTH orders (+2)
+    # is adopted when the overall judge sees no regression (ov 0). C22 domino m1_g0: key event +2, overall 0 -> was REJECTED.
+    ke = verdict.get("key_event") or {}
+    if ov == 0 and ke.get("weak_base") and int(ke.get("score", 0)) >= 2 and (ke.get("defects_improved") or not ke.get("defect_check")) and min(sc.get(k, 0) for k in ("look", "motion", "task")) >= 0:
         return True
     if ov == 0 and cb > ca:
         return True
@@ -1019,6 +1232,8 @@ def _should_adopt(verdict):
 def _is_pareto_candidate(verdict):
     if verdict.get('new_veto_failures'):
         return False
+    if int((verdict.get("key_event") or {}).get("score", 0)) < 0:
+        return False        # made the key event worse: polishing the same card will not fix that
     sc = verdict.get("scores") or {}
     ca, cb = verdict.get("checks_a", 0), verdict.get("checks_b", 0)
     if cb < ca:
@@ -1038,7 +1253,8 @@ def run_gate_candidates(base_round, cand_cards, task_file, task_text, checks, di
     cur_base = base_round
     cur_diag = diag
     step = 1 if chain_gates else max(1, gate_parallel)
-    gate_env = dict(os.environ, OMP_NUM_THREADS="8" if step > 1 else "16")
+    shared_gpu = step > 1 and len(set(GATE_GPUS or [base_gpu])) < step
+    gate_env = dict(os.environ, OMP_NUM_THREADS="8" if shared_gpu else "16")
 
     def _finish_one(item, base_diag):
         j, card, tested_base, gname, gpu, p = item
@@ -1046,18 +1262,28 @@ def run_gate_candidates(base_round, cand_cards, task_file, task_text, checks, di
         nf = wait_blender_settled(gname, target_frames=target_frames)
         cname = card["name"]
         vdir = os.path.join(exp_dir, f"gate_r{round_idx}_g{j}_{cname[:20]}")
+        if nf < int(0.95 * target_frames):
+            # the student ran out of time (campfire: Mantaflow res raised to 192, 101/123 of 240 frames).
+            # A cut video says nothing about the card -> no judge call, not adopted, flagged so the next search does not
+            # treat the direction as a failed one.
+            log_fn(f"  [Gate Incomplete] '{cname}' ({tested_base}->{gname}): {nf}/{target_frames} frames in budget -> REJECT as "
+                   f"INCOMPLETE (card not judged; cost too high for the gate budget)")
+            card["incomplete_frames"] = nf
+            return j, False, card, tested_base, gname, -2, {}, 0, 0
         verdict = pair_judge_noref(
             task_text, checks, tested_base, gname, vdir,
             target_fix=card.get("fixes", ""),
             preserved_strengths=base_diag.get("preserved_strengths", []),
+            key_event=base_diag.get("key_event"),
         )
         ov = verdict["overall"]
         sc = verdict.get("scores", {})
         ca, cb = verdict.get("checks_a", 0), verdict.get("checks_b", 0)
         adopt = _should_adopt(verdict)
         winner_round = gname
+        card["key_event_score"] = int((verdict.get("key_event") or {}).get("score", 0))
 
-        if pareto_polish and (not adopt) and _is_pareto_candidate(verdict):
+        if pareto_polish and (not adopt) and _is_pareto_candidate(verdict) and fits(max(22, gate_minutes // 2) + STUDENT_GRACE + JUDGE_MIN, f"Pareto polish of '{cname}'", log_fn):
             log_fn(f"  [Gate Pareto Hit] '{cname}' ({gname}, {nf} fr): scores={sc} -> triggering 1-shot Pareto Auto-Polish!")
             pname = f"{gname}_p"
             nf_p = run_pareto_polish(
@@ -1069,29 +1295,36 @@ def run_gate_candidates(base_round, cand_cards, task_file, task_text, checks, di
                 task_text, checks, tested_base, pname, pvdir,
                 target_fix=card.get("fixes", ""),
                 preserved_strengths=base_diag.get("preserved_strengths", []),
+                key_event=base_diag.get("key_event"),
             )
             ov_p = pverdict["overall"]
             sc_p = pverdict.get("scores", {})
             ca_p, cb_p = pverdict.get("checks_a", 0), pverdict.get("checks_b", 0)
             adopt_p = _should_adopt(pverdict)
-            log_fn(f"  [Pareto Verdict] '{cname}' ({tested_base}->{pname}, {nf_p} fr): checks {ca_p}->{cb_p}, scores={sc_p}, overall={ov_p:+d} -> {'ADOPT' if adopt_p else 'REJECT'}")
+            log_fn(f"  [Pareto Verdict] '{cname}' ({tested_base}->{pname}, {nf_p} fr): checks {ca_p}->{cb_p}, scores={sc_p}, overall={ov_p:+d}, "
+                   f"key_event: {KE.key_event_gate(pverdict.get('key_event'))[1]} -> {'ADOPT' if adopt_p else 'REJECT'}")
             if adopt_p:
                 adopt, ov, sc, ca, cb, nf, winner_round = True, ov_p, sc_p, ca_p, cb_p, nf_p, pname
+                card["key_event_score"] = int((pverdict.get("key_event") or {}).get("score", 0))
         else:
             status_str = "ADOPT" if adopt else "REJECT"
-            log_fn(f"  [Gate Verdict] '{cname}' ({tested_base}->{gname}, {nf} fr): checks {ca}->{cb}, scores={sc}, overall={ov:+d} -> {status_str}")
+            log_fn(f"  [Gate Verdict] '{cname}' ({tested_base}->{gname}, {nf} fr): checks {ca}->{cb}, scores={sc}, overall={ov:+d}, "
+                   f"key_event: {KE.key_event_gate(verdict.get('key_event'))[1]} -> {status_str}")
         return j, adopt, card, tested_base, winner_round, ov, sc, ca, cb
 
     for batch_start in range(0, len(cand_cards), step):
         batch = cand_cards[batch_start:batch_start + step]
+        if not fits(gate_minutes + STUDENT_GRACE + JUDGE_MIN, f"gate batch {[c['name'] for c in batch]}", log_fn):
+            break
         procs = []
         for idx, card in enumerate(batch):
             j = batch_start + idx
             gname = f"{base_round}_g{j}"
             card_file = os.path.join(exp_dir, f"search_r{round_idx}", f"card_{j}.md")
+            os.makedirs(os.path.dirname(card_file), exist_ok=True)  # --seed-mode gate skips the search that creates it
             open(card_file, "w").write(format_card_md(card))
-            # Respect assigned GPU when running multi-scene experiments (only spread across GPUs if gate_parallel > 1 and user passed --spread-gpus)
-            gpu = str(base_gpu)
+            # --gate-gpus spreads a batch over several GPUs (campfire: one Mantaflow gate per GPU); default = base GPU
+            gpu = str(GATE_GPUS[idx % len(GATE_GPUS)]) if GATE_GPUS else str(base_gpu)
             cname = card["name"]
             fb_dir = cur_diag.get("diag_dir", "")
             log_fn(f"  [Gate Launch] Testing card '{cname}' on base '{cur_base}' -> {gname} on GPU {gpu} ({gate_minutes} min)...")
@@ -1113,7 +1346,8 @@ def run_gate_candidates(base_round, cand_cards, task_file, task_text, checks, di
         for j, adopt, card, tested_base, winner_round, ov, sc, ca, cb in results:
             if adopt:
                 card["verified_on"] = winner_round
-                card["gate_verdict"] = {"base": tested_base, "checks_before": ca, "checks_after": cb, "scores": sc, "pairwise_overall": ov}
+                card["gate_verdict"] = {"base": tested_base, "checks_before": ca, "checks_after": cb, "scores": sc, "pairwise_overall": ov,
+                                        "key_event_score": card.get("key_event_score", 0)}
                 axis_sum = sum((sc or {}).get(k, 0) for k in ("look", "motion", "task"))
                 kept.append((card, winner_round, ov, cb, axis_sum))
                 if chain_gates:
@@ -1129,7 +1363,12 @@ def run_gate_candidates(base_round, cand_cards, task_file, task_text, checks, di
                     cur_diag = dict(cur_diag, diag_dir=new_fb)
                     log_fn(f"  [Progressive Chain] Advancing active gate base -> {cur_base}!")
             else:
-                rejected_info.append({"name": card["name"], "fixes": card.get("fixes", ""), "scores": sc, "overall": ov})
+                info = {"name": card["name"], "fixes": card.get("fixes", ""), "scores": sc, "overall": ov}
+                if card.get("incomplete_frames") is not None:
+                    info = {"name": card["name"], "fixes": card.get("fixes", ""),
+                            "result": f"NOT JUDGED: render incomplete ({card['incomplete_frames']}/{target_frames} frames in the gate budget). "
+                                      f"The direction may be right; a retry must stay within the base's simulation/render cost."}
+                rejected_info.append(info)
                 _prune_round_frames(winner_round, log_fn=log_fn)
     return kept, cur_base, rejected_info
 
@@ -1228,6 +1467,8 @@ def main():
     ap.add_argument("--backend", choices=list(BACKENDS.keys()), default="astra_sub500")
     ap.add_argument("--gpu", type=int, default=0)
     ap.add_argument("--gate-parallel", type=int, default=3)
+    ap.add_argument("--gate-gpus", default="",
+                    help="comma list of GPUs for the parallel gates of a batch (e.g. 1,2: one gate per GPU); default = --gpu")
     ap.add_argument("--chain-gates", action=argparse.BooleanOptionalAction, default=False,
                     help="Progressive greedy gating (sequential) vs parallel multi-win gating")
     ap.add_argument("--warm-start", action=argparse.BooleanOptionalAction, default=True,
@@ -1240,13 +1481,26 @@ def main():
     ap.add_argument("--r0-min", type=int, default=45)
     ap.add_argument("--gate-min", type=int, default=36)
     ap.add_argument("--improve-min", type=int, default=48)
+    ap.add_argument("--wall-min", type=int, default=0,
+                    help="wall-clock budget of the whole run in minutes (0 = none). Gates, Pareto polishes, merges and extra "
+                         "rounds are only launched when their student budget + judging still fits (C22 11-29).")
     ap.add_argument("--dry-run", action="store_true",
                     help="no model calls, no students/renders: resolve config, load task + rubric/skill libraries, "
                          "write the TASK.md / gate cards that would be handed to students, print the commands. "
                          "Enabled automatically when the chosen backend has no endpoint/credential.")
     ap.add_argument("--library", default="",
-                    help="dry-run only: seed skill library (skills.json) to show; default = the experiment's own library")
+                    help="seed skill library (skills.json), e.g. examples/cases/<case>/skill_library/skills.json. "
+                         "Live run: its verified cards are copied into the experiment library (if that is still empty) "
+                         "and handed to the zero-start round-0 student. Dry-run: the library to show.")
+    ap.add_argument("--seed-mode", choices=("round0", "gate"), default="round0",
+                    help="how --library cards are used in a live run. round0: all cards go into the zero-start round-0 "
+                         "student's brief. gate: round 0 is a plain zero-start round and the library cards are the "
+                         "round-0 gate candidates (each tested alone on round 0, then merged 1-by-1) instead of searched "
+                         "cards - the way the cards were verified originally. Use gate for heavy liquid shots, where "
+                         "several cards at once overload a 48-min round 0 (C11 11-29: red_wine_pour timed out, static pour).")
     args = ap.parse_args()
+    global GATE_GPUS
+    GATE_GPUS = [int(x) for x in args.gate_gpus.split(",") if x.strip() != ""]
     ACTIVE_BACKEND = BACKENDS[args.backend]
     blind_review.argus_auto.ACTIVE_BACKEND = blind_review.argus_auto.BACKENDS[args.backend]
     ready, why = config.backend_ready(ACTIVE_BACKEND, BACKENDS)
@@ -1281,11 +1535,25 @@ def main():
 
     task_text = open(args.task).read()
     target_frames = infer_target_frames(task_text)
+    if args.wall_min > 0:
+        DEADLINE[0] = time.time() + 60.0 * args.wall_min
     lib_path = os.path.join(exp_dir, "library", "skills.json")
     library = json.load(open(lib_path)) if os.path.exists(lib_path) else []
+    seeded_cards = []
+    if args.library and not library:
+        # Re-use a verified library from an earlier run of this (or a similar) shot: the cards go into round 0.
+        library = json.load(open(args.library))
+        seeded_cards = list(library)
+        library = [] if args.seed_mode == "gate" else library  # gate mode: cards must re-earn their place
+        if library:
+            json.dump(library, open(lib_path, "w"), indent=2, ensure_ascii=False)
+            open(os.path.join(exp_dir, "library", "verified_library.md"), "w").write("\n".join(format_card_md(c) for c in library))
     rejected_history = []
 
-    log_fn(f"=== ARGUS v5 START: exp={args.exp}, backend={args.backend} ({ACTIVE_BACKEND['model']}), gpu={args.gpu}, gate_parallel={args.gate_parallel}, zero_start={not bool(args.seed_round)}, chain_gates={args.chain_gates}, warm_start={args.warm_start}, pareto_polish={args.pareto_polish}, rounds={args.rounds}, target_frames={target_frames} ===")
+    log_fn(f"=== ARGUS v5 START: exp={args.exp}, wall_min={args.wall_min or 'none'}, backend={args.backend} ({ACTIVE_BACKEND['model']}), gpu={args.gpu}, gate_parallel={args.gate_parallel}, zero_start={not bool(args.seed_round)}, chain_gates={args.chain_gates}, warm_start={args.warm_start}, pareto_polish={args.pareto_polish}, rounds={args.rounds}, target_frames={target_frames} ===")
+    if seeded_cards:
+        log_fn(f"Seed skill library {args.library}: {len(seeded_cards)} verified cards -> "
+               + ("round-0 gate candidates" if args.seed_mode == "gate" else "round 0 student"))
     checks = run_check_first_search(task_text, exp_dir, log_fn)
 
     best_round = f"{args.exp}_r0"
@@ -1298,23 +1566,30 @@ def main():
         subprocess.run(
             ["bash", "-c", f"grep -rlI --exclude-dir=out --exclude-dir=tmp --exclude-dir=_log 'rounds/{args.seed_round}\\b' '{r0_dir}' 2>/dev/null | xargs -r sed -i 's#rounds/{args.seed_round}\\b#rounds/{best_round}#g'"]
         )
+        _share_cache(args.seed_round, best_round, log_fn)   # also rewrites the seed's hard-coded TMPDIR paths
         log_fn(f"Seeded {best_round} from existing round {args.seed_round}.")
     elif not find_round_video(r0_dir):
-        run_fresh_round(best_round, args.task, [], gpu=args.gpu, minutes=args.r0_min, target_frames=target_frames, log_fn=log_fn)
+        run_fresh_round(best_round, args.task, seeded_cards if args.seed_mode == "round0" else [], gpu=args.gpu, minutes=args.r0_min, target_frames=target_frames, log_fn=log_fn)
 
     force_next_mode = None
     for r in range(args.rounds):
+        if r > 0 and not fits(SEARCH_MIN + args.gate_min + STUDENT_GRACE + JUDGE_MIN, f"round {r}", log_fn):
+            break
         diag = teacher_diagnose(best_round, task_text, checks, exp_dir, r, log_fn)
         if diag.get("solved") and diag.get("all_checks_passed") and diag.get("visual_quality_1_to_5", 0) >= 5:
             log_fn(f"Task fully solved at {best_round} (5/5 Cinema Quality)! Stopping early.")
             break
 
-        cand_cards = search_mixed_sources_for_failures(
-            task_text, diag, exp_dir, r, log_fn,
-            existing_skill_names=[c["name"] for c in library],
-            rejected_cards=rejected_history,
-            force_mode=force_next_mode,
-        )
+        if r == 0 and seeded_cards and args.seed_mode == "gate":
+            cand_cards = [dict(c) for c in seeded_cards]
+            log_fn(f"Round 0 gate candidates = {len(cand_cards)} seed-library cards (no search): {[c['name'] for c in cand_cards]}")
+        else:
+            cand_cards = search_mixed_sources_for_failures(
+                task_text, diag, exp_dir, r, log_fn,
+                existing_skill_names=[c["name"] for c in library],
+                rejected_cards=rejected_history,
+                force_mode=force_next_mode,
+            )
         force_next_mode = None
         if not cand_cards:
             log_fn(f"No valid candidate cards produced at round {r}; stopping.")
@@ -1336,7 +1611,8 @@ def main():
         open(os.path.join(exp_dir, "library", "verified_library.md"), "w").write("\n".join(format_card_md(c) for c in library))
 
         # Rank winning gates by (checks_after, overall, axis_sum)
-        ranked_wins = sorted(kept_tuples, key=lambda x: (x[3], x[2], x[4]), reverse=True)
+        # the key-event improvement ranks before the overall vote
+        ranked_wins = sorted(kept_tuples, key=lambda x: (x[3], x[0].get("key_event_score", 0), x[2], x[4]), reverse=True)
         best_after_gates = chained_best if args.chain_gates else ranked_wins[0][1]
         log_fn(f"Library updated: now holds {len(library)} verified skills! Best after gating = {best_after_gates} (from {len(kept_tuples)} adopted gates)")
 
@@ -1347,6 +1623,8 @@ def main():
             log_fn(f"=== Incremental 1-by-1 Surgical Merge of {len(ranked_wins) - 1} runner-up winning card(s) onto {best_round} ===")
             for mi, (m_card, m_wround, m_ov, m_cb, m_asum) in enumerate(ranked_wins[1:], start=1):
                 merge_name = f"{args.exp}_r{r}_m{mi}"
+                if not fits(args.gate_min + STUDENT_GRACE + JUDGE_MIN + 6, f"merge {mi} ('{m_card['name']}')", log_fn):
+                    break
                 m_diag = teacher_diagnose(best_round, task_text, checks, exp_dir, f"{r}_premerge_{mi}", log_fn)
                 if m_diag.get("solved") and m_diag.get("all_checks_passed") and m_diag.get("visual_quality_1_to_5", 0) >= 5:
                     log_fn(f"Champion {best_round} already reached 5/5! Skipping remaining merges.")
@@ -1368,7 +1646,7 @@ def main():
                 subprocess.run(cmd, cwd=W, env=dict(os.environ, OMP_NUM_THREADS="16"))
                 nf_m = wait_blender_settled(merge_name, target_frames=target_frames)
                 cmp_dir = os.path.join(exp_dir, f"merge_cmp_{best_round}_vs_{merge_name}")
-                verdict = pair_judge_noref(task_text, checks, best_round, merge_name, cmp_dir, target_fix=m_card.get("fixes", ""), preserved_strengths=m_diag.get("preserved_strengths", []))
+                verdict = pair_judge_noref(task_text, checks, best_round, merge_name, cmp_dir, target_fix=m_card.get("fixes", ""), preserved_strengths=m_diag.get("preserved_strengths", []), key_event=m_diag.get("key_event"))
                 ov_m, sc_m = verdict["overall"], verdict.get("scores", {})
                 ca_m, cb_m = verdict.get("checks_a", 0), verdict.get("checks_b", 0)
                 if _should_adopt(verdict):

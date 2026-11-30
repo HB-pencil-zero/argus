@@ -1,0 +1,10848 @@
+{
+ "fps": 24.0,
+ "objects": {
+  "Open atmospheric depth": "mesh",
+  "Wind-responsive meadow • simulated elastic grass": "mesh",
+  "Simulated airborne grass and leaves": "mesh",
+  "12.6 m diameter reinforced concrete landing pad": "mesh",
+  "F2 continuous nose cabin tail-transition skin": "mesh",
+  "Tapered monocoque tail boom": "mesh",
+  "Swept vertical tail fin": "mesh",
+  "F2 fitted roof interior lining": "mesh",
+  "Continuous rolling meadow • 320 metre vista": "mesh",
+  "Glass flight display": "vessel",
+  "Glass flight display.001": "vessel",
+  "Glass flight display.002": "vessel",
+  "F2 helmet earcup": "vessel",
+  "F2 helmet earcup.001": "vessel"
+ },
+ "samples": {
+  "1": {
+   "Open atmospheric depth": {
+    "box": [
+     -2814.22181,
+     -1704.27379,
+     550.6688,
+     214.79027
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -441.065,
+     -149.83086,
+     136.09917,
+     27.5901
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.19145,
+     0.759,
+     1.25803,
+     0.98762
+    ],
+    "visible_fraction": 0.6899,
+    "screen_area": 0.228619,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.05162,
+     0.76584,
+     1.03253,
+     0.90839
+    ],
+    "visible_fraction": 0.92238,
+    "screen_area": 0.142558,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.2245,
+     0.45334,
+     0.59121,
+     0.67998
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.08311,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.50505,
+     0.43389,
+     0.79758,
+     0.61858
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.054027,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.73786,
+     0.31951,
+     0.80033,
+     0.51151
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.011994,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.26492,
+     0.46734,
+     0.51007,
+     0.54543
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019145,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15233.94539,
+     -1982.31538,
+     3766.62603,
+     85.92346
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.3017,
+     0.5756,
+     0.32679,
+     0.57993
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000109,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.29181,
+     0.57784,
+     0.31637,
+     0.58204
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000103,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.28345,
+     0.57973,
+     0.30757,
+     0.58382
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 9.9e-05,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.35397,
+     0.50817,
+     0.36204,
+     0.52314
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000121,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.33115,
+     0.51545,
+     0.33898,
+     0.52981
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000112,
+    "edges": []
+   }
+  },
+  "5": {
+   "Open atmospheric depth": {
+    "box": [
+     -2812.51922,
+     -1704.0978,
+     552.19725,
+     214.84887
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -441.4007,
+     -149.74678,
+     136.83335,
+     27.67592
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.1926,
+     0.75993,
+     1.25974,
+     0.99076
+    ],
+    "visible_fraction": 0.68854,
+    "screen_area": 0.23083,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.05275,
+     0.76682,
+     1.0334,
+     0.91058
+    ],
+    "visible_fraction": 0.92068,
+    "screen_area": 0.14376,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.22338,
+     0.45386,
+     0.59096,
+     0.68091
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.083459,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.50468,
+     0.43432,
+     0.79802,
+     0.61934
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.054274,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.73814,
+     0.31966,
+     0.80079,
+     0.51205
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.012052,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.26382,
+     0.46788,
+     0.50964,
+     0.5461
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019227,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15233.4243,
+     -1982.88172,
+     3775.35592,
+     86.03922
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.30064,
+     0.57638,
+     0.32577,
+     0.58072
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000109,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.29077,
+     0.57862,
+     0.31537,
+     0.58283
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000103,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.28244,
+     0.58051,
+     0.30659,
+     0.58461
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 9.9e-05,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.35302,
+     0.50879,
+     0.36111,
+     0.52379
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000122,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.33025,
+     0.51609,
+     0.3381,
+     0.53047
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000113,
+    "edges": []
+   }
+  },
+  "9": {
+   "Open atmospheric depth": {
+    "box": [
+     -2811.24641,
+     -1704.24696,
+     553.82025,
+     214.9563
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -441.74831,
+     -149.66416,
+     137.57377,
+     27.76273
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.19375,
+     0.76087,
+     1.26146,
+     0.99393
+    ],
+    "visible_fraction": 0.68719,
+    "screen_area": 0.233064,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.05388,
+     0.7678,
+     1.03428,
+     0.91277
+    ],
+    "visible_fraction": 0.91898,
+    "screen_area": 0.144972,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.22225,
+     0.45437,
+     0.5907,
+     0.68184
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.083809,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.50431,
+     0.43475,
+     0.79845,
+     0.62011
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.054522,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.73842,
+     0.31982,
+     0.80124,
+     0.51259
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.012111,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.26272,
+     0.46843,
+     0.5092,
+     0.54677
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019309,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15218.96292,
+     -1982.84234,
+     3781.83537,
+     86.10105
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.29957,
+     0.57716,
+     0.32474,
+     0.5815
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000109,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.28973,
+     0.5794,
+     0.31437,
+     0.58361
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000104,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.28142,
+     0.58129,
+     0.30561,
+     0.58539
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 9.9e-05,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.35206,
+     0.50942,
+     0.36018,
+     0.52445
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000122,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.32934,
+     0.51673,
+     0.33721,
+     0.53114
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000113,
+    "edges": []
+   }
+  },
+  "13": {
+   "Open atmospheric depth": {
+    "box": [
+     -2810.18833,
+     -1704.26621,
+     555.36825,
+     215.04772
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -442.12056,
+     -149.5829,
+     138.31674,
+     27.85064
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.19491,
+     0.7618,
+     1.26318,
+     0.99712
+    ],
+    "visible_fraction": 0.68583,
+    "screen_area": 0.23532,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.05501,
+     0.76878,
+     1.03516,
+     0.91498
+    ],
+    "visible_fraction": 0.91729,
+    "screen_area": 0.146193,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.22112,
+     0.45489,
+     0.59044,
+     0.68277
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.084161,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.50393,
+     0.43518,
+     0.79889,
+     0.62087
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.054772,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.73869,
+     0.31998,
+     0.8017,
+     0.51313
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.01217,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.26162,
+     0.46898,
+     0.50876,
+     0.54744
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019391,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15209.15395,
+     -1982.80311,
+     3789.51922,
+     86.18869
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.2985,
+     0.57795,
+     0.3237,
+     0.58229
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000109,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.28869,
+     0.58019,
+     0.31335,
+     0.5844
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000104,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.2804,
+     0.58208,
+     0.30462,
+     0.58619
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 9.9e-05,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.3511,
+     0.51004,
+     0.35924,
+     0.52511
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000123,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.32843,
+     0.51737,
+     0.33632,
+     0.53182
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000114,
+    "edges": []
+   }
+  },
+  "17": {
+   "Open atmospheric depth": {
+    "box": [
+     -2808.7011,
+     -1703.96109,
+     557.03168,
+     215.14718
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -442.44138,
+     -149.50033,
+     139.0635,
+     27.93646
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.19607,
+     0.76274,
+     1.26491,
+     1.00034
+    ],
+    "visible_fraction": 0.68349,
+    "screen_area": 0.237258,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.05615,
+     0.76977,
+     1.03603,
+     0.91719
+    ],
+    "visible_fraction": 0.9156,
+    "screen_area": 0.147424,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.21998,
+     0.45541,
+     0.59017,
+     0.68371
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.084515,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.50355,
+     0.43561,
+     0.79932,
+     0.62164
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.055023,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.73897,
+     0.32014,
+     0.80216,
+     0.51368
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.012229,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.26051,
+     0.46954,
+     0.50832,
+     0.54812
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019474,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15203.98962,
+     -1982.1599,
+     3798.41606,
+     86.30267
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.29742,
+     0.57874,
+     0.32266,
+     0.58308
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00011,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.28764,
+     0.58098,
+     0.31234,
+     0.58519
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000104,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.27937,
+     0.58287,
+     0.30362,
+     0.58698
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.0001,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.35013,
+     0.51067,
+     0.3583,
+     0.52577
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000123,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.32751,
+     0.51802,
+     0.33542,
+     0.53249
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000114,
+    "edges": []
+   }
+  },
+  "21": {
+   "Open atmospheric depth": {
+    "box": [
+     -2808.07077,
+     -1704.04536,
+     558.62135,
+     215.26318
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -442.80352,
+     -149.41627,
+     139.81539,
+     28.02357
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.19723,
+     0.76368,
+     1.26665,
+     1.00358
+    ],
+    "visible_fraction": 0.67292,
+    "screen_area": 0.236316,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.05729,
+     0.77076,
+     1.03691,
+     0.91942
+    ],
+    "visible_fraction": 0.91391,
+    "screen_area": 0.148665,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.21883,
+     0.45594,
+     0.58991,
+     0.68465
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.084871,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.50317,
+     0.43604,
+     0.79976,
+     0.62242
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.055276,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.73925,
+     0.3203,
+     0.80262,
+     0.51422
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.012289,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.25939,
+     0.47009,
+     0.50787,
+     0.5488
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019557,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15184.91428,
+     -1982.72512,
+     3803.89201,
+     86.33927
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.29633,
+     0.57953,
+     0.32161,
+     0.58387
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00011,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.28658,
+     0.58177,
+     0.31131,
+     0.58599
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000104,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.27834,
+     0.58366,
+     0.30262,
+     0.58777
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.0001,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.34915,
+     0.5113,
+     0.35734,
+     0.52643
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000124,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.32659,
+     0.51867,
+     0.33452,
+     0.53317
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000115,
+    "edges": []
+   }
+  },
+  "25": {
+   "Open atmospheric depth": {
+    "box": [
+     -2806.58378,
+     -1704.00095,
+     560.26329,
+     215.33756
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -443.16506,
+     -149.33808,
+     140.56862,
+     28.11089
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.19838,
+     0.76463,
+     1.26839,
+     1.00685
+    ],
+    "visible_fraction": 0.66249,
+    "screen_area": 0.235372,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.05843,
+     0.77175,
+     1.03779,
+     0.92167
+    ],
+    "visible_fraction": 0.91222,
+    "screen_area": 0.149915,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.21768,
+     0.45646,
+     0.58964,
+     0.6856
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.085228,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.50278,
+     0.43648,
+     0.80019,
+     0.62319
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.05553,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.73952,
+     0.32046,
+     0.80308,
+     0.51477
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.012349,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.25827,
+     0.47065,
+     0.50742,
+     0.54948
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.01964,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15175.12294,
+     -1983.29237,
+     3811.73887,
+     86.42754
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.29524,
+     0.58032,
+     0.32055,
+     0.58467
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00011,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.28551,
+     0.58256,
+     0.31028,
+     0.58678
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000105,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.2773,
+     0.58446,
+     0.30162,
+     0.58857
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.0001,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.34817,
+     0.51193,
+     0.35639,
+     0.52709
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000125,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.32566,
+     0.51931,
+     0.33361,
+     0.53384
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000116,
+    "edges": []
+   }
+  },
+  "29": {
+   "Open atmospheric depth": {
+    "box": [
+     -2805.0967,
+     -1704.02051,
+     561.89431,
+     215.42137
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -443.51316,
+     -149.25251,
+     141.32969,
+     28.19787
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.19954,
+     0.76557,
+     1.27014,
+     1.01015
+    ],
+    "visible_fraction": 0.65219,
+    "screen_area": 0.234426,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.05957,
+     0.77275,
+     1.03867,
+     0.92392
+    ],
+    "visible_fraction": 0.91054,
+    "screen_area": 0.151176,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.21653,
+     0.45699,
+     0.58936,
+     0.68654
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.085586,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.50239,
+     0.43691,
+     0.80063,
+     0.62397
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.055786,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.7398,
+     0.32062,
+     0.80354,
+     0.51532
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.01241,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.25714,
+     0.47121,
+     0.50696,
+     0.55016
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019724,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15165.33527,
+     -1982.64927,
+     3821.97222,
+     86.56754
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.29414,
+     0.58111,
+     0.31948,
+     0.58547
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00011,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.28444,
+     0.58336,
+     0.30925,
+     0.58758
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000105,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.27626,
+     0.58526,
+     0.3006,
+     0.58937
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.0001,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.34718,
+     0.51257,
+     0.35542,
+     0.52776
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000125,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.32472,
+     0.51997,
+     0.33269,
+     0.53453
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000116,
+    "edges": []
+   }
+  },
+  "33": {
+   "Open atmospheric depth": {
+    "box": [
+     -2803.61047,
+     -1703.91123,
+     563.47112,
+     215.48821
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -443.84786,
+     -149.17284,
+     142.09075,
+     28.28424
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.20071,
+     0.76652,
+     1.27189,
+     1.01347
+    ],
+    "visible_fraction": 0.64204,
+    "screen_area": 0.233477,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.06072,
+     0.77374,
+     1.03956,
+     0.92619
+    ],
+    "visible_fraction": 0.90886,
+    "screen_area": 0.152447,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.21537,
+     0.45752,
+     0.58908,
+     0.68749
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.085946,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.502,
+     0.43735,
+     0.80106,
+     0.62475
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.056043,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74007,
+     0.32078,
+     0.80399,
+     0.51587
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.012471,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.256,
+     0.47177,
+     0.50651,
+     0.55084
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019808,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15164.80647,
+     -1982.61172,
+     3828.76732,
+     86.65586
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.29303,
+     0.58191,
+     0.31841,
+     0.58627
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000111,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.28337,
+     0.58416,
+     0.3082,
+     0.58839
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000105,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.27521,
+     0.58606,
+     0.29958,
+     0.59018
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.0001,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.34619,
+     0.5132,
+     0.35445,
+     0.52843
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000126,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.32378,
+     0.52062,
+     0.33177,
+     0.53521
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000117,
+    "edges": []
+   }
+  },
+  "37": {
+   "Open atmospheric depth": {
+    "box": [
+     -2802.5518,
+     -1703.99626,
+     565.14444,
+     215.59668
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -444.19867,
+     -149.08734,
+     142.85465,
+     28.37122
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.20187,
+     0.76747,
+     1.27366,
+     1.01681
+    ],
+    "visible_fraction": 0.63203,
+    "screen_area": 0.232526,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.06187,
+     0.77474,
+     1.04044,
+     0.92847
+    ],
+    "visible_fraction": 0.90719,
+    "screen_area": 0.153728,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.2142,
+     0.45805,
+     0.5888,
+     0.68844
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.086308,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.5016,
+     0.43779,
+     0.8015,
+     0.62553
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.056302,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74034,
+     0.32094,
+     0.80445,
+     0.51642
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.012532,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.25486,
+     0.47233,
+     0.50604,
+     0.55153
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019893,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15145.77578,
+     -1982.57128,
+     3837.9591,
+     86.74356
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.29192,
+     0.58271,
+     0.31734,
+     0.58707
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000111,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.28229,
+     0.58496,
+     0.30715,
+     0.58919
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000105,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.27415,
+     0.58686,
+     0.29856,
+     0.59098
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000101,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.34519,
+     0.51384,
+     0.35347,
+     0.5291
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000126,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.32283,
+     0.52128,
+     0.33085,
+     0.53589
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000117,
+    "edges": []
+   }
+  },
+  "41": {
+   "Open atmospheric depth": {
+    "box": [
+     -2801.2792,
+     -1703.75756,
+     566.80696,
+     215.68772
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -444.5403,
+     -149.00347,
+     143.62769,
+     28.45806
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.20303,
+     0.76843,
+     1.27543,
+     1.02019
+    ],
+    "visible_fraction": 0.62215,
+    "screen_area": 0.231572,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.06302,
+     0.77575,
+     1.04132,
+     0.93077
+    ],
+    "visible_fraction": 0.90552,
+    "screen_area": 0.155019,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.21302,
+     0.45858,
+     0.58852,
+     0.6894
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.086672,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.5012,
+     0.43823,
+     0.80193,
+     0.62631
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.056562,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74062,
+     0.3211,
+     0.80491,
+     0.51697
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.012594,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.25371,
+     0.4729,
+     0.50557,
+     0.55222
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019977,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15136.00153,
+     -1982.53694,
+     3846.03785,
+     86.83265
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.2908,
+     0.58351,
+     0.31625,
+     0.58788
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000111,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.2812,
+     0.58577,
+     0.3061,
+     0.59
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000105,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.27309,
+     0.58767,
+     0.29753,
+     0.59179
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000101,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.34418,
+     0.51448,
+     0.35249,
+     0.52977
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000127,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.32188,
+     0.52193,
+     0.32992,
+     0.53658
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000118,
+    "edges": []
+   }
+  },
+  "45": {
+   "Open atmospheric depth": {
+    "box": [
+     -2800.0069,
+     -1703.77863,
+     568.45846,
+     215.77939
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -444.88128,
+     -148.92235,
+     144.40378,
+     28.54524
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.2042,
+     0.76938,
+     1.27721,
+     1.02359
+    ],
+    "visible_fraction": 0.6124,
+    "screen_area": 0.230615,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.06417,
+     0.77675,
+     1.04221,
+     0.93307
+    ],
+    "visible_fraction": 0.90385,
+    "screen_area": 0.15632,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.21184,
+     0.45911,
+     0.58823,
+     0.69036
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.087037,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.5008,
+     0.43867,
+     0.80237,
+     0.6271
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.056823,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74089,
+     0.32126,
+     0.80537,
+     0.51752
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.012656,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.25255,
+     0.47346,
+     0.5051,
+     0.55291
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.020063,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15135.46947,
+     -1982.5,
+     3854.17582,
+     86.92209
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.28968,
+     0.58432,
+     0.31516,
+     0.58869
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000111,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.2801,
+     0.58657,
+     0.30504,
+     0.59081
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000106,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.27202,
+     0.58847,
+     0.29649,
+     0.5926
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000101,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.34317,
+     0.51512,
+     0.3515,
+     0.53045
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000128,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.32092,
+     0.52259,
+     0.32898,
+     0.53727
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000118,
+    "edges": []
+   }
+  },
+  "49": {
+   "Open atmospheric depth": {
+    "box": [
+     -2798.52167,
+     -1703.73438,
+     570.1419,
+     215.85434
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -445.22575,
+     -148.83837,
+     145.17985,
+     28.63165
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.20732,
+     0.77034,
+     1.27899,
+     1.02701
+    ],
+    "visible_fraction": 0.602,
+    "screen_area": 0.229657,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.06533,
+     0.77776,
+     1.04309,
+     0.93539
+    ],
+    "visible_fraction": 0.90218,
+    "screen_area": 0.157632,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.21066,
+     0.45945,
+     0.58793,
+     0.69116
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.087418,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.50039,
+     0.43895,
+     0.8028,
+     0.62774
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.057094,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74116,
+     0.32127,
+     0.80583,
+     0.51794
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.012719,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.25139,
+     0.47385,
+     0.50463,
+     0.55343
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.020154,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15125.70391,
+     -1982.46215,
+     3862.37179,
+     87.00961
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.28855,
+     0.58494,
+     0.31407,
+     0.58931
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000112,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.279,
+     0.5872,
+     0.30397,
+     0.59144
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000106,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.27095,
+     0.5891,
+     0.29545,
+     0.59324
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000101,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.34215,
+     0.51558,
+     0.35051,
+     0.53094
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000128,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.31996,
+     0.52308,
+     0.32804,
+     0.53779
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000119,
+    "edges": []
+   }
+  },
+  "53": {
+   "Open atmospheric depth": {
+    "box": [
+     -2797.67641,
+     -1703.62588,
+     571.9019,
+     215.97864
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -445.57795,
+     -148.75734,
+     145.96565,
+     28.71914
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.21458,
+     0.7713,
+     1.28078,
+     1.03047
+    ],
+    "visible_fraction": 0.59012,
+    "screen_area": 0.228696,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.06649,
+     0.77877,
+     1.04398,
+     0.93773
+    ],
+    "visible_fraction": 0.90052,
+    "screen_area": 0.158954,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.20948,
+     0.45903,
+     0.58763,
+     0.69136
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.087855,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49998,
+     0.43858,
+     0.80322,
+     0.62784
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.057394,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74142,
+     0.32073,
+     0.80628,
+     0.51781
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.012782,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.25024,
+     0.47351,
+     0.50414,
+     0.55333
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.020268,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15111.32789,
+     -1982.4272,
+     3870.63004,
+     87.09816
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.28741,
+     0.58483,
+     0.31297,
+     0.58923
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000112,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.2779,
+     0.58711,
+     0.3029,
+     0.59137
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000107,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.26988,
+     0.58903,
+     0.29441,
+     0.59318
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000102,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.34113,
+     0.51533,
+     0.34951,
+     0.53072
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000129,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.319,
+     0.52288,
+     0.3271,
+     0.53762
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000119,
+    "edges": []
+   }
+  },
+  "57": {
+   "Open atmospheric depth": {
+    "box": [
+     -2796.40493,
+     -1703.77804,
+     573.58621,
+     216.07027
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -445.90402,
+     -148.67627,
+     146.75022,
+     28.80557
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.22191,
+     0.77227,
+     1.28258,
+     1.03395
+    ],
+    "visible_fraction": 0.57844,
+    "screen_area": 0.227732,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.06765,
+     0.77979,
+     1.04487,
+     0.94007
+    ],
+    "visible_fraction": 0.89887,
+    "screen_area": 0.160287,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.20831,
+     0.45736,
+     0.58732,
+     0.69056
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.088387,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49956,
+     0.43715,
+     0.80363,
+     0.62704
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.057742,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74167,
+     0.31928,
+     0.80672,
+     0.51679
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.012847,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.24909,
+     0.47197,
+     0.50366,
+     0.55218
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.020419,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15106.18376,
+     -1982.38935,
+     3877.76305,
+     87.18477
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.28629,
+     0.58352,
+     0.31188,
+     0.58797
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000114,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.27681,
+     0.58584,
+     0.30184,
+     0.59015
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000108,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.26882,
+     0.5878,
+     0.29338,
+     0.592
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000103,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.34011,
+     0.5139,
+     0.34851,
+     0.52933
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00013,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.31804,
+     0.52155,
+     0.32616,
+     0.53632
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00012,
+    "edges": []
+   }
+  },
+  "61": {
+   "Open atmospheric depth": {
+    "box": [
+     -2795.13376,
+     -1703.7344,
+     575.3035,
+     216.16225
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -446.25052,
+     -148.58952,
+     147.54454,
+     28.89304
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.22933,
+     0.77323,
+     1.28439,
+     1.03746
+    ],
+    "visible_fraction": 0.56696,
+    "screen_area": 0.226766,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.06881,
+     0.7808,
+     1.04576,
+     0.94243
+    ],
+    "visible_fraction": 0.89721,
+    "screen_area": 0.161631,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.20715,
+     0.45407,
+     0.58701,
+     0.68847
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.08904,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49914,
+     0.43435,
+     0.80403,
+     0.62508
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.058152,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74191,
+     0.31664,
+     0.80714,
+     0.5146
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.012913,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.24795,
+     0.46888,
+     0.50317,
+     0.54967
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.02062,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15091.82713,
+     -1982.35348,
+     3886.13656,
+     87.24831
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.28517,
+     0.58064,
+     0.31079,
+     0.58518
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000116,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.27573,
+     0.58304,
+     0.30079,
+     0.58744
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00011,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.26776,
+     0.58506,
+     0.29235,
+     0.58934
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000105,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.3391,
+     0.51093,
+     0.34752,
+     0.52641
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00013,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.31709,
+     0.51875,
+     0.32523,
+     0.53356
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000121,
+    "edges": []
+   }
+  },
+  "65": {
+   "Open atmospheric depth": {
+    "box": [
+     -2793.86228,
+     -1703.4968,
+     576.98833,
+     216.25422
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -446.60057,
+     -148.50851,
+     148.339,
+     28.97973
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.23683,
+     0.7742,
+     1.2862,
+     1.041
+    ],
+    "visible_fraction": 0.55568,
+    "screen_area": 0.225797,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.06997,
+     0.78182,
+     1.04664,
+     0.94481
+    ],
+    "visible_fraction": 0.89556,
+    "screen_area": 0.162985,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.20601,
+     0.4489,
+     0.58668,
+     0.68489
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.089834,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49871,
+     0.42996,
+     0.80441,
+     0.62176
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.058633,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74213,
+     0.31263,
+     0.80754,
+     0.51108
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.01298,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.24682,
+     0.46401,
+     0.50268,
+     0.5456
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.020876,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15077.4817,
+     -1981.1083,
+     3894.57629,
+     87.33656
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.28406,
+     0.57597,
+     0.30971,
+     0.58063
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00012,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.27465,
+     0.57848,
+     0.29974,
+     0.58299
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000113,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.26672,
+     0.58059,
+     0.29133,
+     0.58498
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000108,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.33809,
+     0.5062,
+     0.34654,
+     0.52172
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000131,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.31614,
+     0.51425,
+     0.3243,
+     0.52911
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000121,
+    "edges": []
+   }
+  },
+  "69": {
+   "Open atmospheric depth": {
+    "box": [
+     -2792.59141,
+     -1703.51892,
+     578.79359,
+     216.34614
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -446.94576,
+     -148.42742,
+     149.13929,
+     29.06678
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.24441,
+     0.77517,
+     1.28802,
+     1.04457
+    ],
+    "visible_fraction": 0.54459,
+    "screen_area": 0.224826,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.07114,
+     0.78284,
+     1.04753,
+     0.94719
+    ],
+    "visible_fraction": 0.89391,
+    "screen_area": 0.16435,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.20489,
+     0.4417,
+     0.58634,
+     0.67969
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.090781,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49829,
+     0.42385,
+     0.80476,
+     0.61699
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.059192,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74234,
+     0.30714,
+     0.80792,
+     0.50611
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.01305,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.24571,
+     0.4572,
+     0.50218,
+     0.53984
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.021194,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15067.74893,
+     -1981.6776,
+     3904.26496,
+     87.45114
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.28297,
+     0.56935,
+     0.30865,
+     0.57417
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000124,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.2736,
+     0.572,
+     0.29871,
+     0.57668
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000117,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.26569,
+     0.57424,
+     0.29033,
+     0.57879
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000112,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.33709,
+     0.49956,
+     0.34556,
+     0.51514
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000132,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.31521,
+     0.50793,
+     0.32339,
+     0.52284
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000122,
+    "edges": []
+   }
+  },
+  "73": {
+   "Open atmospheric depth": {
+    "box": [
+     -2790.89457,
+     -1703.34651,
+     580.47917,
+     216.40485
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -447.29023,
+     -148.34366,
+     149.94396,
+     29.15401
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.25207,
+     0.77615,
+     1.28985,
+     1.04817
+    ],
+    "visible_fraction": 0.5337,
+    "screen_area": 0.223853,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.07231,
+     0.78387,
+     1.04843,
+     0.94959
+    ],
+    "visible_fraction": 0.89227,
+    "screen_area": 0.165726,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.20379,
+     0.43242,
+     0.58599,
+     0.67283
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.091885,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49785,
+     0.41599,
+     0.80509,
+     0.61072
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.059831,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74252,
+     0.30014,
+     0.80828,
+     0.49966
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.01312,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.24462,
+     0.44841,
+     0.50168,
+     0.53234
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.021575,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15067.21551,
+     -1981.64175,
+     3911.03974,
+     87.5414
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.28189,
+     0.56072,
+     0.30759,
+     0.56577
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00013,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.27255,
+     0.56357,
+     0.29768,
+     0.56845
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000123,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.26468,
+     0.56597,
+     0.28933,
+     0.57072
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000117,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.3361,
+     0.49095,
+     0.34459,
+     0.5066
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000133,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.31428,
+     0.49972,
+     0.32248,
+     0.51469
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000123,
+    "edges": []
+   }
+  },
+  "77": {
+   "Open atmospheric depth": {
+    "box": [
+     -2789.83677,
+     -1703.43439,
+     582.26452,
+     216.51331
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -447.63813,
+     -148.26542,
+     150.75033,
+     29.24158
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.25982,
+     0.77712,
+     1.29169,
+     1.05179
+    ],
+    "visible_fraction": 0.523,
+    "screen_area": 0.222877,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.07348,
+     0.78489,
+     1.04932,
+     0.95201
+    ],
+    "visible_fraction": 0.89063,
+    "screen_area": 0.167113,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.20271,
+     0.4211,
+     0.58563,
+     0.66434
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.093144,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49742,
+     0.40639,
+     0.80541,
+     0.60298
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.060549,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74269,
+     0.29164,
+     0.80862,
+     0.49174
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.013193,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.24354,
+     0.43766,
+     0.50117,
+     0.52313
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.022018,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15048.29683,
+     -1981.60711,
+     3919.06559,
+     87.57777
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.28082,
+     0.55013,
+     0.30654,
+     0.55543
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000136,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.27152,
+     0.55321,
+     0.29667,
+     0.55834
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000129,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.26368,
+     0.5558,
+     0.28835,
+     0.56079
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000123,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.33512,
+     0.48042,
+     0.34363,
+     0.49614
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000134,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.31337,
+     0.48967,
+     0.32159,
+     0.5047
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000124,
+    "edges": []
+   }
+  },
+  "81": {
+   "Open atmospheric depth": {
+    "box": [
+     -2788.56691,
+     -1703.39242,
+     584.08311,
+     216.61304
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -447.95138,
+     -148.18167,
+     151.56556,
+     29.32746
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.26765,
+     0.7781,
+     1.29353,
+     1.05545
+    ],
+    "visible_fraction": 0.51248,
+    "screen_area": 0.221899,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.07466,
+     0.78592,
+     1.05021,
+     0.95444
+    ],
+    "visible_fraction": 0.88899,
+    "screen_area": 0.168511,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.20165,
+     0.40783,
+     0.58526,
+     0.6543
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.094552,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49698,
+     0.39514,
+     0.8057,
+     0.59384
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.061342,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74284,
+     0.28172,
+     0.80894,
+     0.48243
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.013266,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.24248,
+     0.42506,
+     0.50066,
+     0.5123
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.022521,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15047.76618,
+     -1982.17613,
+     3928.35324,
+     87.71572
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.27977,
+     0.53768,
+     0.30551,
+     0.54328
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000144,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.27051,
+     0.54102,
+     0.29568,
+     0.54644
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000136,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.2627,
+     0.54384,
+     0.28739,
+     0.54911
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00013,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.33415,
+     0.46806,
+     0.34268,
+     0.48385
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000135,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.31247,
+     0.47786,
+     0.32071,
+     0.49296
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000124,
+    "edges": []
+   }
+  },
+  "85": {
+   "Open atmospheric depth": {
+    "box": [
+     -2787.51038,
+     -1703.35,
+     585.84836,
+     216.71297
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -448.29803,
+     -148.09782,
+     152.38528,
+     29.41474
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.27557,
+     0.77908,
+     1.29538,
+     1.05914
+    ],
+    "visible_fraction": 0.50214,
+    "screen_area": 0.220918,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.07583,
+     0.78696,
+     1.0511,
+     0.95688
+    ],
+    "visible_fraction": 0.88736,
+    "screen_area": 0.169921,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.2006,
+     0.39278,
+     0.58488,
+     0.64285
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.096097,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49654,
+     0.3824,
+     0.80597,
+     0.58343
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.062204,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74298,
+     0.27051,
+     0.80924,
+     0.47185
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.013341,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.24144,
+     0.41078,
+     0.50014,
+     0.49999
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.023079,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15028.87523,
+     -1982.14332,
+     3938.90812,
+     87.8061
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.27873,
+     0.52351,
+     0.30449,
+     0.52945
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000153,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.2695,
+     0.52716,
+     0.29469,
+     0.5329
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000145,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.26173,
+     0.53024,
+     0.28643,
+     0.53581
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000138,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.33319,
+     0.45402,
+     0.34173,
+     0.46989
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000136,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.31158,
+     0.46445,
+     0.31983,
+     0.47963
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000125,
+    "edges": []
+   }
+  },
+  "89": {
+   "Open atmospheric depth": {
+    "box": [
+     -2786.24622,
+     -1703.19118,
+     587.64156,
+     216.80694
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -448.61907,
+     -148.01781,
+     153.20902,
+     29.50186
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.28359,
+     0.78023,
+     1.29725,
+     1.06303
+    ],
+    "visible_fraction": 0.49159,
+    "screen_area": 0.219767,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.07702,
+     0.78816,
+     1.052,
+     0.95951
+    ],
+    "visible_fraction": 0.88572,
+    "screen_area": 0.171346,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.19958,
+     0.37634,
+     0.58449,
+     0.63033
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.097761,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.4961,
+     0.36849,
+     0.80622,
+     0.57205
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.063127,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.7431,
+     0.25833,
+     0.80952,
+     0.46033
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.013417,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.2404,
+     0.39517,
+     0.49963,
+     0.48654
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.023685,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15023.75633,
+     -1980.91245,
+     3945.93158,
+     87.86888
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.2777,
+     0.50802,
+     0.30347,
+     0.51433
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000163,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.26851,
+     0.512,
+     0.29371,
+     0.5181
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000154,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.26077,
+     0.51536,
+     0.28549,
+     0.52128
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000146,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.33223,
+     0.43868,
+     0.34079,
+     0.45464
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000137,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.3107,
+     0.4498,
+     0.31896,
+     0.46506
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000126,
+    "edges": []
+   }
+  },
+  "93": {
+   "Open atmospheric depth": {
+    "box": [
+     -2784.79946,
+     -1703.49268,
+     589.56077,
+     216.89391
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -448.97754,
+     -147.9403,
+     154.05128,
+     29.59141
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.29179,
+     0.78231,
+     1.29918,
+     1.06792
+    ],
+    "visible_fraction": 0.47907,
+    "screen_area": 0.217691,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.07824,
+     0.79029,
+     1.05295,
+     0.9631
+    ],
+    "visible_fraction": 0.88403,
+    "screen_area": 0.172809,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.19856,
+     0.35952,
+     0.58409,
+     0.61767
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.099528,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49565,
+     0.3544,
+     0.80646,
+     0.56064
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.064101,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74319,
+     0.24612,
+     0.80979,
+     0.44878
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.013496,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.23939,
+     0.37924,
+     0.49911,
+     0.47292
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.02433,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15018.65263,
+     -1981.88196,
+     3954.86095,
+     87.98836
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.27667,
+     0.49218,
+     0.30246,
+     0.49889
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000173,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.26753,
+     0.49653,
+     0.29274,
+     0.50301
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000163,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.25982,
+     0.50018,
+     0.28455,
+     0.50648
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000156,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.33128,
+     0.42303,
+     0.33986,
+     0.43907
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000138,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.30982,
+     0.43489,
+     0.3181,
+     0.45023
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000127,
+    "edges": []
+   }
+  },
+  "97": {
+   "Open atmospheric depth": {
+    "box": [
+     -2783.61933,
+     -1703.53082,
+     591.70143,
+     217.024
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -449.3341,
+     -147.87094,
+     154.92183,
+     29.68536
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.30025,
+     0.78603,
+     1.30123,
+     1.07458
+    ],
+    "visible_fraction": 0.46304,
+    "screen_area": 0.213974,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.07954,
+     0.79406,
+     1.05396,
+     0.96839
+    ],
+    "visible_fraction": 0.88222,
+    "screen_area": 0.174332,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.19754,
+     0.3433,
+     0.58369,
+     0.60583
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.101374,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.4952,
+     0.34108,
+     0.80669,
+     0.55012
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.065114,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74325,
+     0.2348,
+     0.81003,
+     0.43811
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.013576,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.23839,
+     0.36396,
+     0.49858,
+     0.46006
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.025004,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -15004.41303,
+     -1981.79066,
+     3965.73901,
+     88.09102
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.27566,
+     0.47698,
+     0.30146,
+     0.48412
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000184,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.26655,
+     0.48171,
+     0.29178,
+     0.4886
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000174,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.25888,
+     0.48569,
+     0.28362,
+     0.49237
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000165,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.33033,
+     0.40803,
+     0.33893,
+     0.42417
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000139,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.30896,
+     0.42068,
+     0.31725,
+     0.4361
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000128,
+    "edges": []
+   }
+  },
+  "101": {
+   "Open atmospheric depth": {
+    "box": [
+     -2782.50725,
+     -1703.80792,
+     594.00278,
+     217.16196
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -449.69059,
+     -147.82034,
+     155.82515,
+     29.78384
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.30903,
+     0.79188,
+     1.30344,
+     1.08353
+    ],
+    "visible_fraction": 0.44255,
+    "screen_area": 0.208116,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.08093,
+     0.79998,
+     1.05508,
+     0.97591
+    ],
+    "visible_fraction": 0.88027,
+    "screen_area": 0.175933,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.19652,
+     0.3285,
+     0.58329,
+     0.59551
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.103272,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49474,
+     0.32927,
+     0.80691,
+     0.54117
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.06615,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74327,
+     0.22511,
+     0.81024,
+     0.42903
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.013658,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.23741,
+     0.35012,
+     0.49805,
+     0.44871
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.025696,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14994.79204,
+     -1982.20293,
+     3974.35381,
+     88.19123
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.27466,
+     0.4632,
+     0.30047,
+     0.47077
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000195,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.26559,
+     0.46832,
+     0.29083,
+     0.47563
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000184,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.25795,
+     0.47264,
+     0.2827,
+     0.47973
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000176,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.32941,
+     0.39447,
+     0.33802,
+     0.4107
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00014,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.3081,
+     0.40794,
+     0.31642,
+     0.42344
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000129,
+    "edges": []
+   }
+  },
+  "105": {
+   "Open atmospheric depth": {
+    "box": [
+     -2781.26076,
+     -1704.5557,
+     596.54257,
+     217.32108
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -450.04832,
+     -147.78443,
+     156.76731,
+     29.88819
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.31818,
+     0.8002,
+     1.30583,
+     1.09511
+    ],
+    "visible_fraction": 0.41718,
+    "screen_area": 0.199804,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.08244,
+     0.80835,
+     1.05631,
+     0.98597
+    ],
+    "visible_fraction": 0.87816,
+    "screen_area": 0.177625,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.19551,
+     0.31572,
+     0.58287,
+     0.58728
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.105191,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49429,
+     0.31954,
+     0.80712,
+     0.53433
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.067194,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74323,
+     0.21758,
+     0.81043,
+     0.42207
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.013742,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.23645,
+     0.33833,
+     0.49752,
+     0.43943
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.026394,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14976.06725,
+     -1982.86054,
+     3983.13717,
+     88.30514
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.27367,
+     0.45144,
+     0.29949,
+     0.45946
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000207,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.26464,
+     0.45696,
+     0.28989,
+     0.4647
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000195,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.25704,
+     0.46162,
+     0.2818,
+     0.46912
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000186,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.32849,
+     0.38295,
+     0.33712,
+     0.39927
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000141,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.30727,
+     0.39724,
+     0.3156,
+     0.41283
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00013,
+    "edges": []
+   }
+  },
+  "109": {
+   "Open atmospheric depth": {
+    "box": [
+     -2780.52052,
+     -1705.22137,
+     599.40559,
+     217.54715
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -450.43393,
+     -147.76738,
+     157.74796,
+     29.99994
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.32774,
+     0.8111,
+     1.30842,
+     1.10949
+    ],
+    "visible_fraction": 0.38692,
+    "screen_area": 0.188901,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.08407,
+     0.81932,
+     1.05768,
+     0.99874
+    ],
+    "visible_fraction": 0.87585,
+    "screen_area": 0.179422,
+    "edges": [
+     "left",
+     "right"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.1945,
+     0.30541,
+     0.58246,
+     0.58148
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.107105,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49383,
+     0.31229,
+     0.80733,
+     0.52994
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.068232,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74315,
+     0.21256,
+     0.8106,
+     0.41757
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.013827,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.23552,
+     0.329,
+     0.49699,
+     0.4326
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.027086,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14980.23382,
+     -1984.40858,
+     3993.92186,
+     88.47398
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.2727,
+     0.44211,
+     0.29853,
+     0.45058
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000219,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.26371,
+     0.44804,
+     0.28896,
+     0.45621
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000206,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.25614,
+     0.45304,
+     0.2809,
+     0.46096
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000196,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.32759,
+     0.37388,
+     0.33624,
+     0.39028
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000142,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.30645,
+     0.38901,
+     0.3148,
+     0.40467
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000131,
+    "edges": []
+   }
+  },
+  "113": {
+   "Open atmospheric depth": {
+    "box": [
+     -2779.22446,
+     -1706.15914,
+     602.56893,
+     217.78592
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -450.81282,
+     -147.76722,
+     158.77646,
+     30.11852
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.33774,
+     0.82458,
+     1.31124,
+     1.12666
+    ],
+    "visible_fraction": 0.35216,
+    "screen_area": 0.175422,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.08585,
+     0.83286,
+     1.05919,
+     1.01419
+    ],
+    "visible_fraction": 0.80497,
+    "screen_area": 0.167138,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.19349,
+     0.29784,
+     0.58204,
+     0.57833
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.108987,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49337,
+     0.30773,
+     0.80752,
+     0.52817
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.069251,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74302,
+     0.21024,
+     0.81073,
+     0.4157
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.013912,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.23461,
+     0.32239,
+     0.49645,
+     0.42843
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.027764,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14975.29481,
+     -1985.66911,
+     4001.83822,
+     88.65701
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.27174,
+     0.43547,
+     0.29757,
+     0.44438
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00023,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.26279,
+     0.4418,
+     0.28805,
+     0.4504
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000217,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.25525,
+     0.44714,
+     0.28002,
+     0.45547
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000206,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.32671,
+     0.36751,
+     0.33538,
+     0.38399
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000143,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.30565,
+     0.38346,
+     0.31402,
+     0.39919
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000132,
+    "edges": []
+   }
+  },
+  "117": {
+   "Open atmospheric depth": {
+    "box": [
+     -2778.8518,
+     -1707.65015,
+     606.02192,
+     218.08973
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -451.21012,
+     -147.79312,
+     159.83941,
+     30.24459
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.3482,
+     0.84048,
+     1.31428,
+     1.1465
+    ],
+    "visible_fraction": 0.31355,
+    "screen_area": 0.159517,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.08777,
+     0.84884,
+     1.06085,
+     1.0322
+    ],
+    "visible_fraction": 0.71771,
+    "screen_area": 0.15116,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.19248,
+     0.29308,
+     0.58161,
+     0.57786
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.110816,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.4929,
+     0.30591,
+     0.8077,
+     0.52904
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.070241,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74284,
+     0.21065,
+     0.81084,
+     0.41649
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.013997,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.23373,
+     0.31857,
+     0.49591,
+     0.42697
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.028419,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14947.56343,
+     -1987.26938,
+     4012.9807,
+     88.79626
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.2708,
+     0.43159,
+     0.29664,
+     0.44094
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000241,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.26189,
+     0.43833,
+     0.28715,
+     0.44734
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000228,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.25438,
+     0.444,
+     0.27916,
+     0.45273
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000216,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.32584,
+     0.36391,
+     0.33453,
+     0.38047
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000144,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.30486,
+     0.38066,
+     0.31325,
+     0.39647
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000133,
+    "edges": []
+   }
+  },
+  "121": {
+   "Open atmospheric depth": {
+    "box": [
+     -2777.90922,
+     -1709.44659,
+     609.62443,
+     218.40166
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -451.59876,
+     -147.84495,
+     160.94445,
+     30.37869
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.35913,
+     0.85855,
+     1.31757,
+     1.16874
+    ],
+    "visible_fraction": 0.27197,
+    "screen_area": 0.141449,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.08984,
+     0.86698,
+     1.06267,
+     1.0525
+    ],
+    "visible_fraction": 0.62213,
+    "screen_area": 0.133016,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.19147,
+     0.29109,
+     0.58118,
+     0.57996
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.112578,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49243,
+     0.30675,
+     0.80788,
+     0.53244
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.071196,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74262,
+     0.21364,
+     0.81093,
+     0.4198
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.014082,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.23287,
+     0.31748,
+     0.49537,
+     0.42812
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.029044,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14951.8138,
+     -1989.83053,
+     4021.83791,
+     89.00379
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.26986,
+     0.43042,
+     0.29571,
+     0.44018
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000252,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.261,
+     0.43753,
+     0.28626,
+     0.44694
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000238,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.25352,
+     0.44352,
+     0.2783,
+     0.45264
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000226,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.32499,
+     0.36301,
+     0.3337,
+     0.37963
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000145,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.30409,
+     0.38054,
+     0.3125,
+     0.3964
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000133,
+    "edges": []
+   }
+  },
+  "125": {
+   "Open atmospheric depth": {
+    "box": [
+     -2777.44491,
+     -1711.28943,
+     613.45579,
+     218.77976
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -452.02066,
+     -147.91881,
+     162.081,
+     30.52006
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.37052,
+     0.87842,
+     1.32107,
+     1.19302
+    ],
+    "visible_fraction": 0.22846,
+    "screen_area": 0.121578,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.09205,
+     0.88694,
+     1.06463,
+     1.07472
+    ],
+    "visible_fraction": 0.52053,
+    "screen_area": 0.113064,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.19046,
+     0.29163,
+     0.58075,
+     0.5844
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.114263,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49196,
+     0.30998,
+     0.80807,
+     0.53811
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.072112,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74238,
+     0.21896,
+     0.81101,
+     0.42539
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.014167,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.23202,
+     0.31888,
+     0.49482,
+     0.43165
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.029637,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14942.40965,
+     -1992.14519,
+     4032.07346,
+     89.21615
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.26894,
+     0.43171,
+     0.29478,
+     0.44187
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000263,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.26011,
+     0.43919,
+     0.28537,
+     0.44899
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000247,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.25267,
+     0.44549,
+     0.27745,
+     0.45498
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000235,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.32414,
+     0.36458,
+     0.33287,
+     0.38127
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000146,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.30332,
+     0.38285,
+     0.31175,
+     0.39877
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000134,
+    "edges": []
+   }
+  },
+  "129": {
+   "Open atmospheric depth": {
+    "box": [
+     -2776.80892,
+     -1713.81637,
+     617.49859,
+     219.1891
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -452.45621,
+     -148.01944,
+     163.24641,
+     30.66868
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.38235,
+     0.89966,
+     1.32479,
+     1.21889
+    ],
+    "visible_fraction": 0.18412,
+    "screen_area": 0.100338,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.0944,
+     0.90826,
+     1.06673,
+     1.09844
+    ],
+    "visible_fraction": 0.41545,
+    "screen_area": 0.09174,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.18944,
+     0.29436,
+     0.58031,
+     0.5908
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.115871,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49149,
+     0.31525,
+     0.80825,
+     0.54568
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.072991,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74212,
+     0.22622,
+     0.81108,
+     0.43288
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.014252,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.23118,
+     0.32241,
+     0.49428,
+     0.43719
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.030196,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14933.02503,
+     -1993.5798,
+     4042.44233,
+     89.44723
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.26801,
+     0.43513,
+     0.29386,
+     0.44567
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000272,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.25922,
+     0.44296,
+     0.28449,
+     0.45312
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000257,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.25181,
+     0.44956,
+     0.27659,
+     0.4594
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000244,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.3233,
+     0.36827,
+     0.33205,
+     0.38501
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000146,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.30256,
+     0.38724,
+     0.31101,
+     0.40322
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000135,
+    "edges": []
+   }
+  },
+  "133": {
+   "Open atmospheric depth": {
+    "box": [
+     -2776.19734,
+     -1716.08076,
+     621.65717,
+     219.63247
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -452.87778,
+     -148.13748,
+     164.42983,
+     30.82237
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.39457,
+     0.92178,
+     1.32869,
+     1.24586
+    ],
+    "visible_fraction": 0.14006,
+    "screen_area": 0.078219,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.09687,
+     0.93047,
+     1.06894,
+     1.12314
+    ],
+    "visible_fraction": 0.30956,
+    "screen_area": 0.069533,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.18841,
+     0.29878,
+     0.57988,
+     0.5987
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.117406,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49101,
+     0.32207,
+     0.80845,
+     0.55466
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.073834,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74185,
+     0.23492,
+     0.81116,
+     0.44178
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.014337,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.23034,
+     0.3276,
+     0.49372,
+     0.44425
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.030724,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14919.10574,
+     -1997.75481,
+     4054.16519,
+     89.67571
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.26708,
+     0.4402,
+     0.29293,
+     0.4511
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000282,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.25833,
+     0.44836,
+     0.2836,
+     0.45887
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000265,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.25096,
+     0.45524,
+     0.27574,
+     0.46541
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000252,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.32245,
+     0.37359,
+     0.33122,
+     0.39038
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000147,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.3018,
+     0.39323,
+     0.31026,
+     0.40926
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000136,
+    "edges": []
+   }
+  },
+  "137": {
+   "Open atmospheric depth": {
+    "box": [
+     -2775.38099,
+     -1718.81579,
+     625.85454,
+     220.10267
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -453.29141,
+     -148.2773,
+     165.62857,
+     30.97968
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.40714,
+     0.94425,
+     1.33273,
+     1.27335
+    ],
+    "visible_fraction": 0.09737,
+    "screen_area": 0.05575,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.09942,
+     0.95303,
+     1.07124,
+     1.14829
+    ],
+    "visible_fraction": 0.20549,
+    "screen_area": 0.046972,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.1874,
+     0.30421,
+     0.57947,
+     0.60757
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.118936,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49058,
+     0.3299,
+     0.80874,
+     0.5647
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.074705,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74172,
+     0.24465,
+     0.81136,
+     0.45173
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.014421,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.22955,
+     0.33375,
+     0.49323,
+     0.4523
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.031259,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14909.75328,
+     -1999.73726,
+     4065.37118,
+     89.94527
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.26619,
+     0.44625,
+     0.29203,
+     0.45749
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000291,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.25748,
+     0.45472,
+     0.28274,
+     0.46556
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000274,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.25014,
+     0.46186,
+     0.27492,
+     0.47236
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00026,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.32165,
+     0.3799,
+     0.33044,
+     0.39675
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000148,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.30108,
+     0.40018,
+     0.30957,
+     0.41625
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000136,
+    "edges": []
+   }
+  },
+  "141": {
+   "Open atmospheric depth": {
+    "box": [
+     -2774.5547,
+     -1721.75705,
+     630.01118,
+     220.57448
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -453.72942,
+     -148.42501,
+     166.83495,
+     31.14137
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.41999,
+     0.96653,
+     1.33686,
+     1.30079
+    ],
+    "visible_fraction": 0.05699,
+    "screen_area": 0.03347,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.10203,
+     0.9754,
+     1.0736,
+     1.17331
+    ],
+    "visible_fraction": 0.10572,
+    "screen_area": 0.024598,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.18656,
+     0.30959,
+     0.57921,
+     0.61703
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.120713,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.4904,
+     0.3383,
+     0.80949,
+     0.57598
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.075841,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74226,
+     0.25545,
+     0.81213,
+     0.46295
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.014498,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.22902,
+     0.33987,
+     0.49306,
+     0.46082
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.031936,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14909.50183,
+     -2003.70986,
+     4075.41225,
+     90.23705
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.26548,
+     0.4523,
+     0.29131,
+     0.46392
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.0003,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.25683,
+     0.46106,
+     0.28208,
+     0.47226
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000283,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.24954,
+     0.46844,
+     0.27431,
+     0.47929
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000269,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.32106,
+     0.38635,
+     0.32989,
+     0.40326
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000149,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.30063,
+     0.4072,
+     0.30915,
+     0.42334
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000138,
+    "edges": []
+   }
+  },
+  "145": {
+   "Open atmospheric depth": {
+    "box": [
+     -2774.76227,
+     -1724.75515,
+     634.16768,
+     221.1203
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -454.12482,
+     -148.58372,
+     168.03507,
+     31.30091
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.43302,
+     0.98809,
+     1.34103,
+     1.3276
+    ],
+    "visible_fraction": 0.01978,
+    "screen_area": 0.011914,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.10466,
+     0.99705,
+     1.07597,
+     1.19765
+    ],
+    "visible_fraction": 0.01245,
+    "screen_area": 0.002948,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.18599,
+     0.31393,
+     0.57918,
+     0.62648
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.12289,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49059,
+     0.34666,
+     0.8109,
+     0.58828
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.077394,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74379,
+     0.26701,
+     0.81373,
+     0.47524
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.014563,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.22889,
+     0.34499,
+     0.49337,
+     0.46917
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.032842,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14891.05203,
+     -2006.83496,
+     4085.50183,
+     90.44642
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.26505,
+     0.45741,
+     0.29084,
+     0.46945
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000311,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.2565,
+     0.46643,
+     0.28171,
+     0.47804
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000293,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.24929,
+     0.47403,
+     0.27402,
+     0.48527
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000278,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.32081,
+     0.39206,
+     0.32969,
+     0.40905
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000151,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.30057,
+     0.41342,
+     0.30915,
+     0.42964
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000139,
+    "edges": []
+   }
+  },
+  "149": {
+   "Open atmospheric depth": {
+    "box": [
+     -2773.65793,
+     -1727.58332,
+     638.29728,
+     221.5845
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -454.53573,
+     -148.73423,
+     169.22946,
+     31.46033
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.44615,
+     1.00841,
+     1.34517,
+     1.35321
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.10727,
+     1.01747,
+     1.07832,
+     1.22077
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.18539,
+     0.31644,
+     0.57908,
+     0.63522
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.125498,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.49088,
+     0.35425,
+     0.81275,
+     0.60095
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.079404,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74611,
+     0.27864,
+     0.81596,
+     0.48793
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.014618,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.22887,
+     0.34834,
+     0.49387,
+     0.47662
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.033993,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14877.15467,
+     -2010.5261,
+     4097.49512,
+     90.73558
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.2646,
+     0.4608,
+     0.29033,
+     0.47333
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000322,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.25619,
+     0.47007,
+     0.28134,
+     0.48214
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000304,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.2491,
+     0.47787,
+     0.27377,
+     0.48956
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000289,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.32058,
+     0.39626,
+     0.32954,
+     0.41336
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000153,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.30062,
+     0.41808,
+     0.30926,
+     0.4344
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000141,
+    "edges": []
+   }
+  },
+  "153": {
+   "Open atmospheric depth": {
+    "box": [
+     -2773.13345,
+     -1730.40478,
+     642.1807,
+     222.06316
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -454.93856,
+     -148.87692,
+     170.40959,
+     31.61615
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.45928,
+     1.02704,
+     1.34922,
+     1.3771
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.10982,
+     1.03619,
+     1.0806,
+     1.24217
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.18323,
+     0.31678,
+     0.57846,
+     0.64272
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.128819,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.48991,
+     0.3605,
+     0.81379,
+     0.61324
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.081856,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74794,
+     0.28957,
+     0.81757,
+     0.50025
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.014671,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.22739,
+     0.34958,
+     0.49314,
+     0.48266
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.035366,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14872.31904,
+     -2013.75015,
+     4106.37582,
+     90.96206
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.26256,
+     0.46215,
+     0.28819,
+     0.4752
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000335,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.25434,
+     0.47164,
+     0.27941,
+     0.48423
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000315,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.24743,
+     0.47963,
+     0.272,
+     0.49183
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.0003,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.31881,
+     0.39855,
+     0.32786,
+     0.41579
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000156,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.29925,
+     0.42081,
+     0.30799,
+     0.43726
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000144,
+    "edges": []
+   }
+  },
+  "157": {
+   "Open atmospheric depth": {
+    "box": [
+     -2771.90738,
+     -1732.79458,
+     645.89803,
+     222.48461
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -455.34478,
+     -149.00242,
+     171.56474,
+     31.76637
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.47231,
+     1.04358,
+     1.3531,
+     1.39883
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.11225,
+     1.05283,
+     1.08276,
+     1.26143
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.17792,
+     0.31481,
+     0.57511,
+     0.64851
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.132542,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.48622,
+     0.36488,
+     0.81265,
+     0.62427
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.084672,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74781,
+     0.29896,
+     0.81719,
+     0.51128
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.01473,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.22277,
+     0.34855,
+     0.48965,
+     0.48684
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.036908,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14862.92386,
+     -2016.70116,
+     4118.38341,
+     91.21483
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.25727,
+     0.46132,
+     0.28279,
+     0.47492
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000347,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.24934,
+     0.47103,
+     0.27428,
+     0.48415
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000327,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.24266,
+     0.47921,
+     0.26712,
+     0.49193
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000311,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.31385,
+     0.39871,
+     0.32302,
+     0.4161
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00016,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.29486,
+     0.42139,
+     0.30371,
+     0.43798
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000147,
+    "edges": []
+   }
+  },
+  "161": {
+   "Open atmospheric depth": {
+    "box": [
+     -2771.24121,
+     -1734.99859,
+     649.4168,
+     222.8884
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -455.72698,
+     -149.1037,
+     172.69479,
+     31.90812
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.48516,
+     1.05774,
+     1.35678,
+     1.41803
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.11454,
+     1.06708,
+     1.08477,
+     1.27823
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.1681,
+     0.31049,
+     0.56773,
+     0.65213
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.136529,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.47857,
+     0.36691,
+     0.80809,
+     0.63313
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.087724,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.74441,
+     0.30594,
+     0.81354,
+     0.52008
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.014802,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.2136,
+     0.3452,
+     0.4821,
+     0.48877
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.038549,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14853.50915,
+     -2018.66738,
+     4129.75244,
+     91.45037
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.24736,
+     0.45823,
+     0.27274,
+     0.4724
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00036,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.2398,
+     0.46818,
+     0.26461,
+     0.48185
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000339,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.23344,
+     0.47655,
+     0.25777,
+     0.48981
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000322,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.30431,
+     0.39656,
+     0.31363,
+     0.41412
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000163,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.28607,
+     0.4197,
+     0.29505,
+     0.43645
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00015,
+    "edges": []
+   }
+  },
+  "165": {
+   "Open atmospheric depth": {
+    "box": [
+     -2769.86052,
+     -1736.81838,
+     652.64221,
+     223.22358
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -456.09735,
+     -149.16975,
+     173.79826,
+     32.04082
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.49774,
+     1.06934,
+     1.3602,
+     1.43449
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.11666,
+     1.07876,
+     1.0866,
+     1.29234
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.15268,
+     0.30383,
+     0.55521,
+     0.65322
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.140637,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.46595,
+     0.3662,
+     0.79908,
+     0.63897
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.09087,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.73609,
+     0.30975,
+     0.80553,
+     0.52576
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.015002,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.19873,
+     0.33954,
+     0.46939,
+     0.48813
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.040217,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14848.60012,
+     -2021.10919,
+     4138.57231,
+     91.64952
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.23169,
+     0.45292,
+     0.25692,
+     0.46764
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000371,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.2246,
+     0.46312,
+     0.24926,
+     0.47732
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00035,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.21864,
+     0.47171,
+     0.24282,
+     0.48548
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000333,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.28905,
+     0.39203,
+     0.29853,
+     0.40975
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000168,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.27177,
+     0.41568,
+     0.2809,
+     0.43258
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000154,
+    "edges": []
+   }
+  },
+  "169": {
+   "Open atmospheric depth": {
+    "box": [
+     -2769.45636,
+     -1738.22053,
+     655.6666,
+     223.52795
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -456.43847,
+     -149.20318,
+     174.86577,
+     32.16292
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.51002,
+     1.07833,
+     1.36334,
+     1.44812
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.11859,
+     1.08783,
+     1.08824,
+     1.30372
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.13077,
+     0.29493,
+     0.53669,
+     0.65155
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.144759,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.44754,
+     0.36248,
+     0.78487,
+     0.64118
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.094011,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.72194,
+     0.30982,
+     0.79232,
+     0.52767
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.015331,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.17722,
+     0.33164,
+     0.45066,
+     0.48473
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.04186,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14834.60772,
+     -2023.68305,
+     4149.25789,
+     91.79423
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.20935,
+     0.44545,
+     0.23441,
+     0.4607
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000382,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.20284,
+     0.45594,
+     0.22734,
+     0.47065
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00036,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.19736,
+     0.46477,
+     0.22138,
+     0.47903
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000343,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.26717,
+     0.38512,
+     0.27681,
+     0.40301
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000173,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.25105,
+     0.40934,
+     0.26034,
+     0.42641
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000158,
+    "edges": []
+   }
+  },
+  "173": {
+   "Open atmospheric depth": {
+    "box": [
+     -2767.91898,
+     -1739.26775,
+     658.42553,
+     223.75075
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -456.80293,
+     -149.20389,
+     175.90497,
+     32.27629
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.52198,
+     1.08483,
+     1.3662,
+     1.45905
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.12034,
+     1.0944,
+     1.08969,
+     1.31248
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.10168,
+     0.2839,
+     0.51157,
+     0.64708
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.148863,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.42277,
+     0.35572,
+     0.76544,
+     0.63948
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.097236,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.70192,
+     0.30595,
+     0.77405,
+     0.52553
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.015837,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.14836,
+     0.32163,
+     0.42529,
+     0.47856
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.043458,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14825.11733,
+     -2024.22207,
+     4162.46184,
+     91.98619
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.17966,
+     0.43596,
+     0.20455,
+     0.4517
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000392,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.17383,
+     0.44678,
+     0.19816,
+     0.46196
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000369,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.16893,
+     0.45588,
+     0.19279,
+     0.4706
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000351,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.23796,
+     0.37589,
+     0.2478,
+     0.39396
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000178,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.22325,
+     0.4008,
+     0.23271,
+     0.41802
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000163,
+    "edges": []
+   }
+  },
+  "177": {
+   "Open atmospheric depth": {
+    "box": [
+     -2766.52723,
+     -1739.93415,
+     660.97244,
+     223.93065
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -457.12683,
+     -149.17217,
+     176.91648,
+     32.37924
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.53367,
+     1.08913,
+     1.36881,
+     1.46757
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.12191,
+     1.09877,
+     1.09095,
+     1.31892
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.06497,
+     0.27089,
+     0.47947,
+     0.64006
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.153021,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.39129,
+     0.34612,
+     0.73984,
+     0.63415
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.100394,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.67576,
+     0.29838,
+     0.74972,
+     0.51961
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.016362,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.1117,
+     0.30967,
+     0.39291,
+     0.46984
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.045039,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14820.13736,
+     -2024.31599,
+     4169.94326,
+     92.09855
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.14214,
+     0.42463,
+     0.16686,
+     0.44083
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.0004,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.13713,
+     0.43582,
+     0.16129,
+     0.45145
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000377,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.13291,
+     0.44523,
+     0.1566,
+     0.46038
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000359,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.20099,
+     0.36455,
+     0.21105,
+     0.38279
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000183,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.18793,
+     0.39024,
+     0.19759,
+     0.40762
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000168,
+    "edges": []
+   }
+  },
+  "181": {
+   "Open atmospheric depth": {
+    "box": [
+     -2765.71683,
+     -1740.10105,
+     663.33345,
+     224.06189
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -457.46017,
+     -149.11454,
+     177.91083,
+     32.47635
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.54515,
+     1.09175,
+     1.37122,
+     1.47426
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.12334,
+     1.10145,
+     1.09208,
+     1.32358
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     0.02043,
+     0.25609,
+     0.4403,
+     0.63108
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.157446,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.35298,
+     0.33423,
+     0.70818,
+     0.62611
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.103677,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.64351,
+     0.28795,
+     0.71943,
+     0.51086
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.016923,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.06708,
+     0.29598,
+     0.35342,
+     0.45908
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.046701,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14806.09506,
+     -2025.29701,
+     4181.88267,
+     92.18287
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.09659,
+     0.41167,
+     0.1211,
+     0.42834
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000409,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.09254,
+     0.42328,
+     0.1165,
+     0.43935
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000385,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.08913,
+     0.43304,
+     0.11262,
+     0.44861
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000366,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.15605,
+     0.35138,
+     0.16635,
+     0.36981
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00019,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.14495,
+     0.37795,
+     0.15483,
+     0.3955
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000173,
+    "edges": []
+   }
+  },
+  "185": {
+   "Open atmospheric depth": {
+    "box": [
+     -2764.45674,
+     -1740.36281,
+     665.6355,
+     224.17849
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -457.78013,
+     -149.04307,
+     178.89705,
+     32.56882
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.55656,
+     1.0934,
+     1.37352,
+     1.47991
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.1247,
+     1.10317,
+     1.09313,
+     1.32724
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     -0.03194,
+     0.23978,
+     0.39416,
+     0.62101
+    ],
+    "visible_fraction": 0.92505,
+    "screen_area": 0.150265,
+    "edges": [
+     "left"
+    ]
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.3079,
+     0.32091,
+     0.67078,
+     0.61686
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.107394,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.60546,
+     0.276,
+     0.68364,
+     0.50076
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.017572,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     0.01458,
+     0.28087,
+     0.30692,
+     0.44707
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.048586,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14796.57782,
+     -2024.84483,
+     4193.87821,
+     92.31027
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     0.04299,
+     0.39743,
+     0.06726,
+     0.4146
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000417,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     0.04008,
+     0.40949,
+     0.0638,
+     0.42603
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000392,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     0.03762,
+     0.41962,
+     0.06089,
+     0.43564
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000373,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.10315,
+     0.33683,
+     0.11373,
+     0.35547
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000197,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.09438,
+     0.36435,
+     0.10452,
+     0.3821
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.00018,
+    "edges": []
+   }
+  },
+  "189": {
+   "Open atmospheric depth": {
+    "box": [
+     -2762.71672,
+     -1740.00782,
+     667.72129,
+     224.23942
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -458.09533,
+     -148.94587,
+     179.86005,
+     32.65333
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.5677,
+     1.09311,
+     1.37558,
+     1.48341
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.12591,
+     1.10294,
+     1.09401,
+     1.32882
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     -0.09213,
+     0.22084,
+     0.34106,
+     0.60892
+    ],
+    "visible_fraction": 0.78732,
+    "screen_area": 0.132361,
+    "edges": [
+     "left"
+    ]
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.25608,
+     0.30521,
+     0.62776,
+     0.60561
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.11165,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.56169,
+     0.26172,
+     0.64249,
+     0.48857
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.018329,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     -0.04581,
+     0.26324,
+     0.25345,
+     0.43283
+    ],
+    "visible_fraction": 0.84691,
+    "screen_area": 0.042983,
+    "edges": [
+     "left"
+    ]
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14791.55372,
+     -2024.59902,
+     4203.95796,
+     92.39137
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     -0.01869,
+     0.38083,
+     0.00529,
+     0.39853
+    ],
+    "visible_fraction": 0.22047,
+    "screen_area": 9.4e-05,
+    "edges": [
+     "left"
+    ]
+   },
+   "Glass flight display.001": {
+    "box": [
+     -0.02027,
+     0.39336,
+     0.00317,
+     0.41041
+    ],
+    "visible_fraction": 0.1352,
+    "screen_area": 5.4e-05,
+    "edges": [
+     "left"
+    ]
+   },
+   "Glass flight display.002": {
+    "box": [
+     -0.0216,
+     0.40389,
+     0.00139,
+     0.4204
+    ],
+    "visible_fraction": 0.06051,
+    "screen_area": 2.3e-05,
+    "edges": [
+     "left"
+    ]
+   },
+   "F2 helmet earcup": {
+    "box": [
+     0.04226,
+     0.31985,
+     0.05317,
+     0.33872
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000206,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     0.03621,
+     0.3484,
+     0.04665,
+     0.36635
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.000187,
+    "edges": []
+   }
+  },
+  "193": {
+   "Open atmospheric depth": {
+    "box": [
+     -2761.34895,
+     -1738.22953,
+     668.91297,
+     224.09977
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -458.37669,
+     -148.71976,
+     180.69777,
+     32.70128
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.57705,
+     1.08406,
+     1.37654,
+     1.47709
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.12638,
+     1.09393,
+     1.09415,
+     1.32107
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     -0.16876,
+     0.19271,
+     0.28099,
+     0.58842
+    ],
+    "visible_fraction": 0.62477,
+    "screen_area": 0.111189,
+    "edges": [
+     "left"
+    ]
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.19757,
+     0.28067,
+     0.57919,
+     0.58597
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.116506,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.5123,
+     0.23863,
+     0.59609,
+     0.46791
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019212,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     -0.1151,
+     0.23659,
+     0.19296,
+     0.40998
+    ],
+    "visible_fraction": 0.62636,
+    "screen_area": 0.033458,
+    "edges": [
+     "left"
+    ]
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14786.43008,
+     -2022.54425,
+     4213.0968,
+     92.40646
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     -0.08854,
+     0.3554,
+     -0.06492,
+     0.3737
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     -0.08858,
+     0.36847,
+     -0.06547,
+     0.38607
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     -0.0886,
+     0.37943,
+     -0.06594,
+     0.39647
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     -0.02675,
+     0.29395,
+     -0.01548,
+     0.3131
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     -0.02963,
+     0.32364,
+     -0.01886,
+     0.34184
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "197": {
+   "Open atmospheric depth": {
+    "box": [
+     -2759.18358,
+     -1734.37384,
+     668.77672,
+     223.67922
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -458.60723,
+     -148.32646,
+     181.33864,
+     32.69688
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.58375,
+     1.06232,
+     1.37593,
+     1.45652
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.12585,
+     1.0722,
+     1.09325,
+     1.29977
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     -0.25455,
+     0.15137,
+     0.21393,
+     0.5557
+    ],
+    "visible_fraction": 0.45664,
+    "screen_area": 0.086497,
+    "edges": [
+     "left"
+    ]
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.13246,
+     0.24336,
+     0.52519,
+     0.55415
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.122054,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.45739,
+     0.20279,
+     0.54453,
+     0.43495
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.020231,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     -0.19463,
+     0.19692,
+     0.12543,
+     0.37465
+    ],
+    "visible_fraction": 0.39189,
+    "screen_area": 0.022292,
+    "edges": [
+     "left"
+    ]
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14772.1337,
+     -2017.9913,
+     4223.68584,
+     92.24147
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     -0.16801,
+     0.31727,
+     -0.14255,
+     0.33621
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     -0.16619,
+     0.33091,
+     -0.14134,
+     0.34913
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     -0.16467,
+     0.34236,
+     -0.14031,
+     0.35998
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     -0.10406,
+     0.25521,
+     -0.09237,
+     0.27468
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     -0.10327,
+     0.28616,
+     -0.09212,
+     0.30465
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "201": {
+   "Open atmospheric depth": {
+    "box": [
+     -2757.0737,
+     -1728.69915,
+     667.27523,
+     223.00246
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -458.78377,
+     -147.78257,
+     181.79003,
+     32.64663
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.58795,
+     1.02818,
+     1.37392,
+     1.4221
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.12442,
+     1.03804,
+     1.09141,
+     1.2653
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     -0.34963,
+     0.09655,
+     0.13985,
+     0.51078
+    ],
+    "visible_fraction": 0.28571,
+    "screen_area": 0.05793,
+    "edges": [
+     "left"
+    ]
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     0.06082,
+     0.19313,
+     0.4659,
+     0.51018
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.12843,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.3971,
+     0.15407,
+     0.48789,
+     0.38968
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.021392,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     -0.28295,
+     0.14405,
+     0.05081,
+     0.32678
+    ],
+    "visible_fraction": 0.15223,
+    "screen_area": 0.009284,
+    "edges": [
+     "left"
+    ]
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14753.20348,
+     -2012.24202,
+     4233.81116,
+     91.98274
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     -0.25613,
+     0.26628,
+     -0.22808,
+     0.28597
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     -0.25218,
+     0.28058,
+     -0.22485,
+     0.2995
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     -0.24887,
+     0.29256,
+     -0.22214,
+     0.31084
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     -0.18992,
+     0.20346,
+     -0.17757,
+     0.22332
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     -0.1849,
+     0.23583,
+     -0.17316,
+     0.25467
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "205": {
+   "Open atmospheric depth": {
+    "box": [
+     -2754.70012,
+     -1721.85545,
+     664.80573,
+     222.20711
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -458.89469,
+     -147.16958,
+     182.09984,
+     32.56831
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.59051,
+     0.98498,
+     1.37109,
+     1.37775
+    ],
+    "visible_fraction": 0.01949,
+    "screen_area": 0.01502,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.12247,
+     0.99481,
+     1.08903,
+     1.22133
+    ],
+    "visible_fraction": 0.01893,
+    "screen_area": 0.005194,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     -0.45417,
+     0.03086,
+     0.05873,
+     0.45652
+    ],
+    "visible_fraction": 0.1145,
+    "screen_area": 0.024998,
+    "edges": [
+     "left"
+    ]
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     -0.01731,
+     0.13266,
+     0.40143,
+     0.45693
+    ],
+    "visible_fraction": 0.95866,
+    "screen_area": 0.13017,
+    "edges": [
+     "left"
+    ]
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.33156,
+     0.09516,
+     0.42622,
+     0.33489
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.022695,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     -0.38026,
+     0.08058,
+     -0.03094,
+     0.26911
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14743.18517,
+     -2004.20742,
+     4242.96544,
+     91.67854
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     -0.35304,
+     0.20513,
+     -0.32203,
+     0.22565
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     -0.34666,
+     0.22016,
+     -0.31651,
+     0.23986
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     -0.34131,
+     0.23275,
+     -0.31188,
+     0.25178
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     -0.2844,
+     0.14135,
+     -0.27133,
+     0.16168
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     -0.27455,
+     0.17534,
+     -0.26216,
+     0.19459
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "209": {
+   "Open atmospheric depth": {
+    "box": [
+     -2752.22089,
+     -1715.57325,
+     661.79944,
+     221.42851
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -459.01522,
+     -146.57647,
+     182.34818,
+     32.49033
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.59268,
+     0.93799,
+     1.36818,
+     1.32948
+    ],
+    "visible_fraction": 0.08077,
+    "screen_area": 0.062005,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.12051,
+     0.94779,
+     1.08661,
+     1.17352
+    ],
+    "visible_fraction": 0.19161,
+    "screen_area": 0.052211,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     -0.56824,
+     -0.04112,
+     -0.0294,
+     0.39762
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     -0.10301,
+     0.06658,
+     0.33189,
+     0.3991
+    ],
+    "visible_fraction": 0.76314,
+    "screen_area": 0.110361,
+    "edges": [
+     "left"
+    ]
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.26089,
+     0.03072,
+     0.35959,
+     0.27526
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.024137,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     -0.48653,
+     0.01114,
+     -0.11827,
+     0.20627
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14742.13126,
+     -1996.36983,
+     4250.72975,
+     91.3943
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     -0.45874,
+     0.1384,
+     -0.42438,
+     0.15988
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     -0.4496,
+     0.15426,
+     -0.41626,
+     0.17485
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     -0.44195,
+     0.16753,
+     -0.40947,
+     0.1874
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     -0.38749,
+     0.07349,
+     -0.37364,
+     0.09436
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     -0.37216,
+     0.1093,
+     -0.35908,
+     0.12903
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "213": {
+   "Open atmospheric depth": {
+    "box": [
+     -2749.18325,
+     -1709.98478,
+     659.15693,
+     220.76521
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -459.12731,
+     -146.06823,
+     182.62911,
+     32.43145
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.59568,
+     0.89321,
+     1.36584,
+     1.28394
+    ],
+    "visible_fraction": 0.13933,
+    "screen_area": 0.10679,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.11895,
+     0.90298,
+     1.08457,
+     1.12822
+    ],
+    "visible_fraction": 0.3579,
+    "screen_area": 0.097016,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     -0.69154,
+     -0.11364,
+     -0.11885,
+     0.33964
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     -0.198,
+     0.00061,
+     0.2575,
+     0.3423
+    ],
+    "visible_fraction": 0.56531,
+    "screen_area": 0.087982,
+    "edges": [
+     "left"
+    ]
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.18531,
+     -0.03345,
+     0.28818,
+     0.21642
+    ],
+    "visible_fraction": 0.86612,
+    "screen_area": 0.022263,
+    "edges": [
+     "top"
+    ]
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     -0.60134,
+     -0.05854,
+     -0.21039,
+     0.1439
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14727.61596,
+     -1990.02556,
+     4259.95843,
+     91.12235
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     -0.57285,
+     0.07173,
+     -0.53476,
+     0.09427
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     -0.56063,
+     0.08851,
+     -0.52375,
+     0.11009
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     -0.55041,
+     0.10253,
+     -0.51453,
+     0.12333
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     -0.4988,
+     0.00556,
+     -0.4841,
+     0.02702
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     -0.47735,
+     0.04338,
+     -0.46352,
+     0.06364
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "217": {
+   "Open atmospheric depth": {
+    "box": [
+     -2747.01171,
+     -1706.12155,
+     657.1911,
+     220.29849
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -459.26338,
+     -145.68058,
+     183.03165,
+     32.40747
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.60043,
+     0.85617,
+     1.36453,
+     1.24716
+    ],
+    "visible_fraction": 0.18721,
+    "screen_area": 0.143828,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.11805,
+     0.86595,
+     1.0832,
+     1.09121
+    ],
+    "visible_fraction": 0.49539,
+    "screen_area": 0.134054,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     -0.82323,
+     -0.18078,
+     -0.20871,
+     0.28803
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     -0.29895,
+     -0.05949,
+     0.17861,
+     0.29194
+    ],
+    "visible_fraction": 0.31069,
+    "screen_area": 0.052142,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.10523,
+     -0.09154,
+     0.21238,
+     0.16388
+    ],
+    "visible_fraction": 0.64162,
+    "screen_area": 0.017559,
+    "edges": [
+     "top"
+    ]
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     -0.72368,
+     -0.12266,
+     -0.30821,
+     0.08757
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14713.21446,
+     -1986.29679,
+     4269.61213,
+     90.94837
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     -0.69447,
+     0.01076,
+     -0.65231,
+     0.03443
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     -0.67885,
+     0.02853,
+     -0.63811,
+     0.05117
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     -0.6658,
+     0.04337,
+     -0.62624,
+     0.06517
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     -0.61741,
+     -0.05673,
+     -0.6018,
+     -0.03463
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     -0.58923,
+     -0.01673,
+     -0.57458,
+     0.00409
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "221": {
+   "Open atmospheric depth": {
+    "box": [
+     -2744.564,
+     -1703.57126,
+     656.62612,
+     220.04715
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -459.48451,
+     -145.41499,
+     183.62372,
+     32.42315
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.60748,
+     0.83083,
+     1.36441,
+     1.22332
+    ],
+    "visible_fraction": 0.21858,
+    "screen_area": 0.169169,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.11791,
+     0.84063,
+     1.08262,
+     1.06656
+    ],
+    "visible_fraction": 0.58758,
+    "screen_area": 0.159373,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     -0.96197,
+     -0.23784,
+     -0.30276,
+     0.24682
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     -0.40499,
+     -0.10922,
+     0.09582,
+     0.25209
+    ],
+    "visible_fraction": 0.1335,
+    "screen_area": 0.024156,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     0.02127,
+     -0.13896,
+     0.13284,
+     0.12186
+    ],
+    "visible_fraction": 0.46722,
+    "screen_area": 0.013595,
+    "edges": [
+     "top"
+    ]
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     -0.85204,
+     -0.17658,
+     -0.4107,
+     0.04158
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14707.95041,
+     -1982.80678,
+     4281.18793,
+     90.90749
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     -0.82224,
+     -0.04013,
+     -0.77571,
+     -0.01528
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     -0.80294,
+     -0.02132,
+     -0.75807,
+     0.00243
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     -0.78684,
+     -0.00562,
+     -0.74335,
+     0.01722
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     -0.74195,
+     -0.10886,
+     -0.72535,
+     -0.08613
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     -0.70648,
+     -0.0666,
+     -0.69095,
+     -0.04522
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   }
+  },
+  "225": {
+   "Open atmospheric depth": {
+    "box": [
+     -2743.12893,
+     -1702.37552,
+     657.38625,
+     219.95917
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -459.75174,
+     -145.24704,
+     184.42233,
+     32.47566
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.61689,
+     0.81839,
+     1.36543,
+     1.21359
+    ],
+    "visible_fraction": 0.23182,
+    "screen_area": 0.181611,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.11848,
+     0.82823,
+     1.0828,
+     1.05543
+    ],
+    "visible_fraction": 0.62935,
+    "screen_area": 0.171774,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     -1.10633,
+     -0.28283,
+     -0.40003,
+     0.21745
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     -0.5151,
+     -0.14677,
+     0.00985,
+     0.22418
+    ],
+    "visible_fraction": 0.01134,
+    "screen_area": 0.002208,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     -0.06586,
+     -0.17387,
+     0.05034,
+     0.09188
+    ],
+    "visible_fraction": 0.14979,
+    "screen_area": 0.004626,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     -0.98485,
+     -0.21842,
+     -0.51675,
+     0.00754
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14698.35993,
+     -1981.4272,
+     4291.47925,
+     90.9086
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     -0.95469,
+     -0.07923,
+     -0.90359,
+     -0.05317
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     -0.93149,
+     -0.05934,
+     -0.8823,
+     -0.03447
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     -0.91215,
+     -0.04277,
+     -0.86454,
+     -0.01886
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     -0.87094,
+     -0.14904,
+     -0.85328,
+     -0.12572
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     -0.82774,
+     -0.10446,
+     -0.81127,
+     -0.08256
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   }
+  },
+  "229": {
+   "Open atmospheric depth": {
+    "box": [
+     -2742.20655,
+     -1701.99958,
+     659.33682,
+     220.04607
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -460.0536,
+     -145.14302,
+     185.39273,
+     32.55449
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.62818,
+     0.81613,
+     1.36731,
+     1.21499
+    ],
+    "visible_fraction": 0.23102,
+    "screen_area": 0.183871,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.12266,
+     0.82602,
+     1.08352,
+     1.05496
+    ],
+    "visible_fraction": 0.63003,
+    "screen_area": 0.173978,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     -1.25545,
+     -0.31817,
+     -0.49987,
+     0.1974
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     -0.62863,
+     -0.1746,
+     -0.07808,
+     0.20568
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     -0.15637,
+     -0.19877,
+     -0.03449,
+     0.07146
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     -1.12126,
+     -0.25061,
+     -0.62565,
+     -0.01702
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14679.95014,
+     -1980.47345,
+     4302.33066,
+     90.96514
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     -1.09101,
+     -0.10899,
+     -1.03513,
+     -0.08171
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     -1.06369,
+     -0.088,
+     -1.01,
+     -0.06199
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     -1.04095,
+     -0.07053,
+     -0.98905,
+     -0.04555
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     -1.00356,
+     -0.17971,
+     -0.98475,
+     -0.15584
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     -0.95223,
+     -0.13279,
+     -0.93474,
+     -0.1104
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   }
+  },
+  "233": {
+   "Open atmospheric depth": {
+    "box": [
+     -2740.7549,
+     -1701.96326,
+     661.74747,
+     220.13072
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -460.36904,
+     -145.05951,
+     186.42367,
+     32.64189
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.64017,
+     0.81718,
+     1.36946,
+     1.22002
+    ],
+    "visible_fraction": 0.22583,
+    "screen_area": 0.182825,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.12829,
+     0.82713,
+     1.08442,
+     1.05796
+    ],
+    "visible_fraction": 0.61755,
+    "screen_area": 0.172871,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     -1.40976,
+     -0.35124,
+     -0.60239,
+     0.17992
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     -0.74563,
+     -0.19986,
+     -0.16537,
+     0.18983
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     -0.24944,
+     -0.22086,
+     -0.12109,
+     0.05373
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     -1.26188,
+     -0.28042,
+     -0.73763,
+     -0.03904
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14688.47344,
+     -1980.14439,
+     4314.08505,
+     91.12477
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     -1.23166,
+     -0.13646,
+     -1.17076,
+     -0.1079
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     -1.19998,
+     -0.11431,
+     -1.14155,
+     -0.08712
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     -1.17363,
+     -0.0959,
+     -1.11723,
+     -0.06981
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     -1.14032,
+     -0.20802,
+     -1.1203,
+     -0.1836
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     -1.08038,
+     -0.15865,
+     -1.06182,
+     -0.13578
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   }
+  },
+  "237": {
+   "Open atmospheric depth": {
+    "box": [
+     -2739.30531,
+     -1701.80134,
+     664.05476,
+     220.20736
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -460.67534,
+     -144.97774,
+     187.46398,
+     32.72895
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.65231,
+     0.81825,
+     1.37163,
+     1.22514
+    ],
+    "visible_fraction": 0.2207,
+    "screen_area": 0.181745,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.13398,
+     0.82827,
+     1.08532,
+     1.06101
+    ],
+    "visible_fraction": 0.60516,
+    "screen_area": 0.171731,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     -1.56966,
+     -0.38559,
+     -0.70775,
+     0.16179
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     -0.86626,
+     -0.22598,
+     -0.25497,
+     0.17345
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     -0.34508,
+     -0.2436,
+     -0.20974,
+     0.03543
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     -1.40721,
+     -0.31133,
+     -0.8529,
+     -0.06182
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14670.11947,
+     -1981.02763,
+     4326.6007,
+     91.15714
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     -1.37707,
+     -0.16499,
+     -1.31084,
+     -0.1351
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     -1.34073,
+     -0.14163,
+     -1.2773,
+     -0.11319
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     -1.31054,
+     -0.12222,
+     -1.24939,
+     -0.09496
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     -1.28165,
+     -0.23739,
+     -1.26034,
+     -0.2124
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     -1.21254,
+     -0.18545,
+     -1.19285,
+     -0.16209
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   }
+  },
+  "240": {
+   "Open atmospheric depth": {
+    "box": [
+     -2738.79345,
+     -1702.16631,
+     665.83496,
+     220.30267
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Wind-responsive meadow • simulated elastic grass": {
+    "box": [
+     -460.92892,
+     -144.91641,
+     188.24411,
+     32.79545
+    ],
+    "visible_fraction": 1e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Simulated airborne grass and leaves": {
+    "box": [
+     -0.6615,
+     0.81907,
+     1.37326,
+     1.229
+    ],
+    "visible_fraction": 0.21691,
+    "screen_area": 0.180933,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "12.6 m diameter reinforced concrete landing pad": {
+    "box": [
+     -0.13827,
+     0.82913,
+     1.08599,
+     1.06331
+    ],
+    "visible_fraction": 0.596,
+    "screen_area": 0.170873,
+    "edges": [
+     "left",
+     "right",
+     "bottom"
+    ]
+   },
+   "F2 continuous nose cabin tail-transition skin": {
+    "box": [
+     -1.6933,
+     -0.41216,
+     -0.78861,
+     0.14781
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Tapered monocoque tail boom": {
+    "box": [
+     -0.95911,
+     -0.2461,
+     -0.32366,
+     0.16083
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Swept vertical tail fin": {
+    "box": [
+     -0.41847,
+     -0.26105,
+     -0.27771,
+     0.02137
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "F2 fitted roof interior lining": {
+    "box": [
+     -1.51932,
+     -0.3352,
+     -0.9415,
+     -0.07939
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Continuous rolling meadow • 320 metre vista": {
+    "box": [
+     -14663.08377,
+     -1981.00885,
+     4334.90031,
+     91.22449
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Glass flight display": {
+    "box": [
+     -1.48927,
+     -0.18706,
+     -1.41884,
+     -0.15612
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass flight display.001": {
+    "box": [
+     -1.44925,
+     -0.16274,
+     -1.38187,
+     -0.13333
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "Glass flight display.002": {
+    "box": [
+     -1.41602,
+     -0.14255,
+     -1.35113,
+     -0.11438
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 helmet earcup": {
+    "box": [
+     -1.39067,
+     -0.26009,
+     -1.36836,
+     -0.23466
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   },
+   "F2 helmet earcup.001": {
+    "box": [
+     -1.31431,
+     -0.20613,
+     -1.29374,
+     -0.18238
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0,
+    "edges": []
+   }
+  }
+ },
+ "signature": "3672e3f089af86f51b60c611003dbf2e3f7469a3ccf11fe0301d493a7134030a",
+ "blend": "scene.blend"
+}

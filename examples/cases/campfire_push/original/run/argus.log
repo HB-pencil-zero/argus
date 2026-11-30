@@ -1,0 +1,80 @@
+[2026-11-26 12:50:21] === ARGUS v5 START: exp=argus_v62_campfire_push, backend=astra (gpt-6-astra), gpu=0, gate_parallel=3, zero_start=False, chain_gates=False, warm_start=True, pareto_polish=True, rounds=2, target_frames=240 ===
+[2026-11-26 12:50:21] === STEP 0: TASK-ADAPTIVE CHECK-FIRST SEARCH (target_frames=240) ===
+[2026-11-26 12:52:41]   [Check Gate] complete_duration_and_sustained_motion: catch_rate=1.00, false_alarm=0.00 -> KEEP
+[2026-11-26 12:52:41]   [Check Gate] visible_detail_and_controlled_exposure: catch_rate=1.00, false_alarm=0.00 -> KEEP
+[2026-11-26 12:52:41]   [Check Gate] saved_cycles_gpu_render_quality: catch_rate=1.00, false_alarm=0.00 -> KEEP
+[2026-11-26 12:52:41]   [Check Gate] mantaflow_gas_domain_and_emitter: catch_rate=1.00, false_alarm=0.00 -> KEEP
+[2026-11-26 12:52:41]   [Check Gate] volumetric_fire_in_lit_3d_environment: catch_rate=1.00, false_alarm=0.00 -> KEEP
+[2026-11-26 12:52:41] Check-First Search kept 5 verified checks.
+[2026-11-26 12:53:16] Seeded argus_v62_campfire_push_r0 from existing round argus_v6_campfire_astra_r1_m1.
+[2026-11-26 12:54:16] Teacher diagnosis on argus_v62_campfire_push_r0: checks=5/5, quality=3/5, preserved=3, failures=['F1:Across the hero frames and timeline, the forest reads a', 'F2:The forest floor occupies much of the image but reads a', 'F3:In all three artifacts, the fire remains a broad, soft ', 'F4:The close-up strip shows unusually straight, similarly ']
+[2026-11-26 12:54:30]   [Agentic Search t0] web_search({"query": "site.docs.blender.org manual 4.5 gas fire vorticity burning rate flame smoke"}) -> total_urls=6
+[2026-11-26 12:54:34]   [Agentic Search t0] search_stackexchange({"query": "volume scatter density forest mist noise texture"}) -> total_urls=6
+[2026-11-26 12:54:36]   [Agentic Search t0] search_github({"query": "blender procedural terrain", "max_repos": 2}) -> total_urls=8
+[2026-11-26 12:54:44]   [Agentic Search t1] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html", "max_chars": 18000}) -> total_urls=9
+[2026-11-26 12:54:45]   [Agentic Search t1] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/domain/gas/fire.html", "max_chars": 7000}) -> total_urls=10
+[2026-11-26 12:54:45]   [Agentic Search t1] inspect_github_repo({"repo": "unitsSpaceLab/Forest3D", "path": ""}) -> total_urls=23
+[2026-11-26 12:54:46]   [Agentic Search t1] web_search({"query": "Blender forest atmospheric perspective volume scatter density tutorial", "max_results": 3}) -> total_urls=26
+[2026-11-26 12:55:00]   [Agentic Search t1] search_stackexchange({"query": "principled volume flame attribute", "max_items": 2}) -> total_urls=28
+[2026-11-26 12:55:05]   [Agentic Search t2] inspect_github_repo({"repo": "unitsSpaceLab/Forest3D", "path": "src"}) -> total_urls=29
+[2026-11-26 12:55:08]   [Agentic Search t2] read_url({"url": "https://blender.stackexchange.com/questions/164150/issues-in-fire-simulation", "max_chars": 6500}) -> total_urls=29
+[2026-11-26 12:55:10]   [Agentic Search t2] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/volume_principled.html", "max_chars) -> total_urls=30
+[2026-11-26 12:55:11]   [Agentic Search t2] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidFlowSettings.html", "max_chars": 12000}) -> total_urls=31
+[2026-11-26 12:55:31]   [Agentic Search t3] inspect_github_repo({"repo": "unitsSpaceLab/Forest3D", "path": "src/forest3d"}) -> total_urls=37
+[2026-11-26 12:55:35]   [Agentic Search t3] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.DisplaceModifier.html", "max_chars": 4500}) -> total_urls=38
+[2026-11-26 12:55:37]   [Agentic Search t3] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html", "max_chars": 36000}) -> total_urls=38
+[2026-11-26 12:55:44]   [Agentic Search t4] inspect_github_repo({"repo": "unitsSpaceLab/Forest3D", "path": "README.md"}) -> total_urls=38
+[2026-11-26 12:56:58]   [Card Audit PASS] layered-forest-corridor-and-foreground-anchor (method) kinds=['code_repo', 'official_doc'] sources=['https://github.com/unitsSpaceLab/Forest3D/blob/main/README.md', 'https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/volume_principled.html']
+[2026-11-26 12:56:58]   [Card Audit PASS] sculpted-floor-and-consumed-fuel-bed (method) kinds=['code_repo', 'official_doc'] sources=['https://docs.blender.org/api/4.5/bpy.types.DisplaceModifier.html', 'https://github.com/unitsSpaceLab/Forest3D/blob/main/README.md']
+[2026-11-26 12:56:58]   [Card Audit PASS] resolved-fuel-pockets-and-separated-smoke-transfer (method) kinds=['official_doc'] sources=['https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html', 'https://docs.blender.org/api/4.5/bpy.types.FluidFlowSettings.html']
+[2026-11-26 12:56:58] Agentic 3D-Agent Search finished: 16 tool calls, 38 real URLs across {'code_repo': 22, 'official_doc': 5, 'web_tutorial': 9, 'qa_forum': 2}, 3 audited cards.
+[2026-11-26 12:56:58]   [Gate Launch] Testing card 'layered-forest-corridor-and-foreground-anchor' on base 'argus_v62_campfire_push_r0' -> argus_v62_campfire_push_r0_g0 on GPU 0 (35 min)...
+[2026-11-26 12:56:58]   [Gate Launch] Testing card 'sculpted-floor-and-consumed-fuel-bed' on base 'argus_v62_campfire_push_r0' -> argus_v62_campfire_push_r0_g1 on GPU 0 (35 min)...
+[2026-11-26 12:56:58]   [Gate Launch] Testing card 'resolved-fuel-pockets-and-separated-smoke-transfer' on base 'argus_v62_campfire_push_r0' -> argus_v62_campfire_push_r0_g2 on GPU 0 (35 min)...
+[2026-11-26 13:48:33]   [Gate Verdict] 'resolved-fuel-pockets-and-separated-smoke-transfer' (argus_v62_campfire_push_r0->argus_v62_campfire_push_r0_g2, 240 fr): checks 5->5, scores={'look': 2, 'motion': 2, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-26 13:48:35]   [Gate Verdict] 'sculpted-floor-and-consumed-fuel-bed' (argus_v62_campfire_push_r0->argus_v62_campfire_push_r0_g1, 240 fr): checks 5->5, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-26 13:48:36]   [Gate Verdict] 'layered-forest-corridor-and-foreground-anchor' (argus_v62_campfire_push_r0->argus_v62_campfire_push_r0_g0, 240 fr): checks 5->5, scores={'look': 2, 'motion': 0, 'task': 1, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-26 13:48:36] Library updated: now holds 3 verified skills! Best after gating = argus_v62_campfire_push_r0_g2 (from 3 adopted gates)
+[2026-11-26 13:48:36] === Incremental 1-by-1 Surgical Merge of 2 runner-up winning card(s) onto argus_v62_campfire_push_r0_g2 ===
+[2026-11-26 13:49:38] Teacher diagnosis on argus_v62_campfire_push_r0_g2: checks=5/5, quality=3/5, preserved=3, failures=['F1:The forest floor occupies much of the image as a nearly', 'F2:The forest has recognizable depth but remains a sparse ', 'F3:Across the hero frames and close-up strip, combustion r', 'F4:The hero fuel resembles a tidy stack of thick, straight', 'F5:Fine flame structure, smoke boundaries, and hero-surfac']
+[2026-11-26 13:49:38]   [Incremental Merge 1] Applying 'sculpted-floor-and-consumed-fuel-bed' onto 'argus_v62_campfire_push_r0_g2' -> argus_v62_campfire_push_r0_m1 on GPU 0 (35 min)...
+[2026-11-26 14:28:06]   [Incremental Merge 1] ACCEPTED argus_v62_campfire_push_r0_m1 over argus_v62_campfire_push_r0_g2 (checks 3->5, scores={'look': 2, 'motion': 2, 'task': 2, 'overall': 2}, overall=+2, 240 fr)!
+[2026-11-26 14:28:06]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round argus_v62_campfire_push_r0_g1 (kept video.mp4 & scripts).
+[2026-11-26 14:29:15] Teacher diagnosis on argus_v62_campfire_push_r0_m1: checks=5/5, quality=3/5, preserved=3, failures=['F1:Across the hero views and timeline, a broad expanse of ', 'F2:The forest depth is mostly dark trunks behind a broad, ', 'F3:The close-up strip exposes the principal hero weakness:', 'F4:In the hero and detail views, the hearth reads as an ov']
+[2026-11-26 14:29:15]   [Incremental Merge 2] Applying 'layered-forest-corridor-and-foreground-anchor' onto 'argus_v62_campfire_push_r0_m1' -> argus_v62_campfire_push_r0_m2 on GPU 0 (35 min)...
+[2026-11-26 15:05:49]   [Incremental Merge 2] ACCEPTED argus_v62_campfire_push_r0_m2 over argus_v62_campfire_push_r0_m1 (checks 5->5, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2, 240 fr)!
+[2026-11-26 15:05:49]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round argus_v62_campfire_push_r0_g0 (kept video.mp4 & scripts).
+[2026-11-26 15:06:58] Teacher diagnosis on argus_v62_campfire_push_r0_m2: checks=5/5, quality=3/5, preserved=3, failures=['F1:Across the hero views and timeline, the clearing occupi', 'F2:The forest recedes, but still resembles a shallow stage', 'F3:The fire is visibly animated but remains a broad, soft ', 'F4:The close-ups expose conspicuously angular hearth stone', 'F5:The encoded shot is complete, but the delivered scene i']
+[2026-11-26 15:07:05]   [Agentic Search t0] web_search({"query": "site.docs.blender.org manual 4.5 volume principled volume info temperature blackbody light linking") -> total_urls=4
+[2026-11-26 15:07:08]   [Agentic Search t0] search_stackexchange({"query": "volume info flame temperature separate smoke fire shader", "max_items": 3}) -> total_urls=5
+[2026-11-26 15:07:11]   [Agentic Search t0] search_github({"query": "blender polyhaven assets", "max_repos": 3}) -> total_urls=8
+[2026-11-26 15:07:32]   [Agentic Search t1] web_search({"query": "Blender 4.5 light linking volume scattering receiver collection", "max_results": 3}) -> total_urls=11
+[2026-11-26 15:07:32]   [Agentic Search t1] web_search({"query": "Blender 4.5 fluid effector surface distance subframes fire collision", "max_results": 3}) -> total_urls=11
+[2026-11-26 15:07:33]   [Agentic Search t1] inspect_github_repo({"repo": "Poly-Haven/polyhavenassets", "path": ""}) -> total_urls=29
+[2026-11-26 15:07:36]   [Agentic Search t1] read_url({"url": "https://blender.stackexchange.com/questions/181594/flames-show-in-viewport-but-not-in-render", "max_c) -> total_urls=29
+[2026-11-26 15:07:59]   [Agentic Search t2] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/lights/light_linking.html", "max_chars": 6500}) -> total_urls=30
+[2026-11-26 15:08:00]   [Agentic Search t2] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidEffectorSettings.html", "max_chars": 5500}) -> total_urls=31
+[2026-11-26 15:08:03]   [Agentic Search t2] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/fluid/type/effector.html", "max_chars": 5500}) -> total_urls=32
+[2026-11-26 15:08:03]   [Agentic Search t2] inspect_github_repo({"repo": "Poly-Haven/polyhavenassets", "path": "operators"}) -> total_urls=42
+[2026-11-26 15:08:14]   [Agentic Search t3] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/lights/light_linking.html", "max_chars": 6000}) -> total_urls=42
+[2026-11-26 15:08:16]   [Agentic Search t3] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html", "max_chars": 3000}) -> total_urls=43
+[2026-11-26 15:08:17]   [Agentic Search t3] inspect_github_repo({"repo": "Poly-Haven/polyhavenassets", "path": "operators/tex_displacement_setup.py"}) -> total_urls=43
+[2026-11-26 15:08:19]   [Agentic Search t3] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.FluidDomainSettings.html", "max_chars": 18000}) -> total_urls=44
+[2026-11-26 15:09:38]   [Card Audit PASS] scan-based-hearth-silhouette-replacement (method) kinds=['code_repo'] sources=['https://github.com/Poly-Haven/polyhavenassets', 'https://github.com/Poly-Haven/polyhavenassets/blob/main/operators/tex_displacement_setup.py']
+[2026-11-26 15:09:38]   [Card Audit PASS] directional-twilight-through-canopy (method) kinds=['official_doc'] sources=['https://docs.blender.org/manual/en/4.5/render/lights/light_linking.html', 'https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html']
+[2026-11-26 15:09:38]   [Card Audit PASS] collision-constrained-regenerable-fire (method) kinds=['official_doc'] sources=['https://docs.blender.org/api/4.5/bpy.types.FluidEffectorSettings.html', 'https://docs.blender.org/manual/en/4.5/physics/fluid/type/effector.html']
+[2026-11-26 15:09:38] Agentic 3D-Agent Search finished: 15 tool calls, 44 real URLs across {'code_repo': 31, 'official_doc': 5, 'web_tutorial': 7, 'qa_forum': 1}, 3 audited cards.
+[2026-11-26 15:09:38]   [Gate Launch] Testing card 'scan-based-hearth-silhouette-replacement' on base 'argus_v62_campfire_push_r0_m2' -> argus_v62_campfire_push_r0_m2_g0 on GPU 0 (35 min)...
+[2026-11-26 15:09:38]   [Gate Launch] Testing card 'directional-twilight-through-canopy' on base 'argus_v62_campfire_push_r0_m2' -> argus_v62_campfire_push_r0_m2_g1 on GPU 0 (35 min)...
+[2026-11-26 15:09:38]   [Gate Launch] Testing card 'collision-constrained-regenerable-fire' on base 'argus_v62_campfire_push_r0_m2' -> argus_v62_campfire_push_r0_m2_g2 on GPU 0 (35 min)...
+[2026-11-26 15:58:51]   [Gate Verdict] 'scan-based-hearth-silhouette-replacement' (argus_v62_campfire_push_r0_m2->argus_v62_campfire_push_r0_m2_g0, 240 fr): checks 5->5, scores={'look': 2, 'motion': -1, 'task': 1, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-26 16:01:04]   [Gate Verdict] 'collision-constrained-regenerable-fire' (argus_v62_campfire_push_r0_m2->argus_v62_campfire_push_r0_m2_g2, 240 fr): checks 5->5, scores={'look': 2, 'motion': 2, 'task': 0, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-26 16:01:27]   [Gate Verdict] 'directional-twilight-through-canopy' (argus_v62_campfire_push_r0_m2->argus_v62_campfire_push_r0_m2_g1, 240 fr): checks 5->5, scores={'look': 0, 'motion': 1, 'task': 1, 'overall': 0}, overall=+0 -> ADOPT
+[2026-11-26 16:01:27] Library updated: now holds 6 verified skills! Best after gating = argus_v62_campfire_push_r0_m2_g2 (from 3 adopted gates)
+[2026-11-26 16:01:27] === Incremental 1-by-1 Surgical Merge of 2 runner-up winning card(s) onto argus_v62_campfire_push_r0_m2_g2 ===
+[2026-11-26 16:02:46] Teacher diagnosis on argus_v62_campfire_push_r0_m2_g2: checks=5/5, quality=3/5, preserved=3, failures=['F1:The forest floor occupies roughly the lower half of eve', 'F2:The scene has background trees but limited atmospheric ', 'F3:Across all six detail panels, flames appear thick, soft', 'F4:The hearth close-ups expose angular, chunky ring stones', 'F5:The close-up strip shows softened flame and hearth deta']
+[2026-11-26 16:02:46]   [Incremental Merge 1] Applying 'scan-based-hearth-silhouette-replacement' onto 'argus_v62_campfire_push_r0_m2_g2' -> argus_v62_campfire_push_r1_m1 on GPU 0 (35 min)...
+[2026-11-26 16:48:15]   [Incremental Merge 1] ACCEPTED argus_v62_campfire_push_r1_m1 over argus_v62_campfire_push_r0_m2_g2 (checks 5->5, scores={'look': 2, 'motion': 0, 'task': 1, 'overall': 2}, overall=+2, 240 fr)!
+[2026-11-26 16:48:15]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round argus_v62_campfire_push_r0_m2_g0 (kept video.mp4 & scripts).
+[2026-11-26 16:49:22] Teacher diagnosis on argus_v62_campfire_push_r1_m1: checks=5/5, quality=3/5, preserved=3, failures=['F1:The clearing occupies much of the lower image as a broa', 'F2:The forest has some depth, but its middle and distant p', 'F3:The focal fire remains soft and broad in every close-up', 'F4:The close-up strip exposes long, straight, almost paral']
+[2026-11-26 16:49:22]   [Incremental Merge 2] Applying 'directional-twilight-through-canopy' onto 'argus_v62_campfire_push_r1_m1' -> argus_v62_campfire_push_r1_m2 on GPU 0 (35 min)...
