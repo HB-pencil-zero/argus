@@ -15,6 +15,10 @@ grep -rlI --exclude-dir=out --exclude-dir=tmp --exclude-dir=_log "rounds/$1\b" "
 # Claude C24: hand the base's simulation bake (its private TMPDIR) to this round, so a card that does not change the
 # simulation inputs never re-bakes, and one that does can compare against the base cache.
 CACHE_LINE=$(bash "$HERE/share_cache.sh" "$1" "$3" 2>/dev/null | tail -1); echo "$CACHE_LINE" > "$G/.shared_cache"
+case "$CACHE_LINE" in
+  "SHARED_CACHE none"*) CACHE_TXT="No bake of the base is available here, so you must bake once." ;;
+  *) CACHE_TXT="This is a copy of the base attempt's complete bake (Mantaflow / rigid-body / particle caches it wrote to its TMPDIR); your \$TMPDIR is that copy, and paths inside text files were rewritten to it." ;;
+esac
 if [ -f "$G/TASK_original.md" ]; then rm -f "$G/TASK.md"; else mv "$G/TASK.md" "$G/TASK_original.md"; fi
 if [ -n "$FB" ] && [ -d "$FB" ]; then
   mkdir -p "$G/teacher_feedback"
@@ -43,7 +47,7 @@ Make targeted, high-leverage surgical upgrades to apply the skill card below so 
 3. Regenerate full \`out/scene.blend\`, ALL \`out/frames/\` (Cycles OPTIX GPU, >=48-64 samples + denoising, 4-6 parallel GPU workers), and \`out/video.mp4\`.
 4. Append a concise "Repair & Measured Delta" section to \`NOTES.md\`.
 5. SIMULATION CACHE (read before any bake): ${CACHE_LINE}.
-   $(case "$CACHE_LINE" in "SHARED_CACHE none"*) echo "No bake of the base is available here, so you must bake once.";; *) echo "This is a copy of the base attempt's complete bake (Mantaflow / rigid-body / particle caches it wrote to its TMPDIR); your \$TMPDIR is that copy, and paths inside text files were rewritten to it.";; esac)
+   ${CACHE_TXT}
    If the card does NOT change simulation inputs
    (sources, colliders, domain, resolution, forces, seeds, fracture), do NOT re-bake: reuse this cache and spend the budget
    on the change itself. If the card DOES change them, bake AT MOST ONCE for delivery, at the base's resolution and frame
