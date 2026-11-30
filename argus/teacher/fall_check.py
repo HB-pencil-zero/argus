@@ -117,7 +117,7 @@ def analyse_series(z, vis=None, min_drop=0.25, min_frames=6):
             continue
         if zz[k] < z[i_min] + 0.10 * drop:
             break
-        s = (run_max - v[k]) / run_max if run_max > 1e-6 else 0.0
+        s = min(1.0, (run_max - v[k]) / run_max) if run_max > 1e-6 else 0.0
         if s <= slow:
             continue
         # Mid-air deceleration (time slowed while airborne) vs first contact: after a retime slowdown the body
@@ -181,7 +181,9 @@ def fall_check(round_dir, blender=None, timeout=600):
             json.dump({"key": key, "data": data}, open(cache, "w"))
         except Exception:
             pass
-    objs = {k: v for k, v in data.get("objects", {}).items() if max(v["z"]) - min(v["z"]) >= 0.2}   # falling bodies only
+    # falling bodies only; objects < 10 cm^3 (ember / spark / dust instances) are not a falling body - C24 campfire
+    # r0's 100 "Drifting ember" meshes (volume ~0) gave a false "falls 0.37 m, decelerates in air" defect
+    objs = {k: v for k, v in data.get("objects", {}).items() if max(v["z"]) - min(v["z"]) >= 0.2 and v.get("vol", 1) >= 1e-5}
     falls = []
     if objs:
         # volume-weighted centroid of the VISIBLE moving objects = the falling body before impact (intact proxy or
