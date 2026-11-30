@@ -75,7 +75,7 @@ export OMP_NUM_THREADS=18
 PIDS=""
 # One run per line of $ARGUS_RUNS_FILE: "<gpu> <exp> <task.md> <backend> <seed-round|-> <seed-library.json|-> [round0|gate|-] [r0-min gate-min] [gate-gpus e.g. 1,2]"
 # ARGUS_WALL_MIN (minutes) = --wall-min of every run: launches that no longer fit are skipped instead of being killed by the timeout.
-# (paths relative to the repo). Runs get stdin=/dev/null: a student (codex) that reads stdin would otherwise eat the
+# (paths relative to the repo; a literal $ARGUS_WORKSPACE in the library column is expanded). Runs get stdin=/dev/null: a student (codex) that reads stdin would otherwise eat the
 # remaining lines of the runs file. Without a runs file, the four seeded v6.4 runs below are launched.
 # ARGUS_RUN_TIMEOUT (s, default 23400) and ARGUS_ROUNDS (default 2) bound each run.
 launch() { # gpu exp task backend seed library [seed-mode] [r0-min] [gate-min] [gate-gpus]
@@ -84,7 +84,7 @@ launch() { # gpu exp task backend seed library [seed-mode] [r0-min] [gate-min] [
   [ -n "${7:-}" ] && [ "$7" != "-" ] && extra+=(--seed-mode "$7")
   [ -n "${ARGUS_WALL_MIN:-}" ] && extra+=(--wall-min "$ARGUS_WALL_MIN")
   [ "${5:--}" != "-" ] && extra+=(--seed-round "$5")
-  [ "${6:--}" != "-" ] && extra+=(--library "$6")
+  [ "${6:--}" != "-" ] && extra+=(--library "${6//\$ARGUS_WORKSPACE/$W}")  # a literal $ARGUS_WORKSPACE in the runs file expands here
   timeout "${ARGUS_RUN_TIMEOUT:-23400}" "$ARGUS_PYTHON" -u -m argus.runner.main --exp "$2" --task "${ARGUS_TASKS:-$ARGUS_REPO/tasks}/$3" \
     --backend "$4" --gpu "$1" "${extra[@]}" --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish \
     --rounds "${ARGUS_ROUNDS:-2}" --r0-min "${8:-${ARGUS_R0_MIN:-48}}" --gate-min "${9:-${ARGUS_GATE_MIN:-45}}" \
