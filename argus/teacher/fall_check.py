@@ -11,7 +11,7 @@ fall_check(round_dir) -> {"falls": [...], "flag": bool, "summary": str}
   each fall: object, start/contact frame, drop_m, accel_ratio = mean descent speed in the last third / first third
   (free fall from rest ~5, constant glide 1, mid-air deceleration < 1), mid_air_slowdown = largest relative speed
   drop before contact, gravity_ramp = apparent gravity in the 2nd / 1st half of the flight.
-  flag = accel_ratio < 2 or mid_air_slowdown > 0.35 or gravity_ramp > 1.6.
+  flag = accel_ratio < 2 or mid_air_slowdown > 0.35 or gravity_ramp > 1.6 or slow-motion factor of the flight > 5.
 """
 import glob
 import json
@@ -142,12 +142,18 @@ def analyse_series(z, vis=None, min_drop=0.25, min_frames=6):
         ramp = (a_late / a_early) if a_early > 1e-6 else 99.0
         slowmo = float(np.sqrt(9.81 / 576.0 / a_all)) if a_all > 1e-6 else None
     ramp_flag = ramp is not None and ramp > 1.6
+    # SLOW FLIGHT. C24 vase g0 fixed the ramp (x0.97) with ONE constant rate, but at ~8x slow motion the vase
+    # needs 72 frames to fall 1 m and still hangs beside the pedestal (judge: base preferred, my own watch: floatier).
+    # Real slow-motion destruction plays the fall near real time and ramps into the high frame rate AT contact.
+    # Calibration: original best 3.8x (ok); C22 r0 4.9x; C22 g1 6.0x, C11 6.5x, C24 g0 8.1x (all read as floating).
+    slow_flag = slowmo is not None and slowmo > 5.0
     return {"start": start + 1, "contact": contact + 1, "frames": int(contact - start), "drop_m": round(drop, 3),
             "accel_ratio": round(ratio, 2), "mid_air_slowdown": round(float(slow), 2),
             "slowdown_frame": (start + 1 + slow_at) if slow_at is not None else None,
             "gravity_ramp": round(ramp, 2) if ramp is not None else None,
             "gravity_window": [i10 + 1, i75 + 1], "slowmo_x": round(slowmo, 1) if slowmo else None,
-            "flag": bool(ratio < 2.0 or slow > 0.35 or ramp_flag)}
+            "slow_flight": bool(slow_flag),
+            "flag": bool(ratio < 2.0 or slow > 0.35 or ramp_flag or slow_flag)}
 
 
 def fall_check(round_dir, blender=None, timeout=600):
@@ -223,6 +229,9 @@ def _verdict(a):
         why.append("WEIGHTLESS / DECELERATES IN AIR")
     if (a.get("gravity_ramp") or 0) > 1.6:
         why.append("FLOATY START: drifts at near-constant height, then speeds up (sim-time retime ramps up mid-air)")
+    if a.get("slow_flight"):
+        why.append(f"SLOW FLIGHT: the fall before contact plays ~{a['slowmo_x']}x slower than real time (> 5x reads as floating; "
+                   f"play the flight near real time, <= ~4x, and ramp into slow motion at contact)")
     return "; ".join(why)
 
 
@@ -231,7 +240,8 @@ def worst(fc):
     fs = (fc or {}).get("falls") or []
     if not fs:
         return None
-    return min(a["accel_ratio"] * (1.0 - a["mid_air_slowdown"]) / max(1.0, a.get("gravity_ramp") or 1.0) for a in fs)
+    return min(a["accel_ratio"] * (1.0 - a["mid_air_slowdown"]) / max(1.0, a.get("gravity_ramp") or 1.0)
+               / max(1.0, (a.get("slowmo_x") or 0) / 4.0) for a in fs)
 
 
 if __name__ == "__main__":
