@@ -1,0 +1,114 @@
+{
+  "overall": -2,
+  "scores": {
+    "look": -2,
+    "motion": -2,
+    "task": -2,
+    "overall": -2
+  },
+  "new_veto_failures": [
+    "abrupt_visual_pop"
+  ],
+  "rubric_a": {
+    "abrupt_visual_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=2.1799; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0/pop.jpg",
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0/timeline.jpg"
+      ]
+    },
+    "unintended_static_action": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "still_fraction=0.0044; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0/still.jpg",
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0/timeline.jpg"
+      ]
+    },
+    "beverage_colour_family_review": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "wrong_hue_fraction=0.0000; fires when > 0.5; not a named reference beverage",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0/timeline.jpg",
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0/subject.jpg"
+      ]
+    },
+    "substance_continuity": {
+      "defect_kind": "material",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "same substance keeps colour/opacity across places and time",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0/substance_timeline.jpg"
+      ],
+      "source_url": "https://filmlifestyle.com/continuity-error-in-film/"
+    },
+    "substance_identity": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "named substances read as themselves",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0/substance_timeline.jpg"
+      ]
+    }
+  },
+  "rubric_b": {
+    "abrupt_visual_pop": {
+      "fired": null,
+      "passed": false,
+      "severity": "veto",
+      "defect_kind": "pop",
+      "reason": "Unscored: $ARGUS_WORKSPACE/rounds/case_domino_chain_r0_g0: missing sequence or duplicate frame numbers",
+      "evidence": []
+    },
+    "unintended_static_action": {
+      "fired": null,
+      "passed": false,
+      "severity": "advisory",
+      "defect_kind": "static",
+      "reason": "Unscored: $ARGUS_WORKSPACE/rounds/case_domino_chain_r0_g0: missing sequence or duplicate frame numbers",
+      "evidence": []
+    },
+    "beverage_colour_family_review": {
+      "fired": null,
+      "passed": false,
+      "severity": "advisory",
+      "defect_kind": "colour",
+      "reason": "Unscored: $ARGUS_WORKSPACE/rounds/case_domino_chain_r0_g0: missing sequence or duplicate frame numbers",
+      "evidence": []
+    },
+    "substance_continuity": {
+      "defect_kind": "material",
+      "severity": "advisory",
+      "fired": null,
+      "passed": false,
+      "reason": "Unscored: ValueError: $ARGUS_WORKSPACE/rounds/case_domino_chain_r0_g0: missing sequence or duplicate frame numbers",
+      "evidence": []
+    },
+    "substance_identity": {
+      "defect_kind": "material",
+      "severity": "advisory",
+      "fired": null,
+      "passed": false,
+      "reason": "Unscored: ValueError: $ARGUS_WORKSPACE/rounds/case_domino_chain_r0_g0: missing sequence or duplicate frame numbers",
+      "evidence": []
+    }
+  },
+  "checks_a": 2,
+  "checks_b": 0
+}

@@ -1,0 +1,210 @@
+{
+ "version": "c1-1127-v2",
+ "selection": {
+  "action_window": [
+   37,
+   235
+  ],
+  "crop_box": [
+   0.1394,
+   0.2096,
+   0.7731,
+   0.8293
+  ],
+  "detail_frames": [
+   56,
+   110,
+   161,
+   215
+  ],
+  "timeline_frames": [
+   1,
+   48,
+   96,
+   144,
+   192,
+   240
+  ]
+ },
+ "continuity": {
+  "fires": false,
+  "breaks": []
+ },
+ "identity": {
+  "fires": false,
+  "mismatches": []
+ },
+ "description": {
+  "substances": [
+   {
+    "name": "White porcelain / ceramic vase body",
+    "appearances": [
+     {
+      "where": "Intact vase exterior and rim before falling",
+      "panels": "image1 #1; image2 #1-#2",
+      "colour": "Ivory to cool white, with pale gray shaded areas",
+      "opacity": "opaque",
+      "reads_as": "ceramic"
+     },
+     {
+      "where": "Large broken body sections and exposed fracture edges during impact",
+      "panels": "image1 #2-#3; image2 #3-#4",
+      "colour": "White exterior; pale cool gray to blue-gray interior surfaces in shadow",
+      "opacity": "opaque",
+      "reads_as": "ceramic"
+     },
+     {
+      "where": "Scattered fragments, including undecorated inward-facing surfaces",
+      "panels": "image1 #2-#4; image2 #3-#6",
+      "colour": "White to light gray, with darker gray undersides and shadows",
+      "opacity": "opaque",
+      "reads_as": "ceramic"
+     },
+     {
+      "where": "Remaining cup-shaped base and attached wall sections near the pedestal",
+      "panels": "image1 #4; image2 #5-#6",
+      "colour": "White to ivory exterior and pale gray interior",
+      "opacity": "opaque",
+      "reads_as": "ceramic"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Blue ceramic decoration",
+    "appearances": [
+     {
+      "where": "Floral marks, fine stems, and circumferential bands on the intact vase",
+      "panels": "image1 #1; image2 #1-#2",
+      "colour": "Medium to dark blue, with softer pale-blue marks",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Decoration retained on outward-facing broken body sections and scattered shards",
+      "panels": "image1 #2-#4; image2 #3-#6",
+      "colour": "The same medium to dark blue, locally lighter with lighting and viewing angle",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Wood or wood veneer on the display pedestal",
+    "appearances": [
+     {
+      "where": "Pedestal faces and visible top edges before impact",
+      "panels": "image1 #1; image2 #1-#2",
+      "colour": "Warm orange-brown with darker brown vertical grain",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Pedestal beside the impacting vase and settled fragments",
+      "panels": "image1 #2-#4; image2 #3-#6",
+      "colour": "Warm orange-brown, with darker shaded faces and grain",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Polished patterned floor material",
+    "appearances": [
+     {
+      "where": "Floor around the pedestal before and during impact",
+      "panels": "image1 #2-#3; image2 #3-#4",
+      "colour": "Light to medium cool gray with darker irregular gray veining and pale reflections",
+      "opacity": "opaque",
+      "reads_as": "other"
+     },
+     {
+      "where": "Floor beneath the settled ceramic debris",
+      "panels": "image1 #4; image2 #5-#6",
+      "colour": "The same cool gray patterned surface, with white shard reflections and dark contact shadows",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Gray architectural framing and trim",
+    "appearances": [
+     {
+      "where": "Vertical posts, lintels, and rectangular background frames",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Medium gray to charcoal, with lighter gray illuminated edges",
+      "opacity": "opaque",
+      "reads_as": "metal"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Light architectural wall finish",
+    "appearances": [
+     {
+      "where": "Light wall panels between and behind the gray structural frames",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Cream to beige, becoming muted gray-beige in shadow",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   },
+   {
+    "name": "Brown architectural wall panels",
+    "appearances": [
+     {
+      "where": "Fixed brown background panels and horizontal wall sections",
+      "panels": "image1 #1-#4; image2 #1-#6",
+      "colour": "Muted reddish brown to dark warm brown",
+      "opacity": "opaque",
+      "reads_as": "other"
+     }
+    ],
+    "continuity_break": false,
+    "break_kind": "none",
+    "break_evidence": ""
+   }
+  ]
+ },
+ "evidence": [
+  "$ARGUS_ARTIFACTS/argus_v64_vase_shatter_r1_m2/substance_detail.jpg",
+  "$ARGUS_ARTIFACTS/argus_v64_vase_shatter_r1_m2/substance_timeline.jpg"
+ ],
+ "sources": [
+  {
+   "url": "https://filmlifestyle.com/continuity-error-in-film/",
+   "quote": "A continuity error in film occurs when there's an inconsistency in the story or visual elements from one scene to the next."
+  },
+  {
+   "url": "https://blog.studiovity.com/script-supervisor-role-in-film-production/",
+   "quote": "Similarly, the level of liquid in a glass must remain consistent."
+  },
+  {
+   "url": "https://www.keheka.com/tech-check-checklist/",
+   "quote": "Check that the overall look, CG lineup, colour grading, positioning and timing of elements, haze level, and any other specific characteristics are all matching up with the hero/reference shot."
+  },
+  {
+   "url": "https://3dmodelingservice.com/material-and-texture-tips-for-realistic-renders/",
+   "quote": "Color liquids and tinted glass through absorption or volume color, not through the surface color, so thicker areas look deeper."
+  }
+ ]
+}

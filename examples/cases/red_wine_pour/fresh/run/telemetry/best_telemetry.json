@@ -1,0 +1,6106 @@
+{
+ "version": "6.3",
+ "fps": 24.0,
+ "frame_count": 240,
+ "missing_intervals": [],
+ "rows": [
+  {
+   "frame": 1,
+   "luma_mean": 17.7373,
+   "mad_full": null,
+   "mad_center": null,
+   "activity_diff": null,
+   "bridge_diff": null,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 1,
+   "pop_score": null
+  },
+  {
+   "frame": 2,
+   "luma_mean": 17.8225,
+   "mad_full": 0.479,
+   "mad_center": 1.0225,
+   "activity_diff": null,
+   "bridge_diff": 0.4942,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 1,
+   "pop_score": 0.6861
+  },
+  {
+   "frame": 3,
+   "luma_mean": 17.8698,
+   "mad_full": 0.5817,
+   "mad_center": 0.9323,
+   "activity_diff": null,
+   "bridge_diff": 0.504,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 1,
+   "pop_score": 0.5553
+  },
+  {
+   "frame": 4,
+   "luma_mean": 17.8835,
+   "mad_full": 0.6191,
+   "mad_center": 0.9905,
+   "activity_diff": null,
+   "bridge_diff": 0.5211,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 5,
+   "pop_score": 0.6336
+  },
+  {
+   "frame": 5,
+   "luma_mean": 17.9537,
+   "mad_full": 0.6413,
+   "mad_center": 1.3386,
+   "activity_diff": null,
+   "bridge_diff": 0.5502,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 5,
+   "pop_score": 0.9101
+  },
+  {
+   "frame": 6,
+   "luma_mean": 17.9422,
+   "mad_full": 0.701,
+   "mad_center": 1.7275,
+   "activity_diff": null,
+   "bridge_diff": 0.5486,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 5,
+   "pop_score": 1.2828
+  },
+  {
+   "frame": 7,
+   "luma_mean": 17.957,
+   "mad_full": 0.6434,
+   "mad_center": 1.5939,
+   "activity_diff": null,
+   "bridge_diff": 0.5325,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 5,
+   "pop_score": 0.9791
+  },
+  {
+   "frame": 8,
+   "luma_mean": 18.0578,
+   "mad_full": 0.7466,
+   "mad_center": 2.0332,
+   "activity_diff": null,
+   "bridge_diff": 0.5627,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 9,
+   "pop_score": 1.4573
+  },
+  {
+   "frame": 9,
+   "luma_mean": 18.1529,
+   "mad_full": 0.8666,
+   "mad_center": 2.4114,
+   "activity_diff": null,
+   "bridge_diff": 0.5771,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 9,
+   "pop_score": 1.7757
+  },
+  {
+   "frame": 10,
+   "luma_mean": 18.0087,
+   "mad_full": 0.8982,
+   "mad_center": 2.3173,
+   "activity_diff": null,
+   "bridge_diff": 0.6126,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 9,
+   "pop_score": 1.7536
+  },
+  {
+   "frame": 11,
+   "luma_mean": 18.0175,
+   "mad_full": 0.6988,
+   "mad_center": 1.5034,
+   "activity_diff": null,
+   "bridge_diff": 0.463,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 9,
+   "pop_score": 0.8718
+  },
+  {
+   "frame": 12,
+   "luma_mean": 18.0164,
+   "mad_full": 0.6679,
+   "mad_center": 1.4069,
+   "activity_diff": null,
+   "bridge_diff": 0.4288,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 13,
+   "pop_score": 0.8341
+  },
+  {
+   "frame": 13,
+   "luma_mean": 18.0255,
+   "mad_full": 0.6494,
+   "mad_center": 1.3555,
+   "activity_diff": 0.017361,
+   "bridge_diff": 0.4229,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 13,
+   "pop_score": 0.7765
+  },
+  {
+   "frame": 14,
+   "luma_mean": 18.0273,
+   "mad_full": 0.6596,
+   "mad_center": 1.3876,
+   "activity_diff": 0.017554,
+   "bridge_diff": 0.4527,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 13,
+   "pop_score": 0.788
+  },
+  {
+   "frame": 15,
+   "luma_mean": 18.0487,
+   "mad_full": 0.6682,
+   "mad_center": 1.4446,
+   "activity_diff": 0.016011,
+   "bridge_diff": 0.4726,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 13,
+   "pop_score": 0.9392
+  },
+  {
+   "frame": 16,
+   "luma_mean": 18.0478,
+   "mad_full": 0.7077,
+   "mad_center": 1.5769,
+   "activity_diff": 0.017168,
+   "bridge_diff": 0.4629,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8500000238418579,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 17,
+   "pop_score": 0.9618
+  },
+  {
+   "frame": 17,
+   "luma_mean": 18.0274,
+   "mad_full": 0.6926,
+   "mad_center": 1.5104,
+   "activity_diff": 0.017168,
+   "bridge_diff": 0.4507,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 17,
+   "pop_score": 0.8569
+  },
+  {
+   "frame": 18,
+   "luma_mean": 18.0089,
+   "mad_full": 0.7097,
+   "mad_center": 1.6264,
+   "activity_diff": 0.015432,
+   "bridge_diff": 0.4624,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 17,
+   "pop_score": 0.9545
+  },
+  {
+   "frame": 19,
+   "luma_mean": 18.016,
+   "mad_full": 0.7195,
+   "mad_center": 1.6233,
+   "activity_diff": 0.016782,
+   "bridge_diff": 0.4856,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 17,
+   "pop_score": 0.9211
+  },
+  {
+   "frame": 20,
+   "luma_mean": 18.0064,
+   "mad_full": 0.7374,
+   "mad_center": 1.6627,
+   "activity_diff": 0.020255,
+   "bridge_diff": 0.4816,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 21,
+   "pop_score": 0.9412
+  },
+  {
+   "frame": 21,
+   "luma_mean": 18.0011,
+   "mad_full": 0.7404,
+   "mad_center": 1.6605,
+   "activity_diff": 0.022762,
+   "bridge_diff": 0.4897,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 21,
+   "pop_score": 0.9846
+  },
+  {
+   "frame": 22,
+   "luma_mean": 18.005,
+   "mad_full": 0.7387,
+   "mad_center": 1.7003,
+   "activity_diff": 0.019869,
+   "bridge_diff": 0.4839,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 21,
+   "pop_score": 0.9566
+  },
+  {
+   "frame": 23,
+   "luma_mean": 18.024,
+   "mad_full": 0.7329,
+   "mad_center": 1.6753,
+   "activity_diff": 0.021605,
+   "bridge_diff": 0.4955,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 21,
+   "pop_score": 0.9335
+  },
+  {
+   "frame": 24,
+   "luma_mean": 18.0341,
+   "mad_full": 0.7416,
+   "mad_center": 1.7239,
+   "activity_diff": 0.022569,
+   "bridge_diff": 0.4772,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3042,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 25,
+   "pop_score": 0.981
+  },
+  {
+   "frame": 25,
+   "luma_mean": 18.0333,
+   "mad_full": 0.7377,
+   "mad_center": 1.7016,
+   "activity_diff": 0.023727,
+   "bridge_diff": 0.4565,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3042,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 25,
+   "pop_score": 0.9622
+  },
+  {
+   "frame": 26,
+   "luma_mean": 18.0491,
+   "mad_full": 0.7453,
+   "mad_center": 1.7603,
+   "activity_diff": 0.025077,
+   "bridge_diff": 0.4929,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3042,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 25,
+   "pop_score": 0.9575
+  },
+  {
+   "frame": 27,
+   "luma_mean": 18.0254,
+   "mad_full": 0.7622,
+   "mad_center": 1.8132,
+   "activity_diff": 0.025463,
+   "bridge_diff": 0.5089,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3042,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 25,
+   "pop_score": 0.9964
+  },
+  {
+   "frame": 28,
+   "luma_mean": 18.0392,
+   "mad_full": 0.8038,
+   "mad_center": 1.9908,
+   "activity_diff": 0.024306,
+   "bridge_diff": 0.5203,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3042,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 29,
+   "pop_score": 1.0363
+  },
+  {
+   "frame": 29,
+   "luma_mean": 18.0644,
+   "mad_full": 0.8159,
+   "mad_center": 2.0165,
+   "activity_diff": 0.026042,
+   "bridge_diff": 0.5306,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3042,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 29,
+   "pop_score": 1.0234
+  },
+  {
+   "frame": 30,
+   "luma_mean": 18.0685,
+   "mad_full": 0.8202,
+   "mad_center": 2.0631,
+   "activity_diff": 0.028742,
+   "bridge_diff": 0.5437,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3042,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 29,
+   "pop_score": 1.0138
+  },
+  {
+   "frame": 31,
+   "luma_mean": 18.052,
+   "mad_full": 0.8321,
+   "mad_center": 2.0682,
+   "activity_diff": 0.027971,
+   "bridge_diff": 0.5466,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3042,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 29,
+   "pop_score": 1.0647
+  },
+  {
+   "frame": 32,
+   "luma_mean": 18.0289,
+   "mad_full": 0.8511,
+   "mad_center": 2.1611,
+   "activity_diff": 0.027971,
+   "bridge_diff": 0.5463,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 33,
+   "pop_score": 1.1161
+  },
+  {
+   "frame": 33,
+   "luma_mean": 18.0454,
+   "mad_full": 0.8585,
+   "mad_center": 2.1798,
+   "activity_diff": 0.03125,
+   "bridge_diff": 0.5428,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 33,
+   "pop_score": 0.965
+  },
+  {
+   "frame": 34,
+   "luma_mean": 18.0763,
+   "mad_full": 0.8712,
+   "mad_center": 2.227,
+   "activity_diff": 0.032793,
+   "bridge_diff": 0.5519,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 33,
+   "pop_score": 0.9384
+  },
+  {
+   "frame": 35,
+   "luma_mean": 18.1214,
+   "mad_full": 0.8915,
+   "mad_center": 2.3206,
+   "activity_diff": 0.034144,
+   "bridge_diff": 0.5514,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 33,
+   "pop_score": 1.0806
+  },
+  {
+   "frame": 36,
+   "luma_mean": 18.1059,
+   "mad_full": 0.888,
+   "mad_center": 2.3042,
+   "activity_diff": 0.032793,
+   "bridge_diff": 0.5735,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 37,
+   "pop_score": 1.0437
+  },
+  {
+   "frame": 37,
+   "luma_mean": 18.1083,
+   "mad_full": 0.8924,
+   "mad_center": 2.3293,
+   "activity_diff": 0.033758,
+   "bridge_diff": 0.5795,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 37,
+   "pop_score": 1.0412
+  },
+  {
+   "frame": 38,
+   "luma_mean": 18.085,
+   "mad_full": 0.8624,
+   "mad_center": 2.1764,
+   "activity_diff": 0.032986,
+   "bridge_diff": 0.5646,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8399999737739563,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 37,
+   "pop_score": 1.0086
+  },
+  {
+   "frame": 39,
+   "luma_mean": 18.0624,
+   "mad_full": 0.8642,
+   "mad_center": 2.2152,
+   "activity_diff": 0.033758,
+   "bridge_diff": 0.5721,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 37,
+   "pop_score": 1.0104
+  },
+  {
+   "frame": 40,
+   "luma_mean": 18.0634,
+   "mad_full": 0.8705,
+   "mad_center": 2.243,
+   "activity_diff": 0.033758,
+   "bridge_diff": 0.5777,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     16.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 41,
+   "pop_score": 0.9678
+  },
+  {
+   "frame": 41,
+   "luma_mean": 18.051,
+   "mad_full": 0.872,
+   "mad_center": 2.2301,
+   "activity_diff": 0.034144,
+   "bridge_diff": 0.5609,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 41,
+   "pop_score": 0.9894
+  },
+  {
+   "frame": 42,
+   "luma_mean": 18.0981,
+   "mad_full": 0.9023,
+   "mad_center": 2.3621,
+   "activity_diff": 0.034915,
+   "bridge_diff": 0.5754,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 41,
+   "pop_score": 1.0264
+  },
+  {
+   "frame": 43,
+   "luma_mean": 18.097,
+   "mad_full": 0.8862,
+   "mad_center": 2.2869,
+   "activity_diff": 0.036458,
+   "bridge_diff": 0.5572,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8199999928474426,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 41,
+   "pop_score": 0.935
+  },
+  {
+   "frame": 44,
+   "luma_mean": 18.1169,
+   "mad_full": 0.8845,
+   "mad_center": 2.2896,
+   "activity_diff": 0.035301,
+   "bridge_diff": 0.5603,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 45,
+   "pop_score": 1.0077
+  },
+  {
+   "frame": 45,
+   "luma_mean": 18.1166,
+   "mad_full": 0.906,
+   "mad_center": 2.3561,
+   "activity_diff": 0.032215,
+   "bridge_diff": 0.5817,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 45,
+   "pop_score": 0.9643
+  },
+  {
+   "frame": 46,
+   "luma_mean": 18.0976,
+   "mad_full": 0.9181,
+   "mad_center": 2.4002,
+   "activity_diff": 0.032986,
+   "bridge_diff": 0.5712,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 45,
+   "pop_score": 0.996
+  },
+  {
+   "frame": 47,
+   "luma_mean": 18.129,
+   "mad_full": 0.9474,
+   "mad_center": 2.5103,
+   "activity_diff": 0.034144,
+   "bridge_diff": 0.5707,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3159,
+    "Lab": [
+     0.9200000166893005,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 45,
+   "pop_score": 1.0441
+  },
+  {
+   "frame": 48,
+   "luma_mean": 18.1208,
+   "mad_full": 0.962,
+   "mad_center": 2.5543,
+   "activity_diff": 0.034722,
+   "bridge_diff": 0.6031,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3042,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 49,
+   "pop_score": 0.9985
+  },
+  {
+   "frame": 49,
+   "luma_mean": 18.0943,
+   "mad_full": 0.9739,
+   "mad_center": 2.6007,
+   "activity_diff": 0.033951,
+   "bridge_diff": 0.61,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3042,
+    "Lab": [
+     0.8799999952316284,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     16.36400032043457,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 49,
+   "pop_score": 1.0477
+  },
+  {
+   "frame": 50,
+   "luma_mean": 18.1185,
+   "mad_full": 0.9327,
+   "mad_center": 2.4239,
+   "activity_diff": 0.035108,
+   "bridge_diff": 0.5982,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3042,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     16.905000686645508,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 49,
+   "pop_score": 0.9856
+  },
+  {
+   "frame": 51,
+   "luma_mean": 18.1095,
+   "mad_full": 0.948,
+   "mad_center": 2.4788,
+   "activity_diff": 0.032022,
+   "bridge_diff": 0.5953,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3042,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     16.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 49,
+   "pop_score": 1.006
+  },
+  {
+   "frame": 52,
+   "luma_mean": 18.1147,
+   "mad_full": 0.9415,
+   "mad_center": 2.4318,
+   "activity_diff": 0.0326,
+   "bridge_diff": 0.6155,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.8700000047683716,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 53,
+   "pop_score": 0.9189
+  },
+  {
+   "frame": 53,
+   "luma_mean": 18.1153,
+   "mad_full": 0.9892,
+   "mad_center": 2.599,
+   "activity_diff": 0.032793,
+   "bridge_diff": 0.6161,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 53,
+   "pop_score": 1.0022
+  },
+  {
+   "frame": 54,
+   "luma_mean": 18.1216,
+   "mad_full": 0.9849,
+   "mad_center": 2.5844,
+   "activity_diff": 0.035108,
+   "bridge_diff": 0.6,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 53,
+   "pop_score": 0.9867
+  },
+  {
+   "frame": 55,
+   "luma_mean": 18.0967,
+   "mad_full": 0.978,
+   "mad_center": 2.5645,
+   "activity_diff": 0.03588,
+   "bridge_diff": 0.6034,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.8799999952316284,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.01600000075995922
+    ]
+   },
+   "projection_frame": 53,
+   "pop_score": 1.015
+  },
+  {
+   "frame": 56,
+   "luma_mean": 18.1227,
+   "mad_full": 0.9842,
+   "mad_center": 2.5415,
+   "activity_diff": 0.036844,
+   "bridge_diff": 0.627,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9200000166893005,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 57,
+   "pop_score": 0.9522
+  },
+  {
+   "frame": 57,
+   "luma_mean": 18.0832,
+   "mad_full": 0.9919,
+   "mad_center": 2.5729,
+   "activity_diff": 0.036458,
+   "bridge_diff": 0.6385,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.8799999952316284,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 57,
+   "pop_score": 1.0026
+  },
+  {
+   "frame": 58,
+   "luma_mean": 18.1155,
+   "mad_full": 1.0236,
+   "mad_center": 2.6831,
+   "activity_diff": 0.036844,
+   "bridge_diff": 0.6592,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 57,
+   "pop_score": 1.0738
+  },
+  {
+   "frame": 59,
+   "luma_mean": 18.0938,
+   "mad_full": 1.0209,
+   "mad_center": 2.683,
+   "activity_diff": 0.039931,
+   "bridge_diff": 0.6644,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 57,
+   "pop_score": 1.0734
+  },
+  {
+   "frame": 60,
+   "luma_mean": 18.1155,
+   "mad_full": 1.0288,
+   "mad_center": 2.689,
+   "activity_diff": 0.041088,
+   "bridge_diff": 0.6694,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9200000166893005,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 61,
+   "pop_score": 1.087
+  },
+  {
+   "frame": 61,
+   "luma_mean": 18.126,
+   "mad_full": 1.0096,
+   "mad_center": 2.6231,
+   "activity_diff": 0.037616,
+   "bridge_diff": 0.6432,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9100000262260437,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 61,
+   "pop_score": 0.9919
+  },
+  {
+   "frame": 62,
+   "luma_mean": 18.1392,
+   "mad_full": 1.0119,
+   "mad_center": 2.6429,
+   "activity_diff": 0.039931,
+   "bridge_diff": 0.6372,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.8700000047683716,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 61,
+   "pop_score": 1.0329
+  },
+  {
+   "frame": 63,
+   "luma_mean": 18.0979,
+   "mad_full": 1.0094,
+   "mad_center": 2.6235,
+   "activity_diff": 0.039738,
+   "bridge_diff": 0.6566,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.8799999952316284,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 61,
+   "pop_score": 0.984
+  },
+  {
+   "frame": 64,
+   "luma_mean": 18.1022,
+   "mad_full": 1.0042,
+   "mad_center": 2.5934,
+   "activity_diff": 0.04186,
+   "bridge_diff": 0.653,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.8799999952316284,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 65,
+   "pop_score": 0.9621
+  },
+  {
+   "frame": 65,
+   "luma_mean": 18.1052,
+   "mad_full": 1.0038,
+   "mad_center": 2.5573,
+   "activity_diff": 0.04186,
+   "bridge_diff": 0.6626,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.8600000143051147,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 65,
+   "pop_score": 0.9605
+  },
+  {
+   "frame": 66,
+   "luma_mean": 18.0888,
+   "mad_full": 1.0054,
+   "mad_center": 2.6005,
+   "activity_diff": 0.042052,
+   "bridge_diff": 0.6702,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9200000166893005,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 65,
+   "pop_score": 1.0158
+  },
+  {
+   "frame": 67,
+   "luma_mean": 18.0953,
+   "mad_full": 1.0351,
+   "mad_center": 2.7156,
+   "activity_diff": 0.041474,
+   "bridge_diff": 0.6688,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.8899999856948853,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 65,
+   "pop_score": 1.0512
+  },
+  {
+   "frame": 68,
+   "luma_mean": 18.0742,
+   "mad_full": 1.0329,
+   "mad_center": 2.6618,
+   "activity_diff": 0.04456,
+   "bridge_diff": 0.6688,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9200000166893005,
+     0.5400000214576721,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 69,
+   "pop_score": 1.0065
+  },
+  {
+   "frame": 69,
+   "luma_mean": 18.0973,
+   "mad_full": 1.0251,
+   "mad_center": 2.6478,
+   "activity_diff": 0.046682,
+   "bridge_diff": 0.6775,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9200000166893005,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 69,
+   "pop_score": 1.0099
+  },
+  {
+   "frame": 70,
+   "luma_mean": 18.08,
+   "mad_full": 1.0378,
+   "mad_center": 2.696,
+   "activity_diff": 0.045139,
+   "bridge_diff": 0.6597,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9200000166893005,
+     0.6399999856948853,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 69,
+   "pop_score": 1.0344
+  },
+  {
+   "frame": 71,
+   "luma_mean": 18.0808,
+   "mad_full": 1.0365,
+   "mad_center": 2.6994,
+   "activity_diff": 0.04784,
+   "bridge_diff": 0.6978,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9200000166893005,
+     0.6100000143051147,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 69,
+   "pop_score": 1.0582
+  },
+  {
+   "frame": 72,
+   "luma_mean": 18.0651,
+   "mad_full": 1.0088,
+   "mad_center": 2.5784,
+   "activity_diff": 0.048225,
+   "bridge_diff": 0.6748,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.8700000047683716,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     16.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 73,
+   "pop_score": 1.009
+  },
+  {
+   "frame": 73,
+   "luma_mean": 18.0714,
+   "mad_full": 1.0289,
+   "mad_center": 2.6355,
+   "activity_diff": 0.050926,
+   "bridge_diff": 0.6669,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9200000166893005,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 73,
+   "pop_score": 0.9785
+  },
+  {
+   "frame": 74,
+   "luma_mean": 18.0627,
+   "mad_full": 1.0263,
+   "mad_center": 2.6135,
+   "activity_diff": 0.051312,
+   "bridge_diff": 0.6649,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.8799999952316284,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 73,
+   "pop_score": 0.9493
+  },
+  {
+   "frame": 75,
+   "luma_mean": 18.0579,
+   "mad_full": 1.031,
+   "mad_center": 2.628,
+   "activity_diff": 0.053434,
+   "bridge_diff": 0.6655,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9200000166893005,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 73,
+   "pop_score": 0.9914
+  },
+  {
+   "frame": 76,
+   "luma_mean": 18.0844,
+   "mad_full": 1.0413,
+   "mad_center": 2.6901,
+   "activity_diff": 0.051505,
+   "bridge_diff": 0.6775,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9200000166893005,
+     0.5299999713897705,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 77,
+   "pop_score": 0.9554
+  },
+  {
+   "frame": 77,
+   "luma_mean": 18.1035,
+   "mad_full": 1.0576,
+   "mad_center": 2.691,
+   "activity_diff": 0.050347,
+   "bridge_diff": 0.6671,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.8799999952316284,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.895000457763672,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 77,
+   "pop_score": 0.9763
+  },
+  {
+   "frame": 78,
+   "luma_mean": 18.1111,
+   "mad_full": 1.053,
+   "mad_center": 2.7251,
+   "activity_diff": 0.053627,
+   "bridge_diff": 0.6869,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.8799999952316284,
+     0.5199999809265137,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 77,
+   "pop_score": 0.9668
+  },
+  {
+   "frame": 79,
+   "luma_mean": 18.1263,
+   "mad_full": 1.0758,
+   "mad_center": 2.8375,
+   "activity_diff": 0.05054,
+   "bridge_diff": 0.7091,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9200000166893005,
+     0.5899999737739563,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 77,
+   "pop_score": 1.0232
+  },
+  {
+   "frame": 80,
+   "luma_mean": 18.1434,
+   "mad_full": 1.0855,
+   "mad_center": 2.8613,
+   "activity_diff": 0.051119,
+   "bridge_diff": 0.6926,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9200000166893005,
+     0.6399999856948853,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 81,
+   "pop_score": 1.0542
+  },
+  {
+   "frame": 81,
+   "luma_mean": 18.1318,
+   "mad_full": 1.0718,
+   "mad_center": 2.824,
+   "activity_diff": 0.048997,
+   "bridge_diff": 0.6891,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9200000166893005,
+     0.6399999856948853,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 81,
+   "pop_score": 1.0133
+  },
+  {
+   "frame": 82,
+   "luma_mean": 18.1371,
+   "mad_full": 1.0697,
+   "mad_center": 2.8244,
+   "activity_diff": 0.052855,
+   "bridge_diff": 0.6932,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.8999999761581421,
+     0.6399999856948853,
+     0.2800000011920929
+    ],
+    "HSV": [
+     16.66699981689453,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 81,
+   "pop_score": 0.9876
+  },
+  {
+   "frame": 83,
+   "luma_mean": 18.1556,
+   "mad_full": 1.0636,
+   "mad_center": 2.795,
+   "activity_diff": 0.05189,
+   "bridge_diff": 0.662,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9300000071525574,
+     0.5899999737739563,
+     0.2800000011920929
+    ],
+    "HSV": [
+     16.36400032043457,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 81,
+   "pop_score": 0.9502
+  },
+  {
+   "frame": 84,
+   "luma_mean": 18.1639,
+   "mad_full": 1.0508,
+   "mad_center": 2.7403,
+   "activity_diff": 0.050926,
+   "bridge_diff": 0.6913,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9800000190734863,
+     0.6399999856948853,
+     0.2800000011920929
+    ],
+    "HSV": [
+     16.36400032043457,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 85,
+   "pop_score": 0.9624
+  },
+  {
+   "frame": 85,
+   "luma_mean": 18.1623,
+   "mad_full": 1.0785,
+   "mad_center": 2.805,
+   "activity_diff": 0.048804,
+   "bridge_diff": 0.694,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9900000095367432,
+     0.6399999856948853,
+     0.2800000011920929
+    ],
+    "HSV": [
+     16.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 85,
+   "pop_score": 0.9934
+  },
+  {
+   "frame": 86,
+   "luma_mean": 18.1811,
+   "mad_full": 1.0906,
+   "mad_center": 2.8824,
+   "activity_diff": 0.049961,
+   "bridge_diff": 0.7294,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     1.0099999904632568,
+     0.6399999856948853,
+     0.2800000011920929
+    ],
+    "HSV": [
+     16.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 85,
+   "pop_score": 0.9853
+  },
+  {
+   "frame": 87,
+   "luma_mean": 18.1908,
+   "mad_full": 1.1057,
+   "mad_center": 2.9288,
+   "activity_diff": 0.05054,
+   "bridge_diff": 0.7153,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3068,
+    "Lab": [
+     0.9200000166893005,
+     0.6399999856948853,
+     0.2800000011920929
+    ],
+    "HSV": [
+     16.36400032043457,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 85,
+   "pop_score": 1.0923
+  },
+  {
+   "frame": 88,
+   "luma_mean": 18.1992,
+   "mad_full": 1.0829,
+   "mad_center": 2.8549,
+   "activity_diff": 0.050926,
+   "bridge_diff": 0.7213,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3094,
+    "Lab": [
+     1.0399999618530273,
+     0.6399999856948853,
+     0.2800000011920929
+    ],
+    "HSV": [
+     16.36400032043457,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 89,
+   "pop_score": 1.0035
+  },
+  {
+   "frame": 89,
+   "luma_mean": 18.2017,
+   "mad_full": 1.0971,
+   "mad_center": 2.9234,
+   "activity_diff": 0.048611,
+   "bridge_diff": 0.7078,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3094,
+    "Lab": [
+     0.9800000190734863,
+     0.6399999856948853,
+     0.2800000011920929
+    ],
+    "HSV": [
+     17.14299964904785,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 89,
+   "pop_score": 1.0169
+  },
+  {
+   "frame": 90,
+   "luma_mean": 18.1994,
+   "mad_full": 1.0962,
+   "mad_center": 2.9395,
+   "activity_diff": 0.052083,
+   "bridge_diff": 0.7134,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3094,
+    "Lab": [
+     1.0700000524520874,
+     0.6399999856948853,
+     0.28999999165534973
+    ],
+    "HSV": [
+     16.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 89,
+   "pop_score": 1.0268
+  },
+  {
+   "frame": 91,
+   "luma_mean": 18.2146,
+   "mad_full": 1.1173,
+   "mad_center": 2.9977,
+   "activity_diff": 0.049769,
+   "bridge_diff": 0.748,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3094,
+    "Lab": [
+     1.0099999904632568,
+     0.6399999856948853,
+     0.3400000035762787
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 89,
+   "pop_score": 1.0708
+  },
+  {
+   "frame": 92,
+   "luma_mean": 18.2268,
+   "mad_full": 1.0923,
+   "mad_center": 2.9338,
+   "activity_diff": 0.05054,
+   "bridge_diff": 0.7032,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3094,
+    "Lab": [
+     1.0700000524520874,
+     0.6399999856948853,
+     0.3700000047683716
+    ],
+    "HSV": [
+     16.36400032043457,
+     0.5,
+     0.024000000208616257
+    ]
+   },
+   "projection_frame": 93,
+   "pop_score": 0.9921
+  },
+  {
+   "frame": 93,
+   "luma_mean": 18.2187,
+   "mad_full": 1.0766,
+   "mad_center": 2.8891,
+   "activity_diff": 0.047261,
+   "bridge_diff": 0.6872,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3094,
+    "Lab": [
+     1.0700000524520874,
+     0.6399999856948853,
+     0.2800000011920929
+    ],
+    "HSV": [
+     16.0,
+     0.5,
+     0.024000000208616257
+    ]
+   },
+   "projection_frame": 93,
+   "pop_score": 1.0001
+  },
+  {
+   "frame": 94,
+   "luma_mean": 18.2299,
+   "mad_full": 1.0503,
+   "mad_center": 2.7934,
+   "activity_diff": 0.051505,
+   "bridge_diff": 0.6953,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3094,
+    "Lab": [
+     1.0399999618530273,
+     0.6399999856948853,
+     0.2800000011920929
+    ],
+    "HSV": [
+     16.66699981689453,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 93,
+   "pop_score": 0.9631
+  },
+  {
+   "frame": 95,
+   "luma_mean": 18.235,
+   "mad_full": 1.0573,
+   "mad_center": 2.8141,
+   "activity_diff": 0.052276,
+   "bridge_diff": 0.7126,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3094,
+    "Lab": [
+     1.0399999618530273,
+     0.6399999856948853,
+     0.2800000011920929
+    ],
+    "HSV": [
+     16.36400032043457,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 93,
+   "pop_score": 0.9414
+  },
+  {
+   "frame": 96,
+   "luma_mean": 18.1912,
+   "mad_full": 1.0733,
+   "mad_center": 2.8605,
+   "activity_diff": 0.052662,
+   "bridge_diff": 0.7296,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3094,
+    "Lab": [
+     1.0399999618530273,
+     0.6399999856948853,
+     0.2800000011920929
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 97,
+   "pop_score": 0.9963
+  },
+  {
+   "frame": 97,
+   "luma_mean": 18.2041,
+   "mad_full": 1.0604,
+   "mad_center": 2.8025,
+   "activity_diff": 0.050154,
+   "bridge_diff": 0.7027,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3094,
+    "Lab": [
+     1.0700000524520874,
+     0.6399999856948853,
+     0.3799999952316284
+    ],
+    "HSV": [
+     16.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 97,
+   "pop_score": 1.0077
+  },
+  {
+   "frame": 98,
+   "luma_mean": 18.2114,
+   "mad_full": 1.061,
+   "mad_center": 2.8189,
+   "activity_diff": 0.052083,
+   "bridge_diff": 0.692,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3094,
+    "Lab": [
+     1.059999942779541,
+     0.6399999856948853,
+     0.3799999952316284
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.019999999552965164
+    ]
+   },
+   "projection_frame": 97,
+   "pop_score": 0.948
+  },
+  {
+   "frame": 99,
+   "luma_mean": 18.2099,
+   "mad_full": 1.0664,
+   "mad_center": 2.857,
+   "activity_diff": 0.050347,
+   "bridge_diff": 0.6977,
+   "colour": {
+    "source": "Hand-blown crystal decanter | 25 cm",
+    "method": "interior region proxy",
+    "count": 3094,
+    "Lab": [
+     1.0700000524520874,
+     0.6399999856948853,
+     0.3799999952316284
+    ],
+    "HSV": [
+     15.0,
+     0.5,
+     0.024000000208616257
+    ]
+   },
+   "projection_frame": 97,
+   "pop_score": 0.9702
+  },
+  {
+   "frame": 100,
+   "luma_mean": 18.2306,
+   "mad_full": 1.0618,
+   "mad_center": 2.863,
+   "activity_diff": 0.050926,
+   "bridge_diff": 0.7053,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3075,
+    "Lab": [
+     5.150000095367432,
+     5.159999847412109,
+     4.409999847412109
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 101,
+   "pop_score": 0.9973
+  },
+  {
+   "frame": 101,
+   "luma_mean": 18.2214,
+   "mad_full": 1.0674,
+   "mad_center": 2.8397,
+   "activity_diff": 0.05054,
+   "bridge_diff": 0.6968,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3075,
+    "Lab": [
+     5.150000095367432,
+     5.050000190734863,
+     4.409999847412109
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 101,
+   "pop_score": 0.97
+  },
+  {
+   "frame": 102,
+   "luma_mean": 18.224,
+   "mad_full": 1.061,
+   "mad_center": 2.8065,
+   "activity_diff": 0.049576,
+   "bridge_diff": 0.7076,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3075,
+    "Lab": [
+     5.150000095367432,
+     5.159999847412109,
+     4.409999847412109
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.11400000005960464
+    ]
+   },
+   "projection_frame": 101,
+   "pop_score": 0.9633
+  },
+  {
+   "frame": 103,
+   "luma_mean": 18.2213,
+   "mad_full": 1.0637,
+   "mad_center": 2.8078,
+   "activity_diff": 0.048032,
+   "bridge_diff": 0.7334,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3075,
+    "Lab": [
+     4.940000057220459,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 101,
+   "pop_score": 0.962
+  },
+  {
+   "frame": 104,
+   "luma_mean": 18.2675,
+   "mad_full": 1.1117,
+   "mad_center": 2.9958,
+   "activity_diff": 0.048611,
+   "bridge_diff": 0.7469,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3075,
+    "Lab": [
+     5.050000190734863,
+     5.03000020980835,
+     4.309999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 105,
+   "pop_score": 1.0557
+  },
+  {
+   "frame": 105,
+   "luma_mean": 18.2494,
+   "mad_full": 1.124,
+   "mad_center": 3.053,
+   "activity_diff": 0.049769,
+   "bridge_diff": 0.7431,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3075,
+    "Lab": [
+     5.150000095367432,
+     5.159999847412109,
+     4.409999847412109
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.11400000005960464
+    ]
+   },
+   "projection_frame": 105,
+   "pop_score": 1.0271
+  },
+  {
+   "frame": 106,
+   "luma_mean": 18.2569,
+   "mad_full": 1.1524,
+   "mad_center": 3.1689,
+   "activity_diff": 0.048225,
+   "bridge_diff": 0.7615,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3075,
+    "Lab": [
+     4.949999809265137,
+     5.050000190734863,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 105,
+   "pop_score": 1.0869
+  },
+  {
+   "frame": 107,
+   "luma_mean": 18.2228,
+   "mad_full": 1.1423,
+   "mad_center": 3.1424,
+   "activity_diff": 0.050154,
+   "bridge_diff": 0.7574,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3075,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 105,
+   "pop_score": 1.0328
+  },
+  {
+   "frame": 108,
+   "luma_mean": 18.2329,
+   "mad_full": 1.1574,
+   "mad_center": 3.1886,
+   "activity_diff": 0.049576,
+   "bridge_diff": 0.7468,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3075,
+    "Lab": [
+     5.070000171661377,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 109,
+   "pop_score": 1.0522
+  },
+  {
+   "frame": 109,
+   "luma_mean": 18.2315,
+   "mad_full": 1.1747,
+   "mad_center": 3.2611,
+   "activity_diff": 0.053048,
+   "bridge_diff": 0.7586,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3075,
+    "Lab": [
+     4.940000057220459,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 109,
+   "pop_score": 0.9791
+  },
+  {
+   "frame": 110,
+   "luma_mean": 18.2053,
+   "mad_full": 1.1732,
+   "mad_center": 3.2582,
+   "activity_diff": 0.053627,
+   "bridge_diff": 0.7207,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3075,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 109,
+   "pop_score": 1.0017
+  },
+  {
+   "frame": 111,
+   "luma_mean": 18.2349,
+   "mad_full": 1.1611,
+   "mad_center": 3.1971,
+   "activity_diff": 0.052469,
+   "bridge_diff": 0.7462,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3075,
+    "Lab": [
+     4.940000057220459,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 109,
+   "pop_score": 0.9424
+  },
+  {
+   "frame": 112,
+   "luma_mean": 18.2193,
+   "mad_full": 1.1668,
+   "mad_center": 3.1818,
+   "activity_diff": 0.053434,
+   "bridge_diff": 0.7616,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     4.820000171661377,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 113,
+   "pop_score": 0.9513
+  },
+  {
+   "frame": 113,
+   "luma_mean": 18.2457,
+   "mad_full": 1.1717,
+   "mad_center": 3.2015,
+   "activity_diff": 0.050154,
+   "bridge_diff": 0.7558,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.949999809265137,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7409999966621399,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 113,
+   "pop_score": 0.9511
+  },
+  {
+   "frame": 114,
+   "luma_mean": 18.2541,
+   "mad_full": 1.1882,
+   "mad_center": 3.2881,
+   "activity_diff": 0.04784,
+   "bridge_diff": 0.7686,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     5.03000020980835,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.11400000005960464
+    ]
+   },
+   "projection_frame": 113,
+   "pop_score": 0.9977
+  },
+  {
+   "frame": 115,
+   "luma_mean": 18.2979,
+   "mad_full": 1.1733,
+   "mad_center": 3.2653,
+   "activity_diff": 0.051505,
+   "bridge_diff": 0.7678,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     5.150000095367432,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.11400000005960464
+    ]
+   },
+   "projection_frame": 113,
+   "pop_score": 1.0234
+  },
+  {
+   "frame": 116,
+   "luma_mean": 18.3139,
+   "mad_full": 1.1867,
+   "mad_center": 3.249,
+   "activity_diff": 0.052083,
+   "bridge_diff": 0.8109,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     5.150000095367432,
+     5.159999847412109,
+     4.28000020980835
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7409999966621399,
+     0.11400000005960464
+    ]
+   },
+   "projection_frame": 117,
+   "pop_score": 0.9956
+  },
+  {
+   "frame": 117,
+   "luma_mean": 18.3161,
+   "mad_full": 1.2085,
+   "mad_center": 3.3076,
+   "activity_diff": 0.052855,
+   "bridge_diff": 0.7904,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.940000057220459,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 117,
+   "pop_score": 1.0495
+  },
+  {
+   "frame": 118,
+   "luma_mean": 18.331,
+   "mad_full": 1.2079,
+   "mad_center": 3.3281,
+   "activity_diff": 0.049383,
+   "bridge_diff": 0.7796,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     5.050000190734863,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 117,
+   "pop_score": 0.9972
+  },
+  {
+   "frame": 119,
+   "luma_mean": 18.3674,
+   "mad_full": 1.1889,
+   "mad_center": 3.2734,
+   "activity_diff": 0.05189,
+   "bridge_diff": 0.807,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.949999809265137,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 117,
+   "pop_score": 1.0179
+  },
+  {
+   "frame": 120,
+   "luma_mean": 18.3653,
+   "mad_full": 1.2008,
+   "mad_center": 3.2877,
+   "activity_diff": 0.050926,
+   "bridge_diff": 0.775,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     5.050000190734863,
+     5.159999847412109,
+     4.409999847412109
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7409999966621399,
+     0.11400000005960464
+    ]
+   },
+   "projection_frame": 121,
+   "pop_score": 1.0092
+  },
+  {
+   "frame": 121,
+   "luma_mean": 18.303,
+   "mad_full": 1.1881,
+   "mad_center": 3.2781,
+   "activity_diff": 0.050347,
+   "bridge_diff": 0.7603,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     5.050000190734863,
+     5.159999847412109,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 121,
+   "pop_score": 0.9835
+  },
+  {
+   "frame": 122,
+   "luma_mean": 18.3825,
+   "mad_full": 1.1673,
+   "mad_center": 3.2042,
+   "activity_diff": 0.050347,
+   "bridge_diff": 0.7831,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     5.050000190734863,
+     5.050000190734863,
+     4.380000114440918
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 121,
+   "pop_score": 1.0005
+  },
+  {
+   "frame": 123,
+   "luma_mean": 18.3451,
+   "mad_full": 1.2004,
+   "mad_center": 3.2932,
+   "activity_diff": 0.05189,
+   "bridge_diff": 0.7802,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 121,
+   "pop_score": 0.9951
+  },
+  {
+   "frame": 124,
+   "luma_mean": 18.3278,
+   "mad_full": 1.2184,
+   "mad_center": 3.384,
+   "activity_diff": 0.053434,
+   "bridge_diff": 0.7864,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     5.050000190734863,
+     5.159999847412109,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 125,
+   "pop_score": 1.0418
+  },
+  {
+   "frame": 125,
+   "luma_mean": 18.3475,
+   "mad_full": 1.2268,
+   "mad_center": 3.3899,
+   "activity_diff": 0.054591,
+   "bridge_diff": 0.8221,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.119999885559082
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 125,
+   "pop_score": 0.9529
+  },
+  {
+   "frame": 126,
+   "luma_mean": 18.3482,
+   "mad_full": 1.2514,
+   "mad_center": 3.5035,
+   "activity_diff": 0.054591,
+   "bridge_diff": 0.8395,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     4.730000019073486,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 125,
+   "pop_score": 1.0363
+  },
+  {
+   "frame": 127,
+   "luma_mean": 18.3936,
+   "mad_full": 1.3105,
+   "mad_center": 3.7388,
+   "activity_diff": 0.05787,
+   "bridge_diff": 0.846,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     5.050000190734863,
+     4.840000152587891,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 125,
+   "pop_score": 1.1346
+  },
+  {
+   "frame": 128,
+   "luma_mean": 18.3585,
+   "mad_full": 1.2998,
+   "mad_center": 3.7149,
+   "activity_diff": 0.060185,
+   "bridge_diff": 0.8268,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     5.050000190734863,
+     4.909999847412109,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 129,
+   "pop_score": 1.1463
+  },
+  {
+   "frame": 129,
+   "luma_mean": 18.3664,
+   "mad_full": 1.2615,
+   "mad_center": 3.5183,
+   "activity_diff": 0.052662,
+   "bridge_diff": 0.8037,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 129,
+   "pop_score": 0.9978
+  },
+  {
+   "frame": 130,
+   "luma_mean": 18.3923,
+   "mad_full": 1.24,
+   "mad_center": 3.4284,
+   "activity_diff": 0.052469,
+   "bridge_diff": 0.7963,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     5.0,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 129,
+   "pop_score": 0.9546
+  },
+  {
+   "frame": 131,
+   "luma_mean": 18.3903,
+   "mad_full": 1.2538,
+   "mad_center": 3.4861,
+   "activity_diff": 0.054784,
+   "bridge_diff": 0.7731,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 129,
+   "pop_score": 0.9773
+  },
+  {
+   "frame": 132,
+   "luma_mean": 18.3562,
+   "mad_full": 1.2456,
+   "mad_center": 3.4621,
+   "activity_diff": 0.054784,
+   "bridge_diff": 0.8004,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.159999847412109,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 133,
+   "pop_score": 0.9293
+  },
+  {
+   "frame": 133,
+   "luma_mean": 18.3926,
+   "mad_full": 1.2186,
+   "mad_center": 3.3787,
+   "activity_diff": 0.053241,
+   "bridge_diff": 0.8077,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 133,
+   "pop_score": 0.9519
+  },
+  {
+   "frame": 134,
+   "luma_mean": 18.4128,
+   "mad_full": 1.2425,
+   "mad_center": 3.4662,
+   "activity_diff": 0.053627,
+   "bridge_diff": 0.8095,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.989999771118164,
+     5.099999904632568,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 133,
+   "pop_score": 0.9731
+  },
+  {
+   "frame": 135,
+   "luma_mean": 18.4334,
+   "mad_full": 1.2545,
+   "mad_center": 3.5015,
+   "activity_diff": 0.055748,
+   "bridge_diff": 0.8415,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 133,
+   "pop_score": 1.018
+  },
+  {
+   "frame": 136,
+   "luma_mean": 18.4077,
+   "mad_full": 1.2712,
+   "mad_center": 3.5644,
+   "activity_diff": 0.054398,
+   "bridge_diff": 0.8549,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 137,
+   "pop_score": 1.0707
+  },
+  {
+   "frame": 137,
+   "luma_mean": 18.3998,
+   "mad_full": 1.2979,
+   "mad_center": 3.6221,
+   "activity_diff": 0.054977,
+   "bridge_diff": 0.8274,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 137,
+   "pop_score": 1.0642
+  },
+  {
+   "frame": 138,
+   "luma_mean": 18.4139,
+   "mad_full": 1.2804,
+   "mad_center": 3.601,
+   "activity_diff": 0.05787,
+   "bridge_diff": 0.8125,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.090000152587891
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 137,
+   "pop_score": 1.036
+  },
+  {
+   "frame": 139,
+   "luma_mean": 18.4321,
+   "mad_full": 1.2874,
+   "mad_center": 3.587,
+   "activity_diff": 0.054205,
+   "bridge_diff": 0.8078,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     4.920000076293945,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 137,
+   "pop_score": 1.0208
+  },
+  {
+   "frame": 140,
+   "luma_mean": 18.4533,
+   "mad_full": 1.2821,
+   "mad_center": 3.5807,
+   "activity_diff": 0.052662,
+   "bridge_diff": 0.818,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.090000152587891
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 141,
+   "pop_score": 0.9979
+  },
+  {
+   "frame": 141,
+   "luma_mean": 18.4717,
+   "mad_full": 1.2831,
+   "mad_center": 3.5768,
+   "activity_diff": 0.054977,
+   "bridge_diff": 0.812,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 141,
+   "pop_score": 0.9978
+  },
+  {
+   "frame": 142,
+   "luma_mean": 18.4144,
+   "mad_full": 1.2994,
+   "mad_center": 3.6394,
+   "activity_diff": 0.052276,
+   "bridge_diff": 0.809,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 141,
+   "pop_score": 1.0309
+  },
+  {
+   "frame": 143,
+   "luma_mean": 18.4371,
+   "mad_full": 1.297,
+   "mad_center": 3.6611,
+   "activity_diff": 0.052662,
+   "bridge_diff": 0.8143,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.159999847412109,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 141,
+   "pop_score": 1.0198
+  },
+  {
+   "frame": 144,
+   "luma_mean": 18.405,
+   "mad_full": 1.3037,
+   "mad_center": 3.6516,
+   "activity_diff": 0.051698,
+   "bridge_diff": 0.8347,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.119999885559082
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 145,
+   "pop_score": 1.0173
+  },
+  {
+   "frame": 145,
+   "luma_mean": 18.4469,
+   "mad_full": 1.2985,
+   "mad_center": 3.6754,
+   "activity_diff": 0.050733,
+   "bridge_diff": 0.814,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.820000171661377,
+     5.050000190734863,
+     4.119999885559082
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 145,
+   "pop_score": 1.0696
+  },
+  {
+   "frame": 146,
+   "luma_mean": 18.4517,
+   "mad_full": 1.2432,
+   "mad_center": 3.497,
+   "activity_diff": 0.052083,
+   "bridge_diff": 0.8017,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.820000171661377,
+     4.920000076293945,
+     4.059999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 145,
+   "pop_score": 0.9297
+  },
+  {
+   "frame": 147,
+   "luma_mean": 18.4296,
+   "mad_full": 1.2323,
+   "mad_center": 3.4363,
+   "activity_diff": 0.051312,
+   "bridge_diff": 0.8134,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 145,
+   "pop_score": 0.9191
+  },
+  {
+   "frame": 148,
+   "luma_mean": 18.4774,
+   "mad_full": 1.2656,
+   "mad_center": 3.5995,
+   "activity_diff": 0.049576,
+   "bridge_diff": 0.8203,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 149,
+   "pop_score": 0.95
+  },
+  {
+   "frame": 149,
+   "luma_mean": 18.4669,
+   "mad_full": 1.2899,
+   "mad_center": 3.6875,
+   "activity_diff": 0.051312,
+   "bridge_diff": 0.7987,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 149,
+   "pop_score": 0.9426
+  },
+  {
+   "frame": 150,
+   "luma_mean": 18.445,
+   "mad_full": 1.2786,
+   "mad_center": 3.654,
+   "activity_diff": 0.05189,
+   "bridge_diff": 0.805,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 149,
+   "pop_score": 0.9927
+  },
+  {
+   "frame": 151,
+   "luma_mean": 18.4409,
+   "mad_full": 1.303,
+   "mad_center": 3.7562,
+   "activity_diff": 0.054591,
+   "bridge_diff": 0.815,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.909999847412109,
+     5.050000190734863,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 149,
+   "pop_score": 0.9963
+  },
+  {
+   "frame": 152,
+   "luma_mean": 18.4658,
+   "mad_full": 1.2825,
+   "mad_center": 3.6727,
+   "activity_diff": 0.049383,
+   "bridge_diff": 0.7824,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.920000076293945,
+     5.050000190734863,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 153,
+   "pop_score": 0.9835
+  },
+  {
+   "frame": 153,
+   "luma_mean": 18.4635,
+   "mad_full": 1.3079,
+   "mad_center": 3.7769,
+   "activity_diff": 0.051698,
+   "bridge_diff": 0.8367,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 153,
+   "pop_score": 1.0435
+  },
+  {
+   "frame": 154,
+   "luma_mean": 18.5117,
+   "mad_full": 1.3209,
+   "mad_center": 3.8175,
+   "activity_diff": 0.052469,
+   "bridge_diff": 0.7997,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     4.880000114440918,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 153,
+   "pop_score": 1.0672
+  },
+  {
+   "frame": 155,
+   "luma_mean": 18.5228,
+   "mad_full": 1.3273,
+   "mad_center": 3.8547,
+   "activity_diff": 0.054012,
+   "bridge_diff": 0.8148,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.159999847412109,
+     4.119999885559082
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 153,
+   "pop_score": 1.0124
+  },
+  {
+   "frame": 156,
+   "luma_mean": 18.5098,
+   "mad_full": 1.313,
+   "mad_center": 3.8187,
+   "activity_diff": 0.054591,
+   "bridge_diff": 0.7884,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 157,
+   "pop_score": 1.0199
+  },
+  {
+   "frame": 157,
+   "luma_mean": 18.5281,
+   "mad_full": 1.2885,
+   "mad_center": 3.7382,
+   "activity_diff": 0.054205,
+   "bridge_diff": 0.7983,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.119999885559082,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.14299964904785,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 157,
+   "pop_score": 1.0031
+  },
+  {
+   "frame": 158,
+   "luma_mean": 18.5271,
+   "mad_full": 1.2829,
+   "mad_center": 3.7079,
+   "activity_diff": 0.053819,
+   "bridge_diff": 0.7781,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.159999847412109,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 157,
+   "pop_score": 0.9629
+  },
+  {
+   "frame": 159,
+   "luma_mean": 18.5332,
+   "mad_full": 1.2845,
+   "mad_center": 3.7152,
+   "activity_diff": 0.049383,
+   "bridge_diff": 0.8139,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.940000057220459,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 157,
+   "pop_score": 1.0018
+  },
+  {
+   "frame": 160,
+   "luma_mean": 18.5301,
+   "mad_full": 1.3124,
+   "mad_center": 3.834,
+   "activity_diff": 0.049576,
+   "bridge_diff": 0.7772,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.159999847412109,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 161,
+   "pop_score": 1.0527
+  },
+  {
+   "frame": 161,
+   "luma_mean": 18.493,
+   "mad_full": 1.284,
+   "mad_center": 3.7088,
+   "activity_diff": 0.048225,
+   "bridge_diff": 0.7694,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 161,
+   "pop_score": 0.9576
+  },
+  {
+   "frame": 162,
+   "luma_mean": 18.4922,
+   "mad_full": 1.2923,
+   "mad_center": 3.7376,
+   "activity_diff": 0.048225,
+   "bridge_diff": 0.8037,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 161,
+   "pop_score": 0.9643
+  },
+  {
+   "frame": 163,
+   "luma_mean": 18.4928,
+   "mad_full": 1.3106,
+   "mad_center": 3.8127,
+   "activity_diff": 0.043981,
+   "bridge_diff": 0.8111,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3116,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 161,
+   "pop_score": 1.0512
+  },
+  {
+   "frame": 164,
+   "luma_mean": 18.5373,
+   "mad_full": 1.3266,
+   "mad_center": 3.8454,
+   "activity_diff": 0.048611,
+   "bridge_diff": 0.8109,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3192,
+    "Lab": [
+     4.820000171661377,
+     4.880000114440918,
+     4.059999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 165,
+   "pop_score": 1.0586
+  },
+  {
+   "frame": 165,
+   "luma_mean": 18.5291,
+   "mad_full": 1.3162,
+   "mad_center": 3.789,
+   "activity_diff": 0.050154,
+   "bridge_diff": 0.7993,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3192,
+    "Lab": [
+     4.909999847412109,
+     5.050000190734863,
+     4.110000133514404
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7379999756813049,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 165,
+   "pop_score": 1.0012
+  },
+  {
+   "frame": 166,
+   "luma_mean": 18.5169,
+   "mad_full": 1.2789,
+   "mad_center": 3.6659,
+   "activity_diff": 0.053048,
+   "bridge_diff": 0.7929,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3192,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 165,
+   "pop_score": 1.0421
+  },
+  {
+   "frame": 167,
+   "luma_mean": 18.5465,
+   "mad_full": 1.2618,
+   "mad_center": 3.6424,
+   "activity_diff": 0.048611,
+   "bridge_diff": 0.7662,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3192,
+    "Lab": [
+     4.820000171661377,
+     4.800000190734863,
+     4.119999885559082
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10599999874830246
+    ]
+   },
+   "projection_frame": 165,
+   "pop_score": 1.0052
+  },
+  {
+   "frame": 168,
+   "luma_mean": 18.5421,
+   "mad_full": 1.2436,
+   "mad_center": 3.5878,
+   "activity_diff": 0.048997,
+   "bridge_diff": 0.7695,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 169,
+   "pop_score": 0.9367
+  },
+  {
+   "frame": 169,
+   "luma_mean": 18.5086,
+   "mad_full": 1.2401,
+   "mad_center": 3.568,
+   "activity_diff": 0.050733,
+   "bridge_diff": 0.7632,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.820000171661377,
+     4.800000190734863,
+     4.03000020980835
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7379999756813049,
+     0.10599999874830246
+    ]
+   },
+   "projection_frame": 169,
+   "pop_score": 0.9762
+  },
+  {
+   "frame": 170,
+   "luma_mean": 18.5989,
+   "mad_full": 1.261,
+   "mad_center": 3.6796,
+   "activity_diff": 0.048418,
+   "bridge_diff": 0.7744,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.809999942779541,
+     4.059999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10599999874830246
+    ]
+   },
+   "projection_frame": 169,
+   "pop_score": 1.0402
+  },
+  {
+   "frame": 171,
+   "luma_mean": 18.5826,
+   "mad_full": 1.2448,
+   "mad_center": 3.6182,
+   "activity_diff": 0.047261,
+   "bridge_diff": 0.7851,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.090000152587891
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 169,
+   "pop_score": 0.996
+  },
+  {
+   "frame": 172,
+   "luma_mean": 18.5904,
+   "mad_full": 1.2431,
+   "mad_center": 3.5976,
+   "activity_diff": 0.045525,
+   "bridge_diff": 0.7864,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.980000019073486,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 173,
+   "pop_score": 1.0011
+  },
+  {
+   "frame": 173,
+   "luma_mean": 18.5977,
+   "mad_full": 1.2559,
+   "mad_center": 3.6793,
+   "activity_diff": 0.046103,
+   "bridge_diff": 0.789,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.090000152587891
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 173,
+   "pop_score": 1.0238
+  },
+  {
+   "frame": 174,
+   "luma_mean": 18.5546,
+   "mad_full": 1.2521,
+   "mad_center": 3.6792,
+   "activity_diff": 0.044753,
+   "bridge_diff": 0.8083,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.0,
+     4.059999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 173,
+   "pop_score": 1.0726
+  },
+  {
+   "frame": 175,
+   "luma_mean": 18.5435,
+   "mad_full": 1.2668,
+   "mad_center": 3.5632,
+   "activity_diff": 0.045718,
+   "bridge_diff": 0.8346,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.820000171661377,
+     4.800000190734863,
+     4.03000020980835
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 173,
+   "pop_score": 0.8798
+  },
+  {
+   "frame": 176,
+   "luma_mean": 18.5108,
+   "mad_full": 1.2883,
+   "mad_center": 3.5736,
+   "activity_diff": 0.046875,
+   "bridge_diff": 0.9091,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.0,
+     4.090000152587891
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 177,
+   "pop_score": 0.9419
+  },
+  {
+   "frame": 177,
+   "luma_mean": 18.4496,
+   "mad_full": 1.3065,
+   "mad_center": 3.5409,
+   "activity_diff": 0.045139,
+   "bridge_diff": 0.8935,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.840000152587891,
+     4.090000152587891
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 177,
+   "pop_score": 0.9887
+  },
+  {
+   "frame": 178,
+   "luma_mean": 18.3682,
+   "mad_full": 1.3093,
+   "mad_center": 3.5904,
+   "activity_diff": 0.043017,
+   "bridge_diff": 0.8525,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.090000152587891
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 177,
+   "pop_score": 1.0152
+  },
+  {
+   "frame": 179,
+   "luma_mean": 18.3057,
+   "mad_full": 1.2324,
+   "mad_center": 3.6185,
+   "activity_diff": 0.045525,
+   "bridge_diff": 0.776,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 177,
+   "pop_score": 1.047
+  },
+  {
+   "frame": 180,
+   "luma_mean": 18.3373,
+   "mad_full": 1.203,
+   "mad_center": 3.5692,
+   "activity_diff": 0.042824,
+   "bridge_diff": 0.7437,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.800000190734863,
+     4.059999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 181,
+   "pop_score": 1.0815
+  },
+  {
+   "frame": 181,
+   "luma_mean": 18.2951,
+   "mad_full": 1.2016,
+   "mad_center": 3.553,
+   "activity_diff": 0.041667,
+   "bridge_diff": 0.7321,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.079999923706055
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 181,
+   "pop_score": 1.0607
+  },
+  {
+   "frame": 182,
+   "luma_mean": 18.3216,
+   "mad_full": 1.2053,
+   "mad_center": 3.5889,
+   "activity_diff": 0.042631,
+   "bridge_diff": 0.7353,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.929999828338623,
+     4.059999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 181,
+   "pop_score": 1.0034
+  },
+  {
+   "frame": 183,
+   "luma_mean": 18.2926,
+   "mad_full": 1.222,
+   "mad_center": 3.6576,
+   "activity_diff": 0.044946,
+   "bridge_diff": 0.7063,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.920000076293945,
+     4.119999885559082
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 181,
+   "pop_score": 0.9885
+  },
+  {
+   "frame": 184,
+   "luma_mean": 18.3106,
+   "mad_full": 1.182,
+   "mad_center": 3.4878,
+   "activity_diff": 0.043789,
+   "bridge_diff": 0.7313,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.900000095367432,
+     4.949999809265137,
+     4.059999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 185,
+   "pop_score": 0.9743
+  },
+  {
+   "frame": 185,
+   "luma_mean": 18.3162,
+   "mad_full": 1.1504,
+   "mad_center": 3.3691,
+   "activity_diff": 0.043789,
+   "bridge_diff": 0.7026,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 185,
+   "pop_score": 0.9651
+  },
+  {
+   "frame": 186,
+   "luma_mean": 18.3141,
+   "mad_full": 1.1325,
+   "mad_center": 3.3202,
+   "activity_diff": 0.044174,
+   "bridge_diff": 0.6813,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.090000152587891
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 185,
+   "pop_score": 0.9348
+  },
+  {
+   "frame": 187,
+   "luma_mean": 18.2819,
+   "mad_full": 1.1635,
+   "mad_center": 3.476,
+   "activity_diff": 0.043403,
+   "bridge_diff": 0.7069,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 185,
+   "pop_score": 1.0099
+  },
+  {
+   "frame": 188,
+   "luma_mean": 18.3392,
+   "mad_full": 1.1762,
+   "mad_center": 3.5059,
+   "activity_diff": 0.043596,
+   "bridge_diff": 0.7229,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.820000171661377,
+     4.840000152587891,
+     4.059999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 189,
+   "pop_score": 0.9826
+  },
+  {
+   "frame": 189,
+   "luma_mean": 18.335,
+   "mad_full": 1.1803,
+   "mad_center": 3.5155,
+   "activity_diff": 0.042438,
+   "bridge_diff": 0.7194,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.139999866485596
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 189,
+   "pop_score": 1.0484
+  },
+  {
+   "frame": 190,
+   "luma_mean": 18.3345,
+   "mad_full": 1.1922,
+   "mad_center": 3.5676,
+   "activity_diff": 0.041088,
+   "bridge_diff": 0.7388,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.090000152587891
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 189,
+   "pop_score": 1.1361
+  },
+  {
+   "frame": 191,
+   "luma_mean": 18.2643,
+   "mad_full": 1.1753,
+   "mad_center": 3.4873,
+   "activity_diff": 0.042052,
+   "bridge_diff": 0.6819,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.800000190734863,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 189,
+   "pop_score": 1.0738
+  },
+  {
+   "frame": 192,
+   "luma_mean": 18.2566,
+   "mad_full": 1.1597,
+   "mad_center": 3.4489,
+   "activity_diff": 0.04186,
+   "bridge_diff": 0.6982,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 193,
+   "pop_score": 1.0184
+  },
+  {
+   "frame": 193,
+   "luma_mean": 18.278,
+   "mad_full": 1.1545,
+   "mad_center": 3.4093,
+   "activity_diff": 0.042438,
+   "bridge_diff": 0.6835,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 193,
+   "pop_score": 1.0319
+  },
+  {
+   "frame": 194,
+   "luma_mean": 18.323,
+   "mad_full": 1.1189,
+   "mad_center": 3.2796,
+   "activity_diff": 0.04186,
+   "bridge_diff": 0.6468,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 193,
+   "pop_score": 0.9852
+  },
+  {
+   "frame": 195,
+   "luma_mean": 18.3071,
+   "mad_full": 1.0907,
+   "mad_center": 3.1802,
+   "activity_diff": 0.041474,
+   "bridge_diff": 0.6213,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.889999866485596,
+     4.090000152587891
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 193,
+   "pop_score": 0.9363
+  },
+  {
+   "frame": 196,
+   "luma_mean": 18.3196,
+   "mad_full": 1.0848,
+   "mad_center": 3.175,
+   "activity_diff": 0.039931,
+   "bridge_diff": 0.6505,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 197,
+   "pop_score": 0.94
+  },
+  {
+   "frame": 197,
+   "luma_mean": 18.3147,
+   "mad_full": 1.0584,
+   "mad_center": 3.0831,
+   "activity_diff": 0.039159,
+   "bridge_diff": 0.6412,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 197,
+   "pop_score": 0.9647
+  },
+  {
+   "frame": 198,
+   "luma_mean": 18.2609,
+   "mad_full": 1.0544,
+   "mad_center": 3.0571,
+   "activity_diff": 0.037037,
+   "bridge_diff": 0.6461,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.820000171661377,
+     5.019999980926514,
+     4.090000152587891
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 197,
+   "pop_score": 0.9977
+  },
+  {
+   "frame": 199,
+   "luma_mean": 18.249,
+   "mad_full": 1.0391,
+   "mad_center": 3.003,
+   "activity_diff": 0.037037,
+   "bridge_diff": 0.6289,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.909999847412109,
+     5.019999980926514,
+     4.059999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 197,
+   "pop_score": 0.9699
+  },
+  {
+   "frame": 200,
+   "luma_mean": 18.2656,
+   "mad_full": 1.0339,
+   "mad_center": 2.9837,
+   "activity_diff": 0.03723,
+   "bridge_diff": 0.6296,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 201,
+   "pop_score": 0.9791
+  },
+  {
+   "frame": 201,
+   "luma_mean": 18.243,
+   "mad_full": 1.0591,
+   "mad_center": 3.0727,
+   "activity_diff": 0.03723,
+   "bridge_diff": 0.6291,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 201,
+   "pop_score": 1.0466
+  },
+  {
+   "frame": 202,
+   "luma_mean": 18.26,
+   "mad_full": 1.0552,
+   "mad_center": 3.1017,
+   "activity_diff": 0.034529,
+   "bridge_diff": 0.6085,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.159999847412109,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 201,
+   "pop_score": 0.9615
+  },
+  {
+   "frame": 203,
+   "luma_mean": 18.263,
+   "mad_full": 1.0544,
+   "mad_center": 3.0688,
+   "activity_diff": 0.035687,
+   "bridge_diff": 0.64,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.159999847412109,
+     4.25
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.11400000005960464
+    ]
+   },
+   "projection_frame": 201,
+   "pop_score": 0.939
+  },
+  {
+   "frame": 204,
+   "luma_mean": 18.2419,
+   "mad_full": 1.0827,
+   "mad_center": 3.197,
+   "activity_diff": 0.035687,
+   "bridge_diff": 0.6466,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.860000133514404,
+     4.800000190734863,
+     4.210000038146973
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 205,
+   "pop_score": 1.0809
+  },
+  {
+   "frame": 205,
+   "luma_mean": 18.2597,
+   "mad_full": 1.0467,
+   "mad_center": 3.066,
+   "activity_diff": 0.034336,
+   "bridge_diff": 0.5993,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 205,
+   "pop_score": 1.0334
+  },
+  {
+   "frame": 206,
+   "luma_mean": 18.2499,
+   "mad_full": 1.0382,
+   "mad_center": 3.0524,
+   "activity_diff": 0.033372,
+   "bridge_diff": 0.6258,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.159999847412109,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.14299964904785,
+     0.7390000224113464,
+     0.11400000005960464
+    ]
+   },
+   "projection_frame": 205,
+   "pop_score": 1.0397
+  },
+  {
+   "frame": 207,
+   "luma_mean": 18.2673,
+   "mad_full": 1.031,
+   "mad_center": 3.0161,
+   "activity_diff": 0.031057,
+   "bridge_diff": 0.6243,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.269999980926514
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.11400000005960464
+    ]
+   },
+   "projection_frame": 205,
+   "pop_score": 1.0543
+  },
+  {
+   "frame": 208,
+   "luma_mean": 18.2556,
+   "mad_full": 1.0069,
+   "mad_center": 2.9304,
+   "activity_diff": 0.031443,
+   "bridge_diff": 0.5928,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.96999979019165,
+     4.090000152587891
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 209,
+   "pop_score": 1.017
+  },
+  {
+   "frame": 209,
+   "luma_mean": 18.2336,
+   "mad_full": 1.0139,
+   "mad_center": 2.9484,
+   "activity_diff": 0.0326,
+   "bridge_diff": 0.595,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.920000076293945,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 209,
+   "pop_score": 1.0178
+  },
+  {
+   "frame": 210,
+   "luma_mean": 18.2268,
+   "mad_full": 1.0083,
+   "mad_center": 2.9342,
+   "activity_diff": 0.031057,
+   "bridge_diff": 0.5763,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.139999866485596,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 209,
+   "pop_score": 1.0236
+  },
+  {
+   "frame": 211,
+   "luma_mean": 18.2434,
+   "mad_full": 1.0186,
+   "mad_center": 2.9843,
+   "activity_diff": 0.027971,
+   "bridge_diff": 0.5823,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.604000091552734,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 209,
+   "pop_score": 1.0093
+  },
+  {
+   "frame": 212,
+   "luma_mean": 18.2505,
+   "mad_full": 1.0024,
+   "mad_center": 2.9388,
+   "activity_diff": 0.029321,
+   "bridge_diff": 0.5593,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.849999904632568,
+     4.840000152587891,
+     4.139999866485596
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 213,
+   "pop_score": 1.0063
+  },
+  {
+   "frame": 213,
+   "luma_mean": 18.2759,
+   "mad_full": 0.9777,
+   "mad_center": 2.8278,
+   "activity_diff": 0.029128,
+   "bridge_diff": 0.5659,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.25
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 213,
+   "pop_score": 0.9637
+  },
+  {
+   "frame": 214,
+   "luma_mean": 18.2554,
+   "mad_full": 0.9558,
+   "mad_center": 2.7779,
+   "activity_diff": 0.028742,
+   "bridge_diff": 0.5379,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.900000095367432,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 213,
+   "pop_score": 1.0008
+  },
+  {
+   "frame": 215,
+   "luma_mean": 18.2612,
+   "mad_full": 0.9612,
+   "mad_center": 2.8123,
+   "activity_diff": 0.026427,
+   "bridge_diff": 0.5465,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.949999809265137,
+     5.050000190734863,
+     4.130000114440918
+    ],
+    "HSV": [
+     17.14299964904785,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 213,
+   "pop_score": 0.9821
+  },
+  {
+   "frame": 216,
+   "luma_mean": 18.2693,
+   "mad_full": 0.9511,
+   "mad_center": 2.8043,
+   "activity_diff": 0.026235,
+   "bridge_diff": 0.5716,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.119999885559082
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 217,
+   "pop_score": 0.9679
+  },
+  {
+   "frame": 217,
+   "luma_mean": 18.2655,
+   "mad_full": 0.9479,
+   "mad_center": 2.7638,
+   "activity_diff": 0.023148,
+   "bridge_diff": 0.5431,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.110000133514404
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 217,
+   "pop_score": 1.0254
+  },
+  {
+   "frame": 218,
+   "luma_mean": 18.3128,
+   "mad_full": 0.9363,
+   "mad_center": 2.7248,
+   "activity_diff": 0.024691,
+   "bridge_diff": 0.5339,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 217,
+   "pop_score": 0.9676
+  },
+  {
+   "frame": 219,
+   "luma_mean": 18.31,
+   "mad_full": 0.9194,
+   "mad_center": 2.6861,
+   "activity_diff": 0.022762,
+   "bridge_diff": 0.5288,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.090000152587891
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 217,
+   "pop_score": 0.944
+  },
+  {
+   "frame": 220,
+   "luma_mean": 18.2997,
+   "mad_full": 0.9063,
+   "mad_center": 2.65,
+   "activity_diff": 0.023534,
+   "bridge_diff": 0.521,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 221,
+   "pop_score": 0.9351
+  },
+  {
+   "frame": 221,
+   "luma_mean": 18.3121,
+   "mad_full": 0.9285,
+   "mad_center": 2.7071,
+   "activity_diff": 0.021026,
+   "bridge_diff": 0.5268,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.940000057220459,
+     4.190000057220459
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 221,
+   "pop_score": 0.9829
+  },
+  {
+   "frame": 222,
+   "luma_mean": 18.3108,
+   "mad_full": 0.894,
+   "mad_center": 2.6061,
+   "activity_diff": 0.020833,
+   "bridge_diff": 0.5078,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.840000152587891,
+     4.21999979019165
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 221,
+   "pop_score": 0.9503
+  },
+  {
+   "frame": 223,
+   "luma_mean": 18.2982,
+   "mad_full": 0.898,
+   "mad_center": 2.6342,
+   "activity_diff": 0.021219,
+   "bridge_diff": 0.5159,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.230000019073486
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 221,
+   "pop_score": 0.9187
+  },
+  {
+   "frame": 224,
+   "luma_mean": 18.2631,
+   "mad_full": 0.9126,
+   "mad_center": 2.7152,
+   "activity_diff": 0.018326,
+   "bridge_diff": 0.5011,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.989999771118164,
+     4.119999885559082
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 225,
+   "pop_score": 1.051
+  },
+  {
+   "frame": 225,
+   "luma_mean": 18.2467,
+   "mad_full": 0.9015,
+   "mad_center": 2.6738,
+   "activity_diff": 0.016975,
+   "bridge_diff": 0.5002,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.929999828338623,
+     4.090000152587891
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 225,
+   "pop_score": 0.9989
+  },
+  {
+   "frame": 226,
+   "luma_mean": 18.2662,
+   "mad_full": 0.8952,
+   "mad_center": 2.6474,
+   "activity_diff": 0.019483,
+   "bridge_diff": 0.5269,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.849999904632568,
+     4.800000190734863,
+     4.059999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 225,
+   "pop_score": 1.0014
+  },
+  {
+   "frame": 227,
+   "luma_mean": 18.238,
+   "mad_full": 0.8949,
+   "mad_center": 2.6613,
+   "activity_diff": 0.021219,
+   "bridge_diff": 0.5199,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.820000171661377,
+     4.869999885559082,
+     4.059999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 225,
+   "pop_score": 1.0148
+  },
+  {
+   "frame": 228,
+   "luma_mean": 18.2341,
+   "mad_full": 0.9171,
+   "mad_center": 2.7691,
+   "activity_diff": 0.016975,
+   "bridge_diff": 0.5325,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.820000171661377,
+     4.949999809265137,
+     4.059999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 229,
+   "pop_score": 1.0721
+  },
+  {
+   "frame": 229,
+   "luma_mean": 18.251,
+   "mad_full": 0.9181,
+   "mad_center": 2.7767,
+   "activity_diff": 0.015046,
+   "bridge_diff": 0.522,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.820000171661377,
+     4.920000076293945,
+     4.059999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 229,
+   "pop_score": 1.0568
+  },
+  {
+   "frame": 230,
+   "luma_mean": 18.2885,
+   "mad_full": 0.8948,
+   "mad_center": 2.6888,
+   "activity_diff": 0.014853,
+   "bridge_diff": 0.5011,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.909999847412109,
+     4.110000133514404
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 229,
+   "pop_score": 1.004
+  },
+  {
+   "frame": 231,
+   "luma_mean": 18.2793,
+   "mad_full": 0.8843,
+   "mad_center": 2.6831,
+   "activity_diff": 0.015239,
+   "bridge_diff": 0.4982,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.0,
+     4.119999885559082
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 229,
+   "pop_score": 1.0653
+  },
+  {
+   "frame": 232,
+   "luma_mean": 18.2779,
+   "mad_full": 0.8907,
+   "mad_center": 2.7195,
+   "activity_diff": 0.018133,
+   "bridge_diff": 0.4829,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.050000190734863,
+     4.090000152587891
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 233,
+   "pop_score": 0.9805
+  },
+  {
+   "frame": 233,
+   "luma_mean": 18.2788,
+   "mad_full": 0.8759,
+   "mad_center": 2.6668,
+   "activity_diff": 0.015046,
+   "bridge_diff": 0.4859,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.820000171661377,
+     5.050000190734863,
+     4.059999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7390000224113464,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 233,
+   "pop_score": 0.998
+  },
+  {
+   "frame": 234,
+   "luma_mean": 18.2879,
+   "mad_full": 0.8577,
+   "mad_center": 2.6505,
+   "activity_diff": 0.016397,
+   "bridge_diff": 0.4655,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.820000171661377,
+     4.730000019073486,
+     4.059999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 233,
+   "pop_score": 1.0026
+  },
+  {
+   "frame": 235,
+   "luma_mean": 18.2623,
+   "mad_full": 0.8431,
+   "mad_center": 2.6087,
+   "activity_diff": 0.015625,
+   "bridge_diff": 0.452,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.820000171661377,
+     4.929999828338623,
+     4.059999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 233,
+   "pop_score": 0.9375
+  },
+  {
+   "frame": 236,
+   "luma_mean": 18.2425,
+   "mad_full": 0.8166,
+   "mad_center": 2.5366,
+   "activity_diff": 0.013503,
+   "bridge_diff": 0.4314,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.820000171661377,
+     4.840000152587891,
+     4.210000038146973
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 237,
+   "pop_score": 0.8818
+  },
+  {
+   "frame": 237,
+   "luma_mean": 18.2525,
+   "mad_full": 0.8045,
+   "mad_center": 2.5278,
+   "activity_diff": 0.013889,
+   "bridge_diff": 0.4293,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.800000190734863,
+     4.059999942779541
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 237,
+   "pop_score": 0.9225
+  },
+  {
+   "frame": 238,
+   "luma_mean": 18.2525,
+   "mad_full": 0.7833,
+   "mad_center": 2.5023,
+   "activity_diff": 0.013117,
+   "bridge_diff": 0.4236,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.909999847412109,
+     4.110000133514404
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 237,
+   "pop_score": 0.8809
+  },
+  {
+   "frame": 239,
+   "luma_mean": 18.26,
+   "mad_full": 0.7704,
+   "mad_center": 2.4663,
+   "activity_diff": 0.014275,
+   "bridge_diff": 0.3966,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     5.0,
+     4.119999885559082
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 240,
+   "pop_score": 0.8699
+  },
+  {
+   "frame": 240,
+   "luma_mean": 18.2427,
+   "mad_full": 0.7431,
+   "mad_center": 2.4489,
+   "activity_diff": 0.013117,
+   "bridge_diff": null,
+   "colour": {
+    "source": "Bordeaux | continuous 0.45 mm crystal shell",
+    "method": "interior region proxy",
+    "count": 3234,
+    "Lab": [
+     4.929999828338623,
+     4.840000152587891,
+     4.190000057220459
+    ],
+    "HSV": [
+     17.64699935913086,
+     0.7369999885559082,
+     0.10999999940395355
+    ]
+   },
+   "projection_frame": 240,
+   "pop_score": 0.9142
+  }
+ ],
+ "still_fraction": 0.6798245614035088,
+ "longest_still_s": 2.9583333333333335,
+ "action_end_s": 7.0,
+ "longest_indices": [
+  168,
+  239
+ ],
+ "still_runs": [
+  [
+   12,
+   72
+  ],
+  [
+   80,
+   81
+  ],
+  [
+   84,
+   86
+  ],
+  [
+   88,
+   89
+  ],
+  [
+   90,
+   91
+  ],
+  [
+   92,
+   93
+  ],
+  [
+   101,
+   106
+  ],
+  [
+   107,
+   108
+  ],
+  [
+   113,
+   114
+  ],
+  [
+   117,
+   118
+  ],
+  [
+   147,
+   148
+  ],
+  [
+   151,
+   152
+  ],
+  [
+   158,
+   164
+  ],
+  [
+   166,
+   168
+  ],
+  [
+   169,
+   240
+  ]
+ ],
+ "still_threshold": 0.05,
+ "pop_peak": 1.7757,
+ "pop_frame": 9,
+ "ranked_pop_evidence": [
+  {
+   "frame": 9,
+   "score": 1.7757,
+   "image": "pop.jpg"
+  },
+  {
+   "frame": 6,
+   "score": 1.2828,
+   "image": "pop_2.jpg"
+  },
+  {
+   "frame": 128,
+   "score": 1.1463,
+   "image": "pop_3.jpg"
+  }
+ ],
+ "camera_status": "ok",
+ "camera_file": "camera.json",
+ "evidence": {
+  "pop": "pop.jpg",
+  "still": "still.jpg",
+  "timeline": "timeline.jpg",
+  "subject": "subject.jpg"
+ },
+ "signature": "5bb3bfed43e0f9de1ee04678b33efe82c1dac3a4b12f51c20cd7030835bbcb52"
+}

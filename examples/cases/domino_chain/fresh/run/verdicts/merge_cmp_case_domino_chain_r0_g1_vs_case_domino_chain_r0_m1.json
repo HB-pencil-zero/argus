@@ -1,0 +1,283 @@
+{
+  "scores": {
+    "look": 2,
+    "motion": 0,
+    "task": 2,
+    "overall": 2
+  },
+  "overall": 2,
+  "ab": {
+    "look": [
+      "B",
+      "B shows more dimensional pip edges and highlights in the domino close-ups, plus a less perfectly circular cup handle and subtle ceramic surface variation. These modest improvements reduce A’s flat-marking and pristine-ring appearance without introducing an obvious contact seam. Both still have conspicuously clean, repeated assets."
+    ],
+    "motion": [
+      "same",
+      "Both timelines show the same coherent traveling wave, with upright pieces ahead of convincing leaning and overlapping contact poses. Both preserve the marble-outside-to-marble-inside endpoint progression; the supplied samples do not establish a meaningful difference in physical motion."
+    ],
+    "task": [
+      "B",
+      "B better addresses the engraved-pip and ceramic-detail requirements while preserving the visible chain reaction, endpoint sequence, and verified 240-frame GPU-rendering strengths. Both pass the supplied veto checks. The images and telemetry alone do not independently verify rigid-body implementation or the exact domino count."
+    ],
+    "overall": [
+      "B",
+      "B is a modest but visible asset-realism improvement over essentially unchanged cinematography and action. Its more dimensional pips and less geometrically uniform cup make it closer to the requested photographic finish, although the pristine tabletop, repeated domino surfaces, and simplified glass still limit studio-grade realism."
+    ]
+  },
+  "ba": {
+    "look": [
+      "A",
+      "A has the more believable cup handle: its shape and attachments read more like a ceramic mug, whereas B’s near-circular ring strongly exposes procedural construction. A’s prominent pip edges also show slightly more dimensional shading. Lighting and atmosphere remain comparable; both still have conspicuously pristine surfaces."
+    ],
+    "motion": [
+      "same",
+      "Both timelines show coherent traveling toppling fronts, convincing leaning and overlapping contact poses, and an endpoint progressing from the marble outside the cup to resting inside it. The supplied samples do not establish a meaningful difference in contact dynamics or the complete marble trajectory."
+    ],
+    "task": [
+      "A",
+      "A modestly improves the targeted asset-realism issue without visibly regressing the domino wave or marble endpoint. Both report 240 frames, equivalent GPU rendering settings, and passing veto checks. Actual rigid-body implementation and complete deliverable contents cannot be verified from this evidence."
+    ],
+    "overall": [
+      "A",
+      "A is a modest but visible improvement toward a photographic VFX shot, chiefly through the less ring-like cup handle and slightly more dimensional pip treatment. The established action, warm lighting, and shallow-focus cinematography remain intact, with no new visible contact-boundary defect."
+    ]
+  },
+  "blind_a": {
+    "description": {
+      "objects": [
+        {
+          "name": "Teal dominoes with white pips, arranged in winding lines",
+          "percent_visible_typical": 85,
+          "cut_by_edge": "left, right and bottom"
+        },
+        {
+          "name": "Occasional red dominoes",
+          "percent_visible_typical": 95,
+          "cut_by_edge": "right in some views"
+        },
+        {
+          "name": "Brown wood-grain tabletop",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "all edges"
+        },
+        {
+          "name": "White mug lying on its side, with its opening facing the camera",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Two parallel brass-coloured rods leading toward the mug opening",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Transparent marble with an amber-coloured centre",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Warm table lamps in the background",
+          "percent_visible_typical": 65,
+          "cut_by_edge": "top"
+        },
+        {
+          "name": "Partially visible bright rectangular background panels",
+          "percent_visible_typical": 30,
+          "cut_by_edge": "top"
+        }
+      ],
+      "liquids": [],
+      "physically_wrong": [],
+      "first_half_events": "Successive stretches of teal and occasional red dominoes topple along curved paths across the table. The viewpoint changes around the layout, showing standing pieces ahead of the falling fronts. A sideways white mug appears farther back among the domino paths.",
+      "second_half_new_events": "The view moves closer to the sideways mug and the two brass-coloured rods positioned in front of its mouth. A transparent marble is shown outside the mug near the rods, then appears inside the mug by the final view. Nearby dominoes have fallen toward the rods. The sampled views suggest the marble travels into the mug, but do not show its complete passage.",
+      "cg_tells": [
+        "The dominoes look like repeated digital assets: exceptionally consistent thickness, rounded edges, colour and clean pip markings, with no convincing wear.",
+        "The falling pieces form unusually regular, similarly angled sequences, giving the action a choreographed simulation quality.",
+        "The mug has an immaculate, smoothly shaded surface and a very evenly rounded handle; it lacks the small glaze irregularities and surface marks expected in close real footage.",
+        "The tabletop grain is conspicuous but uniformly smooth, with little fine surface texture beneath the objects.",
+        "Soft shadows and shallow focus give the scene a polished product-render appearance. The small transparent marble does not provide enough visible optical detail to convincingly establish real glass."
+      ]
+    },
+    "mismatches": []
+  },
+  "blind_b": {
+    "description": {
+      "objects": [
+        {
+          "name": "Teal domino tiles with white pips",
+          "percent_visible_typical": 85,
+          "cut_by_edge": "left, right and bottom"
+        },
+        {
+          "name": "Occasional red domino tiles with white pips",
+          "percent_visible_typical": 90,
+          "cut_by_edge": "left and right in some views"
+        },
+        {
+          "name": "Brown wooden tabletop",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "all edges"
+        },
+        {
+          "name": "White ceramic mug lying on its side",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Two short gold-coloured metal rods forming a track toward the mug",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Small transparent, marble-like sphere",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Warm-lit table lamps in the background",
+          "percent_visible_typical": 65,
+          "cut_by_edge": "top"
+        },
+        {
+          "name": "Dark background wall and partial bright rectangular panels",
+          "percent_visible_typical": 40,
+          "cut_by_edge": "top and sides"
+        }
+      ],
+      "liquids": [],
+      "physically_wrong": [
+        "No unequivocal interpenetration or floating is visible in these sampled frames.",
+        "The later sphere appears inside the mug, but the sampled images do not establish its exact trajectory or whether the rod-to-mug transition is physically plausible."
+      ],
+      "first_half_events": "A falling front progresses through winding rows of teal dominoes interspersed with red tiles. Different views show upright tiles, leaning tiles and flattened stretches. A sideways white mug becomes visible deeper within the layout as the view moves around the tabletop.",
+      "second_half_new_events": "The view approaches the sideways mug and reveals a transparent sphere beside two gold-coloured rods leading toward its opening. Dominoes near the rods are subsequently down, and the final view shows a small transparent sphere resting inside the mug. The intervening movement is not directly visible in the supplied samples.",
+      "cg_tells": [
+        "The dominoes have unusually uniform colour, bevels and pristine surfaces; the white pips look especially clean and repetitive.",
+        "The tabletop is conspicuously spotless, with smooth, regular wood-grain patterns and little fine surface wear.",
+        "The mug has an exceptionally smooth, unblemished finish, and its thick rounded handle has a slightly toy-like rendered appearance.",
+        "The transparent sphere's glassy highlights and refraction look simplified rather than convincingly photographic.",
+        "The consistently soft lighting, tidy shadows and strong background blur give the sequence a polished product-render appearance. It does not convincingly pass as ordinary real footage."
+      ]
+    },
+    "mismatches": []
+  },
+  "new_veto_failures": [],
+  "rubric_a": {
+    "abrupt_visual_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=4.2897; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_g1/pop.jpg",
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_g1/timeline.jpg"
+      ]
+    },
+    "unintended_static_action": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "still_fraction=0.0000; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_g1/still.jpg",
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_g1/timeline.jpg"
+      ]
+    },
+    "beverage_colour_family_review": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "wrong_hue_fraction=0.0000; fires when > 0.5; not a named reference beverage",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_g1/timeline.jpg",
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_g1/subject.jpg"
+      ]
+    },
+    "substance_continuity": {
+      "defect_kind": "material",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "same substance keeps colour/opacity across places and time",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_g1/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_g1/substance_timeline.jpg"
+      ],
+      "source_url": "https://filmlifestyle.com/continuity-error-in-film/"
+    },
+    "substance_identity": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "named substances read as themselves",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_g1/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_g1/substance_timeline.jpg"
+      ]
+    }
+  },
+  "rubric_b": {
+    "abrupt_visual_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=4.3090; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_m1/pop.jpg",
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_m1/timeline.jpg"
+      ]
+    },
+    "unintended_static_action": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "still_fraction=0.0000; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_m1/still.jpg",
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_m1/timeline.jpg"
+      ]
+    },
+    "beverage_colour_family_review": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "wrong_hue_fraction=0.0000; fires when > 0.5; not a named reference beverage",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_m1/timeline.jpg",
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_m1/subject.jpg"
+      ]
+    },
+    "substance_continuity": {
+      "defect_kind": "material",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "same substance keeps colour/opacity across places and time",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_m1/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_m1/substance_timeline.jpg"
+      ],
+      "source_url": "https://filmlifestyle.com/continuity-error-in-film/"
+    },
+    "substance_identity": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "named substances read as themselves",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_m1/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case_domino_chain_r0_m1/substance_timeline.jpg"
+      ]
+    }
+  },
+  "checks_a": 2,
+  "checks_b": 2
+}

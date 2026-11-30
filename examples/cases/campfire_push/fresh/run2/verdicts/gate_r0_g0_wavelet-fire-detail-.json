@@ -1,0 +1,319 @@
+{
+  "scores": {
+    "look": -2,
+    "motion": -2,
+    "task": -2,
+    "overall": -2
+  },
+  "overall": -2,
+  "ab": {
+    "look": [
+      "A",
+      "A’s close-ups show more broken, irregular flame edges and stronger internal variation; B softens the fire into smoother, rounded orange plumes. Both retain attractive warm–cool lighting but conspicuously CG ground and logs. No new contact-boundary seam distinguishes them."
+    ],
+    "motion": [
+      "A",
+      "A shows greater flame-shape variation, including a broad mid-sequence flare. B repeatedly holds nearly identical twin plumes and has sampled frames where visible flames almost disappear while the logs remain glowing. Both pass the supplied temporal-pop checks, but A’s timeline is more convincing."
+    ],
+    "task": [
+      "A",
+      "Both retain the supplied volumetric-simulation foundation, delivery specifications, and passing veto checks. Neither resolves the persistent twin-plume shape convincingly, and images alone cannot identify a field, shader, or noise-cache cause. A better preserves continuous, visibly dancing fire; B’s flame dropouts and reduced variation regress that requirement."
+    ],
+    "overall": [
+      "A",
+      "A is the stronger VFX shot through more articulated fire and more continuous temporal behavior, without an evident environment or contact-boundary regression. Its fluffy flame texture and recurring rounded lobes still fall short of studio-grade photorealism, but B’s softer, more repetitive effect is a step backward."
+    ]
+  },
+  "ba": {
+    "look": [
+      "B",
+      "B’s close-ups show more broken, irregular flame edges and finer internal variation than A’s smoother rounded columns. Forest materials, contact boundaries, cool haze and localized warm lighting remain comparable, with no clear new seam or cutout regression. The improvement is modest: B still looks fluffy and retains conspicuous paired flame lobes."
+    ],
+    "motion": [
+      "B",
+      "B maintains visible combustion through the sampled timeline and shows broader changes in flame shape, including a temporary merged flare. A nearly loses its visible flames around frames 84–96 before returning to the familiar two-plume configuration. B’s lower measured temporal-pop peak supports the visibly smoother continuity, although both remain overly repetitive."
+    ],
+    "task": [
+      "B",
+      "B better sustains the requested dancing campfire while preserving the reported volume simulation, delivery specifications, warm-versus-cool separation and passing veto-level checks. Both still fall short of photographic flame structure. These images do not establish whether the remaining rounded contours originate in the simulation field, shader transfer or missing noise cache."
+    ],
+    "overall": [
+      "B",
+      "B is the stronger incremental VFX result because its flame detail and temporal continuity improve without an evident environment or contact-boundary regression. Neither reaches studio-grade photorealism: persistent twin plumes, cloudlike flame texture and rendered-looking ground remain prominent limitations."
+    ]
+  },
+  "blind_a": {
+    "description": {
+      "objects": [
+        {
+          "name": "Stack of dark, charred-looking logs forming a campfire",
+          "percent_visible_typical": 95,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Irregular ring of rocks around the fire",
+          "percent_visible_typical": 95,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Long fallen branch or log across the left foreground",
+          "percent_visible_typical": 75,
+          "cut_by_edge": "left"
+        },
+        {
+          "name": "Orange flames above and between the stacked logs",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Small glowing sparks rising above the fire",
+          "percent_visible_typical": 85,
+          "cut_by_edge": "top"
+        },
+        {
+          "name": "Forest trees and evergreen branches",
+          "percent_visible_typical": 55,
+          "cut_by_edge": "top, left and right"
+        },
+        {
+          "name": "Uneven forest floor with grass tufts, scattered stones and woody debris",
+          "percent_visible_typical": 80,
+          "cut_by_edge": "left, right and bottom"
+        }
+      ],
+      "liquids": [],
+      "physically_wrong": [
+        "No unequivocal solid-object intersection or floating object is visible.",
+        "The flame repeatedly resolves into two unusually stable, rounded plumes, with comparatively little visible change in the underlying burning logs. This looks simulated rather than establishing an impossible physical event."
+      ],
+      "first_half_events": "A campfire burns in a dark, blue-toned forest clearing. Two orange flame plumes fluctuate above the log pile while isolated glowing sparks rise. In the last view of this half, the flame briefly spreads into a much broader bright mass, with an orange tongue extending down the front-right side of the logs.",
+      "second_half_new_events": "Nothing new: the fire returns to the familiar two-plume shape, continues flickering and emitting rising sparks, and the surrounding logs, rocks and trees remain in place.",
+      "cg_tells": [
+        "The flames have a soft, granular, almost fluffy texture and rounded boundaries rather than convincingly thin, irregular flame sheets.",
+        "Two similarly sized flame lobes recur in almost the same positions across most sampled views, making the effect feel constrained or repetitive.",
+        "The fire is very bright, but its illumination on the nearby rocks, vegetation and ground appears comparatively subdued and uniform across the samples.",
+        "The logs remain uniformly dark and solid-looking, with limited visible ember detail or surface variation beneath the flames.",
+        "The forest floor has a mottled, texture-mapped appearance, and the scattered grass tufts look like repeated assets.",
+        "The distant trees and cool haze read as a rendered environment rather than photographic footage."
+      ]
+    },
+    "mismatches": []
+  },
+  "blind_b": {
+    "description": {
+      "objects": [
+        {
+          "name": "Stack of dark burning logs",
+          "percent_visible_typical": 90,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Orange flames above the logs",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Glowing airborne sparks and embers",
+          "percent_visible_typical": 85,
+          "cut_by_edge": "top"
+        },
+        {
+          "name": "Irregular rocks surrounding the fire",
+          "percent_visible_typical": 95,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Long fallen trunk in the foreground",
+          "percent_visible_typical": 75,
+          "cut_by_edge": "left"
+        },
+        {
+          "name": "Standing tree trunks and evergreen branches",
+          "percent_visible_typical": 50,
+          "cut_by_edge": "top, left and right"
+        },
+        {
+          "name": "Patchy grass and textured forest floor",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "left, right and bottom"
+        }
+      ],
+      "liquids": [],
+      "physically_wrong": [],
+      "first_half_events": "Two prominent orange flame plumes flicker above the stacked logs while glowing particles rise and disperse. The rocks, fallen trunk and surrounding forest remain still; the framing shifts slightly.",
+      "second_half_new_events": "Nothing new. The same fire continues flickering and shedding rising sparks, with slight changes in flame shape and framing.",
+      "cg_tells": [
+        "The flames look like soft, granular orange particle clouds rather than convincing thin, turbulent sheets of fire.",
+        "Two similarly sized flame plumes persist in nearly the same positions, giving the fire an emitter-driven appearance.",
+        "The sparks appear as conspicuously discrete orange dots and short streaks, with limited variation in their appearance.",
+        "The ground has a mottled, texture-map appearance, and the scattered grass resembles repeated small clumps.",
+        "The logs and surrounding rocks have simplified, chunky silhouettes and surface shading.",
+        "The dark blue forest lighting and orange fire illumination look conspicuously rendered; these frames would not convincingly pass as real footage."
+      ]
+    },
+    "mismatches": []
+  },
+  "new_veto_failures": [],
+  "rubric_a": {
+    "abrupt_visual_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=1.2913; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0/pop.jpg",
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0/timeline.jpg"
+      ]
+    },
+    "unintended_static_action": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": true,
+      "passed": false,
+      "reason": "still_fraction=0.5088; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0/still.jpg",
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0/timeline.jpg"
+      ]
+    },
+    "beverage_colour_family_review": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "wrong_hue_fraction=0.0000; fires when > 0.5; not a named reference beverage",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0/timeline.jpg",
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0/subject.jpg"
+      ]
+    },
+    "abrupt_temporal_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=1.2913; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0/pop.jpg",
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0/timeline.jpg"
+      ]
+    },
+    "excessive_temporal_stillness": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": true,
+      "passed": false,
+      "reason": "still_fraction=0.5088; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0/still.jpg",
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0/timeline.jpg"
+      ]
+    },
+    "substance_continuity": {
+      "defect_kind": "material",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "same substance keeps colour/opacity across places and time",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0/substance_timeline.jpg"
+      ],
+      "source_url": "https://filmlifestyle.com/continuity-error-in-film/"
+    },
+    "substance_identity": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "named substances read as themselves",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0/substance_timeline.jpg"
+      ]
+    }
+  },
+  "rubric_b": {
+    "abrupt_visual_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=5.7921; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0_g0/pop.jpg",
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0_g0/timeline.jpg"
+      ]
+    },
+    "unintended_static_action": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": true,
+      "passed": false,
+      "reason": "still_fraction=0.7237; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0_g0/still.jpg",
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0_g0/timeline.jpg"
+      ]
+    },
+    "beverage_colour_family_review": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "wrong_hue_fraction=0.0000; fires when > 0.5; not a named reference beverage",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0_g0/timeline.jpg",
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0_g0/subject.jpg"
+      ]
+    },
+    "abrupt_temporal_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=5.7921; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0_g0/pop.jpg",
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0_g0/timeline.jpg"
+      ]
+    },
+    "excessive_temporal_stillness": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": true,
+      "passed": false,
+      "reason": "still_fraction=0.7237; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0_g0/still.jpg",
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0_g0/timeline.jpg"
+      ]
+    },
+    "substance_continuity": {
+      "defect_kind": "material",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "same substance keeps colour/opacity across places and time",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0_g0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0_g0/substance_timeline.jpg"
+      ],
+      "source_url": "https://filmlifestyle.com/continuity-error-in-film/"
+    },
+    "substance_identity": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "named substances read as themselves",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0_g0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case2_campfire_push_r0_g0/substance_timeline.jpg"
+      ]
+    }
+  },
+  "checks_a": 3,
+  "checks_b": 3
+}

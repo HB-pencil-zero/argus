@@ -1,0 +1,378 @@
+{
+  "scores": {
+    "look": 2,
+    "motion": -2,
+    "task": 0,
+    "overall": 2
+  },
+  "overall": 2,
+  "ab": {
+    "look": [
+      "B",
+      "B reduces A’s large, black-centered resin-like folds and gives the bowl more consistent translucent ruby color. This is a substantial improvement across most frames, although B still has granular sparkle and an artificial early splash."
+    ],
+    "motion": [
+      "A",
+      "A provides the cleaner, more contained filling action and cutoff. B introduces a large rim-height splash with exterior droplets but no evident resulting spill on the tabletop. Neither convincingly settles its persistent liquid texture after cutoff."
+    ],
+    "task": [
+      "A",
+      "Both retain continuous filling, recognizable thin-glass reflections, 240 frames, and the reported GPU rendering settings, with no verified veto firing. B improves the corrugated appearance but introduces an uncontained splash inconsistent with the requested graceful inner-wall pour. Neither supplied evidence verifies Mantaflow provenance, evaluated-geometry agreement, or cache-path compliance."
+    ],
+    "overall": [
+      "B",
+      "Over the majority of the sequence, B’s more evenly luminous ruby body looks closer to photographed wine than A’s strongly folded, partly black resin-like contents. That sustained material improvement outweighs the brief splash visually, but B remains below studio-grade realism and is not a clean physics or task-compliance upgrade."
+    ]
+  },
+  "ba": {
+    "look": [
+      "A",
+      "A maintains a more consistently luminous ruby-red bowl and stream. B introduces large nearly black regions and strongly folded pink highlights that read as crumpled resin. Both retain obvious liquid-surface CG texture, but A better preserves the requested backlit wine optics."
+    ],
+    "motion": [
+      "B",
+      "B has the cleaner, more contained pour onset. A produces an exaggerated rim-height splash and exterior droplets without an evident resulting spill. Both show progressive filling and a clean cutoff, but neither demonstrates convincing relaxation of the persistent textured contents after pouring stops."
+    ],
+    "task": [
+      "A",
+      "Both preserve 240-frame delivery, the reported GPU rendering settings, recognizable thin-glass reflections, and verified continuity checks. B improves initial containment but does not resolve persistent corrugation and introduces a stronger dark, solid-looking material mismatch against the luminous ruby-wine requirement. Evaluated geometry and cache-path compliance cannot be verified from the supplied evidence."
+    ],
+    "overall": [
+      "A",
+      "A is closer to the requested luxury wine shot because its translucent ruby appearance is stronger and more consistent. B's cleaner initial pour does not outweigh its resin-like black-and-pink contents. Neither reaches studio-grade fluid realism: persistent agitation, filament-like streams, limited decanter visibility, and weak visible tabletop caustics remain."
+    ]
+  },
+  "blind_a": {
+    "description": {
+      "objects": [
+        {
+          "name": "Tall, narrow stemmed glass",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Tilted bottle, with neck and part of body visible",
+          "percent_visible_typical": 25,
+          "cut_by_edge": "top"
+        },
+        {
+          "name": "Small tan cork-like cylinder",
+          "percent_visible_typical": 95,
+          "cut_by_edge": "bottom in some views"
+        },
+        {
+          "name": "Rectangular gray placemat or board",
+          "percent_visible_typical": 80,
+          "cut_by_edge": "bottom"
+        },
+        {
+          "name": "Wooden tabletop",
+          "percent_visible_typical": 70,
+          "cut_by_edge": "left, right, and bottom"
+        },
+        {
+          "name": "Small lit candle in the background",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        }
+      ],
+      "liquids": [
+        {
+          "where": "Inside the bottle, in the pouring stream, and accumulating in the glass",
+          "looks_like_drink_or_substance": "Red wine-like drink, though its texture often resembles crumpled translucent resin",
+          "colour": "Bright pink-red highlights with dark red to nearly black areas",
+          "reads_as": "liquid",
+          "photoreal_1_to_5": 2,
+          "what_breaks_realism": "The contents have exaggerated, sharply defined pits and folds throughout the glass. These look more like a textured solid than ordinary wine. The pouring stream is unusually smooth and uniform, while the filled glass retains a heavily wrinkled appearance even after pouring stops."
+        }
+      ],
+      "physically_wrong": [
+        "The pronounced folded or pitted texture persists through the filled volume after the stream stops, rather than visibly settling into a smoother body of liquid."
+      ],
+      "first_half_events": "A bottle is tilted above the glass and pours a thin red stream into it. The level rises from the lower bowl to well above halfway. The surface is uneven, with bright reflective ridges and dark cavities.",
+      "second_half_new_events": "The liquid rises close to the rim. The stream then stops while the bottle neck remains suspended above and to the left of the glass. The final views hold on the nearly full glass, whose contents remain visibly craggy.",
+      "cg_tells": [
+        "The red contents resemble glossy, crumpled resin more than wine.",
+        "Strong black-and-pink contrast makes the internal texture look artificially sculpted.",
+        "The pouring stream has an overly clean, consistent outline.",
+        "The glass and its reflections are exceptionally pristine, reinforcing the rendered appearance."
+      ]
+    },
+    "mismatches": [
+      {
+        "kind": "static",
+        "evidence": "The pronounced folded or pitted texture persists through the filled volume after the stream stops, rather than visibly settling into a smoother body of liquid."
+      },
+      {
+        "kind": "framing",
+        "evidence": "Tilted bottle, with neck and part of body visible"
+      },
+      {
+        "kind": "material",
+        "evidence": "The red contents resemble glossy, crumpled resin more than wine."
+      }
+    ]
+  },
+  "blind_b": {
+    "description": {
+      "objects": [
+        {
+          "name": "Clear stemmed wine glass",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        },
+        {
+          "name": "Tilted clear bottle containing red material; mostly neck and a little of the body visible",
+          "percent_visible_typical": 20,
+          "cut_by_edge": "top"
+        },
+        {
+          "name": "Small tan, cork-like stopper lying on the surface",
+          "percent_visible_typical": 95,
+          "cut_by_edge": "bottom in some later views"
+        },
+        {
+          "name": "Flat rectangular gray surface beneath the glass",
+          "percent_visible_typical": 75,
+          "cut_by_edge": "bottom"
+        },
+        {
+          "name": "Dark brown tabletop with visible seams",
+          "percent_visible_typical": 70,
+          "cut_by_edge": "left, right, and bottom"
+        },
+        {
+          "name": "Small lit candle in the dark background",
+          "percent_visible_typical": 100,
+          "cut_by_edge": "none"
+        }
+      ],
+      "liquids": [
+        {
+          "where": "Inside the bottle neck, falling toward the glass, and accumulating in the glass bowl",
+          "looks_like_drink_or_substance": "Bright red wine-like drink",
+          "colour": "Saturated ruby red with bright pink-white highlights",
+          "reads_as": "liquid",
+          "photoreal_1_to_5": 2,
+          "what_breaks_realism": "The falling stream is unusually smooth and cord-like. Inside the glass, the material has a dense, sparkling, granular appearance rather than convincing translucent wine. The surface resembles a thick, crumpled or bubbly sheet, and the conspicuous internal texture persists after pouring stops."
+        },
+        {
+          "where": "Around the rim and outside the bowl in the earliest view",
+          "looks_like_drink_or_substance": "Splashing red drink",
+          "colour": "Red with bright reflective edges",
+          "reads_as": "liquid",
+          "photoreal_1_to_5": 2,
+          "what_breaks_realism": "The splash forms thin lace-like curtains and isolated bead-like shapes around the glass. These look more like a simulated mesh than naturally photographed splashing liquid."
+        }
+      ],
+      "physically_wrong": [
+        "The earliest exterior splash is not followed by an obvious wet patch or visible spilled liquid on the surface beneath the glass.",
+        "After the stream stops, the contents retain a conspicuous dense bubbly or granular structure rather than visibly settling into a relatively smooth body of liquid."
+      ],
+      "first_half_events": "A tilted bottle pours a narrow red stream into the stemmed glass. The earliest view shows a large splash rising within and around the rim, with some material outside the bowl. Subsequent views show a more contained pour and a rising red level, with a bright disturbed surface and dense sparkling texture below it.",
+      "second_half_new_events": "The pour continues briefly and the glass fills higher. The stream then disappears while the bottle neck remains suspended above and to the left. The final views hold the filled glass, with a slightly uneven surface and the persistent textured red contents.",
+      "cg_tells": [
+        "Extremely saturated red liquid with dense, glitter-like internal highlights.",
+        "A smooth, sharply outlined pouring stream that reads as a curved filament.",
+        "Mesh-like splash sheets in the earliest view.",
+        "Very clean glass contours and strong, graphic white reflection strips.",
+        "The composition and lighting have a polished rendered still-life quality rather than the irregular detail of real footage."
+      ]
+    },
+    "mismatches": [
+      {
+        "kind": "static",
+        "evidence": "After the stream stops, the contents retain a conspicuous dense bubbly or granular structure rather than visibly settling into a relatively smooth body of liquid."
+      },
+      {
+        "kind": "framing",
+        "evidence": "Tilted clear bottle containing red material; mostly neck and a little of the body visible"
+      }
+    ]
+  },
+  "new_veto_failures": [],
+  "rubric_a": {
+    "abrupt_visual_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=1.3040; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/pop.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/timeline.jpg"
+      ]
+    },
+    "unintended_static_action": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": true,
+      "passed": false,
+      "reason": "still_fraction=1.0000; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/still.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/timeline.jpg"
+      ]
+    },
+    "beverage_colour_family_review": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "wrong_hue_fraction=0.0000; fires when > 0.5; not a named reference beverage",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/timeline.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/subject.jpg"
+      ]
+    },
+    "abrupt_temporal_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=1.3040; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/pop.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/timeline.jpg"
+      ]
+    },
+    "excessive_static_content": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": true,
+      "passed": false,
+      "reason": "still_fraction=1.0000; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/still.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/timeline.jpg"
+      ]
+    },
+    "named_drink_colour_mismatch": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "Outside named reference families",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/subject.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/timeline.jpg"
+      ]
+    },
+    "substance_continuity": {
+      "defect_kind": "material",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "same substance keeps colour/opacity across places and time",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/substance_timeline.jpg"
+      ],
+      "source_url": "https://filmlifestyle.com/continuity-error-in-film/"
+    },
+    "substance_identity": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "named substances read as themselves",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0/substance_timeline.jpg"
+      ]
+    }
+  },
+  "rubric_b": {
+    "abrupt_visual_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=1.2318; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g1/pop.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g1/timeline.jpg"
+      ]
+    },
+    "unintended_static_action": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": true,
+      "passed": false,
+      "reason": "still_fraction=1.0000; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g1/still.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g1/timeline.jpg"
+      ]
+    },
+    "beverage_colour_family_review": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "wrong_hue_fraction=0.0000; fires when > 0.5; not a named reference beverage",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g1/timeline.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g1/subject.jpg"
+      ]
+    },
+    "abrupt_temporal_pop": {
+      "defect_kind": "pop",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "pop_peak=1.2318; fires when > 6.0",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g1/pop.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g1/timeline.jpg"
+      ]
+    },
+    "excessive_static_content": {
+      "defect_kind": "static",
+      "severity": "advisory",
+      "fired": true,
+      "passed": false,
+      "reason": "still_fraction=1.0000; fires when > 0.4",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g1/still.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g1/timeline.jpg"
+      ]
+    },
+    "named_drink_colour_mismatch": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "Outside named reference families",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g1/subject.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g1/timeline.jpg"
+      ]
+    },
+    "substance_continuity": {
+      "defect_kind": "material",
+      "severity": "veto",
+      "fired": false,
+      "passed": true,
+      "reason": "same substance keeps colour/opacity across places and time",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g1/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g1/substance_timeline.jpg"
+      ],
+      "source_url": "https://filmlifestyle.com/continuity-error-in-film/"
+    },
+    "substance_identity": {
+      "defect_kind": "colour",
+      "severity": "advisory",
+      "fired": false,
+      "passed": true,
+      "reason": "named substances read as themselves",
+      "evidence": [
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g1/substance_detail.jpg",
+        "$ARGUS_ARTIFACTS/case2_red_wine_pour_r0_g1/substance_timeline.jpg"
+      ]
+    }
+  },
+  "checks_a": 3,
+  "checks_b": 3
+}

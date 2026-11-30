@@ -1,0 +1,54 @@
+[2026-11-29 08:50:34] === ARGUS v5 START: exp=case_domino_chain, backend=astra_sub500 (gpt-6.1-sol), gpu=0, gate_parallel=2, zero_start=True, chain_gates=False, warm_start=True, pareto_polish=True, rounds=1, target_frames=240 ===
+[2026-11-29 08:50:34] Seed skill library examples/cases/domino_chain/skill_library/skills.json: 2 verified cards -> round 0 student
+[2026-11-29 08:50:34] Searching for shot-specific reviewer criteria; only real-dev-verified candidates may supplement the shared library.
+[2026-11-29 08:51:24] Shot-specific candidates unavailable ($ARGUS_WORKSPACE/rounds/argus_v62_campfire_push_r1_m1: missing sequence or duplicate frame numbers); retaining the verified shared library only.
+[2026-11-29 08:51:24] Launching Fresh Student Round case_domino_chain_r0 (gpt-6.1-sol) on GPU 0 with 2 verified cards (48 min)...
+[2026-11-29 09:15:48] Round case_domino_chain_r0 settled with 240 frames.
+[2026-11-29 09:17:51] Teacher diagnosis on case_domino_chain_r0: checks=2/2, quality=3/5, preserved=3, failures=['F1:The wooden tabletop dominates the hero frames but reads', 'F2:Lighting is warm but largely brown-on-brown, with limit', 'F3:The opening leaves much of the lower frame as empty tab', 'F4:Close-ups expose simplified asset treatment: pips mostl', 'F5:The ending shows a marble inside a sideways cup, but th']
+[2026-11-29 09:18:15]   [Agentic Search t1] web_search({"query": "macro photography domino chain reaction composition foreground depth cup marble motion visibility",) -> total_urls=5
+[2026-11-29 09:18:20]   [Agentic Search t2] read_url({"url": "https://www.naturettl.com/how-to-use-foregrounds-backgrounds-in-macro-photography/", "layer": "realit) -> total_urls=5
+[2026-11-29 09:18:27]   [Agentic Search t2] read_url({"url": "https://spark.iop.org/photograph-marbles-motion", "layer": "reality", "max_chars": 3500}) -> total_urls=5
+[2026-11-29 09:18:42]   [Agentic Search t2] web_search({"query": "Blender product rendering ceramic cup engraving boolean studio lighting camera composition breakdow) -> total_urls=10
+[2026-11-29 09:18:52]   [Agentic Search t3] read_url({"url": "https://www.katsbits.com/codex/boolean-text-curves/", "layer": "craft", "max_chars": 6000}) -> total_urls=10
+[2026-11-29 09:19:10]   [Agentic Search t3] read_url({"url": "https://jsabbott.artstation.com/blog/83XpG/procedural-ceramic-material-blender-4-1-tutorial", "layer") -> total_urls=10
+[2026-11-29 09:19:22]   [Agentic Search t3] web_search({"query": "site.docs.blender.org/manual/en/4.5 rigid body tips collision mesh passive animated", "max_results") -> total_urls=10
+[2026-11-29 09:19:22]   [Agentic Search t3] search_github({"query": "blender camera tracking", "max_repos": 3}) -> total_urls=10
+[2026-11-29 09:19:24]   [Agentic Search t3] search_stackexchange({"query": "camera track quaternion to_track_quat focus_object python", "max_items": 3}) -> total_urls=10
+[2026-11-29 09:19:49]   [Agentic Search t4] web_search({"query": "site.docs.blender.org \"4.5\" \"Rigid Body\" \"Mesh\"", "max_results": 4}) -> total_urls=12
+[2026-11-29 09:20:04]   [Agentic Search t4] web_search({"query": "site.docs.blender.org \"4.5\" \"Depth of Field\" \"Focus Object\"", "max_results": 3}) -> total_urls=12
+[2026-11-29 09:20:21]   [Agentic Search t4] web_search({"query": "Blender Guru coffee cup solidify handle tutorial", "max_results": 3}) -> total_urls=14
+[2026-11-29 09:20:22]   [Agentic Search t4] read_url({"url": "https://frugalfun4boys.com/christmas-rube-goldberg-stem-challenge/", "layer": "reality", "max_chars":) -> total_urls=14
+[2026-11-29 09:20:23]   [Agentic Search t4] search_stackexchange({"query": "python camera rotation track quat", "max_items": 3}) -> total_urls=14
+[2026-11-29 09:20:34]   [Agentic Search t5] read_url({"url": "https://www.b3d101.org/en/2.8/Learn/Blender2.8/cup.html", "layer": "craft", "max_chars": 6500}) -> total_urls=14
+[2026-11-29 09:20:35]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/rigid_body/properties/collisions.html", "layer": "api") -> total_urls=15
+[2026-11-29 09:20:36]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/cameras.html", "layer": "craft", "max_chars": 10000}) -> total_urls=16
+[2026-11-29 09:20:39]   [Agentic Search t5] search_stackexchange({"query": "rigid body collision mesh", "max_items": 3}) -> total_urls=19
+[2026-11-29 09:20:47]   [Agentic Search t5] web_search({"query": "site.blender.stackexchange.com camera python to_track_quat", "max_results": 3}) -> total_urls=22
+[2026-11-29 09:21:03]   [Agentic Search t6] read_url({"url": "https://blender.stackexchange.com/questions/5210/pointing-the-camera-in-a-particular-direction-progra) -> total_urls=22
+[2026-11-29 09:21:04]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.RigidBodyWorld.html", "layer": "api", "max_chars": 6500}) -> total_urls=23
+[2026-11-29 09:21:05]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.BooleanModifier.html", "layer": "api", "max_chars": 6500}) -> total_urls=24
+[2026-11-29 09:21:06]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html", "layer": "api", ") -> total_urls=25
+[2026-11-29 09:21:07]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy_extras.object_utils.html", "layer": "api", "max_chars": 6000}) -> total_urls=26
+[2026-11-29 09:23:33]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.ID.html", "layer": "api", "max_chars": 5000}) -> total_urls=27
+[2026-11-29 09:23:34]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/api/4.5/mathutils.html", "layer": "api", "max_chars": 4000}) -> total_urls=28
+[2026-11-29 09:23:35]   [Agentic Search t8] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.Object.html", "layer": "api", "max_chars": 9000}) -> total_urls=29
+[2026-11-29 09:24:44]   [Plan Critique] thin=False unbacked=5/15 extra_reads=3 rewritten=True
+[2026-11-29 09:25:26]   [API Repair] cards revised after Blender 4.5 RNA check (18 lines of findings)
+[2026-11-29 09:25:48]   [Card Audit PASS] measured-event-three-plane-camera: 4/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://docs.blender.org/api/4.5/bpy_extras.object_utils.html', 'https://www.naturettl.com/how-to-use-foregrounds-backgrounds-in-macro-photography/', 'https://docs.blender.org/manual/en/4.5/render/cameras.html']
+[2026-11-29 09:26:09]   [Card Audit PASS] conditional-endpoint-contact-and-convergence: 3/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 1 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://frugalfun4boys.com/christmas-rube-goldberg-stem-challenge/', 'https://docs.blender.org/manual/en/4.5/physics/rigid_body/properties/collisions.html', 'https://docs.blender.org/api/4.5/bpy.types.RigidBodyWorld.html']
+[2026-11-29 09:26:26]   [Card Audit PASS] delivery-visible-manufactured-hero-geometry: 3/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://www.katsbits.com/codex/boolean-text-curves/', 'https://docs.blender.org/api/4.5/bpy.types.BooleanModifier.html', 'https://www.b3d101.org/en/2.8/Learn/Blender2.8/cup.html']
+[2026-11-29 09:26:26] Agentic 3D-Agent Search finished: 27 tool calls, 29 real URLs across {'official_doc': 11, 'qa_forum': 6, 'web_tutorial': 12}, 3 audited cards.
+[2026-11-29 09:26:26]   [Gate Launch] Testing card 'measured-event-three-plane-camera' on base 'case_domino_chain_r0' -> case_domino_chain_r0_g0 on GPU 0 (45 min)...
+[2026-11-29 09:26:26]   [Gate Launch] Testing card 'conditional-endpoint-contact-and-convergence' on base 'case_domino_chain_r0' -> case_domino_chain_r0_g1 on GPU 0 (45 min)...
+[2026-11-29 09:40:22]   [Gate Verdict] 'measured-event-three-plane-camera' (case_domino_chain_r0->case_domino_chain_r0_g0, 0 fr): checks 2->0, scores={'look': -2, 'motion': -2, 'task': -2, 'overall': -2}, overall=-2 -> REJECT
+[2026-11-29 09:43:55]   [Gate Verdict] 'conditional-endpoint-contact-and-convergence' (case_domino_chain_r0->case_domino_chain_r0_g1, 240 fr): checks 2->2, scores={'look': 2, 'motion': 2, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-29 09:43:55]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round case_domino_chain_r0_g0 (kept video.mp4 & scripts).
+[2026-11-29 09:43:55]   [Gate Launch] Testing card 'delivery-visible-manufactured-hero-geometry' on base 'case_domino_chain_r0' -> case_domino_chain_r0_g2 on GPU 0 (45 min)...
+[2026-11-29 10:12:45]   [Gate Verdict] 'delivery-visible-manufactured-hero-geometry' (case_domino_chain_r0->case_domino_chain_r0_g2, 240 fr): checks 2->2, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-29 10:12:45] Library updated: now holds 4 verified skills! Best after gating = case_domino_chain_r0_g1 (from 2 adopted gates)
+[2026-11-29 10:12:45] === Incremental 1-by-1 Surgical Merge of 1 runner-up winning card(s) onto case_domino_chain_r0_g1 ===
+[2026-11-29 10:13:37] Teacher diagnosis on case_domino_chain_r0_g1: checks=2/2, quality=3/5, preserved=3, failures=['F1:The tabletop dominates the opening and middle frames bu', 'F2:Across all three artifacts, warm brown midtones dominat', 'F3:The opening leaves a large unstructured foreground tabl', 'F4:The close-up strip exposes uniformly pristine domino fa']
+[2026-11-29 10:13:37]   [Incremental Merge 1] Applying 'delivery-visible-manufactured-hero-geometry' onto 'case_domino_chain_r0_g1' -> case_domino_chain_r0_m1 on GPU 0 (45 min)...
+[2026-11-29 10:44:06]   [Incremental Merge 1] ACCEPTED case_domino_chain_r0_m1 over case_domino_chain_r0_g1 (checks 2->2, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2, 240 fr)!
+[2026-11-29 10:44:06]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round case_domino_chain_r0_g2 (kept video.mp4 & scripts).
+[2026-11-29 10:44:06] === ARGUS v5.5 COMPLETE: BEST ROUND = case_domino_chain_r0_m1, VERIFIED SKILLS = 4, VERIFIED CHECKS = 3 ===

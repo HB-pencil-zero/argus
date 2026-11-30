@@ -1,0 +1,47 @@
+{
+  "scores": {
+    "look": 2,
+    "motion": 0,
+    "task": 1,
+    "overall": 2
+  },
+  "overall": 2,
+  "ab": {
+    "look": [
+      "B",
+      "B improves the conspicuous hearth stones: their rounded, irregular contours and mottled surface detail read more naturally than A's angular, slab-like rocks. The foreground root's exposed face is also less visually assertive, keeping attention on the fire. Warm illumination, cool forest depth, and controlled flame highlights are preserved. The logs still show conspicuously straight, manufactured-looking faces, but the visible improvements outweigh that remaining weakness. No clear new contact-boundary seam or cutout artifact triggers the veto."
+    ],
+    "motion": [
+      "same",
+      "Both timelines show sustained changes in flame height and shape, rising embers, and a restrained push-in. Both report 240 frames and substantial motion in every temporal quartile. B has some taller flame excursions, but the sampled stills do not establish better temporal coherence, turbulence, wind drift, or smoke dynamics."
+    ],
+    "task": [
+      "same",
+      "Both depict the requested twilight forest campfire and pass all supplied checks for duration, sustained motion, exposure, render configuration, and simulation infrastructure. B improves the targeted stone appearance and foreground distraction without an evident loss of the established lighting or animation strengths. However, neither supplied evidence set independently verifies complete cache playback or every requested output artifact, and clearly resolved rising smoke remains limited in both."
+    ],
+    "overall": [
+      "B",
+      "B is closer to a photographic VFX shot because the central stone ring looks more organic and the foreground root competes less with the hearth, while the strong warm-versus-cool lighting and sustained fire variation remain intact. The advantage is meaningful but localized: rectilinear logs, soft flame detail, and weakly articulated smoke still prevent a fully convincing studio-grade result."
+    ]
+  },
+  "ba": {
+    "look": [
+      "A",
+      "A has more natural, rounded, irregular stone silhouettes and more convincing surface detail around the hearth. B's close-ups expose conspicuously angular, slab-like ring stones and a dark polygonal log end facing the camera, strengthening the blocky CG appearance at the central asset. A also makes the foreground root's cut surface less conspicuous. Both retain attractive warm firelight against the cool forest, but A is more photographic."
+    ],
+    "motion": [
+      "same",
+      "Both timelines show sustained changes in flame shape and ember distribution alongside a restrained push-in, and both report 240 frames with motion in all four quartiles. The sampled images do not establish a meaningful difference in temporal fluidity, wind response, or simulation fidelity; the metadata cannot independently verify baked-cache playback."
+    ],
+    "task": [
+      "A",
+      "Both pass the supplied checks and preserve the principal lighting, duration, motion, and volumetric-scene strengths. A better satisfies the targeted improvement in natural stone geometry and reduced foreground-root distraction. Its logs still show overly straight, manufactured-looking faces, but B retains stronger angular stone and exposed log-end artifacts. Neither supplied image set independently certifies every pipeline deliverable or the complete fire-and-smoke bake."
+    ],
+    "overall": [
+      "A",
+      "A is closer to a studio-grade shot because its improved hearth stones and less distracting foreground root strengthen the focal composition without an evident loss of atmosphere or sustained animation. B's blocky stones and dark faceted log end remain prominent across the hero frames and close-ups, making its central asset less convincing under the CG-boundary anti-regression criterion. A still needs more organic charred-log geometry and finer material breakup."
+    ]
+  },
+  "checks_a": 5,
+  "checks_b": 5
+}

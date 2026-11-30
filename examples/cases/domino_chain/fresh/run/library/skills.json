@@ -1,0 +1,560 @@
+[
+  {
+    "name": "orientation-stable-teal-reflection-design",
+    "kind": "method",
+    "fixes": "F1 / rubric_substance_continuity and F3 — falling domino faces lose readable teal under broad reflections, with insufficient controlled warm/cool separation.",
+    "when": "At t=0 the intended body pigment is dark teal, pips are white, and the existing baked simulation produces the correct collapse. First inspect actual material assignments and instantiated sources; the excerpt does not prove that reflections are the only cause.",
+    "preserve": "All 357 rigid bodies, collision meshes, masses, friction, branch contacts, baked trajectories, marble/cup interaction, engraved white pips, overlapping fallen pieces, motion blur, Cycles delivery settings, and genuinely white dielectric highlights.",
+    "do": [
+      "[starting guess] Diagnose pigment versus reflection before changing material helper or area(). In a diagnostic scene copy, inspect body polygons' material_index, material_slots, material/node animation_data, drivers, and evaluated shader inputs at upright, leaning, and fallen frames. Enable view_layer.use_pass_diffuse_color, use_pass_glossy_direct, and use_pass_glossy_indirect. Compare body-only regions across those passes and beauty. Temporarily hide each emitter separately, then temporarily disable the World contribution. Pale Diffuse Color implicates assignments or pigment inputs; stable teal Diffuse Color plus pale glossy contributions implicates reflection paths. If ambiguity remains, assign a diagnostic magenta diffuse material to body slots only. Use isolated non-rigid duplicates for orientation tests at guessed increments of 15 degrees; never animate production dominoes.",
+      "If reflections are responsible, replace only the offending broad source with a procedural soft-edged strip. Create a UV-mapped mesh plane without a rigid body; set plane.visible_camera=False while retaining glossy visibility. Connect ShaderNodeTexCoord.outputs['UV'] -> ShaderNodeSeparateXYZ.inputs['Vector']; X -> ShaderNodeValToRGB.inputs['Fac']; ramp Color -> ShaderNodeEmission.inputs['Color']; Emission -> ShaderNodeOutputMaterial.inputs['Surface']. Start with dimensionless ramp positions 0.0/0.2/0.8/1.0 and black/white/white/black colors. Derive strip width w=2*d*tan(alpha/2), where d is source distance from the contact zone in metres and alpha is its angular width; try alpha=5–12 degrees. Start emission strength at a guessed 3–12 and tune against the matched hero render, not as a physical luminance claim.",
+      "Drive highlight control with one reflection-geometry model across the complete camera orbit. For representative visible face normals n and surface-to-camera directions v, calculate the mirror source direction r=2*n.dot(v)*n-v; test whether each bright source overlaps that direction, allowing for its angular size and material roughness. Move or narrow the strip so it produces a traveling highlight instead of filling entire body faces. Add camera-invisible matte black flag planes only where unwanted bright surroundings occupy these reflection directions. Scale flags to the offending source's angular coverage and keep them outside all contact paths. Do not suppress reflections globally or alter pigment by viewing angle.",
+      "Change the lacquer only if source restructuring leaves implausibly broad highlights. Inspect [(s.name, s.identifier) for s in principled.inputs] before connecting sockets because Principled exposes multiple roughness controls. Keep the microfacet base Roughness distinct from Diffuse Roughness. Use a fixed teal Base Color, Metallic=0 and Transmission Weight=0; starting dimensionless ranges are base Roughness 0.25–0.38, Coat Weight 0.35–0.65, and Coat Roughness 0.12–0.24. Retain neutral Specular Tint and Coat Tint. Replace noise_finish's shared multiplier with separate low-amplitude base/coating roughness branches, initially varying each by no more than a guessed 10% of its mean. Do not use metallic tinting or emission to make white grazing reflections teal.",
+      "Rebuild area() roles without undoing the reflection fix: warm key, restrained cool fill, and independently lit background. For rectangular area lights use data.shape='RECTANGLE', data.size, data.size_y, and data.energy. Size each source by angular extent at the hero zone, and compare key-only/fill-only renders to target a guessed linear-luminance ratio of 3:1–5:1 there. Start dimensionless linear RGB colors at warm (1.0, 0.72, 0.46) and cool (0.60, 0.75, 1.0), then judge teal separation. Create a background receiver collection and assign background_light.light_linking.receiver_collection=receivers. Verify linking with a temporarily exaggerated emitter, then restore final power and inspect indirect reflections. Keep existing AgX Medium High Contrast and exposure unchanged initially."
+    ],
+    "check": "Run the existing lookdev_inspect.py workflow on matched 1280x720 previews at frames 1, 40, 80, 120, 160, 200, and 240 plus the isolated orientation sweep. Inspect 1:1 body-face masks excluding pips, bevels, and occlusions. Starting acceptance targets: at least 70% of representative visible body-face area remains recognizably teal and broad bright reflections occupy less than 20%; neither threshold is a physical law. Reject any multi-domino band that still reads as white replacement material, even without clipping. Require stable teal Diffuse Color, continuously moving white highlights, readable cool-side separation, and unchanged sampled rigid-body transforms.",
+    "sources": [
+      "https://www.foxrenderfarm.com/news/realistic-product-lighting-in-blender/",
+      "https://digital-photography-school.com/how-to-photograph-reflective-surfaces/",
+      "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+      "https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html"
+    ],
+    "evidence": [
+      {
+        "step": 2,
+        "url": "https://www.foxrenderfarm.com/news/realistic-product-lighting-in-blender/",
+        "quote": "Instead of area lights, use planes with an emission shader combined with a gradient node:",
+        "layer": "craft"
+      },
+      {
+        "step": 3,
+        "url": "https://digital-photography-school.com/how-to-photograph-reflective-surfaces/",
+        "quote": "The light positioned within the family of angles will produce a direct reflection and the light outside of the family of angles will not light a mirror-like subject at all, from the camera’s point of view.",
+        "layer": "reality"
+      },
+      {
+        "step": 4,
+        "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+        "quote": "Base Color Overall color of the material used for diffuse, subsurface, metal and transmission.",
+        "layer": "api"
+      },
+      {
+        "step": 4,
+        "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+        "quote": "For non-metallic tints provides artistic control over the color specular reflections at normal incidence,\nwhile grazing reflections remain white. In reality non-metallic specular reflection is fully white.",
+        "layer": "api"
+      },
+      {
+        "step": 5,
+        "url": "https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html",
+        "quote": "Collection which defines light linking relation of this emitter",
+        "layer": "api"
+      }
+    ],
+    "step_evidence": [
+      {
+        "step": 1,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote states the material-assignment, animation, render-pass, or isolation diagnostics that form this step's core."
+      },
+      {
+        "step": 2,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://www.foxrenderfarm.com/news/realistic-product-lighting-in-blender/",
+            "quote": "Instead of area lights, use planes with an emission shader combined with a gradient node:",
+            "layer": "craft"
+          }
+        ],
+        "why": "q2 explicitly recommends replacing area lights with emission planes using a gradient, supporting the procedural strip technique."
+      },
+      {
+        "step": 3,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://digital-photography-school.com/how-to-photograph-reflective-surfaces/",
+            "quote": "The light positioned within the family of angles will produce a direct reflection and the light outside of the family of angles will not light a mirror-like subject at all, from the camera’s point of view.",
+            "layer": "reality"
+          }
+        ],
+        "why": "q3 directly supports controlling reflections by placing bright sources inside or outside the camera-dependent family of reflection angles."
+      },
+      {
+        "step": 4,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+            "quote": "Base Color Overall color of the material used for diffuse, subsurface, metal and transmission.",
+            "layer": "api"
+          },
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+            "quote": "For non-metallic tints provides artistic control over the color specular reflections at normal incidence,\nwhile grazing reflections remain white. In reality non-metallic specular reflection is fully white.",
+            "layer": "api"
+          }
+        ],
+        "why": "q1 documents the Base Color parameter being set; q4 supports preserving white nonmetallic reflections rather than tinting them teal. Neither quote supports the proposed roughness or coating ranges."
+      },
+      {
+        "step": 5,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html",
+            "quote": "Collection which defines light linking relation of this emitter",
+            "layer": "api"
+          }
+        ],
+        "why": "q5 documents the emitter's light-linking collection, supporting the independently lit background technique. It does not support the area-light settings, lighting ratios, or colors."
+      }
+    ],
+    "dropped_numeric_claims": [],
+    "guess_tagged_settings": [],
+    "rejected_quotes": [],
+    "support_check": "llm_checked",
+    "source_kinds": [
+      "official_doc",
+      "web_tutorial"
+    ],
+    "grounding": {
+      "steps": 5,
+      "sourced_steps": 4,
+      "dropped_numeric_sentences": 0,
+      "guess_tagged_settings": 0,
+      "quotes_verified": 5,
+      "quotes_rejected": 0,
+      "api_issues": 0,
+      "api_autofixed": 0
+    },
+    "api_issues": [],
+    "verified_on": "argus_v64_domino_r0_g0",
+    "gate_verdict": {
+      "base": "argus_v64_domino_r0",
+      "checks_before": 1,
+      "checks_after": 2,
+      "scores": {
+        "look": 2,
+        "motion": 0,
+        "task": 2,
+        "overall": 2
+      },
+      "pairwise_overall": 2
+    }
+  },
+  {
+    "name": "distorted-fiber-walnut-reflectance",
+    "kind": "method",
+    "fixes": "F1 — the large tabletop lacks convincing directional wood reflectance; regular color stripes and extra pore noise cannot supply it.",
+    "when": "At t=0 WOOD_TEXTURE_SOURCE remains the sinusoidal, fixed-brown generator and the physical table already supports the successful chain. Use this card only if the diagnostic confirms missing or incoherent grain-directed reflection.",
+    "preserve": "Keep the tabletop collision surface, domino transforms, baked physics, teal lacquer, red accents, white pips, contact shadows, camera timing, and complete delivery unchanged. Do not introduce physical tabletop displacement.",
+    "do": [
+      "Diagnose before editing: render frames 1, 120, and 240 with the original material, constant albedo with existing normal/roughness, and original albedo with constant normal/roughness. Use material.copy() and restore original slots afterward. At one frozen frame, orbit a diagnostic AREA emitter around the table. Persistent stripes in constant-albedo renders implicate shading channels; invariant highlights during the orbit implicate missing directional reflectance. Do not repeat the rejected pore-map-only remedy.",
+      "Replace the independent ring/noise layers in WOOD_TEXTURE_SOURCE with one smooth wood deformation W(p), evaluated in table-local metres. Define virtual growth radius from W(p), and derive the fiber vector from the same deformation: for a virtual longitudinal axis e, use normalize(inverse(J_W) @ e), where J_W is the spatial Jacobian. Compute J_W analytically or by central differences. Starting guesses: growth intervals 0.003–0.006 m, distortion wavelengths 0.08–0.40 m, amplitudes 0.005–0.020 m, and derivative spacing no larger than one generated texel. Vary board cut offsets through this field rather than painting separate tangent patches.",
+      "Encode the derived signed fiber vectors as RGB in a Non-Color image. Connect ShaderNodeTexImage Color through ShaderNodeVectorMath SCALE by dimensionless 2 and ADD (-1 [starting guess],-1,-1), then ShaderNodeVectorTransform with vector_type='VECTOR', convert_from='OBJECT', convert_to='WORLD', to Principled.inputs['Tangent']. This is a surface-anisotropy approximation, not Cornell's complete wood BRDF. Connect the shared field's albedo to Base Color; start dimensionless Roughness at 0.30–0.48 and Anisotropic at 0.35–0.60. Tune using the orbiting-light test until broad reflections bend with grain without making walnut resemble brushed metal.",
+      "Separate the wood's relief from its finish: connect a Non-Color height map to ShaderNodeBump Height, then Bump Normal to Principled Normal, leaving Coat Normal unconnected initially. The Bump documentation explicitly demonstrates relief beneath a smooth glossy overlayer. Starting guesses: Distance 0.00004–0.00012 m, dimensionless Strength 0.25–0.50, Coat Weight 0.30–0.50, and Coat Roughness 0.18–0.28. Place pores according to growth phase; keep pore contrast subordinate to the broad grain figure and do not turn each dark ring into a trench.",
+      "[starting guess] Resolve the actual camera footprint instead of adding invisible microdetail. For visible surface width L metres spanning P pixels, require structural-map texel pitch no larger than L/(2P), a guessed two-texel-per-pixel sampling target. Use tiled/procedural evaluation when full-table maps cannot meet that pitch. Start broad directional figure wavelengths at 0.05–0.20 m, driven only by W(p); retain restrained chocolate-brown variation rather than exaggerated curly-maple bands. Compare old/new renders at the unchanged final camera before increasing pore detail."
+    ],
+    "check": "Run lookdev_inspect.py on matched 1280x720 frames 1, 120, and 240, plus 1:1 tabletop crops and the frozen-camera emitter orbit. Starting gate: a coherent reflection change affects at least 20% of visible table pixels, repeated equal-width striping disappears, and no new swimming/aliasing appears. Reject brushed-metal appearance, exaggerated maple-like figure, altered contact shadows, or any changed rigid-body matrices. A sharper texture alone does not pass.",
+    "sources": [
+      "https://www.cs.cornell.edu/projects/wood/supplemental.html",
+      "https://www.cs.cornell.edu/projects/wood/",
+      "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+      "https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/bump.html"
+    ],
+    "evidence": [
+      {
+        "step": 1,
+        "url": "https://www.cs.cornell.edu/projects/wood/supplemental.html",
+        "quote": "Rendered curly maple with orbiting light source",
+        "layer": "craft"
+      },
+      {
+        "step": 2,
+        "url": "https://www.cs.cornell.edu/projects/wood/",
+        "quote": "The fiber directions required for anisotropic specular figure follow naturally from the distortions.",
+        "layer": "craft"
+      },
+      {
+        "step": 3,
+        "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+        "quote": "Higher values give elongated highlights along the tangent direction;",
+        "layer": "api"
+      },
+      {
+        "step": 4,
+        "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/bump.html",
+        "quote": "The above node setup will only bump the diffuse part of the shader,\nsimulating a bumpy diffuse surface coated with a smooth glossy “glaze” layer.",
+        "layer": "api"
+      }
+    ],
+    "step_evidence": [
+      {
+        "step": 1,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://www.cs.cornell.edu/projects/wood/supplemental.html",
+            "quote": "Rendered curly maple with orbiting light source",
+            "layer": "craft"
+          }
+        ],
+        "why": "q1 supports the orbiting-light technique used as a substantial part of the diagnostic, but not the channel-isolation renders or their proposed interpretations."
+      },
+      {
+        "step": 2,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://www.cs.cornell.edu/projects/wood/",
+            "quote": "The fiber directions required for anisotropic specular figure follow naturally from the distortions.",
+            "layer": "craft"
+          }
+        ],
+        "why": "q2 supports deriving fiber directions for anisotropic specular figure from the wood distortions, though it does not establish the specific Jacobian formula or suggested scales."
+      },
+      {
+        "step": 3,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+            "quote": "Higher values give elongated highlights along the tangent direction;",
+            "layer": "api"
+          }
+        ],
+        "why": "q3 supports using the tangent direction to control elongated anisotropic highlights. It does not verify the vector decoding, coordinate transformation, or suggested settings."
+      },
+      {
+        "step": 4,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/bump.html",
+            "quote": "The above node setup will only bump the diffuse part of the shader,\nsimulating a bumpy diffuse surface coated with a smooth glossy “glaze” layer.",
+            "layer": "api"
+          }
+        ],
+        "why": "q4 explicitly supports separating bumpy underlying relief from a smooth glossy overlayer, the core technique here. It does not establish the proposed Principled wiring or numerical settings."
+      },
+      {
+        "step": 5,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote supports camera-footprint-based texel sampling or the proposed wavelength strategy. q5 supports only the secondary brown-color recommendation."
+      }
+    ],
+    "dropped_numeric_claims": [],
+    "guess_tagged_settings": [
+      {
+        "step": 3,
+        "value": "-1"
+      }
+    ],
+    "rejected_quotes": [],
+    "support_check": "llm_checked",
+    "source_kinds": [
+      "official_doc",
+      "web_tutorial"
+    ],
+    "grounding": {
+      "steps": 5,
+      "sourced_steps": 4,
+      "dropped_numeric_sentences": 0,
+      "guess_tagged_settings": 1,
+      "quotes_verified": 5,
+      "quotes_rejected": 0,
+      "api_issues": 0,
+      "api_autofixed": 0
+    },
+    "api_issues": [],
+    "verified_on": "argus_v64_domino_r0_g0_g0",
+    "gate_verdict": {
+      "base": "argus_v64_domino_r0_g0",
+      "checks_before": 2,
+      "checks_after": 2,
+      "scores": {
+        "look": 2,
+        "motion": 0,
+        "task": 1,
+        "overall": 2
+      },
+      "pairwise_overall": 2
+    }
+  },
+  {
+    "name": "conditional-endpoint-contact-and-convergence",
+    "kind": "method",
+    "fixes": "F5 - The final domino-to-marble-to-cup transfer is not unmistakably readable, and the omitted endpoint implementation requires diagnosis before reconstruction.",
+    "when": "The main chain already propagates correctly. Apply endpoint reconstruction only if a sharp static diagnostic proves failed contact, initial overlap, or obstructed cup entry; otherwise retain physics and apply only the camera card.",
+    "preserve": "Preserve domino H/W/D, spacing, starter, branch contacts, successful mass/friction settings, active-body simulation, and grounded overlap. Keep time_scale unchanged and never keyframe marble travel or domino rotation.",
+    "do": [
+      "[starting guess] In bake_and_measure(), inspect a sharp static side-view endpoint sequence before blaming collisions. After scene.frame_set(f), obtain evaluated positions with obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).matrix_world.translation.copy(); record final-domino orientation, marble center, and mouth-plane crossing. Estimate velocity as fps*(p[f]-p[f-1]) in metres per second. Starting movement threshold: 0.05 marble radii per frame. Classify the failure: absent impulse, initial overlap, cup-mouth blockage, or correct physics hidden by framing. Feed these event times into the same report used by animate_camera().",
+      "If the diagnostic proves defective staging, construct a direct physical strike followed by an open visible guide into the sideways cup. Retain rigid(last_domino,shape='BOX'); use rigid(marble,shape='SPHERE'). Starting guesses: radius r=0.14–0.19 times H, strike clearance 0.07–0.20 times r, and visible travel 8–16 times r. Derive marble mass as rho*(4*pi*r**3/3); initial density guess rho=2500 kg/m^3, not a claimed measured property. Keep the marble stationary at frame 1 and let the last domino supply its impulse. Tune contact height and clearance from the full chain bake, never an animated replacement striker.",
+      "Audit collision geometry independently of render geometry. A single BOX or CONVEX_HULL cannot represent the open cup mouth. For a stationary cup, use a closed shell proxy with rigid(cup_proxy,passive=True,shape='MESH') and cup_proxy.hide_render=True, without disabling simulation participation. Starting proxy thickness guess: 0.25–0.40 times marble radius; passive mesh collision_margin=0 [starting guess] is a documented option to test. If the cup must move, test a COMPOUND parent made from primitive collision children rather than an active concave triangle mesh. Keep the visual cup rebuild from silently changing this proxy.",
+      "Keep current world settings unless endpoint convergence fails. The API exposes scene.rigidbody_world.substeps_per_frame and solver_iterations. Starting heuristic: N=ceil(v_max/(fps*alpha*l_min)), using measured v_max in m/s, smallest contact feature l_min in m, and initial dimensionless alpha=0.25; do not reduce a previously successful N without testing. Compare N with 2*N over a complete chain bake. If stacking/contact convergence remains poor, test solver_iterations at twice the current value. Preserve time_scale and choose settings by trajectory/event convergence, not an arbitrary numerical cap.",
+      "[starting guess] Verify physical causality and camera readability separately. First inspect blur-free static frames showing stationary marble, domino contact, travel onset, and mouth entry; then inspect identical events from the production camera with motion blur. Starting gates: no pre-strike motion beyond the measurement threshold, entry before frame 240, and convergence differences below one delivery frame and 0.1 marble radii. If physics passes but production imagery fails, alter event framing and projected path length, not solver settings or fake slow motion. Store event positions/times in report so camera and verification share one source of truth."
+    ],
+    "check": "Use lookdev_inspect.py on 1280x720 static diagnostic and production event sequences. Verify strike precedes travel and travel precedes entry, with all contacts visible in the final camera. After any endpoint or solver change, re-bake the entire chain and check both branch propagation, previous popping/material-continuity tests, and N-versus-2N endpoint convergence. If the original physical transfer passes, reject unnecessary reconstruction.",
+    "sources": [
+      "https://frugalfun4boys.com/christmas-rube-goldberg-stem-challenge/",
+      "https://docs.blender.org/manual/en/4.5/physics/rigid_body/properties/collisions.html",
+      "https://docs.blender.org/api/4.5/bpy.types.RigidBodyWorld.html"
+    ],
+    "evidence": [
+      {
+        "step": 2,
+        "url": "https://frugalfun4boys.com/christmas-rube-goldberg-stem-challenge/",
+        "quote": "The final domino chain bumps the last jingle bell, which rolls down a ramp and into the red cup!",
+        "layer": "reality"
+      },
+      {
+        "step": 3,
+        "url": "https://docs.blender.org/manual/en/4.5/physics/rigid_body/properties/collisions.html",
+        "quote": "Takes the collision shapes from the object’s children \nand combines them. This makes it possible to create concave shapes from primitive shapes.",
+        "layer": "api"
+      },
+      {
+        "step": 4,
+        "url": "https://docs.blender.org/api/4.5/bpy.types.RigidBodyWorld.html",
+        "quote": "Number of simulation steps taken per frame (higher values are more accurate but slower)",
+        "layer": "api"
+      }
+    ],
+    "step_evidence": [
+      {
+        "step": 1,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote supports evaluated-position sampling, endpoint diagnostics, velocity measurement, or sharing event data with the camera."
+      },
+      {
+        "step": 2,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://frugalfun4boys.com/christmas-rube-goldberg-stem-challenge/",
+            "quote": "The final domino chain bumps the last jingle bell, which rolls down a ramp and into the red cup!",
+            "layer": "reality"
+          }
+        ],
+        "why": "q2 directly describes a final domino striking a rolling object that travels down a guide into a cup."
+      },
+      {
+        "step": 3,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/physics/rigid_body/properties/collisions.html",
+            "quote": "Takes the collision shapes from the object’s children \nand combines them. This makes it possible to create concave shapes from primitive shapes.",
+            "layer": "api"
+          }
+        ],
+        "why": "q3 explicitly supports constructing concave collision geometry from primitive child shapes using a compound shape. It does not establish the proposed thickness or collision margin."
+      },
+      {
+        "step": 4,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/api/4.5/bpy.types.RigidBodyWorld.html",
+            "quote": "Number of simulation steps taken per frame (higher values are more accurate but slower)",
+            "layer": "api"
+          }
+        ],
+        "why": "q4 documents simulation steps per frame and their accuracy-versus-speed tradeoff, supporting the core substep-setting technique, though not the proposed heuristic or convergence protocol."
+      },
+      {
+        "step": 5,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "The quotes describe chain reactions and a domino-to-cup event, but none supports separately verifying physics and camera readability or using these acceptance gates."
+      }
+    ],
+    "dropped_numeric_claims": [],
+    "guess_tagged_settings": [
+      {
+        "step": 3,
+        "value": "0"
+      }
+    ],
+    "rejected_quotes": [],
+    "support_check": "llm_checked",
+    "source_kinds": [
+      "official_doc",
+      "web_tutorial"
+    ],
+    "grounding": {
+      "steps": 5,
+      "sourced_steps": 3,
+      "dropped_numeric_sentences": 0,
+      "guess_tagged_settings": 1,
+      "quotes_verified": 5,
+      "quotes_rejected": 0,
+      "api_issues": 0,
+      "api_autofixed": 0
+    },
+    "api_issues": [],
+    "verified_on": "case_domino_chain_r0_g1",
+    "gate_verdict": {
+      "base": "case_domino_chain_r0",
+      "checks_before": 2,
+      "checks_after": 2,
+      "scores": {
+        "look": 2,
+        "motion": 2,
+        "task": 2,
+        "overall": 2
+      },
+      "pairwise_overall": 2
+    }
+  },
+  {
+    "name": "delivery-visible-manufactured-hero-geometry",
+    "kind": "method",
+    "fixes": "F4 - Flat white pips across prominent domino faces and a ring-like, uniformly pristine cup expose procedural asset construction.",
+    "when": "In-focus domino faces occupy substantial tracking-frame area and the cup dominates the endpoint. Inspect add_art() first because its omitted geometry may already contain recesses. Prioritize domino faces; do not spend the gate on details invisible at 1280x720.",
+    "preserve": "Preserve rigid-body collision boxes, body origins, dimensions, masses, baked collapse, teal/red colors, restrained exposure, cup-mouth clearance, and independent endpoint collision proxies. Do not modify walnut_material() or duplicate the existing reflection-design skill.",
+    "do": [
+      "[starting guess] Diagnose geometry versus shading at actual hero distance. Render a representative face and endpoint with production lighting, then temporarily disable DOF and use a grazing area light. Inspect pip cross-sections in add_art(): if white surfaces are flush, rebuild; if cavities exist and read under grazing light, retain them and adjust inset/rim readability rather than adding duplicate cuts. Compare full 1280x720 images, not enlarged isolated crops. Require the upgrade to register across multiple prominent faces and the cup silhouette, not just a tiny highlight.",
+      "Make genuine subtractive pip cavities on reusable visual templates, separate from the existing BOX rigid bodies. Create sphere/dome cutters and mod=visual.modifiers.new('Engraved pips','BOOLEAN'); mod.operation='DIFFERENCE'; mod.solver='EXACT'; mod.object=cutters. Apply once per pip-pattern template, then share mesh data among matching dominoes. Starting dimension guesses: pip diameter 0.06–0.08 times H and cavity depth 0.12–0.22 times pip diameter. Ensure cutters intersect the face rather than merely touching it. Tune from actual camera renders until multiple recess rims show depth and occlusion without changing the outer collision dimensions.",
+      "[starting guess] Place off-white inset surfaces below the cavity mouths, leaving the lacquer rim exposed. Starting guesses: floor setback 0.08–0.14 times pip diameter, lip rounding 0.03–0.05 times pip diameter, and enamel Roughness 0.20–0.32, dimensionless. Build visual template geometry in each rigid body's local coordinates; set visual.parent=domino and visual.matrix_basis=Matrix.Identity(4), with no rigid body on the visual child. Hide the proxy's rendering only after verifying all intended visual materials and dimensions are reproduced. Share mesh data by pattern/palette and test evaluated falling frames for doubled transforms or detached pips.",
+      "Replace the cup's conspicuous ring-like handle and thin-looking opening with a continuous manufactured shell. Use a support-looped tapered open mesh with cup.modifiers.new('Ceramic wall','SOLIDIFY') and a SUBSURF modifier; form handle roots as connected extrusions and bridge edge loops rather than a detached torus. Starting guesses relative to outer cup radius R: wall thickness 0.06–0.10 times R, handle projection 0.6–0.9 times R, flattened handle section 0.18 by 0.27 times R, and subdivision levels/render_levels=2. Preserve mouth position and clearance, and keep the collision proxy independent. Compose the handle mostly in profile while retaining naturally shaded attachment roots.",
+      "Replace the cup/pip use of generic noise_finish(), not the domino palette or existing lacquer design. Connect ShaderNodeTexCoord.Object -> ShaderNodeVectorMath(SCALE) -> ShaderNodeTexNoise.Vector; Noise.Fac -> ShaderNodeMapRange.Value -> Principled BSDF.Roughness. Use an unscaled metre-space coordinate reference. Starting ceramic feature-length guesses: fine finish 0.02–0.04 times R and broad glaze variation 0.5–1.0 times R; set coordinate multiplier to 1/feature_length and Noise Scale=1, noting that Noise is not a calibrated cycles-per-metre pattern. Initial dimensionless settings: Detail=2, roughness range 0.14–0.24, Coat Weight 0.15–0.30, Coat Roughness 0.06–0.12. Keep variation primarily in reflectance, not strong isotropic normal grit, and bypass noise_finish()'s roughness override for these materials."
+    ],
+    "check": "Use lookdev_inspect.py on sharp and production-DOF 1280x720 representative tracking and endpoint frames. Starting gate: several in-focus dominoes show recessed white floors with readable rims, the cup visibly has wall thickness and continuous handle roots, and no child artwork floats or lags during leaning. Compare complete old/new frames; reject changes visible only when zoomed. Check endpoint proxy clearance and repeat material-continuity/popping verification before full rendering.",
+    "sources": [
+      "https://www.katsbits.com/codex/boolean-text-curves/",
+      "https://docs.blender.org/api/4.5/bpy.types.BooleanModifier.html",
+      "https://www.b3d101.org/en/2.8/Learn/Blender2.8/cup.html",
+      "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html"
+    ],
+    "evidence": [
+      {
+        "step": 2,
+        "url": "https://www.katsbits.com/codex/boolean-text-curves/",
+        "quote": "For Boolean to work properly at least two objects are needed; a target and an operator .",
+        "layer": "craft"
+      },
+      {
+        "step": 2,
+        "url": "https://docs.blender.org/api/4.5/bpy.types.BooleanModifier.html",
+        "quote": "Difference – Combine meshes in a subtractive way.",
+        "layer": "api"
+      },
+      {
+        "step": 2,
+        "url": "https://www.katsbits.com/codex/boolean-text-curves/",
+        "quote": "For Boolean to work properly at least two objects are needed; a target and an operator .",
+        "layer": "craft"
+      },
+      {
+        "step": 4,
+        "url": "https://www.b3d101.org/en/2.8/Learn/Blender2.8/cup.html",
+        "quote": "Let’s make the cup thicker. We will use a solidify modifier for this.",
+        "layer": "craft"
+      },
+      {
+        "step": 5,
+        "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+        "quote": "Roughness Specifies microfacet roughness of the surface for specular reflection and transmission.",
+        "layer": "api"
+      }
+    ],
+    "step_evidence": [
+      {
+        "step": 1,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote supports the render-based diagnosis of cavity geometry versus shading or the proposed inspection procedure."
+      },
+      {
+        "step": 2,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://www.katsbits.com/codex/boolean-text-curves/",
+            "quote": "For Boolean to work properly at least two objects are needed; a target and an operator .",
+            "layer": "craft"
+          },
+          {
+            "url": "https://docs.blender.org/api/4.5/bpy.types.BooleanModifier.html",
+            "quote": "Difference – Combine meshes in a subtractive way.",
+            "layer": "api"
+          },
+          {
+            "url": "https://www.katsbits.com/codex/boolean-text-curves/",
+            "quote": "For Boolean to work properly at least two objects are needed; a target and an operator .",
+            "layer": "craft"
+          }
+        ],
+        "why": "The quotes support using target and cutter objects with a subtractive Boolean operation to create cavities."
+      },
+      {
+        "step": 3,
+        "status": "starting_guess",
+        "quotes": [],
+        "why": "No quote supports recessed inset surfaces, exposed cavity rims, or the visual-child parenting technique. The roughness definition alone supports only a secondary material setting."
+      },
+      {
+        "step": 4,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://www.b3d101.org/en/2.8/Learn/Blender2.8/cup.html",
+            "quote": "Let’s make the cup thicker. We will use a solidify modifier for this.",
+            "layer": "craft"
+          }
+        ],
+        "why": "The quote directly supports using a Solidify modifier to give the cup wall thickness."
+      },
+      {
+        "step": 5,
+        "status": "sourced",
+        "quotes": [
+          {
+            "url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html",
+            "quote": "Roughness Specifies microfacet roughness of the surface for specular reflection and transmission.",
+            "layer": "api"
+          }
+        ],
+        "why": "The quote names and defines the Principled Roughness parameter that the step drives to vary surface reflectance, though it does not establish the complete noise-node setup."
+      }
+    ],
+    "dropped_numeric_claims": [],
+    "guess_tagged_settings": [],
+    "rejected_quotes": [],
+    "support_check": "llm_checked",
+    "source_kinds": [
+      "official_doc",
+      "web_tutorial"
+    ],
+    "grounding": {
+      "steps": 5,
+      "sourced_steps": 3,
+      "dropped_numeric_sentences": 0,
+      "guess_tagged_settings": 0,
+      "quotes_verified": 5,
+      "quotes_rejected": 0,
+      "api_issues": 0,
+      "api_autofixed": 0
+    },
+    "api_issues": [],
+    "verified_on": "case_domino_chain_r0_g2",
+    "gate_verdict": {
+      "base": "case_domino_chain_r0",
+      "checks_before": 2,
+      "checks_after": 2,
+      "scores": {
+        "look": 2,
+        "motion": 0,
+        "task": 2,
+        "overall": 2
+      },
+      "pairwise_overall": 2
+    }
+  }
+]

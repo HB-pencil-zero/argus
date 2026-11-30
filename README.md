@@ -91,6 +91,7 @@ it with `set -a; . configs/local.env; set +a`.
 | `ARGUS_SEARCH_MODEL` | `gpt-6.2-astra` | model used for relay web search / page reading |
 | `ARGUS_SEARCH_KEY_ENV` | `$ARGUS_WORKSPACE/codex_home_sub500/key.env` | key file for search (`export SUB2API_OPENAI_API_KEY=...`) |
 | `ARGUS_RELAY_SESSION_ID` | `codex-cli-default` | `session_id` header sent to `ARGUS_RELAY_BASE` |
+| `ARGUS_LABELLED_ROUNDS` | `$ARGUS_WORKSPACE/rounds` | folder holding the labelled rounds named in `argus/library/data/labels.json`; shot-specific rubric rules are only validated (and used) when they are present, otherwise the 3 frozen shared rules run |
 
 **Credentials** are never stored in the repo. Backends `astra*` read `export <VAR>=...` from
 `$ARGUS_WORKSPACE/<codex_home>/key.env`; this is the same file the Codex CLI student sources. Backends
@@ -126,6 +127,10 @@ Live run on one GPU. It takes hours and needs Blender + GPU + relay:
 python -m argus --exp vase_demo --task tasks/vase_shatter.md --backend astra_sub500 --gpu 0 \
     --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish --rounds 2 --r0-min 48 --gate-min 45 --improve-min 45
 # optional: --seed-round <existing round under $ARGUS_WORKSPACE/rounds> to start from an earlier delivery
+# optional: --library <skills.json> hands an existing verified skill library (e.g. examples/cases/<case>/skill_library)
+#           to the zero-start round-0 student and starts the experiment library from it
+# optional: --seed-mode gate   tests those library cards as round-0 gates on a plain round 0 instead (better for
+#           heavy liquid shots, where many cards at once overload round 0)
 ```
 
 To score an existing delivery with the frozen rubric library: `python -m argus --rubric-only <round> [--offline]`
@@ -136,6 +141,25 @@ Logs: `$ARGUS_WORKSPACE/argus_auto_runs/<exp>/argus.log`; the search trace for e
 `search_r*/agentic_search_trace.json`; the video for each round is in `$ARGUS_WORKSPACE/rounds/<round>/out/video.mp4`.
 Watch the whole video frame by frame before trusting a verdict. Screenshots miss defects such as a pour that is
 transparent until it reaches the glass.
+
+## Cases
+
+`examples/cases/` holds Argus runs that look good, each with its task, verified skill library, teacher evidence
+(log, diagnoses, gate/merge verdicts, telemetry), the scene scripts of the best round, a round-0-vs-best video and
+`reproduce.sh` (dry run by default; `--live` for a real run; `--scene DIR` to unpack the scripts). Each included case was
+**run again from a fresh copy of this repo** (2026-11-29, students + teacher, real GPUs), every result video was
+watched in full, and the better-looking of the original and fresh result is the one shown. Scores are the teacher's
+pairwise verdicts (+2 = clearly better than the base, on look / motion / task / overall).
+
+| case | Argus | round 0 → best | teacher verdicts on the way | shown result | |
+|---|---|---|---|---|---|
+| [domino_chain](examples/cases/domino_chain/) | v6.4 | flat teal spiral, cup sits small and the marble rolls past → camera tracks the marble down a rail into a white cup | fresh: 2 seed cards in r0; g1 endpoint-contact **+2**, g2 manufactured-geometry **+2**, merge **+2** | **fresh run** `r0_m1` (≥ original) | [video](examples/cases/domino_chain/media/domino_chain_r0_vs_best.mp4) |
+| [helicopter_takeoff](examples/cases/helicopter_takeoff/) | v6.4 | flat light, weak downwash, toy aircraft → golden-hour meadow, grass DOF, entrained dust cloud on lift-off | fresh: 4 seed cards; g0 botanical (Pareto polish) **+2**, g1 ground-impact flow **+2**, g2 **+2**, merge 1 **+2** | **fresh run** `r0_m1` | [video](examples/cases/helicopter_takeoff/media/helicopter_takeoff_r0_vs_best.mp4) |
+| [vase_shatter](examples/cases/vase_shatter/) | v6.4 | granular pancake crumple in a sparse box corridor → contact-driven break with a standing bowl remnant and scattered flakes, polished terrazzo, gallery depth | original: fracture card, slab floor, trajectory camera and gallery cards **+2**, 2 merges **+2**; fresh: attempt 2 adopted only look cards → *key-event-first* diagnosis fix; attempt 3 then adopted 3 fracture cards (**+2**) but the break still crumples weightlessly | **original** `r1_m2` | [video](examples/cases/vase_shatter/media/original_run_r0_vs_best.mp4) |
+| [red_wine_pour](examples/cases/red_wine_pour/) | v6.2 | small glass far away, orange room → hero-scale glass, backlit ruby stream, cellar depth | original: composition card **+2** (look); fresh (gate seed mode): same card **+2**, but pinkish wine / overfill | **original** `r0_g0` | [video](examples/cases/red_wine_pour/media/original_run_r0_vs_best.mp4) |
+| [campfire_push](examples/cases/campfire_push/) | v6.2 | one soft flame cone on a neat log pile, blocky stone ring, flat floor → separate flame tongues, smoke column, embers, mossy scanned hearth, layered blue forest | original: 6 cards adopted over 2 rounds, 3 merges **+2**; fresh (2 attempts): round 0 fits only with the 90-min budget, both fire gates **−2**, blob-like flame | **original** `r1_m1` | [video](examples/cases/campfire_push/media/original_run_r0_vs_best.mp4) |
+
+Excluded after watching: champagne_tower (overflow turns into opaque white sheets after ~f200), matcha_milk_swirl (flat neon green, static after f40), glass_ice_pour/push (1 verified card; the push run adopted 0 cards), cola_fizz, silk_drape, espresso, orange_juice, sparkling (known-bad looks). Each case README states its remaining defects.
 
 ## Tests
 

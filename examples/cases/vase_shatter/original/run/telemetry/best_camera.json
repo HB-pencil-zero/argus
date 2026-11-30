@@ -1,0 +1,8001 @@
+{
+ "fps": 24.0,
+ "objects": {
+  "Atmospheric depth": "mesh",
+  "Gallery repair |near lime wall face": "mesh",
+  "Gallery repair |near walnut dado": "mesh",
+  "Gallery repair |bay 1 deep stone soffit": "mesh",
+  "Gallery repair |bay 1 stone base": "mesh",
+  "Gallery repair |terminal stone header": "mesh",
+  "Gallery repair |terminal left stone reveal": "mesh",
+  "Gallery repair |terminal right stone reveal": "mesh",
+  "Left gallery wall": "mesh",
+  "Gallery repair |upper recessed ceiling": "mesh"
+ },
+ "samples": {
+  "1": {
+   "Atmospheric depth": {
+    "box": [
+     -133.6021,
+     -182.60259,
+     91.06974,
+     28.82054
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -7.88283,
+     -5.92295,
+     0.09176,
+     2.26733
+    ],
+    "visible_fraction": 0.0014,
+    "screen_area": 0.091763,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -7.92312,
+     -0.18258,
+     0.07378,
+     2.19351
+    ],
+    "visible_fraction": 0.00388,
+    "screen_area": 0.073783,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.29876,
+     0.25487,
+     0.62084,
+     0.51505
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.083796,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.29617,
+     1.07667,
+     0.63089,
+     1.1413
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.69829,
+     0.39981,
+     1.1489,
+     0.52512
+    ],
+    "visible_fraction": 0.66956,
+    "screen_area": 0.037806,
+    "edges": [
+     "right"
+    ]
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.69893,
+     0.49797,
+     0.75338,
+     1.10635
+    ],
+    "visible_fraction": 0.82519,
+    "screen_area": 0.027337,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.12112,
+     0.43916,
+     1.17793,
+     1.11468
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -5.70894,
+     -4.69556,
+     0.70635,
+     1.82557
+    ],
+    "visible_fraction": 0.01688,
+    "screen_area": 0.706348,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.06416,
+     -1.49197,
+     1.99051,
+     0.27351
+    ],
+    "visible_fraction": 0.07526,
+    "screen_area": 0.255963,
+    "edges": [
+     "top",
+     "right"
+    ]
+   }
+  },
+  "5": {
+   "Atmospheric depth": {
+    "box": [
+     -133.6021,
+     -182.60259,
+     91.06974,
+     28.82054
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -7.88283,
+     -5.92295,
+     0.09176,
+     2.26733
+    ],
+    "visible_fraction": 0.0014,
+    "screen_area": 0.091763,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -7.92312,
+     -0.18258,
+     0.07378,
+     2.19351
+    ],
+    "visible_fraction": 0.00388,
+    "screen_area": 0.073783,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.29876,
+     0.25487,
+     0.62084,
+     0.51505
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.083796,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.29617,
+     1.07667,
+     0.63089,
+     1.1413
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.69829,
+     0.39981,
+     1.1489,
+     0.52512
+    ],
+    "visible_fraction": 0.66956,
+    "screen_area": 0.037806,
+    "edges": [
+     "right"
+    ]
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.69893,
+     0.49797,
+     0.75338,
+     1.10635
+    ],
+    "visible_fraction": 0.82519,
+    "screen_area": 0.027337,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.12112,
+     0.43916,
+     1.17793,
+     1.11468
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -5.70894,
+     -4.69556,
+     0.70635,
+     1.82557
+    ],
+    "visible_fraction": 0.01688,
+    "screen_area": 0.706348,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.06416,
+     -1.49197,
+     1.99051,
+     0.27351
+    ],
+    "visible_fraction": 0.07526,
+    "screen_area": 0.255963,
+    "edges": [
+     "top",
+     "right"
+    ]
+   }
+  },
+  "9": {
+   "Atmospheric depth": {
+    "box": [
+     -133.6021,
+     -182.60259,
+     91.06974,
+     28.82054
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -7.88283,
+     -5.92295,
+     0.09176,
+     2.26733
+    ],
+    "visible_fraction": 0.0014,
+    "screen_area": 0.091763,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -7.92312,
+     -0.18258,
+     0.07378,
+     2.19351
+    ],
+    "visible_fraction": 0.00388,
+    "screen_area": 0.073783,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.29876,
+     0.25487,
+     0.62084,
+     0.51505
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.083796,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.29617,
+     1.07667,
+     0.63089,
+     1.1413
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.69829,
+     0.39981,
+     1.1489,
+     0.52512
+    ],
+    "visible_fraction": 0.66956,
+    "screen_area": 0.037806,
+    "edges": [
+     "right"
+    ]
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.69893,
+     0.49797,
+     0.75338,
+     1.10635
+    ],
+    "visible_fraction": 0.82519,
+    "screen_area": 0.027337,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.12112,
+     0.43916,
+     1.17793,
+     1.11468
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -5.70894,
+     -4.69556,
+     0.70635,
+     1.82557
+    ],
+    "visible_fraction": 0.01688,
+    "screen_area": 0.706348,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.06416,
+     -1.49197,
+     1.99051,
+     0.27351
+    ],
+    "visible_fraction": 0.07526,
+    "screen_area": 0.255963,
+    "edges": [
+     "top",
+     "right"
+    ]
+   }
+  },
+  "13": {
+   "Atmospheric depth": {
+    "box": [
+     -133.6021,
+     -182.60259,
+     91.06974,
+     28.82054
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -7.88283,
+     -5.92295,
+     0.09176,
+     2.26733
+    ],
+    "visible_fraction": 0.0014,
+    "screen_area": 0.091763,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -7.92312,
+     -0.18258,
+     0.07378,
+     2.19351
+    ],
+    "visible_fraction": 0.00388,
+    "screen_area": 0.073783,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.29876,
+     0.25487,
+     0.62084,
+     0.51505
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.083796,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.29617,
+     1.07667,
+     0.63089,
+     1.1413
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.69829,
+     0.39981,
+     1.1489,
+     0.52512
+    ],
+    "visible_fraction": 0.66956,
+    "screen_area": 0.037806,
+    "edges": [
+     "right"
+    ]
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.69893,
+     0.49797,
+     0.75338,
+     1.10635
+    ],
+    "visible_fraction": 0.82519,
+    "screen_area": 0.027337,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.12112,
+     0.43916,
+     1.17793,
+     1.11468
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -5.70894,
+     -4.69556,
+     0.70635,
+     1.82557
+    ],
+    "visible_fraction": 0.01688,
+    "screen_area": 0.706348,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.06416,
+     -1.49197,
+     1.99051,
+     0.27351
+    ],
+    "visible_fraction": 0.07526,
+    "screen_area": 0.255963,
+    "edges": [
+     "top",
+     "right"
+    ]
+   }
+  },
+  "17": {
+   "Atmospheric depth": {
+    "box": [
+     -133.6021,
+     -182.60259,
+     91.06974,
+     28.82054
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -7.88283,
+     -5.92295,
+     0.09176,
+     2.26733
+    ],
+    "visible_fraction": 0.0014,
+    "screen_area": 0.091763,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -7.92312,
+     -0.18258,
+     0.07378,
+     2.19351
+    ],
+    "visible_fraction": 0.00388,
+    "screen_area": 0.073783,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.29876,
+     0.25487,
+     0.62084,
+     0.51505
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.083796,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.29617,
+     1.07667,
+     0.63089,
+     1.1413
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.69829,
+     0.39981,
+     1.1489,
+     0.52512
+    ],
+    "visible_fraction": 0.66956,
+    "screen_area": 0.037806,
+    "edges": [
+     "right"
+    ]
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.69893,
+     0.49797,
+     0.75338,
+     1.10635
+    ],
+    "visible_fraction": 0.82519,
+    "screen_area": 0.027337,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.12112,
+     0.43916,
+     1.17793,
+     1.11468
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -5.70894,
+     -4.69556,
+     0.70635,
+     1.82557
+    ],
+    "visible_fraction": 0.01688,
+    "screen_area": 0.706348,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.06416,
+     -1.49197,
+     1.99051,
+     0.27351
+    ],
+    "visible_fraction": 0.07526,
+    "screen_area": 0.255963,
+    "edges": [
+     "top",
+     "right"
+    ]
+   }
+  },
+  "21": {
+   "Atmospheric depth": {
+    "box": [
+     -133.6021,
+     -182.60259,
+     91.06974,
+     28.82054
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -7.88283,
+     -5.92295,
+     0.09176,
+     2.26733
+    ],
+    "visible_fraction": 0.0014,
+    "screen_area": 0.091763,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -7.92312,
+     -0.18258,
+     0.07378,
+     2.19351
+    ],
+    "visible_fraction": 0.00388,
+    "screen_area": 0.073783,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.29876,
+     0.25487,
+     0.62084,
+     0.51505
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.083796,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.29617,
+     1.07667,
+     0.63089,
+     1.1413
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.69829,
+     0.39981,
+     1.1489,
+     0.52512
+    ],
+    "visible_fraction": 0.66956,
+    "screen_area": 0.037806,
+    "edges": [
+     "right"
+    ]
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.69893,
+     0.49797,
+     0.75338,
+     1.10635
+    ],
+    "visible_fraction": 0.82519,
+    "screen_area": 0.027337,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.12112,
+     0.43916,
+     1.17793,
+     1.11468
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -5.70894,
+     -4.69556,
+     0.70635,
+     1.82557
+    ],
+    "visible_fraction": 0.01688,
+    "screen_area": 0.706348,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.06416,
+     -1.49197,
+     1.99051,
+     0.27351
+    ],
+    "visible_fraction": 0.07526,
+    "screen_area": 0.255963,
+    "edges": [
+     "top",
+     "right"
+    ]
+   }
+  },
+  "25": {
+   "Atmospheric depth": {
+    "box": [
+     -133.6021,
+     -182.60259,
+     91.06974,
+     28.82054
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -7.88283,
+     -5.92295,
+     0.09176,
+     2.26733
+    ],
+    "visible_fraction": 0.0014,
+    "screen_area": 0.091763,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -7.92312,
+     -0.18258,
+     0.07378,
+     2.19351
+    ],
+    "visible_fraction": 0.00388,
+    "screen_area": 0.073783,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.29876,
+     0.25487,
+     0.62084,
+     0.51505
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.083796,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.29617,
+     1.07667,
+     0.63089,
+     1.1413
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.69829,
+     0.39981,
+     1.1489,
+     0.52512
+    ],
+    "visible_fraction": 0.66956,
+    "screen_area": 0.037806,
+    "edges": [
+     "right"
+    ]
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.69893,
+     0.49797,
+     0.75338,
+     1.10635
+    ],
+    "visible_fraction": 0.82519,
+    "screen_area": 0.027337,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.12112,
+     0.43916,
+     1.17793,
+     1.11468
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -5.70894,
+     -4.69556,
+     0.70635,
+     1.82557
+    ],
+    "visible_fraction": 0.01688,
+    "screen_area": 0.706348,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.06416,
+     -1.49197,
+     1.99051,
+     0.27351
+    ],
+    "visible_fraction": 0.07526,
+    "screen_area": 0.255963,
+    "edges": [
+     "top",
+     "right"
+    ]
+   }
+  },
+  "29": {
+   "Atmospheric depth": {
+    "box": [
+     -133.6021,
+     -182.60259,
+     91.06974,
+     28.82054
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -7.88283,
+     -5.92295,
+     0.09176,
+     2.26733
+    ],
+    "visible_fraction": 0.0014,
+    "screen_area": 0.091763,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -7.92312,
+     -0.18258,
+     0.07378,
+     2.19351
+    ],
+    "visible_fraction": 0.00388,
+    "screen_area": 0.073783,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.29876,
+     0.25487,
+     0.62084,
+     0.51505
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.083796,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.29617,
+     1.07667,
+     0.63089,
+     1.1413
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.69829,
+     0.39981,
+     1.1489,
+     0.52512
+    ],
+    "visible_fraction": 0.66956,
+    "screen_area": 0.037806,
+    "edges": [
+     "right"
+    ]
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.69893,
+     0.49797,
+     0.75338,
+     1.10635
+    ],
+    "visible_fraction": 0.82519,
+    "screen_area": 0.027337,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.12112,
+     0.43916,
+     1.17793,
+     1.11468
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -5.70894,
+     -4.69556,
+     0.70635,
+     1.82557
+    ],
+    "visible_fraction": 0.01688,
+    "screen_area": 0.706348,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.06416,
+     -1.49197,
+     1.99051,
+     0.27351
+    ],
+    "visible_fraction": 0.07526,
+    "screen_area": 0.255963,
+    "edges": [
+     "top",
+     "right"
+    ]
+   }
+  },
+  "33": {
+   "Atmospheric depth": {
+    "box": [
+     -133.6021,
+     -182.60259,
+     91.06974,
+     28.82054
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -7.88283,
+     -5.92295,
+     0.09176,
+     2.26733
+    ],
+    "visible_fraction": 0.0014,
+    "screen_area": 0.091763,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -7.92312,
+     -0.18258,
+     0.07378,
+     2.19351
+    ],
+    "visible_fraction": 0.00388,
+    "screen_area": 0.073783,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.29876,
+     0.25487,
+     0.62084,
+     0.51505
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.083796,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.29617,
+     1.07667,
+     0.63089,
+     1.1413
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.69829,
+     0.39981,
+     1.1489,
+     0.52512
+    ],
+    "visible_fraction": 0.66956,
+    "screen_area": 0.037806,
+    "edges": [
+     "right"
+    ]
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.69893,
+     0.49797,
+     0.75338,
+     1.10635
+    ],
+    "visible_fraction": 0.82519,
+    "screen_area": 0.027337,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.12112,
+     0.43916,
+     1.17793,
+     1.11468
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -5.70894,
+     -4.69556,
+     0.70635,
+     1.82557
+    ],
+    "visible_fraction": 0.01688,
+    "screen_area": 0.706348,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.06416,
+     -1.49197,
+     1.99051,
+     0.27351
+    ],
+    "visible_fraction": 0.07526,
+    "screen_area": 0.255963,
+    "edges": [
+     "top",
+     "right"
+    ]
+   }
+  },
+  "37": {
+   "Atmospheric depth": {
+    "box": [
+     -133.61735,
+     -182.60089,
+     91.05697,
+     28.82014
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -7.86571,
+     -5.91547,
+     0.09215,
+     2.26449
+    ],
+    "visible_fraction": 0.00142,
+    "screen_area": 0.092153,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -7.90579,
+     -0.18044,
+     0.0742,
+     2.19082
+    ],
+    "visible_fraction": 0.00392,
+    "screen_area": 0.074202,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.29919,
+     0.2548,
+     0.62128,
+     0.51493
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.083786,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.29661,
+     1.07653,
+     0.63134,
+     1.14115
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.69874,
+     0.39965,
+     1.14937,
+     0.52498
+    ],
+    "visible_fraction": 0.66853,
+    "screen_area": 0.037758,
+    "edges": [
+     "right"
+    ]
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.69938,
+     0.49783,
+     0.75384,
+     1.1062
+    ],
+    "visible_fraction": 0.82543,
+    "screen_area": 0.02735,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.12159,
+     0.439,
+     1.17841,
+     1.11454
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -5.7001,
+     -4.69071,
+     0.70682,
+     1.82422
+    ],
+    "visible_fraction": 0.01693,
+    "screen_area": 0.706825,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.06455,
+     -1.49224,
+     1.99082,
+     0.27339
+    ],
+    "visible_fraction": 0.07519,
+    "screen_area": 0.255743,
+    "edges": [
+     "top",
+     "right"
+    ]
+   }
+  },
+  "41": {
+   "Atmospheric depth": {
+    "box": [
+     -133.95443,
+     -182.57018,
+     90.76887,
+     28.81152
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -7.50005,
+     -5.75196,
+     0.10087,
+     2.20376
+    ],
+    "visible_fraction": 0.00167,
+    "screen_area": 0.100874,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -7.5358,
+     -0.13452,
+     0.08355,
+     2.13312
+    ],
+    "visible_fraction": 0.00484,
+    "screen_area": 0.083551,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.30862,
+     0.25309,
+     0.63111,
+     0.51226
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.083578,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.30637,
+     1.07323,
+     0.64135,
+     1.13765
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.70873,
+     0.39597,
+     1.16007,
+     0.52196
+    ],
+    "visible_fraction": 0.64534,
+    "screen_area": 0.036699,
+    "edges": [
+     "right"
+    ]
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.70938,
+     0.49486,
+     0.76414,
+     1.10291
+    ],
+    "visible_fraction": 0.83076,
+    "screen_area": 0.027659,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.13205,
+     0.43535,
+     1.18924,
+     1.11133
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -5.50854,
+     -4.58415,
+     0.71748,
+     1.79496
+    ],
+    "visible_fraction": 0.01806,
+    "screen_area": 0.717476,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.0733,
+     -1.49839,
+     1.99777,
+     0.27068
+    ],
+    "visible_fraction": 0.07368,
+    "screen_area": 0.250836,
+    "edges": [
+     "top",
+     "right"
+    ]
+   }
+  },
+  "45": {
+   "Atmospheric depth": {
+    "box": [
+     -134.64335,
+     -182.50444,
+     90.15214,
+     28.79408
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -6.82808,
+     -5.43162,
+     0.11908,
+     2.09168
+    ],
+    "visible_fraction": 0.00228,
+    "screen_area": 0.119076,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -6.85654,
+     -0.04957,
+     0.10303,
+     2.0267
+    ],
+    "visible_fraction": 0.00713,
+    "screen_area": 0.103028,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.3283,
+     0.24952,
+     0.65164,
+     0.50666
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.083141,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.32671,
+     1.06632,
+     0.66222,
+     1.13033
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.7296,
+     0.38827,
+     1.18242,
+     0.51563
+    ],
+    "visible_fraction": 0.59715,
+    "screen_area": 0.03444,
+    "edges": [
+     "right"
+    ]
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73027,
+     0.48863,
+     0.78562,
+     1.09601
+    ],
+    "visible_fraction": 0.84192,
+    "screen_area": 0.028306,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.1539,
+     0.42772,
+     1.21184,
+     1.10463
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -5.14191,
+     -4.37269,
+     0.73971,
+     1.73859
+    ],
+    "visible_fraction": 0.02058,
+    "screen_area": 0.739707,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.09155,
+     -1.51072,
+     2.0119,
+     0.26498
+    ],
+    "visible_fraction": 0.07059,
+    "screen_area": 0.240726,
+    "edges": [
+     "top",
+     "right"
+    ]
+   }
+  },
+  "49": {
+   "Atmospheric depth": {
+    "box": [
+     -133.42784,
+     -182.20485,
+     88.94564,
+     28.71115
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -6.18223,
+     -5.21439,
+     0.13495,
+     1.95485
+    ],
+    "visible_fraction": 0.00298,
+    "screen_area": 0.134953,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -6.20518,
+     0.00644,
+     0.12084,
+     1.89572
+    ],
+    "visible_fraction": 0.01005,
+    "screen_area": 0.120061,
+    "edges": [
+     "left",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.34666,
+     0.22196,
+     0.67096,
+     0.47669
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.082609,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.34568,
+     1.03351,
+     0.68128,
+     1.09677
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74931,
+     0.35666,
+     1.20268,
+     0.48495
+    ],
+    "visible_fraction": 0.55294,
+    "screen_area": 0.03216,
+    "edges": [
+     "right"
+    ]
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.74996,
+     0.45811,
+     0.8051,
+     1.06307
+    ],
+    "visible_fraction": 0.89575,
+    "screen_area": 0.029882,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.17366,
+     0.39614,
+     1.23064,
+     1.07179
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.77712,
+     -4.23976,
+     0.76042,
+     1.65457
+    ],
+    "visible_fraction": 0.0233,
+    "screen_area": 0.760422,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.10736,
+     -1.54709,
+     2.02275,
+     0.23508
+    ],
+    "visible_fraction": 0.06147,
+    "screen_area": 0.209845,
+    "edges": [
+     "top",
+     "right"
+    ]
+   }
+  },
+  "53": {
+   "Atmospheric depth": {
+    "box": [
+     -130.1048,
+     -181.61575,
+     87.0133,
+     28.53933
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.69969,
+     -5.23777,
+     0.14035,
+     1.79998
+    ],
+    "visible_fraction": 0.00341,
+    "screen_area": 0.14035,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -5.72002,
+     0.00042,
+     0.12892,
+     1.74572
+    ],
+    "visible_fraction": 0.01262,
+    "screen_area": 0.12887,
+    "edges": [
+     "left",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.35573,
+     0.15618,
+     0.68096,
+     0.40879
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.082156,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.35511,
+     0.96114,
+     0.68993,
+     1.02332
+    ],
+    "visible_fraction": 0.62495,
+    "screen_area": 0.013012,
+    "edges": [
+     "bottom"
+    ]
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.75968,
+     0.28854,
+     1.21164,
+     0.41662
+    ],
+    "visible_fraction": 0.53173,
+    "screen_area": 0.030781,
+    "edges": [
+     "right"
+    ]
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.76023,
+     0.38999,
+     0.81369,
+     0.99036
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.032094,
+    "edges": []
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.1823,
+     0.32798,
+     1.23531,
+     0.999
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.50165,
+     -4.28933,
+     0.77071,
+     1.54019
+    ],
+    "visible_fraction": 0.02508,
+    "screen_area": 0.77071,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.11247,
+     -1.62049,
+     2.02403,
+     0.16739
+    ],
+    "visible_fraction": 0.04347,
+    "screen_area": 0.148566,
+    "edges": [
+     "top",
+     "right"
+    ]
+   }
+  },
+  "57": {
+   "Atmospheric depth": {
+    "box": [
+     -127.54876,
+     -180.97654,
+     84.61415,
+     28.32961
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.34052,
+     -5.44197,
+     0.13751,
+     1.63646
+    ],
+    "visible_fraction": 0.00355,
+    "screen_area": 0.137515,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -5.35981,
+     -0.04916,
+     0.12959,
+     1.58615
+    ],
+    "visible_fraction": 0.01444,
+    "screen_area": 0.129587,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.35769,
+     0.06342,
+     0.68404,
+     0.31458
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.081969,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.35741,
+     0.86227,
+     0.69108,
+     0.92329
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.02036,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.76315,
+     0.19497,
+     1.21266,
+     0.32223
+    ],
+    "visible_fraction": 0.52691,
+    "screen_area": 0.030141,
+    "edges": [
+     "right"
+    ]
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.76356,
+     0.29579,
+     0.8145,
+     0.89106
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.030322,
+    "edges": []
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.18312,
+     0.23438,
+     1.23036,
+     0.8995
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.29687,
+     -4.47834,
+     0.77344,
+     1.40764
+    ],
+    "visible_fraction": 0.02592,
+    "screen_area": 0.773445,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.10915,
+     -1.72271,
+     2.01924,
+     0.07312
+    ],
+    "visible_fraction": 0.01899,
+    "screen_area": 0.065144,
+    "edges": [
+     "top",
+     "right"
+    ]
+   }
+  },
+  "61": {
+   "Atmospheric depth": {
+    "box": [
+     -125.59294,
+     -180.48295,
+     82.00569,
+     28.12507
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.07988,
+     -5.79309,
+     0.12837,
+     1.47413
+    ],
+    "visible_fraction": 0.00339,
+    "screen_area": 0.128366,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -5.09904,
+     -0.12725,
+     0.12482,
+     1.4269
+    ],
+    "visible_fraction": 0.01537,
+    "screen_area": 0.124822,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.35439,
+     -0.04564,
+     0.68232,
+     0.20505
+    ],
+    "visible_fraction": 0.81793,
+    "screen_area": 0.067241,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.35468,
+     0.7491,
+     0.68729,
+     0.80906
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019942,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.76187,
+     0.08644,
+     1.20872,
+     0.2127
+    ],
+    "visible_fraction": 0.53291,
+    "screen_area": 0.030069,
+    "edges": [
+     "right"
+    ]
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.76212,
+     0.18638,
+     0.8103,
+     0.77747
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.028481,
+    "edges": []
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.17905,
+     0.12588,
+     1.21985,
+     0.78565
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.15095,
+     -4.77956,
+     0.77119,
+     1.26861
+    ],
+    "visible_fraction": 0.0259,
+    "screen_area": 0.771185,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.09932,
+     -1.84559,
+     2.0115,
+     -0.03707
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "65": {
+   "Atmospheric depth": {
+    "box": [
+     -124.13217,
+     -180.24373,
+     79.4401,
+     27.95623
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -4.89946,
+     -6.25971,
+     0.11487,
+     1.32263
+    ],
+    "visible_fraction": 0.00302,
+    "screen_area": 0.11487,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.91903,
+     -0.22003,
+     0.11648,
+     1.27769
+    ],
+    "visible_fraction": 0.01544,
+    "screen_area": 0.116483,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.34756,
+     -0.16009,
+     0.6776,
+     0.09118
+    ],
+    "visible_fraction": 0.36287,
+    "screen_area": 0.030092,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.34877,
+     0.6333,
+     0.68071,
+     0.69242
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019624,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.75765,
+     -0.02644,
+     1.20227,
+     0.09898
+    ],
+    "visible_fraction": 0.43015,
+    "screen_area": 0.023987,
+    "edges": [
+     "top",
+     "right"
+    ]
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.75776,
+     0.07269,
+     0.80341,
+     0.66133
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.02687,
+    "edges": []
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.17248,
+     0.01314,
+     1.20706,
+     0.66925
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.05432,
+     -5.16567,
+     0.76606,
+     1.13415
+    ],
+    "visible_fraction": 0.02523,
+    "screen_area": 0.766059,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.08499,
+     -1.97907,
+     2.00316,
+     -0.15233
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "69": {
+   "Atmospheric depth": {
+    "box": [
+     -124.22893,
+     -180.26455,
+     77.4152,
+     27.83638
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -4.85073,
+     -6.79429,
+     0.10031,
+     1.19135
+    ],
+    "visible_fraction": 0.00254,
+    "screen_area": 0.100307,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.81618,
+     -0.31384,
+     0.10664,
+     1.14801
+    ],
+    "visible_fraction": 0.01482,
+    "screen_area": 0.10664,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.33897,
+     -0.26834,
+     0.67149,
+     -0.01563
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.34137,
+     0.5263,
+     0.67315,
+     0.58485
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019426,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.75206,
+     -0.13247,
+     1.19521,
+     -0.00761
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.75181,
+     -0.03395,
+     0.79594,
+     0.55409
+    ],
+    "visible_fraction": 0.94226,
+    "screen_area": 0.024454,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.16456,
+     -0.09265,
+     1.19517,
+     0.56178
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.0447,
+     -5.59647,
+     0.7601,
+     1.01478
+    ],
+    "visible_fraction": 0.02393,
+    "screen_area": 0.760098,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.06853,
+     -2.11003,
+     1.99602,
+     -0.2611
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "73": {
+   "Atmospheric depth": {
+    "box": [
+     -130.66381,
+     -180.45397,
+     77.24714,
+     27.76526
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.22072,
+     -7.31545,
+     0.09191,
+     1.08959
+    ],
+    "visible_fraction": 0.00206,
+    "screen_area": 0.091911,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.82527,
+     -0.39474,
+     0.09816,
+     1.04725
+    ],
+    "visible_fraction": 0.01383,
+    "screen_area": 0.098161,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.3305,
+     -0.35796,
+     0.66556,
+     -0.10346
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.33415,
+     0.43944,
+     0.66622,
+     0.49767
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019337,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74648,
+     -0.21978,
+     1.18915,
+     -0.0952
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.7448,
+     -0.12165,
+     0.79055,
+     0.46709
+    ],
+    "visible_fraction": 0.79337,
+    "screen_area": 0.02137,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.15394,
+     -0.17971,
+     1.18885,
+     0.4746
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.3244,
+     -6.00718,
+     0.7559,
+     0.92068
+    ],
+    "visible_fraction": 0.01977,
+    "screen_area": 0.695945,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.05273,
+     -2.22207,
+     1.99203,
+     -0.35102
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "77": {
+   "Atmospheric depth": {
+    "box": [
+     -134.97154,
+     -180.65361,
+     77.13784,
+     27.73176
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.49461,
+     -7.69765,
+     0.0859,
+     1.02686
+    ],
+    "visible_fraction": 0.00176,
+    "screen_area": 0.085895,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.84246,
+     -0.4484,
+     0.0921,
+     0.98503
+    ],
+    "visible_fraction": 0.01283,
+    "screen_area": 0.090718,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32439,
+     -0.41585,
+     0.66127,
+     -0.15991
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.32898,
+     0.38415,
+     0.6614,
+     0.44224
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.01931,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74245,
+     -0.27596,
+     1.18501,
+     -0.15147
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73995,
+     -0.17801,
+     0.78666,
+     0.41174
+    ],
+    "visible_fraction": 0.69816,
+    "screen_area": 0.01923,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14703,
+     -0.23568,
+     1.18456,
+     0.41914
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.52882,
+     -6.30308,
+     0.75273,
+     0.86201
+    ],
+    "visible_fraction": 0.01715,
+    "screen_area": 0.648863,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.04157,
+     -2.2962,
+     1.98966,
+     -0.40904
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "81": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "85": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "89": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "93": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "97": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "101": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "105": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "109": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "113": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "117": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "121": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "125": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "129": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "133": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "137": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "141": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "145": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "149": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "153": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "157": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "161": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "165": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "169": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "173": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "177": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "181": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "185": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "189": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "193": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "197": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "201": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "205": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "209": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "213": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "217": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "221": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "225": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "229": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "233": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "237": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  },
+  "240": {
+   "Atmospheric depth": {
+    "box": [
+     -136.07793,
+     -180.71385,
+     77.11229,
+     27.72518
+    ],
+    "visible_fraction": 2e-05,
+    "screen_area": 1,
+    "edges": [
+     "left",
+     "top",
+     "right",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near lime wall face": {
+    "box": [
+     -5.56876,
+     -7.80068,
+     0.08429,
+     1.0115
+    ],
+    "visible_fraction": 0.00169,
+    "screen_area": 0.084288,
+    "edges": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "Gallery repair |near walnut dado": {
+    "box": [
+     -4.8485,
+     -0.4621,
+     0.09048,
+     0.96978
+    ],
+    "visible_fraction": 0.01241,
+    "screen_area": 0.087744,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |bay 1 deep stone soffit": {
+    "box": [
+     0.32275,
+     -0.4304,
+     0.66012,
+     -0.17405
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |bay 1 stone base": {
+    "box": [
+     0.3276,
+     0.37036,
+     0.66013,
+     0.42842
+    ],
+    "visible_fraction": 1.0,
+    "screen_area": 0.019308,
+    "edges": []
+   },
+   "Gallery repair |terminal stone header": {
+    "box": [
+     0.74137,
+     -0.29004,
+     1.18392,
+     -0.16556
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Gallery repair |terminal left stone reveal": {
+    "box": [
+     0.73868,
+     -0.19213,
+     0.78561,
+     0.39793
+    ],
+    "visible_fraction": 0.67439,
+    "screen_area": 0.018676,
+    "edges": [
+     "top"
+    ]
+   },
+   "Gallery repair |terminal right stone reveal": {
+    "box": [
+     1.14526,
+     -0.2497,
+     1.18343,
+     0.40531
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   },
+   "Left gallery wall": {
+    "box": [
+     -4.58376,
+     -6.38205,
+     0.75185,
+     0.84755
+    ],
+    "visible_fraction": 0.01652,
+    "screen_area": 0.637236,
+    "edges": [
+     "left",
+     "top"
+    ]
+   },
+   "Gallery repair |upper recessed ceiling": {
+    "box": [
+     0.03862,
+     -2.31504,
+     1.98908,
+     -0.42361
+    ],
+    "visible_fraction": 0.0,
+    "screen_area": 0.0,
+    "edges": []
+   }
+  }
+ },
+ "signature": "301009231de771aad086bf405ab821bcaca5a6ee1544b1c01c4bc50346f0f684",
+ "blend": "scene.blend"
+}

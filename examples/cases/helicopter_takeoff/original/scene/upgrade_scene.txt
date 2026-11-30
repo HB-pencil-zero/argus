@@ -1,0 +1,66 @@
+def key_trajectory(rig):
+    rig.animation_data_clear()
+    for f in range(0,FRAMES+3):
+        rig.location=trajectory(f)
+        attitude=float(smooth5(((f-1)/FPS-5.5)/2.0))
+        rig.rotation_euler=(math.radians(1.1)*attitude,math.radians(3.5)*attitude,math.radians(-2)*attitude)
+        rig.keyframe_insert('location',frame=f);rig.keyframe_insert('rotation_euler',frame=f)
+    # Cubic Hermite handles use the trajectory derivatives; subframe blur follows the C2 path.
+    for curve in rig.animation_data.action.fcurves:
+        keys=curve.keyframe_points
+        for i,key in enumerate(keys):
+            key.interpolation='BEZIER';key.handle_left_type='FREE';key.handle_right_type='FREE'
+            slope=(keys[min(i+1,len(keys)-1)].co.y-keys[max(i-1,0)].co.y)/(2 if 0<i<len(keys)-1 else 1)
+            key.handle_left=(key.co.x-1/3,key.co.y-slope/3);key.handle_right=(key.co.x+1/3,key.co.y+slope/3)
+
+
+def audit_flight(scene,rig):
+    from bpy_extras.object_utils import world_to_camera_view
+    obs=[]
+    for ob in bpy.data.objects:
+        parent=ob.parent
+        while parent and parent!=rig:parent=parent.parent
+        if parent==rig and ob.type=='MESH':obs.append(ob)
+    rows=[];errors=[]
+    for f in range(1,241):
+        scene.frame_set(f)
+        if f>=145 or f in (1,48,80,120):
+            projected=[world_to_camera_view(scene,scene.camera,ob.matrix_world@Vector(c)) for ob in obs for c in ob.bound_box]
+            lo=[min(p[i] for p in projected) for i in (0,1)];hi=[max(p[i] for p in projected) for i in (0,1)]
+            rows.append(dict(frame=f,min=lo,max=hi,visible=hi[0]>0 and lo[0]<1 and hi[1]>0 and lo[1]<1))
+        for sub in (.18,.50,.82):
+            scene.frame_set(f,subframe=sub);errors.append(float(np.max(np.abs(np.array(rig.location)-trajectory(f+sub)))))
+    report=dict(trajectory='C2 quintic Hermite, sampled every frame with derivative handles',bounds=rows,first_fully_exited_frame=next((r['frame'] for r in rows if r['frame']>145 and not r['visible']),None),max_subframe_position_error_m=max(errors))
+    (ROOT/'out/flight_audit.json').write_text(json.dumps(report,indent=2));scene.frame_set(1)
+    print('FLIGHT',report['first_fully_exited_frame'],report['max_subframe_position_error_m'],flush=True)
+
+
+def upgrade_scene():
+    bpy.ops.wm.open_mainfile(filepath=str(ROOT/'out/preserved_scene.blend'))
+    bpy.app.handlers.frame_change_pre.clear()
+    scene=bpy.context.scene
+    # Recover the seeded original fragment rest shapes before replacing the old bake.
+    loose=bpy.data.objects['Simulated airborne grass and leaves']
+    coords=np.empty(len(loose.data.vertices)*3,np.float32);loose.data.vertices.foreach_get('co',coords)
+    v=coords.reshape(-1,4,3).copy();state=np.load(CACHE/'debris.npy',mmap_mode='r')[0].copy()
+    v-=state[:,:3,None].transpose(0,2,1)
+    for axis in [2,1,0]:
+        a,b=(axis+1)%3,(axis+2)%3;c=np.cos(-state[:,3+axis])[:,None];ss=np.sin(-state[:,3+axis])[:,None]
+        va,vb=v[:,:,a].copy(),v[:,:,b].copy();v[:,:,a]=va*c-vb*ss;v[:,:,b]=va*ss+vb*c
+    np.save(CACHE/'debris_local.npy',v.reshape(-1,3))
+    rig=bpy.data.objects['RESCUE 07 • aircraft motion rig • metres'];key_trajectory(rig);audit_flight(scene,rig)
+    bake_physics()
+    for vol in bpy.data.volumes:
+        vol.filepath=str(CACHE/'dust/dust_0001.vdb');vol.is_sequence=True;vol.frame_start=1;vol.frame_duration=240;vol.sequence_mode='CLIP'
+        vol.velocity_unit='SECOND';vol.velocity_scale=1.0
+    for ob in bpy.data.objects:
+        if 'physics_cache' in ob:ob['physics_cache']=str(CACHE/Path(ob['physics_cache']).name)
+    scene['Cache_directory']=str(CACHE);scene['Physics']='Seed 81524; finite heterogeneous sediment reservoirs; advected streamfunction vortices; Newton/drag with 12 SI substeps; spring grass. Reduced-order model, not full rotor CFD.'
+    scene['Optical_conversion']='density kg/m3; approved optical multiplier 1.25 retained; artistic scattering conversion, not measured mineral optics'
+    handler=bpy.data.texts.get('cached_physics_loader.py');handler.clear()
+    handler.write("import runpy,bpy\nns=runpy.run_path("+repr(str(ROOT/'make_scene.py'))+")\nfn=ns['update_physics']\nbpy.app.handlers.frame_change_pre.append(fn)\nfn(bpy.context.scene)\n")
+    handler.use_module=True
+    setup_render(64);bpy.app.handlers.frame_change_pre.append(update_physics);scene.frame_set(1)
+    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'out/scene.blend'))
+
+

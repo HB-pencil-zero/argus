@@ -1,0 +1,26 @@
+# Teacher Cinema Visual & Code Diagnosis (case2_red_wine_pour_r0)
+- Gating checks passed: 3/3 (advisories do not count)
+- Visual quality (1-5): 3
+- Craft audit: device=GPU, samples=64, view=AgX/AgX - Medium High Contrast, dof=True, mblur=True, vol=True, sharpness=457.5, sat=194.0, clip=0.17%, quartile_motion=[1.46, 2.088, 2.888, 2.22]
+
+## Preserved Strengths (DO NOT BREAK OR REGRESS THESE)
+- The delivered sequence has continuous filling and a clean pour cutoff without a verified temporal-pop or substance-continuity failure.
+- The crystal rim, stem, and vertical softbox reflections provide recognizable thin-glass optics.
+- The pipeline delivers 240 frames with Cycles GPU rendering, 64 samples, denoising, and appropriately high transmission and glossy bounce limits.
+
+## Diagnosed Visual Gaps & Code Root Causes To Fix
+- **F1**: Across the hero frames and timeline, the oversized smooth slate rectangle and largely empty black-brown background dominate the composition. The tabletop reads as broad procedural planes rather than aged cellar materials, while the decanter is cropped so severely that its hand-blown body and pouring mechanism are barely established. The small foreground cork does not provide convincing depth framing.
+  - *Code Root Cause*: The procedural slab/board construction, deliberately top-cropped decanter, and 50 mm camera staging prioritize a centered product silhouette over a layered macro composition. Rebuild the camera and set together: bring the glass and recognizable decanter shoulder into an asymmetric close composition, reduce the slate's screen area, and introduce genuinely textured oak and softly resolved cellar depth. The present f/5.6 setup does not compensate for the sparse background geometry.
+- **F2**: The filled bowl reads as a harsh pink-red reflective shell around a nearly black interior, rather than deep translucent garnet wine. Large white highlight strips and the broad pale tabletop reflection overpower the luxury lighting. Warm/cool separation is weak, and the requested crimson-amber transmitted caustics are scarcely visible.
+  - *Code Root Cause*: wine_material() uses absorption color (0.94, 0.018, 0.042) at density 85, while the lighting balance lets bright softbox reflections dominate; the notes explicitly confirm subdued caustics. Calibrate absorption against actual bowl thickness, rebalance reflection cards independently from transmission lighting, and place a controlled amber-ruby source through the liquid toward the receiving surface. Shadow-caustics enablement alone is not sufficient to produce a legible transmitted-light design.
+- **F3**: The close-up strip exposes coarse, pitted, crumpled-looking liquid shading across much of the bowl. The stream appears as a thin wire-like strand rather than a substantial glossy ribbon, and recognizable circulating waves or settling slosh remain difficult to read through the persistent surface texture. The timeline establishes rising volume more clearly than vigorous fluid choreography.
+  - *Code Root Cause*: The main domain is only resolution 128, with mesh_scale=3, mesh_particle_radius=1.6, smoothing passes of 2, flip_ratio=0.94, and time_scale=0.6. Increasing mesh_scale cannot recover motion missing from the simulation grid; the deliberately thinned inlet further reduces the stream's resolved cross-section. Allocate substantially more effective grid cells to the inlet and bowl, tune particle reconstruction and collision clearance, and direct the inlet tangentially along the inner wall. Validate moving wave crests, droplets, and post-cutoff damping in close-up playback rather than relying on particle counts or fill-height progression.
+- **F4**: The decanter-to-stream relationship is visually incomplete: only a cropped neck and lip remain readable, and the sequence does not convincingly show a reservoir draining into the same continuous pour. This weakens the physical storytelling even though the glass visibly fills.
+  - *Code Root Cause*: The notes describe independently solved reservoir and pouring domains, a hidden transfer boundary holding the reservoir, and a coordinated inlet feeding the glass. That architecture does not inherently conserve visible volume across the transfer. Establish a camera-visible reservoir and use either a unified physical solve or explicitly measured, synchronized reservoir depletion and inlet flux, with the transfer concealed inside the neck rather than substituting for visible decanting behavior.
+- **rubric_unintended_static_action** (advisory): still_fraction=1.0000; fires when > 0.4
+  - *Code Root Cause*: Inspect the rendered evidence and scene; a rubric does not identify a code root cause.
+- **rubric_excessive_static_content** (advisory): still_fraction=1.0000; fires when > 0.4
+  - *Code Root Cause*: Inspect the rendered evidence and scene; a rubric does not identify a code root cause.
+- **blind_static** (advisory): The pronounced folded or pitted texture persists through the filled volume after the stream stops, rather than visibly settling into a smoother body of liquid.
+- **blind_framing** (advisory): Tilted bottle, with neck and part of body visible
+- **blind_material** (advisory): The red contents resemble glossy, crumpled resin more than wine.

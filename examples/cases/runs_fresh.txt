@@ -1,0 +1,5 @@
+# gpu exp task backend seed-round seed-library   (for scripts/zenith/run_zenith_4gpu.sh, ARGUS_RUNS_FILE)
+0 case_domino_chain       domino_chain.md       astra_sub500 - examples/cases/domino_chain/skill_library/skills.json
+1 case_vase_shatter       vase_shatter.md       astra_sub500 - examples/cases/vase_shatter/skill_library/skills.json
+2 case_helicopter_takeoff helicopter_takeoff.md astra_sub500 - examples/cases/helicopter_takeoff/skill_library/skills.json
+3 case_red_wine_pour      red_wine_pour.md      astra_sub500 - examples/cases/red_wine_pour/skill_library/skills.json

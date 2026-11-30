@@ -1,0 +1,212 @@
+
+def botanical_repair(stage=2):
+    """Replace only the woodland and screen the retained meadow boundary."""
+    from bpy_extras.object_utils import world_to_camera_view
+    import hashlib
+
+    scene = bpy.context.scene
+    scene.frame_set(1)
+    bpy.context.preferences.filepaths.save_version = 0
+    protected_names = [o.name for o in scene.objects if not any(word in o.name for word in ['woodland', 'tree', 'Botanical', 'Edge island'])]
+    def geometry_signature():
+        signatures = {}
+        for name in protected_names:
+            ob = bpy.data.objects.get(name)
+            if ob is None:
+                continue
+            record = {'matrix': [list(row) for row in ob.matrix_world]}
+            if ob.type == 'MESH':
+                coordinates = np.empty(len(ob.data.vertices) * 3, dtype=np.float32)
+                ob.data.vertices.foreach_get('co', coordinates)
+                record['geometry_sha256'] = hashlib.sha256(coordinates.tobytes()).hexdigest()
+            signatures[name] = record
+        return signatures
+    before = geometry_signature()
+    old_roots = []
+    for ob in list(scene.objects):
+        if ob.name.startswith('Distant irregular woodland') and ob.data.materials[0].name == 'Wind worn bark':
+            old_roots.append(tuple(ob.location[:2]))
+        if ob.name.startswith(('Distant irregular woodland', 'Shared branched tree', 'Shared open tree', 'Botanical', 'Edge island')):
+            bpy.data.objects.remove(ob, do_unlink=True)
+    root_file = ROOT / 'out' / 'botanical_roots.json'
+    if old_roots:
+        root_file.write_text(json.dumps(old_roots))
+    else:
+        old_roots = json.loads(root_file.read_text())
+    for collection in list(bpy.data.collections):
+        if collection.name.startswith('Botanical'):
+            bpy.data.collections.remove(collection)
+    for mat in list(bpy.data.materials):
+        if mat.name.startswith('Botanical'):
+            bpy.data.materials.remove(mat)
+
+    # Blade-local UVs carry one central vein and oblique paired lateral veins.
+    leafmat = material('Botanical backlit broadleaf', (0.09, 0.19, 0.025), 0.57)
+    nt = leafmat.node_tree
+    principled = nt.nodes.get('Principled BSDF')
+    output = nt.nodes.get('Material Output')
+    uv = nt.nodes.new('ShaderNodeTexCoord')
+    separate = nt.nodes.new('ShaderNodeSeparateXYZ')
+    nt.links.new(uv.outputs['UV'], separate.inputs[0])
+    def math_node(operation, first=None, second=0):
+        node = nt.nodes.new('ShaderNodeMath')
+        node.operation = operation
+        if first is not None:
+            nt.links.new(first, node.inputs[0])
+        node.inputs[1].default_value = second
+        return node.outputs[0]
+    across = math_node('ABSOLUTE', math_node('SUBTRACT', separate.outputs['Y'], 0.5))
+    central = math_node('LESS_THAN', across, 0.025)
+    length_phase = math_node('MULTIPLY', separate.outputs['X'], 5)
+    side_phase = math_node('MULTIPLY', across, 2.7)
+    total_phase = nt.nodes.new('ShaderNodeMath');total_phase.operation='ADD'
+    nt.links.new(length_phase,total_phase.inputs[0]);nt.links.new(side_phase,total_phase.inputs[1])
+    lateral = math_node('LESS_THAN', math_node('ABSOLUTE', math_node('SINE', math_node('MULTIPLY',total_phase.outputs[0], math.tau))), 0.16)
+    vein = nt.nodes.new('ShaderNodeMath');vein.operation='MAXIMUM'
+    nt.links.new(central,vein.inputs[0]);nt.links.new(lateral,vein.inputs[1])
+    tint = nt.nodes.new('ShaderNodeAttribute');tint.attribute_name='leaf_tint'
+    color = nt.nodes.new('ShaderNodeValToRGB')
+    color.color_ramp.elements[0].color=(0.028,0.070,0.008,1)
+    color.color_ramp.elements[1].color=(0.18,0.29,0.047,1)
+    nt.links.new(tint.outputs['Fac'],color.inputs[0])
+    nt.links.new(color.outputs[0],principled.inputs['Base Color'])
+    translucent = nt.nodes.new('ShaderNodeBsdfTranslucent')
+    vein_color = nt.nodes.new('ShaderNodeMixRGB');vein_color.blend_type='MULTIPLY'
+    vein_color.inputs[2].default_value=(0.42,0.55,0.28,1)
+    nt.links.new(vein.outputs[0],vein_color.inputs[0]);nt.links.new(color.outputs[0],vein_color.inputs[1])
+    nt.links.new(vein_color.outputs[0],translucent.inputs['Color'])
+    mix = nt.nodes.new('ShaderNodeMixShader');mix.inputs[0].default_value=0.28 if stage<2 else 0.36
+    nt.links.new(principled.outputs[0],mix.inputs[1]);nt.links.new(translucent.outputs[0],mix.inputs[2]);nt.links.new(mix.outputs[0],output.inputs['Surface'])
+    bark=bpy.data.materials['Wind worn bark']
+    variants=bpy.data.collections.new('Botanical crown variants')
+    shrub_variants=bpy.data.collections.new('Botanical shrub variants')
+    statistics=[]
+    # Nested collection instances retain branches and blades as separate assemblies.
+    for variant in range(8):
+        shrub = variant>=5
+        rng=random.Random(19271+variant*321)
+        height=rng.uniform(5.8,8.0) if not shrub else rng.uniform(1.25,2.4)
+        diameter=rng.uniform(4.8,6.6) if not shrub else rng.uniform(2.4,4.8)
+        collection=bpy.data.collections.new(f'Botanical hierarchy {variant}')
+        branches=bpy.data.curves.new(f'Botanical trunk branches sprays {variant}','CURVE')
+        branches.dimensions='3D';branches.resolution_u=1;branches.bevel_depth=1;branches.bevel_resolution=1;branches.resolution_u=1
+        branches.materials.append(bark)
+        def branch(points,radius):
+            spline=branches.splines.new('POLY');spline.points.add(len(points)-1)
+            for j,(p,v) in enumerate(zip(spline.points,points)):
+                p.co=(*v,1);p.radius=radius*(1-0.82*j/(len(points)-1))
+        trunk_top=Vector((rng.uniform(-0.22,0.22),rng.uniform(-0.2,0.2),height*0.88))
+        branch([Vector((0,0,0)),Vector((0.05,-0.07,height*0.35)),trunk_top],0.13 if not shrub else 0.032)
+        verts,faces,uvs,tints=[],[],[],[]
+        lobes=11 if not shrub else 7
+        terminal_count=8 if stage==0 else 11
+        leaves_per_spray=13 if not shrub else 16
+        for lobe in range(lobes):
+            angle=lobe*2.399+rng.uniform(-0.4,0.4)
+            spread=diameter*rng.uniform(0.21,0.36)
+            center=Vector((math.cos(angle)*spread,math.sin(angle)*spread,height*rng.uniform(0.49,0.82)))
+            if lobe==lobes-1:center=trunk_top+Vector((0,0,height*0.03))
+            attach=Vector((0,0,center.z*0.62))
+            branch([attach,attach.lerp(center,0.65)+Vector((0,0,-0.1)),center],0.052 if not shrub else 0.018)
+            lobe_radius=diameter*rng.uniform(0.14,0.21)
+            for secondary in range(10 if not shrub else 7):
+                theta=secondary*2.399+rng.uniform(-0.35,0.35)
+                terminal=center+Vector((math.cos(theta)*lobe_radius*rng.uniform(0.45,0.9),math.sin(theta)*lobe_radius*rng.uniform(0.45,0.9),rng.uniform(-0.45,0.55)*lobe_radius))
+                branch([center,center.lerp(terminal,0.55),terminal],0.012 if not shrub else 0.006)
+                for spray in range(terminal_count):
+                    extent=diameter*rng.uniform(0.04,0.075)
+                    azimuth=rng.uniform(0,math.tau)
+                    tip=terminal+Vector((math.cos(azimuth)*extent,math.sin(azimuth)*extent,rng.uniform(-0.25,0.4)*extent))
+                    branch([terminal,tip],0.0025)
+                    for blade in range(leaves_per_spray):
+                        center_leaf=terminal.lerp(tip,rng.uniform(0.15,1.15))+Vector((rng.uniform(-0.12,0.12),rng.uniform(-0.12,0.12),rng.uniform(-0.10,0.10)))
+                        length=rng.uniform(0.13,0.24)*(0.95 if shrub else 1)
+                        width=length*rng.uniform(0.28,0.44)
+                        yaw=rng.uniform(0,math.tau);tilt=rng.uniform(-0.95,0.8)
+                        along=Vector((math.cos(yaw)*math.cos(tilt),math.sin(yaw)*math.cos(tilt),math.sin(tilt)))
+                        side=Vector((-math.sin(yaw),math.cos(yaw),rng.uniform(-0.45,0.45))).normalized()
+                        normal=along.cross(side).normalized()
+                        index=len(verts)
+                        local=[(0,0,0),(0.35,-0.48,0.025),(0.35,0,0.11),(0.35,0.48,0.025),(0.72,-0.38,0.015),(0.72,0,0.09),(0.72,0.38,0.015),(1,0,-0.04)]
+                        tint_value=rng.uniform(0.05,1)
+                        for u,v,curve_height in local:
+                            verts.append(tuple(center_leaf+along*(u*length)+side*(v*width)+normal*(curve_height*length)))
+                            uvs.append((u,v+0.5));tints.append(tint_value)
+                        faces.extend([tuple(index+k for k in f) for f in [(0,1,2),(0,2,3),(1,4,5,2),(2,5,6,3),(4,7,5),(5,7,6)]])
+        data=bpy.data.meshes.new(f'Botanical curved UV blades {variant}')
+        data.from_pydata(verts,[],faces);data.materials.append(leafmat);data.update()
+        uv_layer=data.uv_layers.new(name='Blade UV')
+        for poly in data.polygons:
+            poly.use_smooth=True
+            for loop_index in poly.loop_indices:uv_layer.data[loop_index].uv=uvs[data.loops[loop_index].vertex_index]
+        attr=data.attributes.new('leaf_tint','FLOAT','POINT');attr.data.foreach_set('value',tints)
+        for name,geometry in [('branches',branches),('leaves',data)]:
+            obj=bpy.data.objects.new(f'Botanical {name} variant {variant}',geometry);collection.objects.link(obj)
+        proxy=bpy.data.objects.new(f'Botanical crown variant {variant}',None)
+        proxy.instance_type='COLLECTION';proxy.instance_collection=collection
+        (shrub_variants if shrub else variants).objects.link(proxy)
+        statistics.append({'variant':variant,'height_m':height,'design_diameter_m':diameter,'leaves':len(verts)//8,'branch_splines':len(branches.splines)})
+
+    def population(name,positions,source,seed,scales):
+        geometry=bpy.data.meshes.new(name+' roots');geometry.from_pydata([(x,y,float(terrain(x,y))) for x,y in positions],[],[])
+        obj=bpy.data.objects.new(name,geometry);scene.collection.objects.link(obj)
+        nodes=bpy.data.node_groups.new(name+' instances','GeometryNodeTree')
+        nodes.interface.new_socket(name='Geometry',in_out='INPUT',socket_type='NodeSocketGeometry');nodes.interface.new_socket(name='Geometry',in_out='OUTPUT',socket_type='NodeSocketGeometry')
+        inp=nodes.nodes.new('NodeGroupInput');out=nodes.nodes.new('NodeGroupOutput')
+        info=nodes.nodes.new('GeometryNodeCollectionInfo');info.inputs['Collection'].default_value=source;info.inputs['Separate Children'].default_value=True;info.inputs['Reset Children'].default_value=True
+        instance=nodes.nodes.new('GeometryNodeInstanceOnPoints');instance.inputs['Pick Instance'].default_value=True
+        nodes.links.new(inp.outputs['Geometry'],instance.inputs['Points']);nodes.links.new(info.outputs['Instances'],instance.inputs['Instance']);nodes.links.new(instance.outputs['Instances'],out.inputs['Geometry'])
+        choices=nodes.nodes.new('FunctionNodeRandomValue');choices.data_type='INT';choices.inputs['Min'].default_value=0;choices.inputs['Max'].default_value=len(source.objects)-1;choices.inputs['Seed'].default_value=seed
+        nodes.links.new(choices.outputs['Value'],instance.inputs['Instance Index'])
+        rotations=nodes.nodes.new('FunctionNodeRandomValue');rotations.data_type='FLOAT_VECTOR';rotations.inputs['Min'].default_value=(-0.03,-0.03,0);rotations.inputs['Max'].default_value=(0.03,0.03,math.tau);rotations.inputs['Seed'].default_value=seed+1
+        nodes.links.new(rotations.outputs['Value'],instance.inputs['Rotation'])
+        scale=nodes.nodes.new('FunctionNodeRandomValue');scale.data_type='FLOAT_VECTOR';scale.inputs['Min'].default_value=(scales[0],scales[0],scales[0]);scale.inputs['Max'].default_value=(scales[1],scales[1],scales[1]);scale.inputs['Seed'].default_value=seed+2
+        nodes.links.new(scale.outputs['Value'],instance.inputs['Scale'])
+        mod=obj.modifiers.new('Botanical collection variants','NODES');mod.node_group=nodes
+        return obj
+    population('Botanical retained woodland roots',old_roots,variants,811,(0.75,1.20))
+    rng=random.Random(45902)
+    # Root candidates are projected into both ends of the approved dolly.
+    projection=[]
+    for x in np.arange(-12,96,1):
+        for y in [48,57,66,77,88,96]:
+            pixels=[]
+            for frame in [1,240]:
+                scene.frame_set(frame)
+                p=world_to_camera_view(scene,scene.camera,Vector((x,y,float(terrain(x,y)))))
+                pixels.append((p.x*1280,(1-p.y)*720,p.z))
+            projection.append((float(x),float(y),pixels))
+    scene.frame_set(1)
+    tree_roots=[];shrub_roots=[];islands=[]
+    targets=[45,205,440,670,940,1195]
+    depths=[48,77,66,88,57,66]
+    for target,depth in zip(targets,depths):
+        best=min((p for p in projection if p[1]==depth),key=lambda p:abs((p[2][0][0]+p[2][1][0])*0.5-target))
+        x,y=best[:2]
+        islands.append({'target_px':target,'root_xy':[x,y],'projected_roots':best[2]})
+        for j in range(3 if stage==0 else 4):
+            tree_roots.append((x+rng.uniform(-4.8,4.8),y+rng.uniform(-4.0,5.5)))
+        for j in range(12 if stage==0 else 19):
+            shrub_roots.append((x+rng.uniform(-8,8),y+rng.uniform(-7,6)))
+    # Smaller, low islands interrupt raw runs while keeping the hill vista open.
+    for target in [115,300,360,535,605,780,850,1065,1130,1270]:
+        depth=rng.choice([63,79,91])
+        best=min(projection,key=lambda p:abs((p[2][0][0]+p[2][1][0])*0.5-target)+abs(p[1]-depth)*2)
+        x,y=best[:2]
+        for j in range(6 if stage==0 else 10):shrub_roots.append((x+rng.uniform(-3.6,3.6),y+rng.uniform(-4.3,4.3)))
+    population('Botanical irregular edge crowns',tree_roots,variants,1318,(0.75,1.08))
+    population('Botanical overlapping understorey islands',shrub_roots,shrub_variants,2116,(0.75,1.35))
+    scene.frame_set(1)
+    after=geometry_signature()
+    changes=[name for name in before if before[name]!=after.get(name)]
+    if changes:raise RuntimeError('Protected scene assemblies changed '+repr(changes))
+    report={'stage':stage,'variants':statistics,'retained_tree_roots':len(old_roots),'new_edge_trees':len(tree_roots),'new_shrubs':len(shrub_roots),'islands':islands,'protected_object_count':len(before),'protected_changes':changes,'leaf_translucent_mix':mix.inputs[0].default_value,'cache_directory':str(CACHE)}
+    (ROOT/'out'/f'botanical_audit_stage{stage}.json').write_text(json.dumps(report,indent=2))
+    scene['botanical_repair_stage']=stage
+    scene['botanical_leaf_translucent_mix']=mix.inputs[0].default_value
+    scene['botanical_protected_changes']=len(changes)
+    scene['physics_cache_directory']=str(CACHE)
+    bpy.data.objects['Rotor downwash simulated dust'].data.filepath=str(CACHE/'dust/dust_0001.vdb')
+    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'out'/'scene.blend'))
+    print('BOTANICAL REPAIR',json.dumps(report),flush=True)
+

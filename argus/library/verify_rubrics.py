@@ -4,7 +4,7 @@ import concurrent.futures
 import math
 from pathlib import Path
 
-from argus.teacher.common import ART, DATA, ROUNDS, digest, frame_files, read_json, task_brief, write_json
+from argus.teacher.common import ART, DATA, LABELLED as ROUNDS, digest, frame_files, read_json, task_brief, write_json
 from argus.library.rubric_runtime import KINDS, evaluate
 from argus.teacher.telemetry import analyze, measure, STILL
 

@@ -1,0 +1,106 @@
+[2026-11-28 14:26:23] === ARGUS v5 START: exp=argus_v64_vase_shatter, backend=astra_sub500 (gpt-6.1-sol), gpu=1, gate_parallel=2, zero_start=False, chain_gates=False, warm_start=True, pareto_polish=True, rounds=2, target_frames=240 ===
+[2026-11-28 14:26:23] Searching for shot-specific reviewer criteria; only real-dev-verified candidates may supplement the shared library.
+[2026-11-28 14:30:07] Seeded argus_v64_vase_shatter_r0 from existing round argus_v62_vase_shatter_r0.
+[2026-11-28 14:32:14] Teacher diagnosis on argus_v64_vase_shatter_r0: checks=3/3, quality=3/5, preserved=3, failures=['F1:Across the hero frames and timeline, the floor occupies', 'F2:The opening vase is already precariously balanced at th', 'F3:The hall is dominated by beige-gray midtones and broad ', 'F4:The close-up strip shows a dense field of similarly sma', 'F5:In the detail strip, exposed shard edges are mostly cle']
+[2026-11-28 14:32:34]   [Agentic Search t1] web_search({"query": "polished marble floor reflection veins mineral appearance porcelain shattered large curved shards p) -> total_urls=4
+[2026-11-28 14:33:08]   [Agentic Search t2] read_url({"url": "https://paradigmsurfaces.com/blog/marble-cracks-fissures-and-veins-how-to-tell-natural-features-from-) -> total_urls=4
+[2026-11-28 14:35:46]   [Agentic Search t2] read_url({"url": "https://www.martin-klimas.de/en/figures.html", "layer": "reality", "max_chars": 4000}) -> total_urls=4
+[2026-11-28 14:35:57]   [Agentic Search t2] web_search({"query": "Blender procedural marble shader noise distorted veins roughness tutorial", "max_results": 4}) -> total_urls=6
+[2026-11-28 14:36:13]   [Agentic Search t2] web_search({"query": "Blender rigid body fracture clusters breakable constraints tutorial ceramic", "max_results": 4}) -> total_urls=9
+[2026-11-28 14:36:20]   [Agentic Search t2] search_stackexchange({"query": "rigid body constraints breaking threshold python", "max_items": 2}) -> total_urls=11
+[2026-11-28 14:36:38]   [Agentic Search t3] web_search({"query": "Martin Klimas porcelain figurines shattered photography high speed", "max_results": 3}) -> total_urls=13
+[2026-11-28 14:36:51]   [Agentic Search t3] web_search({"query": "site.80.lv procedural marble blender nodes", "max_results": 3}) -> total_urls=15
+[2026-11-28 14:37:09]   [Agentic Search t3] web_search({"query": "site:docs.blender.org/manual/en/4.5 rigid body constraints breaking threshold light linking", "max_) -> total_urls=16
+[2026-11-28 14:37:12]   [Agentic Search t3] search_github({"query": "blender fracture constraints", "max_repos": 2}) -> total_urls=18
+[2026-11-28 14:37:27]   [Agentic Search t3] web_search({"query": "product lighting ceramic glossy strip softbox rim lighting tutorial", "max_results": 3}) -> total_urls=21
+[2026-11-28 14:37:40]   [Agentic Search t4] read_url({"url": "https://mymodernmet.com/martin-klimas-high-speed-photography/", "layer": "reality", "max_chars": 5000) -> total_urls=21
+[2026-11-28 14:37:43]   [Agentic Search t4] read_url({"url": "https://www.fabriziomarble.com/post/polished-vs-honed-marble-finishes-explained", "layer": "reality",) -> total_urls=21
+[2026-11-28 14:37:45]   [Agentic Search t4] read_url({"url": "https://80.lv/articles/001agt-creating-textures-based-on-scientific-and-end-user-research", "layer": ) -> total_urls=21
+[2026-11-28 14:37:58]   [Agentic Search t4] read_url({"url": "https://visualeducation.com/class/rim-lighting-product-photography/", "layer": "craft", "max_chars": ) -> total_urls=21
+[2026-11-28 14:38:29]   [Agentic Search t4] read_url({"url": "https://blenderartists.org/t/custom-build-blender-fracture-modifier/616502/1922", "layer": "craft", ") -> total_urls=21
+[2026-11-28 14:38:46]   [Agentic Search t5] read_url({"url": "https://museemagazine.com/features/2018/10/15/an-interview-with-martin-klimas", "layer": "reality", ") -> total_urls=21
+[2026-11-28 14:39:07]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/lights/light_linking.html", "layer": "api", "max_chars") -> total_urls=21
+[2026-11-28 14:39:17]   [Agentic Search t5] web_search({"query": "site:docs.blender.org/api/current RigidBodyConstraint breaking_threshold substeps_per_frame", "max_) -> total_urls=23
+[2026-11-28 14:39:31]   [Agentic Search t5] web_search({"query": "site:docs.blender.org/manual/en/4.5 wave texture distortion noise roughness bump", "max_results": 3) -> total_urls=25
+[2026-11-28 14:39:35]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.RigidBodyConstraint.html", "layer": "api", "max_chars": 11) -> total_urls=26
+[2026-11-28 14:39:37]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html", "layer": "api", "max_chars": 450) -> total_urls=27
+[2026-11-28 14:43:07]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/wave.html", "layer": "api", "max_) -> total_urls=27
+[2026-11-28 14:43:09]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.RigidBodyWorld.html", "layer": "api", "max_chars": 6000}) -> total_urls=28
+[2026-11-28 14:43:11]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/physics/rigid_body/constraints/types/fixed.html", "layer": "ap) -> total_urls=29
+[2026-11-28 14:43:13]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/volume_principled.html", "layer": ") -> total_urls=30
+[2026-11-28 14:43:15]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/cycles/render_settings/sampling.html", "layer": "api", ) -> total_urls=31
+[2026-11-28 14:43:18]   [Agentic Search t6] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/bump.html", "layer": "api", "max_ch) -> total_urls=31
+[2026-11-28 14:46:33]   [Plan Critique] thin=False unbacked=0/15 extra_reads=0 rewritten=True
+[2026-11-28 14:47:26]   [API Repair] cards revised after Blender 4.5 RNA check (20 lines of findings)
+[2026-11-28 14:47:49]   [Card Audit PASS] world-scale-mineral-floor-and-polish: 4/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 1 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/wave.html', 'https://80.lv/articles/001agt-creating-textures-based-on-scientific-and-end-user-research', 'https://www.fabriziomarble.com/post/polished-vs-honed-marble-finishes-explained']
+[2026-11-28 14:48:13]   [Card Audit PASS] hero-reflection-lighting-and-impact-framing: 1/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html']
+[2026-11-28 14:48:32]   [Card Audit PASS] contact-driven-brittle-fracture-hierarchy: 3/5 steps sourced, 1 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://docs.blender.org/manual/en/4.5/physics/rigid_body/constraints/types/fixed.html', 'https://docs.blender.org/api/4.5/bpy.types.RigidBodyConstraint.html', 'https://docs.blender.org/api/4.5/bpy.types.RigidBodyWorld.html']
+[2026-11-28 14:48:32] Agentic 3D-Agent Search finished: 28 tool calls, 31 real URLs across {'qa_forum': 4, 'official_doc': 11, 'web_tutorial': 14, 'code_repo': 2}, 3 audited cards.
+[2026-11-28 14:48:32]   [Gate Launch] Testing card 'world-scale-mineral-floor-and-polish' on base 'argus_v64_vase_shatter_r0' -> argus_v64_vase_shatter_r0_g0 on GPU 1 (45 min)...
+[2026-11-28 14:48:32]   [Gate Launch] Testing card 'hero-reflection-lighting-and-impact-framing' on base 'argus_v64_vase_shatter_r0' -> argus_v64_vase_shatter_r0_g1 on GPU 1 (45 min)...
+[2026-11-28 15:05:53]   [Gate Verdict] 'hero-reflection-lighting-and-impact-framing' (argus_v64_vase_shatter_r0->argus_v64_vase_shatter_r0_g1, 77 fr): checks 3->3, scores={'look': -2, 'motion': -2, 'task': -2, 'overall': -2}, overall=-2 -> REJECT
+[2026-11-28 15:26:32]   [Gate Verdict] 'world-scale-mineral-floor-and-polish' (argus_v64_vase_shatter_r0->argus_v64_vase_shatter_r0_g0, 162 fr): checks 3->3, scores={'look': 0, 'motion': -2, 'task': -2, 'overall': -2}, overall=-2 -> REJECT
+[2026-11-28 15:26:32]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round argus_v64_vase_shatter_r0_g0 (kept video.mp4 & scripts).
+[2026-11-28 15:26:32]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round argus_v64_vase_shatter_r0_g1 (kept video.mp4 & scripts).
+[2026-11-28 15:26:32]   [Gate Launch] Testing card 'contact-driven-brittle-fracture-hierarchy' on base 'argus_v64_vase_shatter_r0' -> argus_v64_vase_shatter_r0_g2 on GPU 1 (45 min)...
+[2026-11-28 16:28:52]   [Gate Verdict] 'contact-driven-brittle-fracture-hierarchy' (argus_v64_vase_shatter_r0->argus_v64_vase_shatter_r0_g2, 240 fr): checks 3->3, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-28 16:28:52] Library updated: now holds 1 verified skills! Best after gating = argus_v64_vase_shatter_r0_g2 (from 1 adopted gates)
+[2026-11-28 16:29:43] Teacher diagnosis on argus_v64_vase_shatter_r0_g2: checks=3/3, quality=3/5, preserved=3, failures=['F1:The floor dominates the images but reads as cloudy grey', 'F2:The hall looks like a sparse procedural corridor: repea', 'F3:The vase is relatively small in the opening and falling', 'F4:The break produces an unusually persistent, bowl-sized ', 'rubric_substance_identity:polished stone floor: described as "Grey concrete-like ']
+[2026-11-28 16:30:05]   [Agentic Search t1] web_search({"query": "polished marble floor photography reflections bookmatched slabs museum interior depth", "max_result) -> total_urls=4
+[2026-11-28 16:31:23]   [Agentic Search t2] read_url({"url": "https://www.archdaily.com/109135/ad-classics-barcelona-pavilion-mies-van-der-rohe", "layer": "reality) -> total_urls=4
+[2026-11-28 16:32:03]   [Agentic Search t2] read_url({"url": "https://www.quarry.asia/blog/a-complete-guide-to-bookmatched-marble-walls-floors/", "layer": "reality) -> total_urls=4
+[2026-11-28 16:32:18]   [Agentic Search t2] web_search({"query": "Blender procedural marble slab veins tutorial noise distortion wave texture polished", "max_results) -> total_urls=9
+[2026-11-28 16:32:35]   [Agentic Search t2] web_search({"query": "80.lv cinematic environment interior composition modular lighting breakdown archviz", "max_results") -> total_urls=9
+[2026-11-28 16:32:54]   [Agentic Search t2] search_stackexchange({"query": "camera framing object bounding box camera projection bpy_extras world_to_camera_view", "max_items":) -> total_urls=9
+[2026-11-28 16:33:15]   [Agentic Search t3] web_search({"query": "site.80.lv articles interior environment composition lighting Blender", "max_results": 4}) -> total_urls=11
+[2026-11-28 16:33:26]   [Agentic Search t3] web_search({"query": "site.blenderguru.com tutorials architectural visualization lighting interior", "max_results": 3}) -> total_urls=14
+[2026-11-28 16:33:28]   [Agentic Search t3] search_github({"query": "blender camera framing", "max_repos": 3}) -> total_urls=17
+[2026-11-28 16:33:30]   [Agentic Search t3] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/wave.html", "layer": "api", "max_) -> total_urls=18
+[2026-11-28 16:33:31]   [Agentic Search t3] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html", "layer": "api", ") -> total_urls=19
+[2026-11-28 16:33:42]   [Agentic Search t4] read_url({"url": "https://80.lv/articles/creating-a-castle-interior-scene-blender-to-ue4-workflow", "layer": "craft", ") -> total_urls=19
+[2026-11-28 16:33:47]   [Agentic Search t4] read_url({"url": "https://www.blenderguru.com/posts/interior-architecture", "layer": "craft", "max_chars": 8000}) -> total_urls=19
+[2026-11-28 16:33:49]   [Agentic Search t4] read_url({"url": "https://www.blenderguru.com/posts/beginners-guide-to-interiors", "layer": "craft", "max_chars": 9000}) -> total_urls=19
+[2026-11-28 16:33:51]   [Agentic Search t4] read_url({"url": "https://docs.blender.org/api/4.5/bpy_extras.object_utils.html", "layer": "api", "max_chars": 7500}) -> total_urls=20
+[2026-11-28 16:33:53]   [Agentic Search t4] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/cameras.html", "layer": "api", "max_chars": 13000}) -> total_urls=21
+[2026-11-28 16:33:56]   [Agentic Search t4] search_stackexchange({"query": "world_to_camera_view camera coordinates", "max_items": 2}) -> total_urls=23
+[2026-11-28 16:34:10]   [Agentic Search t5] read_url({"url": "https://www.blenderguru.com/posts/how-to-make-photorealistic-wood", "layer": "craft", "max_chars": 80) -> total_urls=24
+[2026-11-28 16:34:13]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/voronoi.html", "layer": "api", "m) -> total_urls=25
+[2026-11-28 16:34:15]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/volume_scatter.html", "layer": "api) -> total_urls=26
+[2026-11-28 16:34:17]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.CameraDOFSettings.html", "layer": "api", "max_chars": 6500) -> total_urls=27
+[2026-11-28 16:34:21]   [Agentic Search t5] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/bump.html", "layer": "api", "max_ch) -> total_urls=28
+[2026-11-28 16:34:40]   [Agentic Search t6] web_search({"query": "site.blenderguru.com \"How to Make Photorealistic Wood\"", "max_results": 2}) -> total_urls=29
+[2026-11-28 16:34:55]   [Agentic Search t7] read_url({"url": "https://www.blenderguru.com/posts/photorealistic-wood", "layer": "craft", "max_chars": 8500}) -> total_urls=29
+[2026-11-28 16:35:21]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/lights/light_linking.html", "layer": "api", "max_chars") -> total_urls=30
+[2026-11-28 16:35:24]   [Agentic Search t7] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html", "layer": "api", "max_chars": 450) -> total_urls=31
+[2026-11-28 16:38:42]   [Agentic Search t9] web_search({"query": "site.blender.stackexchange.com world_to_camera_view bounding box render pixel coordinates evaluated) -> total_urls=34
+[2026-11-28 16:38:51]   [Agentic Search t9] web_search({"query": "site.80.lv environment composition foreground framing focal point architectural interior", "max_res) -> total_urls=36
+[2026-11-28 16:39:30]   [Agentic Search t9] read_url({"url": "https://docs.blender.org/api/4.5/bpy.types.Mesh.html", "layer": "api", "max_chars": 5000}) -> total_urls=37
+[2026-11-28 16:39:33]   [Agentic Search t9] read_url({"url": "https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/wave.html", "layer": "api", "max_) -> total_urls=37
+[2026-11-28 16:39:40]   [Agentic Search t10] read_url({"url": "https://80.lv/articles/get-away-lighting-composition-in-environment-art", "layer": "craft", "max_char) -> total_urls=37
+[2026-11-28 16:39:47]   [Agentic Search t10] read_url({"url": "https://blender.stackexchange.com/questions/153514/how-to-get-2d-pixel-coordinates-of-multiple-object) -> total_urls=37
+[2026-11-28 16:39:48]   [Agentic Search t10] read_url({"url": "https://80.lv/articles/lighting-tutorial-creating-realistic-environment-concept-art", "layer": "craft) -> total_urls=37
+[2026-11-28 16:41:05]   [Plan Critique] thin=True unbacked=7/15 extra_reads=3 rewritten=True
+[2026-11-28 16:41:49]   [API Repair] cards revised after Blender 4.5 RNA check (8 lines of findings)
+[2026-11-28 16:42:18]   [Card Audit PASS] manufactured-slab-floor-separated-polish: 4/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 3 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/principled.html', 'https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/wave.html', 'https://docs.blender.org/manual/en/4.5/render/shader_nodes/vector/bump.html']
+[2026-11-28 16:42:37]   [Card Audit DROP] camera-visible-gallery-construction-hierarchy: no step is backed by a verified, supporting quote (quotes verified=4, rejected=0)
+[2026-11-28 16:42:59]   [Card Audit PASS] measured-trajectory-envelope-cinematography: 3/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 3 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://docs.blender.org/manual/en/4.5/render/cameras.html', 'https://docs.blender.org/api/4.5/bpy.types.CameraDOFSettings.html', 'https://80.lv/articles/get-away-lighting-composition-in-environment-art']
+[2026-11-28 16:43:39]   [Card Audit PASS] camera-visible-gallery-construction-hierarchy: 4/5 steps sourced, 0 unsourced numeric-fact sentences dropped, 0 settings tagged as guesses, quotes ok/rejected=5/0, sources=['https://80.lv/articles/lighting-tutorial-creating-realistic-environment-concept-art', 'https://80.lv/articles/get-away-lighting-composition-in-environment-art', 'https://docs.blender.org/api/4.5/bpy.types.ObjectLightLinking.html']
+[2026-11-28 16:43:39]   [Card Rescue] dropped=['camera-visible-gallery-construction-hierarchy'] rescued=['camera-visible-gallery-construction-hierarchy']
+[2026-11-28 16:43:39] Agentic 3D-Agent Search finished: 33 tool calls, 37 real URLs across {'web_tutorial': 17, 'official_doc': 12, 'qa_forum': 5, 'code_repo': 3}, 3 audited cards.
+[2026-11-28 16:43:39]   [Gate Launch] Testing card 'manufactured-slab-floor-separated-polish' on base 'argus_v64_vase_shatter_r0_g2' -> argus_v64_vase_shatter_r0_g2_g0 on GPU 1 (45 min)...
+[2026-11-28 16:43:39]   [Gate Launch] Testing card 'measured-trajectory-envelope-cinematography' on base 'argus_v64_vase_shatter_r0_g2' -> argus_v64_vase_shatter_r0_g2_g1 on GPU 1 (45 min)...
+[2026-11-28 17:15:57]   [Gate Verdict] 'manufactured-slab-floor-separated-polish' (argus_v64_vase_shatter_r0_g2->argus_v64_vase_shatter_r0_g2_g0, 240 fr): checks 3->3, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-28 17:26:54]   [Gate Verdict] 'measured-trajectory-envelope-cinematography' (argus_v64_vase_shatter_r0_g2->argus_v64_vase_shatter_r0_g2_g1, 240 fr): checks 3->3, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-28 17:26:54]   [Gate Launch] Testing card 'camera-visible-gallery-construction-hierarchy' on base 'argus_v64_vase_shatter_r0_g2' -> argus_v64_vase_shatter_r0_g2_g2 on GPU 1 (45 min)...
+[2026-11-28 17:55:53]   [Gate Verdict] 'camera-visible-gallery-construction-hierarchy' (argus_v64_vase_shatter_r0_g2->argus_v64_vase_shatter_r0_g2_g2, 240 fr): checks 3->3, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2 -> ADOPT
+[2026-11-28 17:55:53] Library updated: now holds 4 verified skills! Best after gating = argus_v64_vase_shatter_r0_g2_g0 (from 3 adopted gates)
+[2026-11-28 17:55:53] === Incremental 1-by-1 Surgical Merge of 2 runner-up winning card(s) onto argus_v64_vase_shatter_r0_g2_g0 ===
+[2026-11-28 17:56:52] Teacher diagnosis on argus_v64_vase_shatter_r0_g2_g0: checks=3/3, quality=3/5, preserved=3, failures=['F1:The stone floor dominates the image but reads as glossy', 'F2:The hall feels like a clean architectural blockout rath', 'F3:Lighting is readable but predominantly beige-grey and u', 'F4:The break is legible, but a very large lower-body shell', 'F5:Close-ups show thin ceramic walls, but fracture boundar']
+[2026-11-28 17:56:52]   [Incremental Merge 1] Applying 'measured-trajectory-envelope-cinematography' onto 'argus_v64_vase_shatter_r0_g2_g0' -> argus_v64_vase_shatter_r1_m1 on GPU 1 (45 min)...
+[2026-11-28 18:31:58]   [Incremental Merge 1] ACCEPTED argus_v64_vase_shatter_r1_m1 over argus_v64_vase_shatter_r0_g2_g0 (checks 3->3, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2, 240 fr)!
+[2026-11-28 18:31:58]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round argus_v64_vase_shatter_r0_g2_g1 (kept video.mp4 & scripts).
+[2026-11-28 18:32:57] Teacher diagnosis on argus_v64_vase_shatter_r1_m1: checks=3/3, quality=3/5, preserved=3, failures=['F1:The environment dominates the image with conspicuously ', 'F2:Across all three artifacts, the lighting reads as softl', 'F3:The destruction reads as prolonged peeling and collapse', 'F4:The opening presents an awkward, apparently suspended v']
+[2026-11-28 18:32:57]   [Incremental Merge 2] Applying 'camera-visible-gallery-construction-hierarchy' onto 'argus_v64_vase_shatter_r1_m1' -> argus_v64_vase_shatter_r1_m2 on GPU 1 (45 min)...
+[2026-11-28 19:04:44]   [Incremental Merge 2] ACCEPTED argus_v64_vase_shatter_r1_m2 over argus_v64_vase_shatter_r1_m1 (checks 3->3, scores={'look': 2, 'motion': 0, 'task': 2, 'overall': 2}, overall=+2, 240 fr)!
+[2026-11-28 19:04:44]   [Disk Prune] Cleaned raw frames/tmp for superseded/rejected round argus_v64_vase_shatter_r0_g2_g2 (kept video.mp4 & scripts).
+[2026-11-28 19:04:44] === ARGUS v5.5 COMPLETE: BEST ROUND = argus_v64_vase_shatter_r1_m2, VERIFIED SKILLS = 4, VERIFIED CHECKS = 5 ===
