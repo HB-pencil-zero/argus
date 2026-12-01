@@ -48,8 +48,13 @@ bash examples/cases/kitchen_sink/reproduce.sh --live-zero     # Argus run from a
 `--render` reruns the delivered pipeline exactly as the student wrote it, with Blender and the HDR taken from
 `ARGUS_BLENDER` / `ARGUS_ASSETS` instead of the original server paths. That is the only change. Fluid caches go to
 `/dev/shm` when it has at least 25 GB free, otherwise to `<dir>/tmp`. The Mantaflow bake at resolution 160 plus the
-render takes about 1.5-2.5 h on one GPU, and the result is in `<dir>/out/video.mp4`. FLIP simulation is not
-bit-exact across machines, so expect the same shot with small differences in the splashes.
+render takes about 1.5-2.5 h on one GPU, and the result is in `<dir>/out/video.mp4`.
+
+Tested 2026-11-30 from a fresh clone on one RTX PRO 6000 (Blender 4.5.10): about 1.5 h end to end, 444 frames, the
+script's own water audit gave peak 5.1321 L and final 0.4506 L, identical to the original run's NOTES. Against
+`rounds/r2/video.mp4` the per-frame PSNR is 39.4 dB at worst, 40.1 dB on average (the repo copy is downscaled to
+960 x 540 and re-encoded, which accounts for most of that gap). FLIP simulation is not guaranteed bit-exact on other
+GPUs or Blender versions, so there expect the same shot with small differences in the splashes.
 
 ## Files
 
