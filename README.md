@@ -28,6 +28,7 @@ python -m pip install -r requirements.txt
 OPENAI_API_KEY=sk-... bash scripts/setup_workspace.sh      # workspace, student config, Codex CLI, sink assets
 #   other endpoint/model:  ARGUS_RELAY_BASE=https://host/v1 ARGUS_MODEL=<model> OPENAI_API_KEY=... bash scripts/setup_workspace.sh
 #   campfire_push also needs the outdoor asset set:  --assets all  (~1.6 GB, Poly Haven, CC0)
+#   slow npm (e.g. in mainland China):  npm_config_registry=https://registry.npmmirror.com bash scripts/setup_workspace.sh ...
 set -a; . workspace/argus.env; set +a                      # every new shell
 python -m argus.config                                      # check paths
 python scripts/smoke_relay.py gpt                           # one tiny call
