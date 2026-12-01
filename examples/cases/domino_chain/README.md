@@ -42,7 +42,7 @@ Student `gpt-6.1-sol`. Best round: `case_domino_chain_r0_m1`.
 | step | card (found by a new search) | verdict |
 |---|---|---|
 | r0 | round 0 with the 2 seed cards | teacher: checks 2/2, quality 3/5 (tabletop dominates, brown-on-brown light) |
-| gate 0 | `measured-event-three-plane-camera` | reject: 0 frames. The student loop died on relay HTTP 413 after 14 min; `scripts/student.sh` now retries (fix below) |
+| gate 0 | `measured-event-three-plane-camera` | reject: 0 frames. The student loop died on relay HTTP 413 after 14 min; `argus/students/student.sh` now retries (fix below) |
 | gate 1 | `conditional-endpoint-contact-and-convergence` | **ADOPT**: look/motion/task +2 |
 | gate 2 | `delivery-visible-manufactured-hero-geometry` | **ADOPT**: look +2, task +2 |
 | merge 1 | gate 2 card onto gate 1 → `r0_m1` | **ACCEPTED**: +2 |
