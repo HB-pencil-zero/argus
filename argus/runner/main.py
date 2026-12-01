@@ -1490,6 +1490,8 @@ def main():
                     help="no model calls, no students/renders: resolve config, load task + rubric/skill libraries, "
                          "write the TASK.md / gate cards that would be handed to students, print the commands. "
                          "Enabled automatically when the chosen backend has no endpoint/credential.")
+    ap.add_argument("--no-codex-export", action="store_true",
+                    help="do not export newly verified cards to Codex in this run, even if ARGUS_CODEX_SKILLS_DIR is set")
     ap.add_argument("--library", default="",
                     help="seed skill library (skills.json), e.g. examples/cases/<case>/skill_library/skills.json. "
                          "Live run: its verified cards are copied into the experiment library (if that is still empty) "
@@ -1535,6 +1537,8 @@ def main():
             with open(log_path, "a") as f:
                 f.write(line + "\n")
 
+    if args.no_codex_export:
+        os.environ.pop("ARGUS_CODEX_SKILLS_DIR", None)
     task_text = open(args.task).read()
     target_frames = infer_target_frames(task_text)
     if args.wall_min > 0:
