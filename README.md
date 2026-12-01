@@ -33,6 +33,7 @@ set -a; . workspace/argus.env; set +a                      # every new shell
 python -m argus.config                                      # check paths
 python scripts/smoke_relay.py gpt                           # one tiny call
 python -m argus --exp demo_vase --task tasks/vase_shatter.md --backend gpt --dry-run
+bash scripts/install_codex.sh                               # optional: verified cards as skills in your own Codex
 python -m argus --exp vase1 --task tasks/vase_shatter.md --backend gpt --gpu 0 \
     --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish --rounds 2 --r0-min 48 --gate-min 45 --improve-min 45
 ```
@@ -43,20 +44,22 @@ the judge can be wrong. `--backend gpt` is the default backend (`astra_sub500`) 
 
 ## How one experiment runs
 
-```
-task.md ──► check-first search (rubric rules for this shot) ──► round 0 (student builds the shot, or --seed-round)
-   ▲                                                                   │
-   │                         teacher diagnosis (frames + code + checks)│
-   │                                                                   ▼
-   │          agentic search ──► 3 candidate skill cards (each step backed by a verbatim quote from a page it read,
-   │                               Blender API names checked offline against the real 4.5 RNA)
-   │                                                                   │
-   │                         one GATE per card (parallel): copy base round, apply only that card, re-render
-   │                                                                   │
-   │       teacher judges each gate vs. its base ──► ADOPT → card appended to library/skills.json
-   │                                                └► REJECT (Pareto near-miss → one targeted polish round, re-judged)
-   └──── warm-start round merges all adopted cards into the best round; repeat for --rounds
-```
+![One round of Argus](docs/figures/argus_one_round.png)
+
+*One round of Argus (Fig. 2 of the paper). The agent, in orange, attempts the task with skills from the skill library.
+The teacher, in blue, judges the result. Knowledge search turns advice on the failure into skill cards. A card joins
+the library only after the teacher has verified it on a rerun of the failed task.*
+
+How the numbered steps map to the code in this repo:
+
+| step | what happens | where |
+|---|---|---|
+| before 1 | knowledge search first finds the checks for this shot (rubric rules), the teacher validates them | `run_check_first_search`, `argus/library/` |
+| 1 Attempt | round 0: a Codex student writes and runs `make_scene.py` and renders the video (`--library` seeds it with cards) | `run_fresh_round`, `scripts/student.sh` |
+| 2 Judge | the teacher measures the frames and code against the checks | `teacher_diagnose`, `argus/teacher/` |
+| 3 Fail | the diagnosed symptom goes to knowledge search, which writes 3 candidate skill cards; every step must quote a page it read, and Blender API names are checked offline against the real 4.5 API | `search_mixed_sources_for_failures`, `argus/search/` |
+| 4 Verify | one gate per card, in parallel: copy the base round, apply only that card, re-render; the teacher compares gate and base | `run_gate_candidates`, `scripts/gate.sh` |
+| 5 Pass | adopted cards are appended to `library/skills.json` (and exported to Codex, see below); a warm-start round merges them into the best round; repeat for `--rounds` | `argus/runner/main.py` |
 
 ### How the teacher's gates work
 
@@ -84,6 +87,38 @@ Otherwise adopt if overall ≥ +1, or if overall = 0 and B passes more checks or
 Near-misses that win on one axis but lose on another get one *Pareto polish* round fed with the judge's exact critique.
 Adopted cards are stored with their evidence (`verified_on`, `gate_verdict`) in
 `$ARGUS_WORKSPACE/argus_auto_runs/<exp>/library/skills.json`.
+
+## Use Argus from your own Codex
+
+Codex (CLI and desktop app) loads every folder under its skills directory (`~/.codex/skills`, or `$CODEX_HOME/skills`)
+that holds a `SKILL.md`, and uses a skill on its own when a task matches the skill's description. Argus plugs in there:
+every verified skill card becomes one Codex skill, so the cards work in any Codex session without running Argus.
+
+```bash
+bash scripts/install_codex.sh            # once; re-running is safe
+# then open a NEW Codex session (skills are read at start-up)
+python -m argus.codex_skills --list      # what is installed
+bash scripts/install_codex.sh --remove   # undo
+```
+
+What the install does:
+
+1. **Cards you already have.** The 24 verified cards of the cases in `examples/cases/` are written as
+   `~/.codex/skills/argus-<card>/SKILL.md` (for example `argus-leak-proof-flip-setup-for-a-basin`). The description says
+   when to use the card and what it fixes; the body has the steps, how to check that it worked, and where the card came
+   from. Ask Codex for a Mantaflow sink that leaks through the basin and it picks that card itself.
+2. **Cards from your own runs, automatically.** The script sets `ARGUS_CODEX_SKILLS_DIR` in `workspace/argus.env`.
+   With it set, the runner exports the library every time the teacher adopts a card, so a newly verified card is
+   available in the next Codex session with no extra step. Without it, nothing is exported. Export a library by
+   hand with `python -m argus.codex_skills <path>/skills.json`.
+3. **Running Argus from Codex.** It installs one more skill, `argus`, which tells Codex how to run this repo: dry
+   run, live run, reproducing a case, where the logs, videos and cards end up. In Codex you can then say, for
+   example, "use Argus to learn tasks/vase_shatter.md". A live run still needs the GPU machine described in the Quick start.
+
+Only folders named `argus-*` that Argus wrote itself (they hold a `.argus_skill.json` marker) are ever overwritten or
+removed; your own skills are left alone. The Codex students *inside* an Argus run use their own `CODEX_HOME` under
+`workspace/`, so the exported skills never leak into an experiment. Tested 2026-12-01 with Codex CLI 0.153: a fresh
+session listed all 25 skills and chose `argus-leak-proof-flip-setup-for-a-basin` for a leaking sink.
 
 ## Install
 
@@ -195,6 +230,7 @@ Excluded after watching: champagne_tower (overflow turns into opaque white sheet
 ```bash
 python -m compileall -q argus scripts tests
 python tests/t_audit.py          # offline unit test of the search evidence audit (no network)
+python tests/codex_skills_check.py   # offline test of the Codex skill export
 python tests/search_e2e.py       # PAID end-to-end search against the relay (~15 calls); manual only
 ```
 
@@ -203,6 +239,7 @@ python tests/search_e2e.py       # PAID end-to-end search against the relay (~15
 ```
 argus/
   config.py                 every path / endpoint / credential lookup (env vars, documented defaults)
+  codex_skills.py           verified cards -> Codex skills (`python -m argus.codex_skills`; runner hook)
   search/
     agentic_search.py       tool-using research agent (relay web search + page reading, GitHub, StackExchange, arXiv,
                             Blender docs); junk-site filter; three layers: reality -> craft -> API; per-step evidence
@@ -235,13 +272,16 @@ scripts/
   zenith/run_zenith_4gpu.sh 4-GPU job script
   smoke_relay.py            one tiny live call
   setup_workspace.sh        one-time workspace setup (student config, key file, Codex CLI, assets)
+  install_codex.sh          connect Argus to your own Codex (argus skill + verified cards as skills)
   fetch_assets.py           download the Poly Haven assets the tasks reference
   dump_blender_api.py       regenerate the Blender RNA dump
 configs/argus.env.example   configuration template
 configs/codex_config.toml.example   Codex CLI config template for the students
+codex/skills/argus/         the `argus` Codex skill (installed by scripts/install_codex.sh)
+docs/figures/               figures from the paper
 tasks/                      example task briefs (vase shatter, domino chain, helicopter take-off, silk drape, campfire push, red wine pour, cola pour)
 examples/skill_library/     real skill libraries (skills.json + rendered verified_library.md) from four v6.4 runs
-tests/                      t_audit.py (offline), search_e2e.py (paid)
+tests/                      t_audit.py, codex_skills_check.py (offline), search_e2e.py (paid)
 ```
 
 ## License

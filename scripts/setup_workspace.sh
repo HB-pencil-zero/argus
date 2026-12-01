@@ -67,6 +67,7 @@ ARGUS_BLENDER=${ARGUS_BLENDER:-${BL:-/path/to/blender-4.5/blender}}
 PYTHONPATH=$REPO
 ENV
 echo "== wrote $WS/argus.env"
+echo "   optional: bash scripts/install_codex.sh  (verified cards as skills in your own Codex)"
 [ -z "$BL" ] && [ -z "${ARGUS_BLENDER:-}" ] && echo "!! Blender 4.5 not on PATH: edit ARGUS_BLENDER in $WS/argus.env before a live run"
 cat <<NEXT
 
