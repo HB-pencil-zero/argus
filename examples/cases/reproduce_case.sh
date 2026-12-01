@@ -5,6 +5,9 @@
 #   reproduce.sh --live     the same run for real: zero-start student round 0 that receives the verified cards, then one
 #                           teacher round (diagnosis -> search -> gates -> merges). Needs Blender 4.5 + GPU + relay
 #                           (see README.md "Configure"); about 3-4 h on one RTX PRO 6000.
+#   reproduce.sh --live-zero
+#                           real run from an EMPTY library: Argus must search for and verify its own cards
+#                           (--dry-run-zero: the same, dry)
 #   reproduce.sh --scene D [fresh|original]
 #                           copy the packaged scene scripts of the shipped best round (default: $BEST, i.e. the round
 #                           shown in media/) into D with the machine paths filled in from ARGUS_* and print the
@@ -21,15 +24,17 @@ export PYTHONPATH=$REPO${PYTHONPATH:+:$PYTHONPATH}
 export ARGUS_WORKSPACE=${ARGUS_WORKSPACE:-$REPO/workspace}
 PY=${ARGUS_PYTHON:-python3}
 EXP=${ARGUS_EXP:-case_$CASE}
-ARGS=(--exp "$EXP" --task "$REPO/tasks/$TASK" --backend "${ARGUS_BACKEND:-astra_sub500}" --gpu "${ARGUS_GPU:-0}"
-      --library "$HERE/skill_library/skills.json" --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish
+ARGS=(--task "$REPO/tasks/$TASK" --backend "${ARGUS_BACKEND:-astra_sub500}" --gpu "${ARGUS_GPU:-0}"
+      --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish
       --rounds "${ARGUS_ROUNDS:-1}" --seed-mode "${ARGUS_SEED_MODE:-${SEED_MODE:-round0}}"
       --r0-min "${ARGUS_R0_MIN:-${R0_MIN:-48}}" --gate-min "${ARGUS_GATE_MIN:-${GATE_MIN:-45}}"
       --improve-min "${ARGUS_IMPROVE_MIN:-${IMPROVE_MIN:-40}}" --wall-min "${ARGUS_WALL_MIN:-0}")
 cd "$REPO"
 case "${1:-}" in
-  ""|--dry-run) exec "$PY" -m argus "${ARGS[@]}" --dry-run ;;
-  --live)       exec "$PY" -u -m argus.runner.main "${ARGS[@]}" ;;
+  ""|--dry-run) exec "$PY" -m argus --exp "$EXP" "${ARGS[@]}" --library "$HERE/skill_library/skills.json" --dry-run ;;
+  --live)       exec "$PY" -u -m argus.runner.main --exp "$EXP" "${ARGS[@]}" --library "$HERE/skill_library/skills.json" ;;
+  --dry-run-zero) exec "$PY" -m argus --exp "${EXP}_zero" "${ARGS[@]}" --dry-run ;;
+  --live-zero)  exec "$PY" -u -m argus.runner.main --exp "${EXP}_zero" "${ARGS[@]}" ;;
   --scene)
     D=${2:?usage: reproduce.sh --scene <empty dir> [fresh|original]}; SRC=${3:-${BEST:-original}}; mkdir -p "$D"
     cp -R "$HERE/$SRC/scene/." "$D/"
