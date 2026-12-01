@@ -33,7 +33,7 @@ set -a; . workspace/argus.env; set +a                      # every new shell
 python -m argus.config                                      # check paths
 python scripts/smoke_relay.py gpt                           # one tiny call
 python -m argus --exp demo_vase --task tasks/vase_shatter.md --backend gpt --dry-run
-bash scripts/install_codex.sh                               # optional: verified cards as skills in your own Codex
+bash scripts/install_codex.sh                               # optional, see Options: cards and/or the argus skill in your own Codex
 python -m argus --exp vase1 --task tasks/vase_shatter.md --backend gpt --gpu 0 \
     --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish --rounds 2 --r0-min 48 --gate-min 45 --improve-min 45
 ```
@@ -59,7 +59,7 @@ How the numbered steps map to the code in this repo:
 | 2 Judge | the teacher measures the frames and code against the checks | `teacher_diagnose`, `argus/teacher/` |
 | 3 Fail | the diagnosed symptom goes to knowledge search, which writes 3 candidate skill cards; every step must quote a page it read, and Blender API names are checked offline against the real 4.5 API | `search_mixed_sources_for_failures`, `argus/search/` |
 | 4 Verify | one gate per card, in parallel: copy the base round, apply only that card, re-render; the teacher compares gate and base | `run_gate_candidates`, `scripts/gate.sh` |
-| 5 Pass | adopted cards are appended to `library/skills.json` (and exported to Codex, see below); a warm-start round merges them into the best round; repeat for `--rounds` | `argus/runner/main.py` |
+| 5 Pass | adopted cards are appended to `library/skills.json` (and exported to Codex if you turned that on, see Options); a warm-start round merges them into the best round; repeat for `--rounds` | `argus/runner/main.py` |
 
 ### How the teacher's gates work
 
@@ -88,37 +88,50 @@ Near-misses that win on one axis but lose on another get one *Pareto polish* rou
 Adopted cards are stored with their evidence (`verified_on`, `gate_verdict`) in
 `$ARGUS_WORKSPACE/argus_auto_runs/<exp>/library/skills.json`.
 
-## Use Argus from your own Codex
+## Options: what to install, and whether to use skill cards
 
-Codex (CLI and desktop app) loads every folder under its skills directory (`~/.codex/skills`, or `$CODEX_HOME/skills`)
-that holds a `SKILL.md`, and uses a skill on its own when a task matches the skill's description. Argus plugs in there:
-every verified skill card becomes one Codex skill, so the cards work in any Codex session without running Argus.
+Each choice below is independent of the others.
+
+**1. Install Argus itself (the runner).** Only needed to *run* Argus: new tasks, new cards, or rebuilding the cases. It
+needs the GPU machine from the Quick start; set it up with `scripts/setup_workspace.sh`. Using cards in Codex (2b)
+does not need it: only `python3`, no GPU, no API key.
+
+**2. Connect your own Codex** (CLI or desktop app) with `scripts/install_codex.sh`. Codex loads every folder in its
+skills directory (`~/.codex/skills`, or `$CODEX_HOME/skills`) and uses a skill on its own when a task matches its
+description. Three independent switches:
+
+| switch | what it does | default |
+|---|---|---|
+| a. `--argus` / `--no-argus` | the `argus` skill: tells Codex how to run this repo (dry run, live run, reproduce a case, where results go), so you can say "use Argus to learn tasks/vase_shatter.md" | on |
+| b. `--cards all` / `--cards none` / `--cards kitchen_sink,vase_shatter` | verified skill cards, one Codex skill per card (`argus-<card>`), from the cases in `examples/cases/` | all |
+| c. `--auto-export` / `--no-auto-export` | each card the teacher verifies in a later Argus run is exported to Codex at once (sets `ARGUS_CODEX_SKILLS_DIR` in `workspace/argus.env`) | on, if the workspace exists |
 
 ```bash
-bash scripts/install_codex.sh            # once; re-running is safe
-# then open a NEW Codex session (skills are read at start-up)
-python -m argus.codex_skills --list      # what is installed
-bash scripts/install_codex.sh --remove   # undo
+bash scripts/install_codex.sh                                 # a + b + c
+bash scripts/install_codex.sh --no-argus --no-auto-export     # only the cards (no Argus install needed)
+bash scripts/install_codex.sh --cards none                    # only the argus skill
+bash scripts/install_codex.sh --cards kitchen_sink            # argus skill + the 5 sink cards
+python3 -m argus.codex_skills --list                          # what is installed
+bash scripts/install_codex.sh --remove                        # undo all of it
 ```
 
-What the install does:
+Open a new Codex session afterwards (skills are read at start-up). Only folders that Argus wrote (marked with
+`.argus_skill.json`) are ever overwritten or removed; your own skills are left alone. Tested 2026-12-01 with Codex CLI
+0.153: a new session listed the skills and chose `argus-leak-proof-flip-setup-for-a-basin` for a leaking sink.
 
-1. **Cards you already have.** The 24 verified cards of the cases in `examples/cases/` are written as
-   `~/.codex/skills/argus-<card>/SKILL.md` (for example `argus-leak-proof-flip-setup-for-a-basin`). The description says
-   when to use the card and what it fixes; the body has the steps, how to check that it worked, and where the card came
-   from. Ask Codex for a Mantaflow sink that leaks through the basin and it picks that card itself.
-2. **Cards from your own runs, automatically.** The script sets `ARGUS_CODEX_SKILLS_DIR` in `workspace/argus.env`.
-   With it set, the runner exports the library every time the teacher adopts a card, so a newly verified card is
-   available in the next Codex session with no extra step. Without it, nothing is exported. Export a library by
-   hand with `python -m argus.codex_skills <path>/skills.json`.
-3. **Running Argus from Codex.** It installs one more skill, `argus`, which tells Codex how to run this repo: dry
-   run, live run, reproducing a case, where the logs, videos and cards end up. In Codex you can then say, for
-   example, "use Argus to learn tasks/vase_shatter.md". A live run still needs the GPU machine described in the Quick start.
+**3. When you run Argus: start with or without cards.**
 
-Only folders named `argus-*` that Argus wrote itself (they hold a `.argus_skill.json` marker) are ever overwritten or
-removed; your own skills are left alone. The Codex students *inside* an Argus run use their own `CODEX_HOME` under
-`workspace/`, so the exported skills never leak into an experiment. Tested 2026-12-01 with Codex CLI 0.153: a fresh
-session listed all 25 skills and chose `argus-leak-proof-flip-setup-for-a-basin` for a leaking sink.
+| choice | how |
+|---|---|
+| start from an empty library: Argus searches and verifies its own cards (what the paper measures) | default; no `--library` |
+| start with verified cards in round 0 | `--library examples/cases/<case>/skill_library/skills.json` |
+| start with cards, but each must re-earn its place in a gate | add `--seed-mode gate` |
+| do not export this run's new cards to Codex | `--no-codex-export` (overrides 2c for one run) |
+
+Every case's `reproduce.sh` offers both: `--live` (with the case's cards) and `--live-zero` (empty library).
+
+The Codex students *inside* an Argus run always use their own `CODEX_HOME` under `workspace/`, so whatever you install
+in your own Codex never leaks into an experiment.
 
 ## Install
 
@@ -269,10 +282,10 @@ argus/
 scripts/
   student.sh, gate.sh       Codex CLI student / gate (gate_ds.sh, gate_qw.sh, gate_glm.sh for python students)
   students/                 ds_student.py, qw_student.py, glm_student.py (tool-calling students, sandboxed commands)
-  zenith/run_zenith_4gpu.sh 4-GPU job script
+  zenith/run_zenith_4gpu.sh 4-GPU job script; zenith/runs/*.txt = the run lists of the case runs (ARGUS_RUNS_FILE)
   smoke_relay.py            one tiny live call
   setup_workspace.sh        one-time workspace setup (student config, key file, Codex CLI, assets)
-  install_codex.sh          connect Argus to your own Codex (argus skill + verified cards as skills)
+  install_codex.sh          connect your own Codex: argus skill / cards / auto-export, each on or off (see Options)
   fetch_assets.py           download the Poly Haven assets the tasks reference
   dump_blender_api.py       regenerate the Blender RNA dump
 configs/argus.env.example   configuration template
