@@ -14,6 +14,33 @@ retrieved from professional QC sources and validated against labelled rounds bef
 The method is model-agnostic. This implementation drives text-to-3D video tasks in Blender (a "student" model writes and
 runs `make_scene.py`, renders 240 frames + `video.mp4`) and talks to any OpenAI-compatible endpoint.
 
+## Quick start (new machine)
+
+**What you need.** Linux with an NVIDIA GPU (Cycles/OptiX; our runs used 96 GB RTX PRO 6000 cards, smaller cards are
+untested), Blender 4.5.x, ffmpeg, Python >= 3.9, Node.js >= 18 (for the Codex CLI students), and an OpenAI-compatible
+endpoint whose model supports the Responses API with the `web_search` tool (search depends on it). One task with 2
+rounds takes about 2.5-4 hours on one GPU and, in our runs with `gpt-6.1-sol`, roughly US$20-40 of model calls.
+A dry run needs none of this (only Python + the pip packages).
+
+```bash
+git clone git@github.com:HB-pencil-zero/argus.git && cd argus
+python -m pip install -r requirements.txt
+OPENAI_API_KEY=sk-... bash scripts/setup_workspace.sh      # workspace, student config, Codex CLI, sink assets
+#   other endpoint/model:  ARGUS_RELAY_BASE=https://host/v1 ARGUS_MODEL=<model> OPENAI_API_KEY=... bash scripts/setup_workspace.sh
+#   campfire_push also needs the outdoor asset set:  --assets all  (~1.6 GB, Poly Haven, CC0)
+#   slow npm (e.g. in mainland China):  npm_config_registry=https://registry.npmmirror.com bash scripts/setup_workspace.sh ...
+set -a; . workspace/argus.env; set +a                      # every new shell
+python -m argus.config                                      # check paths
+python scripts/smoke_relay.py gpt                           # one tiny call
+python -m argus --exp demo_vase --task tasks/vase_shatter.md --backend gpt --dry-run
+python -m argus --exp vase1 --task tasks/vase_shatter.md --backend gpt --gpu 0 \
+    --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish --rounds 2 --r0-min 48 --gate-min 45 --improve-min 45
+```
+
+Results: `workspace/argus_auto_runs/<exp>/argus.log` (what the teacher saw and decided), `.../library/skills.json`
+(the verified skills) and one video per round in `workspace/rounds/<round>/out/video.mp4`. Watch the videos in full;
+the judge can be wrong. `--backend gpt` is the default backend (`astra_sub500`) under a plain name.
+
 ## How one experiment runs
 
 ```
@@ -80,7 +107,7 @@ it with `set -a; . configs/local.env; set +a`.
 | `ARGUS_WORKSPACE` | `<repo>/workspace` | `rounds/<round>/` (student folders), `argus_auto_runs/<exp>/` (logs, `library/skills.json`), `codex_home*/key.env`, `tools/codex`, `assets_scenes/` |
 | `ARGUS_ARTIFACTS` | `$ARGUS_WORKSPACE/argus_artifacts` | teacher cache (telemetry, VLM verdicts, blind reviews), keyed by content hash |
 | `ARGUS_KEY_DIR` | `$ARGUS_WORKSPACE/keys` | one-line key files `.ds_official_key`, `.sub2api_key` (python students) |
-| `ARGUS_ASSETS` | `$ARGUS_WORKSPACE/assets_scenes` | substituted for `${ARGUS_ASSETS}` in `tasks/*.md` |
+| `ARGUS_ASSETS` | `$ARGUS_WORKSPACE/assets_scenes` | substituted for `${ARGUS_ASSETS}` in `tasks/*.md`; filled by `scripts/fetch_assets.py` (Poly Haven, CC0) |
 | `ARGUS_PYTHON` | the running interpreter | Python used for students and named in student prompts |
 | `ARGUS_BLENDER` (or `BLENDER`) | `blender` | Blender 4.5 binary (camera probe, scene probes, tasks) |
 | `ARGUS_BLENDER_USERPREF` | `~/.config/blender/4.5/config/userpref.blend` | headless OPTIX prefs copied into each round |
@@ -88,7 +115,8 @@ it with `set -a; . configs/local.env; set +a`.
 | `ARGUS_RELAY_BASE` | *(unset)* | OpenAI-compatible base URL (`…/v1`) for `astra_sub2`, `astra_sub500`, `qwen4`, `glm` and for web search (`/responses` with `web_search`) |
 | `ARGUS_ALT_RELAY_BASE` | *(unset)* | base URL for the `astra` backend |
 | `ARGUS_DEEPSEEK_BASE` | `https://api.deepseek.com` | `deepseek` backend |
-| `ARGUS_SEARCH_MODEL` | `gpt-6.2-astra` | model used for relay web search / page reading |
+| `ARGUS_MODEL` | `gpt-6.1-sol` | model of the default backend (`gpt` / `astra_sub500`) for teacher calls; the students use the `model` in `codex_home_sub500/config.toml` (setup writes both) |
+| `ARGUS_SEARCH_MODEL` | `gpt-6.2-astra` | model used for relay web search / page reading (setup sets it to `ARGUS_MODEL`) |
 | `ARGUS_SEARCH_KEY_ENV` | `$ARGUS_WORKSPACE/codex_home_sub500/key.env` | key file for search (`export SUB2API_OPENAI_API_KEY=...`) |
 | `ARGUS_RELAY_SESSION_ID` | `codex-cli-default` | `session_id` header sent to `ARGUS_RELAY_BASE` |
 | `ARGUS_LABELLED_ROUNDS` | `$ARGUS_WORKSPACE/rounds` | folder holding the labelled rounds named in `argus/library/data/labels.json`; shot-specific rubric rules are only validated (and used) when they are present, otherwise the 3 frozen shared rules run |
@@ -99,7 +127,7 @@ it with `set -a; . configs/local.env; set +a`.
 `ARGUS_KEY_ASTRA_SUB2`, `ARGUS_KEY_ASTRA`, `ARGUS_KEY_DEEPSEEK`, `ARGUS_KEY_QWEN4` and `ARGUS_KEY_GLM`. If the selected
 backend has no endpoint or no credential, the runner automatically switches to `--dry-run`.
 
-Backends (`--backend`): `astra_sub500` (default, `gpt-6.1-sol`), `astra_sub2` / `astra` (`gpt-6-astra`), all with
+Backends (`--backend`): `gpt` = `astra_sub500` (default, `$ARGUS_MODEL`, default `gpt-6.1-sol`), `astra_sub2` / `astra` (`gpt-6-astra`), all with
 Codex CLI students; `deepseek`, `qwen4`, `glm` with the built-in python tool-calling students in `scripts/students/`.
 
 ## Run one example task
@@ -153,6 +181,7 @@ pairwise verdicts (+2 = clearly better than the base, on look / motion / task / 
 
 | case | Argus | round 0 → best | teacher verdicts on the way | shown result | |
 |---|---|---|---|---|---|
+| [kitchen_sink](examples/cases/kitchen_sink/) | teaching run (11-21) | faint water, stopper carried onto the counter → clear water fills and drains through a real-sized pop-up stopper | teacher checks: r0 3/4 fail, r1 1/4 fail, r2 4/4 pass; 5 cards revised after r1 (cards from the teacher's own build, not web search) | **r2**; `reproduce.sh --render r2` rebuilds it | [video](examples/cases/kitchen_sink/rounds_side_by_side.mp4) |
 | [domino_chain](examples/cases/domino_chain/) | v6.4 | flat teal spiral, cup sits small and the marble rolls past → camera tracks the marble down a rail into a white cup | fresh: 2 seed cards in r0; g1 endpoint-contact **+2**, g2 manufactured-geometry **+2**, merge **+2** | **fresh run** `r0_m1` (≥ original) | [video](examples/cases/domino_chain/media/domino_chain_r0_vs_best.mp4) |
 | [helicopter_takeoff](examples/cases/helicopter_takeoff/) | v6.4 | flat light, weak downwash, toy aircraft → golden-hour meadow, grass DOF, entrained dust cloud on lift-off | fresh: 4 seed cards; g0 botanical (Pareto polish) **+2**, g1 ground-impact flow **+2**, g2 **+2**, merge 1 **+2** | **fresh run** `r0_m1` | [video](examples/cases/helicopter_takeoff/media/helicopter_takeoff_r0_vs_best.mp4) |
 | [vase_shatter](examples/cases/vase_shatter/) | v6.4 | granular pancake crumple in a sparse box corridor → contact-driven break with a standing bowl remnant and scattered flakes, polished terrazzo, gallery depth | original: fracture card, slab floor, trajectory camera and gallery cards **+2**, 2 merges **+2**; fresh: attempt 2 adopted only look cards → *key-event-first* diagnosis fix; attempt 3 then adopted 3 fracture cards (**+2**) but the break still crumples weightlessly | **original** `r1_m2` | [video](examples/cases/vase_shatter/media/original_run_r0_vs_best.mp4) |
@@ -205,9 +234,12 @@ scripts/
   students/                 ds_student.py, qw_student.py, glm_student.py (tool-calling students, sandboxed commands)
   zenith/run_zenith_4gpu.sh 4-GPU job script
   smoke_relay.py            one tiny live call
+  setup_workspace.sh        one-time workspace setup (student config, key file, Codex CLI, assets)
+  fetch_assets.py           download the Poly Haven assets the tasks reference
   dump_blender_api.py       regenerate the Blender RNA dump
 configs/argus.env.example   configuration template
-tasks/                      example task briefs (vase shatter, domino chain, helicopter take-off, silk drape, cola pour)
+configs/codex_config.toml.example   Codex CLI config template for the students
+tasks/                      example task briefs (vase shatter, domino chain, helicopter take-off, silk drape, campfire push, red wine pour, cola pour)
 examples/skill_library/     real skill libraries (skills.json + rendered verified_library.md) from four v6.4 runs
 tests/                      t_audit.py (offline), search_e2e.py (paid)
 ```

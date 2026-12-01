@@ -88,7 +88,7 @@ def backends():
     astra_sub500 use different keys under the same variable name.
     """
     ws = str(WORKSPACE)
-    return {
+    table = {
         "astra": {
             "base": ALT_RELAY_BASE,
             "model": "gpt-6-astra",
@@ -102,7 +102,7 @@ def backends():
         },
         "astra_sub500": {
             "base": RELAY_BASE,
-            "model": "gpt-6.1-sol",
+            "model": _env("ARGUS_MODEL", "gpt-6.1-sol"),
             "env_file": os.path.join(ws, "codex_home_sub500", "key.env"),
             "env_var": "SUB2API_OPENAI_API_KEY",
             "codex_home": "codex_home_sub500",
@@ -150,6 +150,9 @@ def backends():
             "max_tokens": 16000,
         },
     }
+    # `gpt` = the default backend under a plain name (same dict object, so identity checks treat it as the default).
+    table["gpt"] = table["astra_sub500"]
+    return table
 
 
 def backend_name(backend, table):
