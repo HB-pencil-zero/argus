@@ -8,7 +8,7 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 W=${ARGUS_WORKSPACE:?set ARGUS_WORKSPACE}; PY=${ARGUS_PYTHON:-python3}
 B=$W/rounds/$1; G=$W/rounds/$3; MIN=${6:-38}; FB=${7:-}
 chmod a-w "$B/out/"*.blend "$B/out/"*.mp4 2>/dev/null || true
-rm -rf "$G"; mkdir -p "$G"; if command -v rsync >/dev/null 2>&1; then rsync -a --exclude="*cache*" --exclude="*mantaflow*" --exclude="*.vdb" --exclude="*.uni" --exclude="*.bobj.gz" --exclude="*.bphys" --exclude="out/frames" --exclude="tmp" "$B/" "$G/"; else cp -a "$B/." "$G/"; rm -rf "$G/out/frames" "$G/tmp" "$G/"*cache* "$G/out/"*cache* 2>/dev/null || true; fi
+rm -rf "$G"; mkdir -p "$G"; if command -v rsync >/dev/null 2>&1; then rsync -a --exclude="*cache*" --exclude="*mantaflow*" --exclude="*.vdb" --exclude="*.uni" --exclude="*.bobj.gz" --exclude="*.bphys" --exclude="out/frames" --exclude="out/video.mp4" --exclude="out/scene.blend" --exclude="tmp" "$B/" "$G/"; else cp -a "$B/." "$G/"; rm -rf "$G/out/frames" "$G/out/video.mp4" "$G/out/scene.blend" "$G/tmp" "$G/"*cache* "$G/out/"*cache* 2>/dev/null || true; fi
 chmod -R u+w "$G/out" "$G/make_scene.py" 2>/dev/null || true
 rm -rf "$G/out/preview" "$G/out/"*.blend1 "$G/_log" "$G/teacher_feedback"; rm -f "$G/student.log" "$G/last_message.md"
 grep -rlI --exclude-dir=out --exclude-dir=tmp --exclude-dir=_log "rounds/$1\b" "$G" 2>/dev/null | xargs -r sed -i "s#rounds/$1\b#rounds/$3#g"
