@@ -1,9 +1,10 @@
-# Task: a porcelain vase falling and shattering on a stone floor (slow-motion product destruction)
+# Task: a porcelain vase falling and shattering on a stone floor (real time, realistic)
 
-Make a 10 s photorealistic slow-motion shot of a blue-and-white porcelain vase toppling off a wooden pedestal and shattering on a polished stone floor:
-- Real 3D simulation (Blender rigid-body physics on a fractured mesh, e.g. Cell Fracture / Voronoi shards - hand-animated pieces are NOT accepted): the vase tips, falls, hits the floor and breaks into many shards of varied size that bounce, slide and come to rest with plausible friction; small chips and dust puffs; across all 240 frames (slow motion around the impact).
+Make a 10 s photorealistic shot of a blue-and-white porcelain vase toppling off a wooden pedestal and shattering on a polished stone floor. It must look like real footage filmed at normal speed, as if shot with a good camera in a real gallery:
+- Real time only: the video plays at real speed (24 fps, one simulation frame per video frame, gravity 9.81 m/s^2, real-world scale in metres: vase about 0.35 m tall, pedestal about 1 m). No slow motion, no time remapping, no speed ramps anywhere in the shot. A real fall from 1 m takes about 0.45 s (about 11 frames); the whole topple-fall-break-settle is only a few seconds, so plan the 10 s around it (for example a calm lead-in, the topple, the break, the pieces settling, dust drifting, the still aftermath).
+- Real 3D simulation (Blender rigid-body physics on a fractured mesh, e.g. Cell Fracture / Voronoi shards - hand-animated pieces are NOT accepted): the vase tips, falls, hits the floor and breaks into many shards of varied size (a few large curved pieces, many small chips) that bounce, slide a short way and come to rest with real stone-floor friction; small chips and a little dust. Porcelain is thick and rigid (wall about 6-8 mm): shards must read as solid ceramic, not paper, foil or eggshell, and nothing may fly upward again after the pieces have settled.
 - Materials in Cycles OPTIX GPU: glazed porcelain with a painted blue pattern outside and unglazed white ceramic on the fracture faces (inner faces must read as broken ceramic), glossy stone floor with reflections.
-- Cinematography: museum or elegant hall lighting, soft key + rim, shallow depth of field, camera low near the floor.
+- Cinematography: museum or elegant hall lighting, soft key + rim, shallow depth of field, camera low near the floor. The camera is locked off or moves only slowly and smoothly; it must not follow the falling vase, so the fall reads as a fall.
 
 Assets (read only): `${ARGUS_ASSETS}/sink/blinds_4k.hdr` (an environment light you may use). Everything else you build procedurally at high precision.
 

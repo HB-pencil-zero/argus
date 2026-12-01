@@ -1,0 +1,20 @@
+# Codex CLI config for the Argus students (scripts/setup_workspace.sh writes this to
+# $ARGUS_WORKSPACE/codex_home_sub500/config.toml with the values filled in).
+# The student script sources $CODEX_HOME/key.env, which holds:  export SUB2API_OPENAI_API_KEY=<your key>
+model = "__MODEL__"
+model_provider = "argus"
+model_reasoning_effort = "high"
+disable_response_storage = true
+# Only needed when your endpoint serves model names the Codex CLI does not know:
+# model_catalog_json = "__CODEX_HOME__/compat-catalog.json"
+
+[model_providers.argus]
+name = "Argus endpoint"
+base_url = "__BASE__"
+env_key = "SUB2API_OPENAI_API_KEY"
+wire_api = "responses"
+# Some relays require a stable session id; harmless elsewhere.
+http_headers = { "session_id" = "codex-cli-default" }
+
+[projects."__WORKSPACE__"]
+trust_level = "trusted"
