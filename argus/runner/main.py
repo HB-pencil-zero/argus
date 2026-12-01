@@ -26,6 +26,7 @@ from argus.teacher import substance_check  # Claude C1 11-27: substance continui
 from argus.teacher import key_event as KE  # Claude C22 11-29: full-video motion sheet + key-event strip + key-event gate
 from argus.teacher import fall_check as FC  # Claude C22 11-29: measured free-fall check from scene.blend
 from argus.teacher import fire_check as FI  # Claude C24 11-29: measured fire size / ember glitter / flicker from the frames
+from argus import codex_skills  # verified cards -> Codex skills when ARGUS_CODEX_SKILLS_DIR is set
 
 
 _FIRE_RE = re.compile(r"\b(fire|flame|campfire|bonfire|blaze|burning|embers?)\b", re.I)
@@ -1549,6 +1550,7 @@ def main():
         if library:
             json.dump(library, open(lib_path, "w"), indent=2, ensure_ascii=False)
             open(os.path.join(exp_dir, "library", "verified_library.md"), "w").write("\n".join(format_card_md(c) for c in library))
+            codex_skills.maybe_export(library, args.exp, log_fn)
     rejected_history = []
 
     log_fn(f"=== ARGUS v5 START: exp={args.exp}, wall_min={args.wall_min or 'none'}, backend={args.backend} ({ACTIVE_BACKEND['model']}), gpu={args.gpu}, gate_parallel={args.gate_parallel}, zero_start={not bool(args.seed_round)}, chain_gates={args.chain_gates}, warm_start={args.warm_start}, pareto_polish={args.pareto_polish}, rounds={args.rounds}, target_frames={target_frames} ===")
@@ -1610,6 +1612,7 @@ def main():
             library.append(card)
         json.dump(library, open(lib_path, "w"), indent=2, ensure_ascii=False)
         open(os.path.join(exp_dir, "library", "verified_library.md"), "w").write("\n".join(format_card_md(c) for c in library))
+        codex_skills.maybe_export(library, args.exp, log_fn)
 
         # Rank winning gates by (checks_after, overall, axis_sum)
         # Claude C22 11-29: the key-event improvement ranks before the overall vote
