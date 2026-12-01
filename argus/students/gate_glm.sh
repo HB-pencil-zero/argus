@@ -1,5 +1,5 @@
 #!/bin/bash
-# gate_qw.sh BASE_ROUND CARDFILE GATE_NAME GPU [MINUTES] : repair run using Qwen4 student (qw_student.py)
+# gate_glm.sh BASE_ROUND CARDFILE GATE_NAME GPU [MINUTES] : repair run using GLM student (glm_student.py)
 # Paths come from the environment (exported by the runner, see argus/config.py / README "Configure").
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 W=${ARGUS_WORKSPACE:?set ARGUS_WORKSPACE}; PY=${ARGUS_PYTHON:-python3}
@@ -25,4 +25,4 @@ At the end, append to NOTES.md a section "Repair" saying what you changed and ho
 
 $(cat $2)
 EOT
-cd "$HERE/students" && "$PY" qw_student.py $3 $4 $MIN
+cd "$HERE/python" && "$PY" glm_student.py $3 $4 $MIN

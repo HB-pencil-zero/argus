@@ -1,11 +1,11 @@
-"""Offline check of argus/codex_skills.py (free, no GPU):  python tests/codex_skills_check.py
+"""Offline check of argus/integrations/codex/skills.py (free, no GPU):  python tests/codex_skills_check.py
 Exports the kitchen-sink cards to a temp skills dir, checks the SKILL.md frontmatter Codex needs, that a foreign skill
 with the same name is never overwritten, that the runner hook only runs when ARGUS_CODEX_SKILLS_DIR is set, and --remove.
 """
 import json, os, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from argus import codex_skills as CS
+from argus.integrations.codex import skills as CS
 
 lib = json.load(open(Path(__file__).resolve().parent.parent / "examples/cases/kitchen_sink/skill_library/skills.json"))
 with tempfile.TemporaryDirectory() as d:
