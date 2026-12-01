@@ -15,7 +15,7 @@ Every verified card is installed as its own Codex skill named `argus-<card>` (fo
 to run Argus for it. List them with:
 
 ```bash
-cd __ARGUS_REPO__ && python -m argus.codex_skills --list
+cd __ARGUS_REPO__ && python -m argus.integrations.codex.skills --list
 ```
 
 ## Run Argus on a task

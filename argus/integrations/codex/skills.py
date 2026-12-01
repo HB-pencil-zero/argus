@@ -6,10 +6,10 @@ This module writes one such folder per card:
 
     <skills dir>/argus-<card name>/SKILL.md
 
-    python -m argus.codex_skills examples/cases/*/skill_library/skills.json     # export libraries
-    python -m argus.codex_skills --list                                          # what is installed
-    python -m argus.codex_skills --remove                                        # delete every argus-* skill
-    python -m argus.codex_skills LIB.json --dest DIR                             # another skills dir
+    python -m argus.integrations.codex.skills examples/cases/*/skill_library/skills.json     # export libraries
+    python -m argus.integrations.codex.skills --list                                          # what is installed
+    python -m argus.integrations.codex.skills --remove                                        # delete every argus-* skill
+    python -m argus.integrations.codex.skills LIB.json --dest DIR                             # another skills dir
 
 The runner calls `export()` after every library update when ARGUS_CODEX_SKILLS_DIR is set (scripts/setup_workspace.sh
 sets it), so a card appears in Codex as soon as the teacher has verified it. Only folders named `argus-*` that carry

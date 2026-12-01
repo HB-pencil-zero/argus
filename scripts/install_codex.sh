@@ -40,7 +40,7 @@ done
 ENVF=${ARGUS_WORKSPACE:-$R/workspace}/argus.env
 
 if [ "$REMOVE" = 1 ]; then
-  PYTHONPATH="$R" python3 -m argus.codex_skills --remove --dest "$DEST"
+  PYTHONPATH="$R" python3 -m argus.integrations.codex.skills --remove --dest "$DEST"
   if [ -f "$DEST/argus/.argus_skill.json" ]; then rm -rf "$DEST/argus"; echo "removed $DEST/argus"; fi
   if [ -f "$ENVF" ] && grep -q '^ARGUS_CODEX_SKILLS_DIR=' "$ENVF"; then
     grep -v '^ARGUS_CODEX_SKILLS_DIR=' "$ENVF" > "$ENVF.tmp" && mv "$ENVF.tmp" "$ENVF"; echo "auto-export off ($ENVF)"
@@ -66,7 +66,7 @@ if [ "$ARGUS" = 1 ]; then
     echo "!! $DEST/argus exists and was not installed by Argus; leaving it alone" >&2
   else
     mkdir -p "$DEST/argus"
-    sed "s#__ARGUS_REPO__#$R#g" "$R/codex/skills/argus/SKILL.md" > "$DEST/argus/SKILL.md"
+    sed "s#__ARGUS_REPO__#$R#g" "$R/argus/integrations/codex/argus_SKILL.md" > "$DEST/argus/SKILL.md"
     echo '{"installed_by": "scripts/install_codex.sh"}' > "$DEST/argus/.argus_skill.json"
     echo "== argus skill -> $DEST/argus"
   fi
@@ -75,7 +75,7 @@ else
 fi
 # 2. cards
 if [ "$CARDS" != none ]; then
-  PYTHONPATH="$R" python3 -m argus.codex_skills --dest "$DEST" "${LIBS[@]}"
+  PYTHONPATH="$R" python3 -m argus.integrations.codex.skills --dest "$DEST" "${LIBS[@]}"
 fi
 # 3. auto-export of cards verified in later runs
 if [ -f "$ENVF" ]; then
@@ -89,4 +89,4 @@ if [ -f "$ENVF" ]; then
 elif [ "$AUTO" = 1 ]; then
   echo "== auto-export: no workspace/argus.env yet (run scripts/setup_workspace.sh, then re-run this script)"
 fi
-echo "Open a new Codex session; check with:  python3 -m argus.codex_skills --list"
+echo "Open a new Codex session; check with:  python3 -m argus.integrations.codex.skills --list"
