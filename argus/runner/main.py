@@ -26,7 +26,7 @@ from argus.teacher import substance_check  # substance continuity/identity (veto
 from argus.teacher import key_event as KE  # full-video motion sheet + key-event strip + key-event gate
 from argus.teacher import fall_check as FC  # measured free-fall check from scene.blend
 from argus.teacher import fire_check as FI  # measured fire size / ember glitter / flicker from the frames
-from argus import codex_skills  # verified cards -> Codex skills when ARGUS_CODEX_SKILLS_DIR is set
+from argus.integrations.codex import skills as codex_skills  # verified cards -> Codex skills when ARGUS_CODEX_SKILLS_DIR is set
 
 
 _FIRE_RE = re.compile(r"\b(fire|flame|campfire|bonfire|blaze|burning|embers?)\b", re.I)
@@ -994,7 +994,7 @@ def wait_blender_settled(round_name, target_frames=240, max_wait=180):
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
     # do NOT delete the round's TMPDIR here. This line removed every round's simulation bake the moment the
-    # round settled, so no gate / merge could ever reuse its base's bake (scripts/share_cache.sh found it empty in C24).
+    # round settled, so no gate / merge could ever reuse its base's bake (argus/students/share_cache.sh found it empty in C24).
     # Caches of rejected / superseded rounds are removed in _prune_round_frames instead.
     return len(fs)
 
@@ -1041,7 +1041,7 @@ def run_fresh_round(round_name, task_file, library_cards, gpu, minutes, target_f
 
 
 def _share_cache(base_round, round_name, log_fn=None):
-    """copy the base's simulation bake (its TMPDIR) to the new round (scripts/share_cache.sh)."""
+    """copy the base's simulation bake (its TMPDIR) to the new round (argus/students/share_cache.sh)."""
     try:
         r = subprocess.run(["bash", os.path.join(SCRIPTS_DIR, "share_cache.sh"), base_round, round_name],
                            capture_output=True, text=True, timeout=1800)

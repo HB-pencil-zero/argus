@@ -42,7 +42,7 @@ Results: `workspace/argus_auto_runs/<exp>/argus.log` (what the teacher saw and d
 (the verified skills) and one video per round in `workspace/rounds/<round>/out/video.mp4`. Watch the videos in full;
 the judge can be wrong. `--backend gpt` is the default backend (`astra_sub500`) under a plain name.
 
-## How one experiment runs
+## Architecture: how one experiment runs
 
 ![One round of Argus](docs/figures/argus_one_round.png)
 
@@ -55,15 +55,15 @@ How the numbered steps map to the code in this repo:
 | step | what happens | where |
 |---|---|---|
 | before 1 | knowledge search first finds the checks for this shot (rubric rules), the teacher validates them | `run_check_first_search`, `argus/library/` |
-| 1 Attempt | round 0: a Codex student writes and runs `make_scene.py` and renders the video (`--library` seeds it with cards) | `run_fresh_round`, `scripts/student.sh` |
+| 1 Attempt | round 0: a Codex student writes and runs `make_scene.py` and renders the video (`--library` seeds it with cards) | `run_fresh_round`, `argus/students/student.sh` |
 | 2 Judge | the teacher measures the frames and code against the checks | `teacher_diagnose`, `argus/teacher/` |
 | 3 Fail | the diagnosed symptom goes to knowledge search, which writes 3 candidate skill cards; every step must quote a page it read, and Blender API names are checked offline against the real 4.5 API | `search_mixed_sources_for_failures`, `argus/search/` |
-| 4 Verify | one gate per card, in parallel: copy the base round, apply only that card, re-render; the teacher compares gate and base | `run_gate_candidates`, `scripts/gate.sh` |
+| 4 Verify | one gate per card, in parallel: copy the base round, apply only that card, re-render; the teacher compares gate and base | `run_gate_candidates`, `argus/students/gate.sh` |
 | 5 Pass | adopted cards are appended to `library/skills.json` (and exported to Codex if you turned that on, see Options); a warm-start round merges them into the best round; repeat for `--rounds` | `argus/runner/main.py` |
 
 ### How the teacher's gates work
 
-A gate is a controlled experiment. `scripts/gate.sh` clones the base round, writes a surgical `TASK.md` that contains
+A gate is a controlled experiment. `argus/students/gate.sh` clones the base round, writes a surgical `TASK.md` that contains
 the diagnosed gap, a "do not regress" list and exactly one skill card, then runs the student on it. The teacher then
 compares base (A) and gate (B) (`pair_judge_noref` in `argus/runner/main.py`):
 
@@ -111,7 +111,7 @@ bash scripts/install_codex.sh                                 # a + b + c
 bash scripts/install_codex.sh --no-argus --no-auto-export     # only the cards (no Argus install needed)
 bash scripts/install_codex.sh --cards none                    # only the argus skill
 bash scripts/install_codex.sh --cards kitchen_sink            # argus skill + the 5 sink cards
-python3 -m argus.codex_skills --list                          # what is installed
+python3 -m argus.integrations.codex.skills --list         # what is installed
 bash scripts/install_codex.sh --remove                        # undo all of it
 ```
 
@@ -176,7 +176,7 @@ it with `set -a; . configs/local.env; set +a`.
 backend has no endpoint or no credential, the runner automatically switches to `--dry-run`.
 
 Backends (`--backend`): `gpt` = `astra_sub500` (default, `$ARGUS_MODEL`, default `gpt-6.1-sol`), `astra_sub2` / `astra` (`gpt-6-astra`), all with
-Codex CLI students; `deepseek`, `qwen4`, `glm` with the built-in python tool-calling students in `scripts/students/`.
+Codex CLI students; `deepseek`, `qwen4`, `glm` with the built-in python tool-calling students in `argus/students/python/`.
 
 ## Run one example task
 
@@ -253,54 +253,40 @@ python tests/codex_skills_check.py   # offline test of the Codex skill export
 python tests/search_e2e.py       # PAID end-to-end search against the relay (~15 calls); manual only
 ```
 
-## Layout
+## Repository map
+
+The code follows the three components of the figure above, plus the loop that drives them, the students it teaches,
+and the bridge to your own Codex.
 
 ```
-argus/
-  config.py                 every path / endpoint / credential lookup (env vars, documented defaults)
-  codex_skills.py           verified cards -> Codex skills (`python -m argus.codex_skills`; runner hook)
-  search/
-    agentic_search.py       tool-using research agent (relay web search + page reading, GitHub, StackExchange, arXiv,
-                            Blender docs); junk-site filter; three layers: reality -> craft -> API; per-step evidence
-                            audit (verbatim quotes from pages actually read; unsupported numbers dropped or labelled)
-    api_check.py            offline check of Blender 4.5 API names in skill cards (data/blender45_api.json)
-    rubric_search.py        search for professional review criteria -> candidate rubric rules
-    mixed_search.py         earlier stand-alone multi-source retriever (StackExchange / GitHub / Blender docs)
-    data/blender45_api.json Blender 4.5.10 RNA dump (regenerate: scripts/dump_blender_api.py)
-  library/
-    verify_rubrics.py       validates candidate rules on labelled rounds and freezes the library (the veto gate)
-    rubric_runtime.py       evaluates metric / VLM rules on a round
-    rubric_integration.py   adapter used by the runner (shared library + shot-specific verified rules)
-    rubric_features.py      colour / framing features used by rules
-    data/                   rubric_library.json (frozen), labels.json, substance_labels.json, substance_verification.json
-  teacher/
-    telemetry.py            frame-level measurements + evidence images
-    probe_runner.py, camera_probe.py   subject-in-frame probe run inside Blender
-    blind_review.py         brief-blind description + mismatch check
-    substance_check.py      substance continuity / identity check
-    lookdev_inspect.py      copied into every round; students use it to self-inspect previews
-    common.py               shared paths and atomic JSON I/O
-  runner/
-    main.py                 the Argus experiment loop (v6.3/v6.4): `python -m argus` / `python -m argus.runner.main`
-    base_v62.py             previous runner version (v6.2); also provides the LLM client (`llm_call`, `llm_json`,
-                            BACKENDS) used by the teacher modules
-    handoff_parallel.py     legacy helper for base_v62 (wait for r0, relaunch with parallel gates)
-scripts/
-  student.sh, gate.sh       Codex CLI student / gate (gate_ds.sh, gate_qw.sh, gate_glm.sh for python students)
-  students/                 ds_student.py, qw_student.py, glm_student.py (tool-calling students, sandboxed commands)
-  zenith/run_zenith_4gpu.sh 4-GPU job script; zenith/runs/*.txt = the run lists of the case runs (ARGUS_RUNS_FILE)
-  smoke_relay.py            one tiny live call
-  setup_workspace.sh        one-time workspace setup (student config, key file, Codex CLI, assets)
-  install_codex.sh          connect your own Codex: argus skill / cards / auto-export, each on or off (see Options)
-  fetch_assets.py           download the Poly Haven assets the tasks reference
-  dump_blender_api.py       regenerate the Blender RNA dump
-configs/argus.env.example   configuration template
-configs/codex_config.toml.example   Codex CLI config template for the students
-codex/skills/argus/         the `argus` Codex skill (installed by scripts/install_codex.sh)
-docs/figures/               figures from the paper
-tasks/                      example task briefs (vase shatter, domino chain, helicopter take-off, silk drape, campfire push, red wine pour, cola pour)
-examples/skill_library/     real skill libraries (skills.json + rendered verified_library.md) from four v6.4 runs
-tests/                      t_audit.py, codex_skills_check.py (offline), search_e2e.py (paid)
+argus/                         the method
+  search/          KNOWLEDGE SEARCH   agentic_search.py (tool-using research agent: web search + page reading, GitHub,
+                                      StackExchange, arXiv, Blender docs; reality -> craft -> API; every step must quote a
+                                      page it read), api_check.py (offline Blender 4.5 API-name check, data/blender45_api.json),
+                                      rubric_search.py (finds professional review criteria), mixed_search.py (earlier retriever)
+  library/         SKILL LIBRARY      the rubric library the teacher's checks come from: verify_rubrics.py (a rule may veto
+                                      only after validation on labelled rounds), rubric_runtime.py, rubric_integration.py,
+                                      rubric_features.py, data/ (frozen rubric_library.json, labels). Skill cards themselves
+                                      live per run in workspace/argus_auto_runs/<exp>/library/skills.json
+  teacher/         TEACHER            telemetry.py (frame measurements), probe_runner.py + camera_probe.py (subject in frame,
+                                      inside Blender), blind_review.py, substance_check.py, key_event.py, fall_check.py,
+                                      fire_check.py, lookdev_inspect.py (copied into rounds for students' self-checks), common.py
+  runner/          THE LOOP           main.py (python -m argus): attempt -> judge -> search -> gates -> adopt -> merge;
+                                      base_v62.py (previous version, also the LLM client), handoff_parallel.py (legacy)
+  students/        WHO IS TAUGHT      student.sh + gate.sh (Codex CLI student and one-card gate), share_cache.sh,
+                                      gate_ds.sh / gate_qw.sh / gate_glm.sh + python/ (tool-calling DeepSeek / Qwen / GLM students)
+  integrations/codex/                 skills.py (verified cards -> Codex skills; runner hook), argus_SKILL.md (the argus skill)
+  config.py                           every path, endpoint and credential lookup (env vars with documented defaults)
+scripts/                       tools you run by hand
+  setup_workspace.sh  install_codex.sh  fetch_assets.py  smoke_relay.py  dump_blender_api.py
+  zenith/                             4-GPU cluster job script; runs/*.txt = run lists of the case runs
+tasks/                         task briefs (one markdown file per shot)
+examples/
+  cases/                              finished runs you can inspect and rebuild (see Cases)
+  skill_library/                      skill libraries from four v6.4 runs (one is silk_drape, which has no case yet)
+configs/                       argus.env.example, codex_config.toml.example (student Codex config template)
+docs/figures/                  figures from the paper
+tests/                         t_audit.py, codex_skills_check.py (offline); keyevent_*.py, search_e2e.py (paid, manual)
 ```
 
 ## License

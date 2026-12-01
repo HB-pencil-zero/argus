@@ -9,7 +9,7 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 W=${ARGUS_WORKSPACE:?set ARGUS_WORKSPACE}; PY=${ARGUS_PYTHON:-python3}
 R=$W/rounds/$1
 USERPREF=${ARGUS_BLENDER_USERPREF:-$HOME/.config/blender/4.5/config/userpref.blend}
-LOOKDEV=${ARGUS_LOOKDEV_INSPECT:-$HERE/../argus/teacher/lookdev_inspect.py}
+LOOKDEV=${ARGUS_LOOKDEV_INSPECT:-$HERE/../teacher/lookdev_inspect.py}
 CODEX=${ARGUS_CODEX_BIN:-$W/tools/codex/node_modules/.bin/codex}
 SHM_FREE=$(df -BG /dev/shm 2>/dev/null | awk 'NR==2{gsub("G","",$4); print $4}')
 if [ -n "$SHM_FREE" ] && [ "$SHM_FREE" -ge 25 ] 2>/dev/null; then

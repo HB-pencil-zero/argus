@@ -39,4 +39,4 @@ Visually inspect your new start/mid/end keyframes + 1:1 crop via \`view_image\` 
 
 $(cat "$2")
 EOT
-cd "$HERE/students" && "$PY" ds_student.py "$3" "$4" "$MIN"
+cd "$HERE/python" && "$PY" ds_student.py "$3" "$4" "$MIN"

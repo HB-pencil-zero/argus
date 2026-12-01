@@ -26,9 +26,10 @@ RUNS = WORKSPACE / "argus_auto_runs"
 ARTIFACTS = Path(_env("ARGUS_ARTIFACTS", str(WORKSPACE / "argus_artifacts")))
 # Directory holding single-line key files for the python students/backends (.ds_official_key, .sub2api_key).
 KEY_DIR = Path(_env("ARGUS_KEY_DIR", str(WORKSPACE / "keys")))
-# Student / gate shell scripts (student.sh, gate.sh, ...) and python students (scripts/students/).
-SCRIPTS = Path(_env("ARGUS_SCRIPTS_DIR", str(REPO / "scripts")))
-STUDENTS = SCRIPTS / "students"
+# The students Argus teaches: Codex CLI student / gate shell scripts (student.sh, gate.sh, ...) and the tool-calling
+# python students (python/). Launched by the runner, never by hand.
+SCRIPTS = Path(_env("ARGUS_SCRIPTS_DIR", str(REPO / "argus" / "students")))
+STUDENTS = SCRIPTS / "python"
 LOOKDEV_INSPECT = REPO / "argus" / "teacher" / "lookdev_inspect.py"
 
 # --- tools --------------------------------------------------------------------------------------------------------
