@@ -1,5 +1,0 @@
-# C11 rerun 2 (seed-mode gate: plain round 0, the case's verified cards are the round-0 gate candidates)
-0 case2_red_wine_pour_a red_wine_pour.md astra_sub500 - examples/cases/red_wine_pour/skill_library/skills.json gate
-1 case2_red_wine_pour_b red_wine_pour.md astra_sub500 - examples/cases/red_wine_pour/skill_library/skills.json gate
-2 case2_vase_shatter_a  vase_shatter.md  astra_sub500 - examples/cases/vase_shatter/skill_library/skills.json gate
-3 case2_vase_shatter_b  vase_shatter.md  astra_sub500 - examples/cases/vase_shatter/skill_library/skills.json gate

@@ -29,7 +29,7 @@ def call_json(purpose, prompt, imgs, limit):
     """Keep the verified reviewer on its original model, independent of the CLI blind reviewer."""
     import os
     from argus.runner import base_v62 as parent
-    # C26: follow ARGUS_CHECK_BACKEND env or the run's active backend (not hardcoded sub500) for the check wallet
+    # follow ARGUS_CHECK_BACKEND or the run's active backend for the check calls
     check_backend_name = os.environ.get('ARGUS_CHECK_BACKEND')
     if check_backend_name:
         check_backend = parent.BACKENDS.get(check_backend_name, parent.ACTIVE_BACKEND)

@@ -70,7 +70,7 @@ def classify_url(url):
 
 
 # --- read budget per layer (reality / craft / api) ------------------------------------------------
-# C1 found the reality layer ate the calls (new read 117 pages vs old 181) and the cards lost craft strategy. Each read
+# search test 1 found the reality layer ate the calls (new read 117 pages vs old 181) and the cards lost craft strategy. Each read
 # page is assigned a layer (the model's own label if it gave one, else a URL heuristic); craft gets a guaranteed share.
 _API_PAT = re.compile(r"(docs\.blender\.org/api|/api/current|bpy\.|stackexchange\.com|stackoverflow\.com|github\.com|"
                       r"raw\.githubusercontent|projects\.blender\.org|developer\.blender\.org)", re.I)
@@ -693,7 +693,7 @@ def _support_check(steps, quotes, api_base, api_key, model, given_text=""):
 def audit_cards_per_step(cards, read_urls, api_base, api_key, model, log_fn=print, given_text="", dropped_out=None):
     pages = {_url_key(k): (k, _norm_txt(v)) for k, v in read_urls.items()}
     # numbers that come from the task / brief / failure text (frame counts, fps, durations) are not
-    # world facts and must never be deleted or tagged (C1 deleted "24 fps derived from 240 frames over 10 seconds").
+    # world facts and must never be deleted or tagged (search test 1 deleted "24 fps derived from 240 frames over 10 seconds").
     given_nums = _nums(given_text)
     valid = []
     for c in cards:
@@ -836,7 +836,7 @@ def run_agentic_search(
         else ""
     )
 
-    # KEY EVENT FIRST in the search itself. C11's fresh vase/campfire searches read 1 reality page (about
+    # KEY EVENT FIRST in the search itself. rerun 1's fresh vase/campfire searches read 1 reality page (about
     # porcelain strength / forest litter, not the shatter / the flames), 11-12 API pages, and the prompt forced 3 'orthogonal'
     # cards (lighting / physics / material), so 2 of 3 cards always went to secondary looks while the key event stayed bad.
     ke = key_event if isinstance(key_event, dict) else {}

@@ -4,7 +4,7 @@
 downwash must visibly push grass and dust, and the aircraft climbs away. Student: `gpt-6.1-sol` (Codex CLI) in the
 fresh run. The original run used `astra_sub2` (`gpt-6-astra`).
 
-## Original run (v6.4 runner, 2026-11-28, Zenith 4-GPU job)
+## Original run (v6.4 runner, 2026-11-28, 4-GPU node)
 
 Run: `argus_v64_helicopter`. Round 0 was seeded from the v6.2 delivery `argus_v62_helicopter_r0`. Best round:
 `argus_v64_helicopter_r1_m2`.
@@ -33,7 +33,7 @@ Round 0 → best, watched frame by frame:
   an empty pad. The dust is a thin translucent haze: no rolling lobes, no lofted debris, and the grass does not
   visibly bend. The trees look like low-poly cutouts.
 
-## Fresh run from this repo (C11, 2026-11-29, Zenith PRO6000-96GB-4, GPU 2) — **packaged as the best result**
+## Fresh run from this repo (2026-11-29, 4x RTX PRO 6000 96 GB node, GPU 2) — **packaged as the best result**
 
 Command: `reproduce.sh --live` (zero start, the 4 verified cards above in the round-0 brief, 1 round, gate-parallel 2,
 Pareto polish on). Student `gpt-6.1-sol`. Best round: `case_helicopter_takeoff_r0_m1`.

@@ -170,7 +170,7 @@ def _norm_pair_verdict(v):
 
 def _pair_verdict_json(prompt, images, attempts=3):
     """llm_json + schema check. A reply without all four keys used to crash the whole run (KeyError 'look',
-    C11 11-29 vase_shatter); retry with a schema reminder, then fall back to 'same' for the missing keys."""
+    rerun 1 vase_shatter); retry with a schema reminder, then fall back to 'same' for the missing keys."""
     v, missing = {}, list(PAIR_KEYS)
     for i in range(attempts):
         v, missing = _norm_pair_verdict(llm_json(prompt, images=images))
@@ -216,7 +216,7 @@ _TIMING_PAT = re.compile(
 
 
 def _timing_excerpt(lines, max_hits=6, ctx=8, max_chars=2400):
-    """how simulation time is mapped to the delivered frames. The C22 vase hover came from a
+    """how simulation time is mapped to the delivered frames. The rerun 2 vase hover came from a
     piecewise-linear retime (presentation f42-90 = 2.4 raw frames/frame, f90-145 = 0.55 raw/frame): sim time slowed
     ~4x while the vase was still falling, so it decelerated in mid-air. In a 1600-line script that block never reached
     the teacher (5500-char generic excerpt), so the diagnosis said 'suspended' without a code root cause and the
@@ -653,7 +653,7 @@ Evaluate ruthlessly across ALL 5 cinema axes:
 
 CRITICAL ANTI-LOCK-IN, MACRO-IMPACT RANKING & DIAGNOSIS RULES:
 - **NEVER lock in mediocre layout, flat 50/50 framing, cramped diorama depth, toy-proportioned hero props, flat smooth ground planes, exposed straight horizon seams, intrusive foreground bars, or muddy desaturated lighting into `preserved_strengths`!** Only put genuinely strong, studio-grade elements (or reliable working physics/render pipelines) in `preserved_strengths`. If camera framing, 3-plane depth, horizon occlusion, terrain relief, asset proportions, volumetric haze, or HDR mood are holding the shot back from 4.5-5/5 film quality, explicitly list them as top `failures` so the next gate is empowered to re-compose and elevate them!
-- **KEY-EVENT FIRST (overrides pixel-area ranking)**: identify the task's named key event (the break/shatter, pour, impact, topple, take-off, payoff). If that event reads weakly in `sheet.jpg` - e.g. pieces crumple like paper or foil instead of breaking into rigid shards, the event is tiny in frame at its key moment, the stream/debris is invisible, or the shot ends on an empty or near-empty frame after it - list it as `F1` even if it covers few pixels. Polishing floor, walls, lighting or glaze while the key event stays weak does not move the shot toward 5/5 (C11 11-29: vase_shatter adopted 3 look cards while the shatter stayed crumpled flakes).
+- **KEY-EVENT FIRST (overrides pixel-area ranking)**: identify the task's named key event (the break/shatter, pour, impact, topple, take-off, payoff). If that event reads weakly in `sheet.jpg` - e.g. pieces crumple like paper or foil instead of breaking into rigid shards, the event is tiny in frame at its key moment, the stream/debris is invisible, or the shot ends on an empty or near-empty frame after it - list it as `F1` even if it covers few pixels. Polishing floor, walls, lighting or glaze while the key event stays weak does not move the shot toward 5/5 (rerun 1: vase_shatter adopted 3 look cards while the shatter stayed crumpled flakes).
 - **MACRO-IMPACT PIXEL-AREA RANKING (ANTI-MICRO-TWEAK)**: Rank `failures` (`F1, F2, F3...`) strictly by **Hero-Frame Visual Dominance (screen area x photorealism impact)** at 1280x720 delivery camera distance! NEVER waste top failure slots (`F1-F3`) on microscopic tweaks affecting `<5%` of hero pixels (e.g., subtle prop edge bevels, faint contact weathering, or tiny localized fill) while macro CG tells remain visible across `>15%` of the frame (such as an exposed flat/straight horizon seam, smooth featureless pancake ground/snow/water transitions, intrusive dark foreground bars, chunky/isolated volumetric clouds, sparse weather/particle/fluid density, or weak volumetric depth/halation).
 - List 2-4 true `preserved_strengths`, then list the top 3-5 highest-leverage `failures` holding this shot back from a true 5/5 studio film render.
 - For EVERY failure, include BOTH:
@@ -953,7 +953,7 @@ def _prune_round_frames(round_name, log_fn=None):
 
 
 def wait_blender_settled(round_name, target_frames=240, max_wait=180):
-    # max_wait 900 -> 180 s. The student's timeout is already its budget + 15 min; C24 vase g1's detached
+    # max_wait 900 -> 180 s. The student's timeout is already its budget + 15 min; rerun 3 vase g1's detached
     # Blender workers kept re-rendering 16 min past that deadline. The gate.sh budget rule must hold: what is not
     # finished ~3 min after the deadline is killed (a cut video is not judged).
     rdir = os.path.join(W, "rounds", round_name)
@@ -994,7 +994,7 @@ def wait_blender_settled(round_name, target_frames=240, max_wait=180):
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
     # do NOT delete the round's TMPDIR here. This line removed every round's simulation bake the moment the
-    # round settled, so no gate / merge could ever reuse its base's bake (argus/students/share_cache.sh found it empty in C24).
+    # round settled, so no gate / merge could ever reuse its base's bake (argus/students/share_cache.sh found it empty in rerun 3).
     # Caches of rejected / superseded rounds are removed in _prune_round_frames instead.
     return len(fs)
 
@@ -1184,10 +1184,10 @@ FIRST inspect `teacher_feedback/diagnosis.md`, `teacher_feedback/hero_4k.jpg`, `
     return nf
 
 
-# wall clock. C11's runs were killed by the 3.5 h runner timeout mid-merge / mid-gate; every launch now
+# wall clock. rerun 1's runs were killed by the 3.5 h runner timeout mid-merge / mid-gate; every launch now
 # checks that the student budget + judging still fits before it starts (--wall-min; 0 = no limit).
 DEADLINE = [0.0]
-STUDENT_GRACE = 15  # student.sh/gate.sh timeout is (budget + 15) min; C22 campfire gates used all of it (75 -> 90 min)
+STUDENT_GRACE = 15  # student.sh/gate.sh timeout is (budget + 15) min; rerun 2 campfire gates used all of it (75 -> 90 min)
 JUDGE_MIN = 10      # sheets + blind review + 2 pair judges + 2 key-event judges, typical 5-9 min
 SEARCH_MIN = 25     # diagnosis + agentic search + audit, typical 12-22 min
 
@@ -1208,7 +1208,7 @@ def _should_adopt(verdict):
     if verdict.get('new_veto_failures'):
         return False
     # per-event check. A weak key event must visibly improve (key-event judge, both orders); a fine one
-    # must not regress. C11: vase cards were adopted +2 for 'incremental material-detail gain' while the shatter stayed bad.
+    # must not regress. rerun 1: vase cards were adopted +2 for 'incremental material-detail gain' while the shatter stayed bad.
     if not KE.key_event_gate(verdict.get("key_event"))[0]:
         return False
     ov = verdict.get("overall", -2)
@@ -1219,7 +1219,7 @@ def _should_adopt(verdict):
     if ov >= 1:
         return True
     # key event first. A weak key event that the key-event judge finds clearly better in BOTH orders (+2)
-    # is adopted when the overall judge sees no regression (ov 0). C22 domino m1_g0: key event +2, overall 0 -> was REJECTED.
+    # is adopted when the overall judge sees no regression (ov 0). rerun 2 domino m1_g0: key event +2, overall 0 -> was REJECTED.
     ke = verdict.get("key_event") or {}
     if ov == 0 and ke.get("weak_base") and int(ke.get("score", 0)) >= 2 and (ke.get("defects_improved") or not ke.get("defect_check")) and min(sc.get(k, 0) for k in ("look", "motion", "task")) >= 0:
         return True
@@ -1485,7 +1485,7 @@ def main():
     ap.add_argument("--improve-min", type=int, default=48)
     ap.add_argument("--wall-min", type=int, default=0,
                     help="wall-clock budget of the whole run in minutes (0 = none). Gates, Pareto polishes, merges and extra "
-                         "rounds are only launched when their student budget + judging still fits (C22 11-29).")
+                         "rounds are only launched when their student budget + judging still fits.")
     ap.add_argument("--dry-run", action="store_true",
                     help="no model calls, no students/renders: resolve config, load task + rubric/skill libraries, "
                          "write the TASK.md / gate cards that would be handed to students, print the commands. "
@@ -1501,7 +1501,7 @@ def main():
                          "student's brief. gate: round 0 is a plain zero-start round and the library cards are the "
                          "round-0 gate candidates (each tested alone on round 0, then merged 1-by-1) instead of searched "
                          "cards - the way the cards were verified originally. Use gate for heavy liquid shots, where "
-                         "several cards at once overload a 48-min round 0 (C11 11-29: red_wine_pour timed out, static pour).")
+                         "several cards at once overload a 48-min round 0 (rerun 1: red_wine_pour timed out, static pour).")
     args = ap.parse_args()
     global GATE_GPUS
     GATE_GPUS = [int(x) for x in args.gate_gpus.split(",") if x.strip() != ""]
