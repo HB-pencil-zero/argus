@@ -4,7 +4,7 @@
 real Bullet rigid-body chain and ends with a marble rolling into a cup. The student (`gpt-6.1-sol`, Codex CLI) writes
 `make_scene.py`, bakes the physics and renders the frames. The teacher judges every gate.
 
-## Original run (v6.4 runner, 2026-11-28, Zenith 4-GPU job)
+## Original run (v6.4 runner, 2026-11-28, 4-GPU node)
 
 Run: `argus_v64_domino`. Round 0 was seeded from the v6.2 delivery `argus_v62_domino_r0`, and the run had 2 rounds
 with gate-parallel 2. The best round is `argus_v64_domino_r0_g0_g0`.
@@ -33,7 +33,7 @@ Round 0 → best, watched frame by frame:
 - Still wrong: 168–191 is a fast, low push with heavy blur. The fallen rings read as rigid ribbons without gaps
   between tiles. 200–215 is a fast swing past the books, and the last 8 frames are nearly static.
 
-## Fresh run from this repo (C11, 2026-11-29, Zenith PRO6000-96GB-4, GPU 0) — **packaged as the best result**
+## Fresh run from this repo (2026-11-29, 4x RTX PRO 6000 96 GB node, GPU 0) — **packaged as the best result**
 
 Command: `reproduce.sh --live`, i.e. `argus.runner.main --exp case_domino_chain --library examples/cases/domino_chain/skill_library/skills.json`
 (zero start: no seed round; the 2 adopted cards above go into the round-0 student's brief), 1 round, gate-parallel 2.

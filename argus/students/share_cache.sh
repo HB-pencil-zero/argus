@@ -1,7 +1,7 @@
 #!/bin/bash
 # share_cache.sh BASE_ROUND NEW_ROUND 
 # Why: every gate / merge / polish of a simulation case (campfire: Mantaflow fire+smoke) started WITHOUT the base's bake,
-# because the bake lives in the base's private TMPDIR (/dev/shm/argus_tmp/<round>) and gate.sh drops caches. C22: r0 baked
+# because the bake lives in the base's private TMPDIR (/dev/shm/argus_tmp/<round>) and gate.sh drops caches. rerun 2: r0 baked
 # 300 frames in 28 min, then both gates re-baked from scratch on one GPU and delivered 123 and 26 of 240 frames.
 # This copies the base's TMPDIR into the new round's TMPDIR (same tmpfs; a COPY, not hard links, so a re-bake in the new
 # round can never corrupt the base that later merges still need) and rewrites text references to the base paths.
@@ -11,7 +11,7 @@ B=$1; G=$2
 tmpd() { local shm; shm=$(df -BG /dev/shm 2>/dev/null | awk 'NR==2{gsub("G","",$4); print $4}')
   if [ -n "$shm" ] && [ "$shm" -ge 25 ] 2>/dev/null; then echo /dev/shm/argus_tmp/$1; else echo $W/tmp/$1; fi; }
 SB=$(tmpd "$B"); SG=$(tmpd "$G")
-# Always: hard-coded TMPDIR paths of the base in the new round's text files -> the new round's own TMPDIR (C22 seeds had
+# Always: hard-coded TMPDIR paths of the base in the new round's text files -> the new round's own TMPDIR (rerun 2 seeds had
 # RAM = Path('/dev/shm/argus_tmp/<base>') in make_scene.py, so a gate wrote into / read from the base's private dir).
 grep -rlI --exclude-dir=frames --exclude-dir=out --exclude-dir=_log -e "argus_tmp/$B\b" -e "tmp/$B\b" "$W/rounds/$G" 2>/dev/null \
   | xargs -r sed -i -e "s#argus_tmp/$B\b#argus_tmp/$G#g" -e "s#/tmp/$B\b#/tmp/$G#g"

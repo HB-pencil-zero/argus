@@ -1,6 +1,6 @@
 """Measured free-fall check.
 
-Why: in the C22 vase run the LLM key-event judge said "hover reduced" (both orders) for a card whose vase actually held
+Why: in the rerun 2 vase run the LLM key-event judge said "hover reduced" (both orders) for a card whose vase actually held
 at pedestal-top height LONGER (f53-101) before dropping; still images cannot show a deceleration reliably. The cause
 was in the code: a piecewise retime slowed simulation time ~4x while the vase was still in the air. This module reads
 the delivered scene.blend in Blender, samples the world-space height of the moving objects at EVERY frame and checks
@@ -122,13 +122,13 @@ def analyse_series(z, vis=None, min_drop=0.25, min_frames=6, max_slowmo=5.0):
             continue
         # Mid-air deceleration (time slowed while airborne) vs first contact: after a retime slowdown the body
         # KEEPS ACCELERATING (still in free fall, on a slower clock); after a touch-down the speed stays flat or
-        # drops. C22 data: retime vase 38 -> 12 -> 15.4 mm/frame over 20 frames; original 38 -> 21 -> 21 -> 18 (impact).
+        # drops. rerun 2 data: retime vase 38 -> 12 -> 15.4 mm/frame over 20 frames; original 38 -> 21 -> 21 -> 18 (impact).
         after = v[k + 4:k + 12]
         if len(after) >= 4 and float(np.mean(after)) > 1.08 * v[k]:
             slow, slow_at = s, k
     # GRAVITY RAMP. Constant slow motion keeps ONE apparent gravity for the whole flight. Fit z(t) with a
     # parabola over the first and second half of the 10%..75% part of the drop (after tipping, before impact) and compare
-    # the accelerations. C22 vase g1 (adopted, passed the checks above): 0.36 -> 0.75 mm/frame^2 (x2.1): the vase drifts
+    # the accelerations. rerun 2 vase g1 (adopted, passed the checks above): 0.36 -> 0.75 mm/frame^2 (x2.1): the vase drifts
     # out beyond the pedestal edge at almost constant height for ~25 frames, then speeds up (monotone cubic retime that
     # starts slow) = "reads as floating". Original best: 1.21 -> 1.16 (x0.96).
     ramp, a_early, a_late, slowmo = None, None, None, None
@@ -142,10 +142,10 @@ def analyse_series(z, vis=None, min_drop=0.25, min_frames=6, max_slowmo=5.0):
         ramp = (a_late / a_early) if a_early > 1e-6 else 99.0
         slowmo = float(np.sqrt(9.81 / 576.0 / a_all)) if a_all > 1e-6 else None
     ramp_flag = ramp is not None and ramp > 1.6
-    # SLOW FLIGHT. C24 vase g0 fixed the ramp (x0.97) with ONE constant rate, but at ~8x slow motion the vase
+    # SLOW FLIGHT. rerun 3 vase g0 fixed the ramp (x0.97) with ONE constant rate, but at ~8x slow motion the vase
     # needs 72 frames to fall 1 m and still hangs beside the pedestal (judge: base preferred, my own watch: floatier).
     # Real slow-motion destruction plays the fall near real time and ramps into the high frame rate AT contact.
-    # Calibration: original best 3.8x (ok); C22 r0 4.9x; C22 g1 6.0x, C11 6.5x, C24 g0 8.1x (all read as floating).
+    # Calibration: original best 3.8x (ok); rerun 2 r0 4.9x; rerun 2 g1 6.0x, rerun 1 6.5x, rerun 3 g0 8.1x (all read as floating).
     # 11-30 user: "要真实就好了" -> real-time tasks pass max_slowmo=1.5 (measure_fall reads it from the task text).
     slow_flag = slowmo is not None and slowmo > max_slowmo
     return {"start": start + 1, "contact": contact + 1, "frames": int(contact - start), "drop_m": round(drop, 3),
@@ -188,7 +188,7 @@ def fall_check(round_dir, blender=None, timeout=600, max_slowmo=5.0):
             json.dump({"key": key, "data": data}, open(cache, "w"))
         except Exception:
             pass
-    # falling bodies only; objects < 10 cm^3 (ember / spark / dust instances) are not a falling body - C24 campfire
+    # falling bodies only; objects < 10 cm^3 (ember / spark / dust instances) are not a falling body - rerun 3 campfire
     # r0's 100 "Drifting ember" meshes (volume ~0) gave a false "falls 0.37 m, decelerates in air" defect
     objs = {k: v for k, v in data.get("objects", {}).items() if max(v["z"]) - min(v["z"]) >= 0.2 and v.get("vol", 1) >= 1e-5}
     falls = []

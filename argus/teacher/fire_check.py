@@ -1,7 +1,7 @@
 """Measured fire check from the delivered frames.
 
-Why: the campfire key event is the fire itself, and the LLM teacher judges it from a few stills. C22's campfire r0 had a
-small, translucent flame low in the frame, logs that glowed white, and a dense uniform "glitter" of embers; C11's had one
+Why: the campfire key event is the fire itself, and the LLM teacher judges it from a few stills. rerun 2's campfire r0 had a
+small, translucent flame low in the frame, logs that glowed white, and a dense uniform "glitter" of embers; rerun 1's had one
 heart-shaped overexposed blob for the whole shot. Those are measurable in the frames, so they are measured here and put in
 front of the teacher (diagnosis) and the gate (pair judge), like teacher/fall_check.py does for gravity.
 
@@ -14,7 +14,7 @@ Per frame (every 2nd frame of the video, 1280x720 reference):
   tongues      = number of separate flame peaks along the top contour (local maxima >= 4% of frame height apart)
   change       = 1 - IoU of the flame mask between frames 2 apart (real flames change shape every frame)
   embers       = small (1-40 px at 720p) bright warm components above the flame's top
-Reference values come from the case videos (see C24_REPORT.md): original campfire best vs C11 / C22 fresh runs.
+Reference values come from the case videos: original campfire best vs rerun 1 / rerun 2 fresh runs.
 """
 import json
 import os
@@ -114,7 +114,7 @@ def fire_check(video, step=2):
 
 # Thresholds: calibrated on the case videos (C24_REPORT.md, fire_check table); each one is a visible defect there.
 # Calibration (n=3, each checked by eye on the full video): original best height 0.32 / embers 21 / change 0.30 / 11 tongues
-# (good); C11 fresh change 0.08 (the heart-shaped blob that hardly moves); C22 r0 height 0.18 (small fire low in frame),
+# (good); rerun 1 fresh change 0.08 (the heart-shaped blob that hardly moves); rerun 2 r0 height 0.18 (small fire low in frame),
 # embers 64 (glitter). Small sample: these flag only what was visibly wrong there; the LLM still judges everything else.
 LIMITS = {"height_min": 0.20, "embers_max": 45, "change_min": 0.12, "tongues_min": 2}
 

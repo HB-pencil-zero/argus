@@ -43,7 +43,6 @@ CODEX_BIN = _env("ARGUS_CODEX_BIN", str(WORKSPACE / "tools" / "codex" / "node_mo
 # (/v1/responses with the web_search tool). Empty = not configured -> only --dry-run / offline modes work.
 RELAY_BASE = _env("ARGUS_RELAY_BASE", "")
 # Second OpenAI-compatible relay used by the `astra` backend.
-ALT_RELAY_BASE = _env("ARGUS_ALT_RELAY_BASE", "")
 DEEPSEEK_BASE = _env("ARGUS_DEEPSEEK_BASE", "https://api.deepseek.com")
 # session_id header sent to ARGUS_RELAY_BASE (other endpoints get a fresh uuid per request).
 RELAY_SESSION_ID = _env("ARGUS_RELAY_SESSION_ID", "codex-cli-default")
@@ -58,12 +57,12 @@ def is_relay(base):
 
 def use_stream(base):
     """All configured endpoints are called with stream=True (same as the original hostname check)."""
-    return bool(base) and base.rstrip("/") in {b.rstrip("/") for b in (RELAY_BASE, ALT_RELAY_BASE, DEEPSEEK_BASE) if b}
+    return bool(base) and base.rstrip("/") in {b.rstrip("/") for b in (RELAY_BASE, DEEPSEEK_BASE) if b}
 
 
 def require_base(base, what="model endpoint"):
     if not base:
-        raise RuntimeError(f"{what} is not configured: set ARGUS_RELAY_BASE / ARGUS_ALT_RELAY_BASE "
+        raise RuntimeError(f"{what} is not configured: set ARGUS_RELAY_BASE "
                            "(see README 'Configure'), or use --dry-run")
     return base
 
@@ -90,17 +89,6 @@ def backends():
     """
     ws = str(WORKSPACE)
     table = {
-        "astra": {
-            "base": ALT_RELAY_BASE,
-            "model": "gpt-6-astra",
-            "env_file": os.path.join(ws, "codex_home_lt", "key.env"),
-            "env_var": "LINGTU_OPENAI_API_KEY",
-            "codex_home": "codex_home_lt",
-            "runner": "codex",
-            "student_sh": "student.sh",
-            "gate_sh": "gate.sh",
-            "max_tokens": 16000,
-        },
         "astra_sub500": {
             "base": RELAY_BASE,
             "model": _env("ARGUS_MODEL", "gpt-6.1-sol"),
@@ -118,18 +106,6 @@ def backends():
             "env_file": os.path.join(ws, "codex_home", "key.env"),
             "env_var": "SUB2API_OPENAI_API_KEY",
             "codex_home": "codex_home",
-            "runner": "codex",
-            "student_sh": "student.sh",
-            "gate_sh": "gate.sh",
-            "max_tokens": 16000,
-        },
-        # old sub wallet key (same as astra_sub2) on gpt-6.1-sol: same model as astra_sub500, separate balance
-        "sol_sub2": {
-            "base": RELAY_BASE,
-            "model": "gpt-6.1-sol",
-            "env_file": os.path.join(ws, "codex_home_sub2sol", "key.env"),
-            "env_var": "SUB2API_OPENAI_API_KEY",
-            "codex_home": "codex_home_sub2sol",
             "runner": "codex",
             "student_sh": "student.sh",
             "gate_sh": "gate.sh",
@@ -185,7 +161,7 @@ def backend_key(backend, table):
 def backend_ready(backend, table):
     """(ok, reason) - whether a backend can make live calls (endpoint + credential present)."""
     if not backend.get("base"):
-        return False, "endpoint not configured (ARGUS_RELAY_BASE / ARGUS_ALT_RELAY_BASE)"
+        return False, "endpoint not configured (ARGUS_RELAY_BASE)"
     try:
         backend_key(backend, table)
     except (OSError, RuntimeError) as exc:
@@ -217,7 +193,6 @@ def describe():
         ("ARGUS_BLENDER_USERPREF", BLENDER_USERPREF, status(BLENDER_USERPREF)),
         ("ARGUS_CODEX_BIN", CODEX_BIN, status(CODEX_BIN)),
         ("ARGUS_RELAY_BASE", RELAY_BASE or "(unset)", "set" if RELAY_BASE else "unset -> dry-run only"),
-        ("ARGUS_ALT_RELAY_BASE", ALT_RELAY_BASE or "(unset)", "set" if ALT_RELAY_BASE else "unset"),
         ("ARGUS_DEEPSEEK_BASE", DEEPSEEK_BASE, "set"),
         ("ARGUS_SEARCH_KEY_ENV", SEARCH_KEY_ENV, status(SEARCH_KEY_ENV)),
     ]

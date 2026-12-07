@@ -1,4 +1,4 @@
-"""Live check of the C22 key-event changes on existing rounds (PAID: ~10 model calls + one agentic search per case).
+"""Live check of the rerun 2 key-event changes on existing rounds (PAID: ~10 model calls + one agentic search per case).
 
   python tests/keyevent_live.py BASE_ROUND [CAND_ROUND] [--search]
 1. teacher_diagnose(BASE_ROUND) with the full-video motion sheet + key-event strip -> prints the key_event block.

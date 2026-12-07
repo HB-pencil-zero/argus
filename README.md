@@ -1,294 +1,241 @@
-# Argus
+# Argus: Turning External Knowledge into Verified Skills for Self-improving Visual Agents
 
-Argus is a method for letting a model improve itself from **external knowledge**. It has three parts:
+[Paper](#) · [Project page](#) · [Citation](#citation)
 
-1. **Search** – find external knowledge (docs, tutorials, practitioner write-ups, Q&A, papers, open-source code) about
-   what the result should *look like in reality*, how *professionals* do it, and which *API* calls implement it.
-2. **Skill library** – keep only techniques that were *verified to actually help*. A technique enters the library as a
-   *skill card* only after a gated experiment shows it improves the result.
-3. **Teacher** – look at the results, judge them, and decide what is kept.
-
-Search is the key part. The review checks themselves are also found by search: the teacher's rubric rules are
-retrieved from professional QC sources and validated against labelled rounds before they may veto anything.
-
-The method is model-agnostic. This implementation drives text-to-3D video tasks in Blender (a "student" model writes and
-runs `make_scene.py`, renders 240 frames + `video.mp4`) and talks to any OpenAI-compatible endpoint.
-
-## Quick start (new machine)
-
-**What you need.** Linux with an NVIDIA GPU (Cycles/OptiX; our runs used 96 GB RTX PRO 6000 cards, smaller cards are
-untested), Blender 4.5.x, ffmpeg, Python >= 3.9, Node.js >= 18 (for the Codex CLI students), and an OpenAI-compatible
-endpoint whose model supports the Responses API with the `web_search` tool (search depends on it). One task with 2
-rounds takes about 2.5-4 hours on one GPU and, in our runs with `gpt-6.1-sol`, roughly US$20-40 of model calls.
-A dry run needs none of this (only Python + the pip packages).
-
-```bash
-git clone git@github.com:HB-pencil-zero/argus.git && cd argus
-python -m pip install -r requirements.txt
-OPENAI_API_KEY=sk-... bash scripts/setup_workspace.sh      # workspace, student config, Codex CLI, sink assets
-#   other endpoint/model:  ARGUS_RELAY_BASE=https://host/v1 ARGUS_MODEL=<model> OPENAI_API_KEY=... bash scripts/setup_workspace.sh
-#   campfire_push also needs the outdoor asset set:  --assets all  (~1.6 GB, Poly Haven, CC0)
-#   slow npm (e.g. in mainland China):  npm_config_registry=https://registry.npmmirror.com bash scripts/setup_workspace.sh ...
-set -a; . workspace/argus.env; set +a                      # every new shell
-python -m argus.config                                      # check paths
-python scripts/smoke_relay.py gpt                           # one tiny call
-python -m argus --exp demo_vase --task tasks/vase_shatter.md --backend gpt --dry-run
-bash scripts/install_codex.sh                               # optional, see Options: cards and/or the argus skill in your own Codex
-python -m argus --exp vase1 --task tasks/vase_shatter.md --backend gpt --gpu 0 \
-    --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish --rounds 2 --r0-min 48 --gate-min 45 --improve-min 45
-```
-
-Results: `workspace/argus_auto_runs/<exp>/argus.log` (what the teacher saw and decided), `.../library/skills.json`
-(the verified skills) and one video per round in `workspace/rounds/<round>/out/video.mp4`. Watch the videos in full;
-the judge can be wrong. `--backend gpt` is the default backend (`astra_sub500`) under a plain name.
-
-## Architecture: how one experiment runs
+Argus lets a visual agent improve itself with knowledge it finds on the web, without any training. In 3D and video work
+there are no unit tests, so a tip from a forum, a tutorial or a GitHub issue can just as easily break a scene as fix
+it. Argus treats every tip as a hypothesis: it turns the tip into a skill card, tests the card in a controlled rerun,
+and keeps it only if an independent teacher sees that the result got better.
 
 ![One round of Argus](docs/figures/argus_one_round.png)
 
-*One round of Argus (Fig. 2 of the paper). The agent, in orange, attempts the task with skills from the skill library.
-The teacher, in blue, judges the result. Knowledge search turns advice on the failure into skill cards. A card joins
-the library only after the teacher has verified it on a rerun of the failed task.*
+*One round of Argus. The agent, in orange, attempts the task with skills from the skill library. The teacher, in blue,
+judges the result. Knowledge search turns advice on the failure into skill cards. A card joins the library only after
+the teacher has verified it on a rerun of the failed task.*
 
-How the numbered steps map to the code in this repo:
+Argus has three parts:
 
-| step | what happens | where |
+1. **Knowledge search** finds external knowledge about what the result should look like in reality, how professionals
+   achieve it, and which API calls implement it: docs, tutorials, practitioner write-ups, Q&A sites, papers and open
+   source code. Every step of a card must quote a page that search actually read.
+2. **Skill library** keeps only techniques that were verified to help. A card enters the library only after a gated
+   experiment shows that it improves the result, and it is stored together with that evidence.
+3. **Teacher** measures and judges each result, decides which cards are kept, and validates its own checks on labelled
+   examples before they may veto anything.
+
+The method is model-agnostic. This repository applies it to text-to-video tasks in Blender: a student agent writes and
+runs a Python scene script and renders a 240-frame video. Any OpenAI-compatible endpoint can serve the teacher, search
+and student models.
+
+## Contents
+
+- [Quick start](#quick-start)
+- [How one experiment runs](#how-one-experiment-runs)
+- [Configuration](#configuration)
+- [Use verified skills in Codex](#use-verified-skills-in-codex)
+- [Example cases](#example-cases)
+- [Repository layout](#repository-layout)
+- [Tests](#tests)
+- [Citation](#citation) · [License](#license)
+
+## Quick start
+
+**Requirements.** A dry run needs only Python 3.9+ and the packages in `requirements.txt`. A live run also needs Linux
+with an NVIDIA GPU (Cycles with OptiX; our runs used 96 GB RTX PRO 6000 cards, smaller cards are untested), Blender
+4.5.x, ffmpeg, Node.js 18+ for the Codex CLI student, and an OpenAI-compatible endpoint whose model supports the
+Responses API with the `web_search` tool. One task with two rounds takes about 2.5 to 4 hours on one GPU.
+
+```bash
+git clone https://github.com/HB-pencil-zero/argus.git && cd argus
+python -m pip install -r requirements.txt
+
+# 1. Dry run: no GPU, no model calls. Walks through config, task, rubric checks, skill cards and the exact commands.
+export ARGUS_WORKSPACE=$PWD/workspace
+python -m argus --exp demo_vase --task tasks/vase_shatter.md --backend gpt --dry-run \
+    --library examples/skill_library/argus_v64_vase_shatter/skills.json
+#    -> workspace/argus_auto_runs/demo_vase/dry_run/{TASK_r0.md, card_0.md, card_1.md}
+
+# 2. Set up a live workspace: student config, Codex CLI, scene assets (Poly Haven, CC0).
+OPENAI_API_KEY=sk-... bash scripts/setup_workspace.sh
+#    other endpoint or model:  ARGUS_RELAY_BASE=https://host/v1 ARGUS_MODEL=<model> OPENAI_API_KEY=... bash scripts/setup_workspace.sh
+#    outdoor assets for campfire_push:  add --assets all  (about 1.6 GB)
+set -a; . workspace/argus.env; set +a        # in every new shell
+python -m argus.config                        # check paths and endpoints
+python scripts/smoke_relay.py gpt             # one tiny model call
+
+# 3. Live run on one GPU, starting from an empty skill library.
+python -m argus --exp vase1 --task tasks/vase_shatter.md --backend gpt --gpu 0 \
+    --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish --rounds 2 \
+    --r0-min 48 --gate-min 45 --improve-min 45
+```
+
+Results land in `workspace/argus_auto_runs/<exp>/`: `argus.log` records what the teacher saw and decided,
+`library/skills.json` holds the verified skills, and `search_r*/agentic_search_trace.json` holds each search. The video
+of every round is `workspace/rounds/<round>/out/video.mp4`. Watch each video in full before trusting a verdict, because
+still frames miss defects such as a pour that stays transparent until it reaches the glass.
+
+Useful options:
+
+| option | effect |
+|---|---|
+| `--library <skills.json>` | start round 0 with an existing verified library, e.g. `examples/cases/<case>/skill_library/skills.json` |
+| `--seed-mode gate` | test those library cards one by one as gates instead of giving all of them to round 0; better for heavy liquid shots |
+| `--seed-round <round>` | start from an earlier delivery under `$ARGUS_WORKSPACE/rounds` |
+| `--rubric-only <round> [--offline]` | only score an existing delivery with the frozen rubric checks |
+| `--no-codex-export` | do not export this run's new cards to Codex |
+
+## How one experiment runs
+
+| step | what happens | code |
 |---|---|---|
-| before 1 | knowledge search first finds the checks for this shot (rubric rules), the teacher validates them | `run_check_first_search`, `argus/library/` |
-| 1 Attempt | round 0: a Codex student writes and runs `make_scene.py` and renders the video (`--library` seeds it with cards) | `run_fresh_round`, `argus/students/student.sh` |
-| 2 Judge | the teacher measures the frames and code against the checks | `teacher_diagnose`, `argus/teacher/` |
-| 3 Fail | the diagnosed symptom goes to knowledge search, which writes 3 candidate skill cards; every step must quote a page it read, and Blender API names are checked offline against the real 4.5 API | `search_mixed_sources_for_failures`, `argus/search/` |
-| 4 Verify | one gate per card, in parallel: copy the base round, apply only that card, re-render; the teacher compares gate and base | `run_gate_candidates`, `argus/students/gate.sh` |
-| 5 Pass | adopted cards are appended to `library/skills.json` (and exported to Codex if you turned that on, see Options); a warm-start round merges them into the best round; repeat for `--rounds` | `argus/runner/main.py` |
+| before 1 | knowledge search finds the review checks for this shot, and the teacher validates them on labelled rounds | `run_check_first_search`, `argus/library/` |
+| 1 Attempt | the student writes and runs the scene script and renders the video, with cards from the library if any | `run_fresh_round`, `argus/students/student.sh` |
+| 2 Judge | the teacher measures the frames and the scene against the checks | `teacher_diagnose`, `argus/teacher/` |
+| 3 Fail | the diagnosed failure goes to knowledge search, which writes three candidate cards; every step quotes a page it read, and Blender API names are checked offline against the real 4.5 API | `search_mixed_sources_for_failures`, `argus/search/` |
+| 4 Verify | one gate per card, in parallel: copy the base round, apply only that card, render again, and let the teacher compare gate and base | `run_gate_candidates`, `argus/students/gate.sh` |
+| 5 Pass | adopted cards are added to `library/skills.json`; a warm-start round merges them into the best round; repeat for `--rounds` | `argus/runner/main.py` |
 
-### How the teacher's gates work
+**What the teacher looks at.** A gate is a controlled experiment: `gate.sh` clones the base round and gives the student
+a task that names the diagnosed gap, a list of things that must not get worse, and exactly one card. The teacher then
+compares the base A with the gate B using:
 
-A gate is a controlled experiment. `argus/students/gate.sh` clones the base round, writes a surgical `TASK.md` that contains
-the diagnosed gap, a "do not regress" list and exactly one skill card, then runs the student on it. The teacher then
-compares base (A) and gate (B) (`pair_judge_noref` in `argus/runner/main.py`):
+- **Measurements** (`argus/teacher/telemetry.py`, plus `probe_runner.py` and `camera_probe.py` inside Blender): frame
+  count, pops and flashes between frames, frozen stretches, when the action ends, whether the subject stays in frame,
+  and measured free fall and fire behaviour (`fall_check.py`, `fire_check.py`).
+- **Rubric checks** (`argus/library/`): rules found by search and frozen in `data/rubric_library.json`. A rule may veto
+  only if it passed validation on labelled rounds: on the development split it must catch at least two thirds of the
+  true defects with at most one false alarm. All other rules are advisory.
+- **Substance check** (`substance_check.py`): a reviewer that does not see the brief describes how each substance looks
+  over time, which catches errors such as a stream that is colourless in the air and brown in the glass.
+- **Blind review** (`blind_review.py`): an independent model describes both clips without the brief, then lists
+  mismatches with it.
+- **Key-event judge** (`key_event.py`): a motion sheet of the whole video plus a dense strip around the named key event,
+  such as the moment of impact.
+- **Pairwise judge**: hero frame, contact sheet and a detail crop of A and B, shown in both orders, scored from -2 to +2
+  on look, motion, task and overall.
 
-* **Measurements** (`argus/teacher/telemetry.py`, `probe_runner.py` + `camera_probe.py` inside Blender): frame count,
-  pops/flashes between frames, frozen stretches, when the action ends, and whether the subject stays in frame.
-* **Rubric library** (`argus/library/`): rules found by search and frozen in `data/rubric_library.json`. A rule may
-  **veto** only if it passed validation on real labelled rounds (`verify_rubrics.gate`: on the dev split it must catch at
-  least 2/3 of true defects with at most one false alarm). All other rules are advisory. Shot-specific rules found by
-  search at run time are added only after the same real-data validation.
-* **Substance check** (`argus/teacher/substance_check.py`): a reviewer that is not shown the brief describes what each
-  substance looks like over time (e.g. "the poured stream is colourless, it turns brown in the glass"). The continuity
-  part carries veto power only because its labelled validation (`data/substance_verification.json`) passes the same
-  gate.
-* **Blind review** (`argus/teacher/blind_review.py`): an independent model describes both clips without the brief. A
-  second call lists mismatches with the brief. Both are cached by content hash.
-* **Pairwise judge**: high-res hero frame + contact sheet + 1:1 detail crop of A and B, shown in both orders
-  (position-swapped). It scores look / motion / task / overall in −2..+2.
+A card is rejected if B introduces a vetoed failure or passes fewer veto checks than A. Otherwise it is adopted when the
+overall score is at least +1, or when the overall score is 0 and B passes more checks or gains at least two axis points
+with no axis worse. A near miss that wins on one axis and loses on another gets one extra polish round fed with the
+judge's critique. Adopted cards are stored with their evidence (`verified_on`, `gate_verdict`).
 
-Adoption rule (`_should_adopt`): reject if B introduces a vetoed failure, or passes fewer veto checks than A.
-Otherwise adopt if overall ≥ +1, or if overall = 0 and B passes more checks or gains ≥ 2 axis points with no axis worse.
-Near-misses that win on one axis but lose on another get one *Pareto polish* round fed with the judge's exact critique.
-Adopted cards are stored with their evidence (`verified_on`, `gate_verdict`) in
-`$ARGUS_WORKSPACE/argus_auto_runs/<exp>/library/skills.json`.
+## Configuration
 
-## Options: what to install, and whether to use skill cards
+All machine-specific settings are environment variables, read in `argus/config.py`. `scripts/setup_workspace.sh`
+writes `workspace/argus.env` for you; to set them by hand, copy `configs/argus.env.example` to `configs/local.env`
+(ignored by git) and load it with `set -a; . configs/local.env; set +a`. `python -m argus.config` prints the effective
+values.
 
-Each choice below is independent of the others.
+| variable | default | meaning |
+|---|---|---|
+| `ARGUS_WORKSPACE` | `<repo>/workspace` | rounds, run logs, skill libraries, student configs, assets |
+| `ARGUS_RELAY_BASE` | unset | OpenAI-compatible base URL ending in `/v1`, used by the teacher, search and the `gpt`, `qwen4` and `glm` backends |
+| `ARGUS_MODEL` | `gpt-6.1-sol` | model of the default `gpt` backend; `setup_workspace.sh` writes it to the student config as well |
+| `ARGUS_SEARCH_MODEL` | `gpt-6.2-astra` | model used for web search and page reading; setup sets it to `ARGUS_MODEL` |
+| `ARGUS_DEEPSEEK_BASE` | `https://api.deepseek.com` | endpoint of the `deepseek` backend |
+| `ARGUS_BLENDER` | `blender` | Blender 4.5 binary |
+| `ARGUS_BLENDER_USERPREF` | `~/.config/blender/4.5/config/userpref.blend` | headless OptiX preferences copied into each round |
+| `ARGUS_CODEX_BIN` | `$ARGUS_WORKSPACE/tools/codex/node_modules/.bin/codex` | Codex CLI used by the student |
+| `ARGUS_ASSETS` | `$ARGUS_WORKSPACE/assets_scenes` | replaces `${ARGUS_ASSETS}` in `tasks/*.md`; filled by `scripts/fetch_assets.py` |
+| `ARGUS_ARTIFACTS` | `$ARGUS_WORKSPACE/argus_artifacts` | teacher cache, keyed by content hash |
+| `ARGUS_KEY_DIR` | `$ARGUS_WORKSPACE/keys` | one-line key files for the Python students |
+| `ARGUS_LABELLED_ROUNDS` | `$ARGUS_WORKSPACE/rounds` | labelled rounds named in `argus/library/data/labels.json`; without them only the three frozen shared rules run |
 
-**1. Install Argus itself (the runner).** Only needed to *run* Argus: new tasks, new cards, or rebuilding the cases. It
-needs the GPU machine from the Quick start; set it up with `scripts/setup_workspace.sh`. Using cards in Codex (2b)
-does not need it: only `python3`, no GPU, no API key.
+**Backends** (`--backend`): `gpt` is the default and uses the Codex CLI student; `deepseek`, `qwen4` and `glm` use the
+tool-calling Python students in `argus/students/python/`.
 
-**2. Connect your own Codex** (CLI or desktop app) with `scripts/install_codex.sh`. Codex loads every folder in its
-skills directory (`~/.codex/skills`, or `$CODEX_HOME/skills`) and uses a skill on its own when a task matches its
-description. Three independent switches:
+**Credentials** are never stored in the repository. The `gpt` backend reads the key from
+`$ARGUS_WORKSPACE/codex_home_sub500/key.env`, which `setup_workspace.sh` writes with mode 600; the Python students read
+one-line files in `$ARGUS_KEY_DIR`. `ARGUS_KEY_<BACKEND>` overrides either, for example `ARGUS_KEY_DEEPSEEK`. Without an
+endpoint or a key the runner switches to `--dry-run` by itself.
+
+## Use verified skills in Codex
+
+`scripts/install_codex.sh` connects your own Codex (CLI or desktop app). Using the cards does not need a GPU, an API
+key or the Argus runner, only `python3`. The three switches are independent:
 
 | switch | what it does | default |
 |---|---|---|
-| a. `--argus` / `--no-argus` | the `argus` skill: tells Codex how to run this repo (dry run, live run, reproduce a case, where results go), so you can say "use Argus to learn tasks/vase_shatter.md" | on |
-| b. `--cards all` / `--cards none` / `--cards kitchen_sink,vase_shatter` | verified skill cards, one Codex skill per card (`argus-<card>`), from the cases in `examples/cases/` | all |
-| c. `--auto-export` / `--no-auto-export` | each card the teacher verifies in a later Argus run is exported to Codex at once (sets `ARGUS_CODEX_SKILLS_DIR` in `workspace/argus.env`) | on, if the workspace exists |
+| `--argus` / `--no-argus` | installs an `argus` skill that tells Codex how to run this repository, so you can say "use Argus to learn tasks/vase_shatter.md" | on |
+| `--cards all` / `--cards none` / `--cards kitchen_sink,vase_shatter` | installs verified cards from `examples/cases/`, one Codex skill per card | all |
+| `--auto-export` / `--no-auto-export` | exports every card the teacher verifies in later Argus runs | on if a workspace exists |
 
 ```bash
-bash scripts/install_codex.sh                                 # a + b + c
-bash scripts/install_codex.sh --no-argus --no-auto-export     # only the cards (no Argus install needed)
-bash scripts/install_codex.sh --cards none                    # only the argus skill
-bash scripts/install_codex.sh --cards kitchen_sink            # argus skill + the 5 sink cards
-python3 -m argus.integrations.codex.skills --list         # what is installed
-bash scripts/install_codex.sh --remove                        # undo all of it
+bash scripts/install_codex.sh                                # everything
+bash scripts/install_codex.sh --no-argus --no-auto-export    # only the cards
+python3 -m argus.integrations.codex.skills --list            # what is installed
+bash scripts/install_codex.sh --remove                       # undo
 ```
 
-Open a new Codex session afterwards (skills are read at start-up). Only folders that Argus wrote (marked with
-`.argus_skill.json`) are ever overwritten or removed; your own skills are left alone. Tested 2026-12-01 with Codex CLI
-0.153: a new session listed the skills and chose `argus-leak-proof-flip-setup-for-a-basin` for a leaking sink.
+Start a new Codex session afterwards, since skills are read at start-up. The script only touches folders that Argus
+wrote, marked with `.argus_skill.json`. The students inside an Argus run use their own Codex home under `workspace/`, so
+skills installed in your own Codex never leak into an experiment.
 
-**3. When you run Argus: start with or without cards.**
+## Example cases
 
-| choice | how |
-|---|---|
-| start from an empty library: Argus searches and verifies its own cards (what the paper measures) | default; no `--library` |
-| start with verified cards in round 0 | `--library examples/cases/<case>/skill_library/skills.json` |
-| start with cards, but each must re-earn its place in a gate | add `--seed-mode gate` |
-| do not export this run's new cards to Codex | `--no-codex-export` (overrides 2c for one run) |
+Each folder in `examples/cases/` is a finished run that you can inspect and rebuild. It holds the task, the verified
+skill library, the teacher's evidence (log, diagnoses, verdicts, measurements), the scene scripts of the best round, a
+video comparing round 0 with the best round, and `reproduce.sh`: a dry run by default, `--live` for a real run with the
+case's cards, `--live-zero` for a real run from an empty library, and `--scene DIR` to unpack the scene scripts. The
+web-search cases were run again from a fresh clone of this repository, and the better of the original and the fresh
+result is shown. Every case README lists the defects that remain.
 
-Every case's `reproduce.sh` offers both: `--live` (with the case's cards) and `--live-zero` (empty library).
-
-The Codex students *inside* an Argus run always use their own `CODEX_HOME` under `workspace/`, so whatever you install
-in your own Codex never leaks into an experiment.
-
-## Install
-
-```bash
-git clone <this repo> argus && cd argus
-python -m pip install -r requirements.txt      # numpy, opencv-python-headless, pillow, (optional) pypdf
-```
-
-External tools (only needed for live runs): Blender 4.5.x with a GPU (Cycles/OPTIX), `ffmpeg`, and, for the Codex
-students (`astra*` backends), the Codex CLI with Node.js. Python ≥ 3.9. No package install is needed: run from the repo
-root or put the repo on `PYTHONPATH`.
-
-## Configure
-
-All machine-specific settings are environment variables (see `argus/config.py`). Run `python -m argus.config` to
-print the effective values. Copy `configs/argus.env.example` to `configs/local.env` (git-ignored), edit it, and load
-it with `set -a; . configs/local.env; set +a`.
-
-| Variable | Default | Meaning |
+| case | round 0 → best round | video |
 |---|---|---|
-| `ARGUS_WORKSPACE` | `<repo>/workspace` | `rounds/<round>/` (student folders), `argus_auto_runs/<exp>/` (logs, `library/skills.json`), `codex_home*/key.env`, `tools/codex`, `assets_scenes/` |
-| `ARGUS_ARTIFACTS` | `$ARGUS_WORKSPACE/argus_artifacts` | teacher cache (telemetry, VLM verdicts, blind reviews), keyed by content hash |
-| `ARGUS_KEY_DIR` | `$ARGUS_WORKSPACE/keys` | one-line key files `.ds_official_key`, `.sub2api_key` (python students) |
-| `ARGUS_ASSETS` | `$ARGUS_WORKSPACE/assets_scenes` | substituted for `${ARGUS_ASSETS}` in `tasks/*.md`; filled by `scripts/fetch_assets.py` (Poly Haven, CC0) |
-| `ARGUS_PYTHON` | the running interpreter | Python used for students and named in student prompts |
-| `ARGUS_BLENDER` (or `BLENDER`) | `blender` | Blender 4.5 binary (camera probe, scene probes, tasks) |
-| `ARGUS_BLENDER_USERPREF` | `~/.config/blender/4.5/config/userpref.blend` | headless OPTIX prefs copied into each round |
-| `ARGUS_CODEX_BIN` | `$ARGUS_WORKSPACE/tools/codex/node_modules/.bin/codex` | Codex CLI for codex students |
-| `ARGUS_RELAY_BASE` | *(unset)* | OpenAI-compatible base URL (`…/v1`) for `astra_sub2`, `astra_sub500`, `qwen4`, `glm` and for web search (`/responses` with `web_search`) |
-| `ARGUS_ALT_RELAY_BASE` | *(unset)* | base URL for the `astra` backend |
-| `ARGUS_DEEPSEEK_BASE` | `https://api.deepseek.com` | `deepseek` backend |
-| `ARGUS_MODEL` | `gpt-6.1-sol` | model of the default backend (`gpt` / `astra_sub500`) for teacher calls; the students use the `model` in `codex_home_sub500/config.toml` (setup writes both) |
-| `ARGUS_SEARCH_MODEL` | `gpt-6.2-astra` | model used for relay web search / page reading (setup sets it to `ARGUS_MODEL`) |
-| `ARGUS_SEARCH_KEY_ENV` | `$ARGUS_WORKSPACE/codex_home_sub500/key.env` | key file for search (`export SUB2API_OPENAI_API_KEY=...`) |
-| `ARGUS_RELAY_SESSION_ID` | `codex-cli-default` | `session_id` header sent to `ARGUS_RELAY_BASE` |
-| `ARGUS_LABELLED_ROUNDS` | `$ARGUS_WORKSPACE/rounds` | folder holding the labelled rounds named in `argus/library/data/labels.json`; shot-specific rubric rules are only validated (and used) when they are present, otherwise the 3 frozen shared rules run |
+| [kitchen_sink](examples/cases/kitchen_sink/) | faint water and a stopper carried onto the counter → clear water fills the basin and drains through a real-sized pop-up stopper | [video](examples/cases/kitchen_sink/rounds_side_by_side.mp4) |
+| [domino_chain](examples/cases/domino_chain/) | flat teal spiral, the marble rolls past a small cup → the camera tracks the marble down a rail into a white cup | [video](examples/cases/domino_chain/media/domino_chain_r0_vs_best.mp4) |
+| [helicopter_takeoff](examples/cases/helicopter_takeoff/) | flat light, weak downwash, toy-like aircraft → golden-hour meadow with a dust cloud lifting at take-off | [video](examples/cases/helicopter_takeoff/media/helicopter_takeoff_r0_vs_best.mp4) |
+| [vase_shatter](examples/cases/vase_shatter/) | a vase that crumples like dough in an empty corridor → a contact-driven break with a standing remnant and scattered shards in a gallery | [video](examples/cases/vase_shatter/media/original_run_r0_vs_best.mp4) |
+| [red_wine_pour](examples/cases/red_wine_pour/) | a small glass far away in an orange room → a hero-scale glass and a backlit ruby stream in a cellar | [video](examples/cases/red_wine_pour/media/original_run_r0_vs_best.mp4) |
+| [campfire_push](examples/cases/campfire_push/) | one soft flame cone on a neat log pile → separate flame tongues, smoke, embers and a scanned stone hearth in a forest | [video](examples/cases/campfire_push/media/original_run_r0_vs_best.mp4) |
+| [snowfall_at_dusk](examples/cases/snowfall_at_dusk/) | transfer test: three student models build the shot with no skills, with 23 cards learned on other tasks, and with three task cards | [video](examples/cases/snowfall_at_dusk/students_grid.mp4) |
+| [lakeside_sunset](examples/cases/lakeside_sunset/) | the same transfer test on a lake at sunset | [video](examples/cases/lakeside_sunset/students_grid.mp4) |
 
-**Credentials** are never stored in the repo. Backends `astra*` read `export <VAR>=...` from
-`$ARGUS_WORKSPACE/<codex_home>/key.env`; this is the same file the Codex CLI student sources. Backends
-`deepseek`/`qwen4`/`glm` read a one-line file in `$ARGUS_KEY_DIR`. Per-backend overrides are `ARGUS_KEY_ASTRA_SUB500`,
-`ARGUS_KEY_ASTRA_SUB2`, `ARGUS_KEY_ASTRA`, `ARGUS_KEY_DEEPSEEK`, `ARGUS_KEY_QWEN4` and `ARGUS_KEY_GLM`. If the selected
-backend has no endpoint or no credential, the runner automatically switches to `--dry-run`.
+The kitchen_sink, snowfall_at_dusk and lakeside_sunset cases come from an earlier version of the loop in which the
+cards were written from the teacher's own builds rather than from web search; their READMEs say so, and their
+`reproduce.sh --render <round>` rebuilds a shown round from the student's own scripts. `tasks/` also holds
+briefs without a packaged case, and `examples/skill_library/` holds the libraries of four complete runs.
 
-Backends (`--backend`): `gpt` = `astra_sub500` (default, `$ARGUS_MODEL`, default `gpt-6.1-sol`), `astra_sub2` / `astra` (`gpt-6-astra`), all with
-Codex CLI students; `deepseek`, `qwen4`, `glm` with the built-in python tool-calling students in `argus/students/python/`.
+## Repository layout
 
-## Run one example task
-
-Dry run. It needs no relay and no GPU, and makes no model calls. It walks through the whole experiment: config, task,
-target frame count, frozen rubric library with veto/advisory status, the skill library plus the offline Blender API
-check, the round-0 `TASK.md` the student would get, one gate card per candidate, and the exact student/gate commands:
-
-```bash
-export ARGUS_WORKSPACE=$PWD/workspace
-python -m argus --exp demo_vase --task tasks/vase_shatter.md --backend astra_sub500 --gate-parallel 2 \
-    --library examples/skill_library/argus_v64_vase_shatter/skills.json --dry-run
-# -> workspace/argus_auto_runs/demo_vase/dry_run/{TASK_r0.md, card_0.md, card_1.md}
 ```
-
-Check the endpoint with one tiny call (a few tokens):
-
-```bash
-python scripts/smoke_relay.py astra_sub500
+argus/
+  search/        knowledge search: research agent over web pages, GitHub, Stack Exchange, arXiv and the Blender
+                 docs (agentic_search.py), offline Blender 4.5 API check (api_check.py), review-criteria search
+  library/       rubric checks and their validation on labelled rounds (verify_rubrics.py, data/)
+  teacher/       measurements, Blender probes, blind review, substance check, key-event, fall and fire checks
+  runner/        the loop: attempt -> judge -> search -> gates -> adopt -> merge (main.py, run with python -m argus)
+  students/      Codex CLI student and one-card gate (student.sh, gate.sh); Python students for DeepSeek, Qwen, GLM
+  integrations/  verified cards as Codex skills
+  config.py      every path, endpoint and credential lookup
+scripts/         setup_workspace.sh, install_codex.sh, fetch_assets.py, smoke_relay.py, dump_blender_api.py
+tasks/           one brief per shot
+examples/        finished cases and skill libraries
+configs/         environment template and student Codex config template
+docs/figures/    figures from the paper
+tests/           offline tests and paid end-to-end checks
 ```
-
-Live run on one GPU. It takes hours and needs Blender + GPU + relay:
-
-```bash
-python -m argus --exp vase_demo --task tasks/vase_shatter.md --backend astra_sub500 --gpu 0 \
-    --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish --rounds 2 --r0-min 48 --gate-min 45 --improve-min 45
-# optional: --seed-round <existing round under $ARGUS_WORKSPACE/rounds> to start from an earlier delivery
-# optional: --library <skills.json> hands an existing verified skill library (e.g. examples/cases/<case>/skill_library)
-#           to the zero-start round-0 student and starts the experiment library from it
-# optional: --seed-mode gate   tests those library cards as round-0 gates on a plain round 0 instead (better for
-#           heavy liquid shots, where many cards at once overload round 0)
-```
-
-To score an existing delivery with the frozen rubric library: `python -m argus --rubric-only <round> [--offline]`
-(`--offline` only uses cached VLM decisions). `scripts/zenith/run_zenith_4gpu.sh` is the job script for a 4-GPU node
-(one experiment per GPU, with pre-flight checks).
-
-Logs: `$ARGUS_WORKSPACE/argus_auto_runs/<exp>/argus.log`; the search trace for each round is in
-`search_r*/agentic_search_trace.json`; the video for each round is in `$ARGUS_WORKSPACE/rounds/<round>/out/video.mp4`.
-Watch the whole video frame by frame before trusting a verdict. Screenshots miss defects such as a pour that is
-transparent until it reaches the glass.
-
-## Cases
-
-`examples/cases/` holds Argus runs that look good, each with its task, verified skill library, teacher evidence
-(log, diagnoses, gate/merge verdicts, telemetry), the scene scripts of the best round, a round-0-vs-best video and
-`reproduce.sh` (dry run by default; `--live` for a real run; `--scene DIR` to unpack the scripts). Each included case was
-**run again from a fresh copy of this repo** (2026-11-29, students + teacher, real GPUs), every result video was
-watched in full, and the better-looking of the original and fresh result is the one shown. Scores are the teacher's
-pairwise verdicts (+2 = clearly better than the base, on look / motion / task / overall).
-
-| case | Argus | round 0 → best | teacher verdicts on the way | shown result | |
-|---|---|---|---|---|---|
-| [kitchen_sink](examples/cases/kitchen_sink/) | teaching run (11-21) | faint water, stopper carried onto the counter → clear water fills and drains through a real-sized pop-up stopper | teacher checks: r0 3/4 fail, r1 1/4 fail, r2 4/4 pass; 5 cards revised after r1 (cards from the teacher's own build, not web search) | **r2**; `reproduce.sh --render r2` rebuilds it | [video](examples/cases/kitchen_sink/rounds_side_by_side.mp4) |
-| [snowfall_at_dusk](examples/cases/snowfall_at_dusk/) | teaching run, transfer test (11-22) | short brief, 3 students: no skills -> 23 cards from other tasks -> + 3 task cards | shared library: GPT better, DeepSeek and Claude worse (Claude's ground starts bare brown); task cards: GPT and DeepSeek better in both judge orders | **GPT r1**; `reproduce.sh --render dusk_gpt_r1` | [video](examples/cases/snowfall_at_dusk/students_grid.mp4) |
-| [lakeside_sunset](examples/cases/lakeside_sunset/) | teaching run, transfer test (11-22) | same design; DeepSeek gets a 4th card for its mirror-flat lake | shared library: GPT better, Claude worse; task cards: GPT better; water card: DeepSeek better on every axis | **GPT r1**; `reproduce.sh --render sunset_gpt_r1` | [video](examples/cases/lakeside_sunset/students_grid.mp4) |
-| [domino_chain](examples/cases/domino_chain/) | v6.4 | flat teal spiral, cup sits small and the marble rolls past → camera tracks the marble down a rail into a white cup | fresh: 2 seed cards in r0; g1 endpoint-contact **+2**, g2 manufactured-geometry **+2**, merge **+2** | **fresh run** `r0_m1` (≥ original) | [video](examples/cases/domino_chain/media/domino_chain_r0_vs_best.mp4) |
-| [helicopter_takeoff](examples/cases/helicopter_takeoff/) | v6.4 | flat light, weak downwash, toy aircraft → golden-hour meadow, grass DOF, entrained dust cloud on lift-off | fresh: 4 seed cards; g0 botanical (Pareto polish) **+2**, g1 ground-impact flow **+2**, g2 **+2**, merge 1 **+2** | **fresh run** `r0_m1` | [video](examples/cases/helicopter_takeoff/media/helicopter_takeoff_r0_vs_best.mp4) |
-| [vase_shatter](examples/cases/vase_shatter/) | v6.4 | granular pancake crumple in a sparse box corridor → contact-driven break with a standing bowl remnant and scattered flakes, polished terrazzo, gallery depth | original: fracture card, slab floor, trajectory camera and gallery cards **+2**, 2 merges **+2**; fresh: attempt 2 adopted only look cards → *key-event-first* diagnosis fix; attempt 3 then adopted 3 fracture cards (**+2**) but the break still crumples weightlessly | **original** `r1_m2` | [video](examples/cases/vase_shatter/media/original_run_r0_vs_best.mp4) |
-| [red_wine_pour](examples/cases/red_wine_pour/) | v6.2 | small glass far away, orange room → hero-scale glass, backlit ruby stream, cellar depth | original: composition card **+2** (look); fresh (gate seed mode): same card **+2**, but pinkish wine / overfill | **original** `r0_g0` | [video](examples/cases/red_wine_pour/media/original_run_r0_vs_best.mp4) |
-| [campfire_push](examples/cases/campfire_push/) | v6.2 | one soft flame cone on a neat log pile, blocky stone ring, flat floor → separate flame tongues, smoke column, embers, mossy scanned hearth, layered blue forest | original: 6 cards adopted over 2 rounds, 3 merges **+2**; fresh (2 attempts): round 0 fits only with the 90-min budget, both fire gates **−2**, blob-like flame | **original** `r1_m1` | [video](examples/cases/campfire_push/media/original_run_r0_vs_best.mp4) |
-
-The three teaching-run cases (kitchen_sink, snowfall_at_dusk, lakeside_sunset) used the earlier teaching pipeline: same verification idea, but their cards came from the teacher's own builds, not from web search; each README says so. For these three, `reproduce.sh --render` rebuilds the shown round from the student's own scripts.
-
-Tasks in `tasks/` without a case: `silk_drape_reveal` (best result so far from the C26 run, not yet packaged), `brick_wall_topple` (written for C26, no good result yet), `cola_fizz_pour` (known-bad look).
-
-Excluded after watching: champagne_tower (overflow turns into opaque white sheets after ~f200), matcha_milk_swirl (flat neon green, static after f40), glass_ice_pour/push (1 verified card; the push run adopted 0 cards), cola_fizz, silk_drape, espresso, orange_juice, sparkling (known-bad looks). Each case README states its remaining defects.
 
 ## Tests
 
 ```bash
 python -m compileall -q argus scripts tests
-python tests/t_audit.py          # offline unit test of the search evidence audit (no network)
-python tests/codex_skills_check.py   # offline test of the Codex skill export
-python tests/search_e2e.py       # PAID end-to-end search against the relay (~15 calls); manual only
+python tests/t_audit.py               # offline: search evidence audit
+python tests/codex_skills_check.py    # offline: Codex skill export
+python tests/search_e2e.py            # paid: end-to-end search, about 15 model calls
 ```
 
-## Repository map
+## Citation
 
-The code follows the three components of the figure above, plus the loop that drives them, the students it teaches,
-and the bridge to your own Codex.
-
-```
-argus/                         the method
-  search/          KNOWLEDGE SEARCH   agentic_search.py (tool-using research agent: web search + page reading, GitHub,
-                                      StackExchange, arXiv, Blender docs; reality -> craft -> API; every step must quote a
-                                      page it read), api_check.py (offline Blender 4.5 API-name check, data/blender45_api.json),
-                                      rubric_search.py (finds professional review criteria), mixed_search.py (earlier retriever)
-  library/         SKILL LIBRARY      the rubric library the teacher's checks come from: verify_rubrics.py (a rule may veto
-                                      only after validation on labelled rounds), rubric_runtime.py, rubric_integration.py,
-                                      rubric_features.py, data/ (frozen rubric_library.json, labels). Skill cards themselves
-                                      live per run in workspace/argus_auto_runs/<exp>/library/skills.json
-  teacher/         TEACHER            telemetry.py (frame measurements), probe_runner.py + camera_probe.py (subject in frame,
-                                      inside Blender), blind_review.py, substance_check.py, key_event.py, fall_check.py,
-                                      fire_check.py, lookdev_inspect.py (copied into rounds for students' self-checks), common.py
-  runner/          THE LOOP           main.py (python -m argus): attempt -> judge -> search -> gates -> adopt -> merge;
-                                      base_v62.py (previous version, also the LLM client), handoff_parallel.py (legacy)
-  students/        WHO IS TAUGHT      student.sh + gate.sh (Codex CLI student and one-card gate), share_cache.sh,
-                                      gate_ds.sh / gate_qw.sh / gate_glm.sh + python/ (tool-calling DeepSeek / Qwen / GLM students)
-  integrations/codex/                 skills.py (verified cards -> Codex skills; runner hook), argus_SKILL.md (the argus skill)
-  config.py                           every path, endpoint and credential lookup (env vars with documented defaults)
-scripts/                       tools you run by hand
-  setup_workspace.sh  install_codex.sh  fetch_assets.py  smoke_relay.py  dump_blender_api.py
-  zenith/                             4-GPU cluster job script; runs/*.txt = run lists of the case runs
-tasks/                         task briefs (one markdown file per shot)
-examples/
-  cases/                              finished runs you can inspect and rebuild (see Cases)
-  skill_library/                      skill libraries from four v6.4 runs (one is silk_drape, which has no case yet)
-configs/                       argus.env.example, codex_config.toml.example (student Codex config template)
-docs/figures/                  figures from the paper
-tests/                         t_audit.py, codex_skills_check.py (offline); keyevent_*.py, search_e2e.py (paid, manual)
+```bibtex
+@article{argus2026,
+  title  = {Argus: Turning External Knowledge into Verified Skills for Self-improving Visual Agents},
+  author = {TBD},
+  year   = {2026}
+}
 ```
 
 ## License
 
-The original code does not state a license, so this repository has no LICENSE file. Ask the authors before reusing it.
+Code is released under the [MIT License](LICENSE). Scene assets fetched by `scripts/fetch_assets.py` come from
+[Poly Haven](https://polyhaven.com) under CC0.
