@@ -8,6 +8,9 @@ FB=${6:-}
 argus_gate_prepare "$1" "$2" "$3"
 argus_gate_copy_feedback "$FB" sheet.jpg detail.jpg diagnosis.md
 
+DEFAULT_GATE_RENDER="Re-run the pipeline using \`$PY -m argus.renderers.blender_render out/scene.blend --out out/frames --video out/video.mp4 --profile ${ARGUS_RENDER_PROFILE:-balanced} --gpus \${CUDA_VISIBLE_DEVICES:-0}\` so all \`out/frames/\` and \`out/video.mp4\` are cleanly regenerated. You have about $MIN minutes."
+GATE_RENDER_BLOCK=${ARGUS_RENDER_PROMPT:-$DEFAULT_GATE_RENDER}
+
 cat > "$G/TASK.md" <<EOT
 # Surgical Repair & Upgrade Task (Argus Gate)
 
@@ -22,8 +25,7 @@ If \`teacher_feedback/diagnosis.md\`, \`teacher_feedback/sheet.jpg\`, and \`teac
 inspect them FIRST via \`view_image\` before editing \`make_scene.py\`. Make targeted, surgical modifications to apply the skill card below
 without breaking any already-working strength.
 
-Re-run the pipeline on OPTIX GPU (3-5 parallel GPU workers, >=48 samples + denoising) so every output in \`out/\`
-(\`out/scene.blend\`, full \`out/frames/\`, \`out/video.mp4\`) is cleanly regenerated. You have about $MIN minutes.
+${GATE_RENDER_BLOCK}
 Visually inspect your new start/mid/end keyframes + 1:1 crop via \`view_image\` before finishing, and append a "Repair" section to NOTES.md.
 
 $(cat "$2")

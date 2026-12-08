@@ -1,4 +1,7 @@
-"""`python -m argus ...` == `python -m argus.runner.main ...`"""
-from argus.runner.main import main
+"""`python -m argus ...` entrypoint."""
+import sys
 
-main()
+from argus.cli import main
+
+if __name__ == "__main__":
+    sys.exit(main())

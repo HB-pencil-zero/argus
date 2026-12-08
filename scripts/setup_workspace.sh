@@ -5,6 +5,7 @@
 #   ARGUS_RELAY_BASE=https://my-endpoint/v1 ARGUS_MODEL=my-model OPENAI_API_KEY=... bash scripts/setup_workspace.sh
 #
 # Options:  --workspace DIR (default: $ARGUS_WORKSPACE or <repo>/workspace)   --no-codex   --assets none|sink|all (default sink)
+#           --renderer SPEC (blender | blender-fast | blender-balanced | blender-eevee | blender-cinema | custom)
 # Writes:   <workspace>/{rounds,argus_auto_runs,argus_artifacts,keys,tools,assets_scenes}
 #           <workspace>/codex_home/{config.toml,key.env}          (the default backend; key.env is chmod 600)
 #           <workspace>/tools/codex                                (Codex CLI, needs Node.js >= 18 + npm)
@@ -12,13 +13,14 @@
 # Never prints the key.
 set -euo pipefail
 REPO=$(cd "$(dirname "$0")/.." && pwd)
-WS=${ARGUS_WORKSPACE:-$REPO/workspace}; CODEX=1; ASSETS=sink
+WS=${ARGUS_WORKSPACE:-$REPO/workspace}; CODEX=1; ASSETS=sink; RENDERER=${ARGUS_RENDERER:-blender}; RENDER_PROFILE=${ARGUS_RENDER_PROFILE:-balanced}
 while [ $# -gt 0 ]; do
   case $1 in
     --workspace) WS=$2; shift 2 ;;
     --no-codex) CODEX=0; shift ;;
     --assets) ASSETS=$2; shift 2 ;;
-    -h|--help) sed -n 2,13p "$0"; exit 0 ;;
+    --renderer) RENDERER=$2; shift 2 ;;
+    -h|--help) sed -n 2,14p "$0"; exit 0 ;;
     *) echo "unknown option $1" >&2; exit 2 ;;
   esac
 done
@@ -64,17 +66,23 @@ ARGUS_RELAY_BASE=$BASE
 ARGUS_MODEL=$MODEL
 ARGUS_SEARCH_MODEL=${ARGUS_SEARCH_MODEL:-$MODEL}
 ARGUS_BLENDER=${ARGUS_BLENDER:-${BL:-/path/to/blender-4.5/blender}}
+ARGUS_RENDERER=$RENDERER
+ARGUS_RENDER_PROFILE=$RENDER_PROFILE
+ARGUS_RENDER_WORKERS=${ARGUS_RENDER_WORKERS:-auto}
 PYTHONPATH=$REPO
 ENV
 echo "== wrote $WS/argus.env"
 echo "   optional: bash scripts/install_codex.sh  (verified cards as skills in your own Codex)"
-[ -z "$BL" ] && [ -z "${ARGUS_BLENDER:-}" ] && echo "!! Blender 4.5 not on PATH: edit ARGUS_BLENDER in $WS/argus.env before a live run"
+if [[ "$RENDERER" == blender* ]] && [ -z "$BL" ] && [ -z "${ARGUS_BLENDER:-}" ]; then
+  echo "!! Blender 4.5 not on PATH: edit ARGUS_BLENDER in $WS/argus.env before a live Blender run"
+fi
 cat <<NEXT
 
 Next:
   set -a; . $WS/argus.env; set +a
   cd $REPO
-  python -m argus.config                       # check paths
+  argus doctor                                 # check dependencies, GPU, Blender & config
+  argus renderers                              # view fast/balanced/eevee/cinema & custom renderers
   python scripts/smoke_relay.py gpt            # one tiny call to your endpoint
-  python -m argus --exp demo_vase --task tasks/vase_shatter.md --backend gpt --dry-run
+  argus run --exp demo_vase --task tasks/vase_shatter.md --backend gpt --dry-run
 NEXT

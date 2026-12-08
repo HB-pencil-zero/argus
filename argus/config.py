@@ -38,6 +38,13 @@ BLENDER = _env("ARGUS_BLENDER", _env("BLENDER", "blender"))
 BLENDER_USERPREF = _env("ARGUS_BLENDER_USERPREF", os.path.expanduser("~/.config/blender/4.5/config/userpref.blend"))
 CODEX_BIN = _env("ARGUS_CODEX_BIN", str(WORKSPACE / "tools" / "codex" / "node_modules" / ".bin" / "codex"))
 
+# --- renderer configuration ---------------------------------------------------------------------------------------
+RENDERER = _env("ARGUS_RENDERER", "blender")
+RENDER_PROFILE = _env("ARGUS_RENDER_PROFILE", "balanced")
+RENDER_CMD = _env("ARGUS_RENDER_CMD", "")
+RENDER_WORKERS = _env("ARGUS_RENDER_WORKERS", "auto")
+RENDER_INSTRUCTIONS = _env("ARGUS_RENDER_INSTRUCTIONS", "")
+
 # --- model endpoints ----------------------------------------------------------------------------------------------
 # OpenAI-compatible relay used by the gpt / astra_sub2 / qwen4 / glm backends and by web search
 # (/v1/responses with the web_search tool). Empty = not configured -> only --dry-run / offline modes work.
@@ -187,7 +194,10 @@ def export_env():
     for name, value in (("ARGUS_WORKSPACE", WORKSPACE), ("ARGUS_KEY_DIR", KEY_DIR), ("ARGUS_PYTHON", PYTHON),
                         ("ARGUS_BLENDER", BLENDER), ("ARGUS_BLENDER_USERPREF", BLENDER_USERPREF),
                         ("ARGUS_CODEX_BIN", CODEX_BIN), ("ARGUS_LOOKDEV_INSPECT", LOOKDEV_INSPECT),
-                        ("ARGUS_RELAY_BASE", RELAY_BASE), ("ARGUS_DEEPSEEK_BASE", DEEPSEEK_BASE)):
+                        ("ARGUS_RELAY_BASE", RELAY_BASE), ("ARGUS_DEEPSEEK_BASE", DEEPSEEK_BASE),
+                        ("ARGUS_RENDERER", RENDERER), ("ARGUS_RENDER_PROFILE", RENDER_PROFILE),
+                        ("ARGUS_RENDER_CMD", RENDER_CMD), ("ARGUS_RENDER_WORKERS", RENDER_WORKERS),
+                        ("ARGUS_RENDER_INSTRUCTIONS", RENDER_INSTRUCTIONS)):
         os.environ.setdefault(name, str(value))
 
 
@@ -205,6 +215,10 @@ def describe():
         ("ARGUS_BLENDER", BLENDER, status(BLENDER) if os.sep in BLENDER else "on PATH?"),
         ("ARGUS_BLENDER_USERPREF", BLENDER_USERPREF, status(BLENDER_USERPREF)),
         ("ARGUS_CODEX_BIN", CODEX_BIN, status(CODEX_BIN)),
+        ("ARGUS_RENDERER", RENDERER, "default: blender"),
+        ("ARGUS_RENDER_PROFILE", RENDER_PROFILE, "balanced | fast | eevee | cinema"),
+        ("ARGUS_RENDER_CMD", RENDER_CMD or "(unset)", "set" if RENDER_CMD else "optional (custom renderer)"),
+        ("ARGUS_RENDER_WORKERS", RENDER_WORKERS, "auto or integer"),
         ("ARGUS_RELAY_BASE", RELAY_BASE or "(unset)", "set" if RELAY_BASE else "unset -> dry-run only"),
         ("ARGUS_DEEPSEEK_BASE", DEEPSEEK_BASE, "set"),
         ("ARGUS_SEARCH_KEY_ENV", SEARCH_KEY_ENV, status(SEARCH_KEY_ENV)),

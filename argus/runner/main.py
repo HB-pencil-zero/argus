@@ -11,7 +11,7 @@ import sys
 import threading
 import time
 
-from argus import config
+from argus import config, renderers
 from argus.library.rubric_integration import runtime_rules, single_report
 from argus.runner import client, evidence, judge, library_io
 from argus.search import agentic_search as AS
@@ -30,6 +30,7 @@ config.export_env()
 
 BACKENDS = client.BACKENDS
 ACTIVE_BACKEND = client.ACTIVE_BACKEND
+ACTIVE_RENDERER = renderers.active_renderer()
 GATE_GPUS = []
 
 api_key = client.api_key
@@ -175,9 +176,11 @@ def _gate_cmd(base_round, card_file, gate_name, gpu, minutes, fb_dir="", force_f
     return ["bash", os.path.join(SCRIPTS_DIR, gate_sh), base_round, card_file, gate_name, str(gpu), str(minutes)]
 
 
-def _invoke_student(round_name, gpu, minutes):
+def _invoke_student(round_name, gpu, minutes, target_frames=240):
     env = dict(os.environ)
     env.setdefault("OMP_NUM_THREADS", "16")
+    env.update(ACTIVE_RENDERER.env_vars())
+    env["ARGUS_RENDER_PROMPT"] = ACTIVE_RENDERER.student_prompt_block(int(minutes), int(target_frames))
     if ACTIVE_BACKEND["runner"] == "codex":
         env.update(CH=ACTIVE_BACKEND["codex_home"], TMO=str(int((minutes + 10) * 60)))
         subprocess.run(_student_cmd(round_name, gpu, minutes), cwd=W, env=env)
@@ -254,7 +257,7 @@ def run_fresh_round(round_name, task_file, library_cards, gpu, minutes, target_f
     with open(os.path.join(rdir, "TASK.md"), "w") as f:
         f.write(t_txt)
     log_fn(f"Launching Fresh Student Round {round_name} ({ACTIVE_BACKEND['model']}) on GPU {gpu} with {len(library_cards)} verified cards ({minutes} min)...")
-    _invoke_student(round_name, gpu, minutes)
+    _invoke_student(round_name, gpu, minutes, target_frames=target_frames)
     nf = wait_blender_settled(round_name, target_frames=target_frames)
     log_fn(f"Round {round_name} settled with {nf} frames.")
     return nf
@@ -288,8 +291,9 @@ Do NOT rewrite working geometry/pipeline from scratch. FIRST inspect `teacher_fe
 ## Execution Rules (Time budget: ~{minutes} minutes)
 1. Synergistically integrate ALL relevant verified skills below (plus any sibling gate breakthroughs above) on top of the existing working `make_scene.py`, elevating realism, lighting separation, atmosphere, material micro-detail, and physical legibility to feature-film 5/5 quality.
 2. Render 3-4 diagnostic keyframes into `out/preview/`, run `{config.PYTHON} lookdev_inspect.py out/preview --out out/preview`, visually compare against `teacher_feedback/hero_4k.jpg`, and iterate at least once until the look-dev leap is unmistakable!
-3. Render ALL {target_frames} frames on Cycles OPTIX GPU (`CUDA_VISIBLE_DEVICES`, >=48-64 samples with denoising, 4-6 parallel GPU workers), encode `out/video.mp4`, inspect final keyframes, verify `out/scene.blend` + `out/video.mp4`, and append a Consolidation section to `NOTES.md`.
-4. {cache_rule(cache_line, minutes)}
+3. {ACTIVE_RENDERER.student_prompt_block(minutes, target_frames)}
+4. Encode `out/video.mp4`, inspect final keyframes, verify final scene + `out/video.mp4`, and append a Consolidation section to `NOTES.md`.
+5. {cache_rule(cache_line, minutes)}
 
 # Verified Argus Skill Library ({len(library_cards)} verified cards)
 
@@ -298,7 +302,7 @@ Do NOT rewrite working geometry/pipeline from scratch. FIRST inspect `teacher_fe
     with open(os.path.join(rdir, "TASK.md"), "w") as f:
         f.write(warm_task)
     log_fn(f"Launching Warm-Start Consolidation {round_name} (from {base_round}, {ACTIVE_BACKEND['model']}) on GPU {gpu} with {len(library_cards)} verified cards ({minutes} min)...")
-    _invoke_student(round_name, gpu, minutes)
+    _invoke_student(round_name, gpu, minutes, target_frames=target_frames)
     nf = wait_blender_settled(round_name, target_frames=target_frames)
     log_fn(f"Warm Round {round_name} settled with {nf} frames.")
     return nf
@@ -341,13 +345,14 @@ FIRST inspect `teacher_feedback/diagnosis.md`, `teacher_feedback/hero_4k.jpg`, `
 ## Rules (Time budget: ~{minutes} minutes)
 1. Keep the breakthrough that already won.
 2. Fix ONLY the specific localized flaw cited by the judge above; verify on 3-4 preview keyframes via `lookdev_inspect.py` before full render.
-3. Render all {target_frames} frames on Cycles OPTIX GPU (`CUDA_VISIBLE_DEVICES`, >=48-64 samples with denoising, 4-6 parallel GPU workers), encode `out/video.mp4`, inspect final frames, and append a "Pareto Polish" note to `NOTES.md`.
-4. {cache_rule(cache_line, minutes)}
+3. {ACTIVE_RENDERER.student_prompt_block(minutes, target_frames)}
+4. Encode `out/video.mp4`, inspect final frames, and append a "Pareto Polish" note to `NOTES.md`.
+5. {cache_rule(cache_line, minutes)}
 """
     with open(os.path.join(pdir, "TASK.md"), "w") as f:
         f.write(polish_task)
     log_fn(f"  [Pareto Auto-Polish] Launching surgical polish {polish_name} on top of breakthrough {base_gate} (scores={sc}, {minutes} min)...")
-    _invoke_student(polish_name, gpu, minutes)
+    _invoke_student(polish_name, gpu, minutes, target_frames=target_frames)
     nf = wait_blender_settled(polish_name, target_frames=target_frames)
     log_fn(f"  [Pareto Auto-Polish] {polish_name} settled with {nf} frames.")
     return nf
@@ -360,6 +365,8 @@ def run_gate_candidates(base_round, cand_cards, task_file, task_text, checks, di
     step = 1 if chain_gates else max(1, gate_parallel)
     shared_gpu = step > 1 and len(set(GATE_GPUS or [base_gpu])) < step
     gate_env = dict(os.environ, OMP_NUM_THREADS="8" if shared_gpu else "16")
+    gate_env.update(ACTIVE_RENDERER.env_vars())
+    gate_env["ARGUS_RENDER_PROMPT"] = ACTIVE_RENDERER.student_prompt_block(gate_minutes, target_frames)
 
     def _finish_one(item, base_diag):
         j, card, tested_base, gname, gpu, p = item
@@ -476,6 +483,7 @@ def dry_run(args, ready, why):
     say = lambda m: print(f"[dry-run] {m}", flush=True)
     say("configuration:\n" + config.describe())
     say(f"backend={args.backend} model={ACTIVE_BACKEND['model']} runner={ACTIVE_BACKEND['runner']} live_ready={ready} ({why})")
+    say(f"renderer={ACTIVE_RENDERER.name} profile={ACTIVE_RENDERER.profile} sample_render_cmd={' '.join(ACTIVE_RENDERER.render_command('out/scene' + ACTIVE_RENDERER.scene_ext, 'out/frames', video_path='out/video.mp4', gpus=args.gpu))}")
     with open(args.task) as f:
         task_text = f.read()
     target_frames = infer_target_frames(task_text)
@@ -489,11 +497,14 @@ def dry_run(args, ready, why):
     lib_path = args.library or os.path.join(exp_dir, "library", "skills.json")
     library = json.load(open(lib_path)) if os.path.exists(lib_path) else []
     say(f"skill library {lib_path}: {len(library)} verified cards")
-    issues = 0
-    for c in library:
-        c2 = api_check.check_cards([dict(c, do=list(c.get("do") or []))], log_fn=lambda m: say(m.strip()))[0]
-        issues += len(c2.get("api_issues", []))
-    say(f"offline Blender 4.5 API check over library cards: {issues} unknown names")
+    if ACTIVE_RENDERER.supports_blender_api_check():
+        issues = 0
+        for c in library:
+            c2 = api_check.check_cards([dict(c, do=list(c.get("do") or []))], log_fn=lambda m: say(m.strip()))[0]
+            issues += len(c2.get("api_issues", []))
+        say(f"offline Blender 4.5 API check over library cards: {issues} unknown names")
+    else:
+        say(f"offline Blender 4.5 API check skipped (renderer={ACTIVE_RENDERER.name})")
 
     with open(os.path.join(out, "TASK_r0.md"), "w") as f:
         f.write(library_io.build_round_task_text(task_text, library))
@@ -538,15 +549,26 @@ def _build_parser():
     ap.add_argument("--no-codex-export", action="store_true", help="do not export newly verified cards to Codex in this run, even if ARGUS_CODEX_SKILLS_DIR is set")
     ap.add_argument("--library", default="", help="seed skill library (skills.json), e.g. examples/cases/<case>/skill_library/skills.json. Live run: its verified cards are copied into the experiment library (if that is still empty) and handed to the zero-start round-0 student. Dry-run: the library to show.")
     ap.add_argument("--seed-mode", choices=("round0", "gate"), default="round0", help="how --library cards are used in a live run. round0: all cards go into the zero-start round-0 student's brief. gate: round 0 is a plain zero-start round and the library cards are the round-0 gate candidates (each tested alone on round 0, then merged 1-by-1) instead of searched cards - the way the cards were verified originally. Use gate for heavy liquid shots, where several cards at once overload a 48-min round 0.")
+    ap.add_argument("--renderer", default=config.RENDERER, help="renderer backend: blender (default), blender-fast, blender-balanced, blender-eevee, blender-cinema, custom, or module:Class")
+    ap.add_argument("--render-profile", default=config.RENDER_PROFILE, choices=("fast", "balanced", "eevee", "cinema"), help="Blender render preset (default: balanced)")
+    ap.add_argument("--render-cmd", default=config.RENDER_CMD, help="shell command template when --renderer custom is used (supports {round_dir}, {scene}, {frames_dir}, {video}, {gpu}, {gpus}, {fps}, {frames})")
+    ap.add_argument("--render-workers", default=config.RENDER_WORKERS, help="parallel render worker count or 'auto'")
     return ap
 
 
-def main():
-    global ACTIVE_BACKEND, GATE_GPUS
+def main(argv=None):
+    global ACTIVE_BACKEND, ACTIVE_RENDERER, GATE_GPUS
     ap = _build_parser()
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     GATE_GPUS = [int(x) for x in args.gate_gpus.split(",") if x.strip() != ""]
     ACTIVE_BACKEND = client.set_backend(args.backend)
+    ACTIVE_RENDERER = renderers.set_active_renderer(
+        spec=args.renderer,
+        profile=args.render_profile,
+        render_cmd=args.render_cmd,
+        workers=args.render_workers,
+    )
+    os.environ.update(ACTIVE_RENDERER.env_vars())
     ready, why = config.backend_ready(ACTIVE_BACKEND, BACKENDS)
     if not ready and not args.dry_run and not (args.rubric_only and args.offline):
         print(
@@ -673,7 +695,10 @@ def main():
                 fb_dir = m_diag.get("diag_dir", "")
                 log_fn(f"  [Incremental Merge {mi}] Applying '{m_card['name']}' onto '{best_round}' -> {merge_name} on GPU {args.gpu} ({args.gate_min} min)...")
                 cmd = _gate_cmd(best_round, m_card_file, merge_name, args.gpu, args.gate_min, fb_dir=fb_dir, force_fb_for_non_ds=True)
-                subprocess.run(cmd, cwd=W, env=dict(os.environ, OMP_NUM_THREADS="16"))
+                merge_env = dict(os.environ, OMP_NUM_THREADS="16")
+                merge_env.update(ACTIVE_RENDERER.env_vars())
+                merge_env["ARGUS_RENDER_PROMPT"] = ACTIVE_RENDERER.student_prompt_block(args.gate_min, target_frames)
+                subprocess.run(cmd, cwd=W, env=merge_env)
                 nf_m = wait_blender_settled(merge_name, target_frames=target_frames)
                 cmp_dir = os.path.join(exp_dir, f"merge_cmp_{best_round}_vs_{merge_name}")
                 verdict = pair_judge_noref(task_text, checks, best_round, merge_name, cmp_dir, target_fix=m_card.get("fixes", ""), preserved_strengths=m_diag.get("preserved_strengths", []), key_event=m_diag.get("key_event"))

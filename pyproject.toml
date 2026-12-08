@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.scripts]
-argus = "argus.runner.main:main"
+argus = "argus.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["argus*"]

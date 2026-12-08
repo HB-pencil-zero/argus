@@ -3,7 +3,7 @@ import concurrent.futures
 import json
 import os
 
-from argus import config
+from argus import config, renderers
 from argus.library.rubric_integration import failure_images, gate_counts, public_checks, review_round, task_library, veto_regressions
 from argus.runner import client, evidence
 from argus.teacher import blind_review, substance_check
@@ -88,8 +88,17 @@ def teacher_diagnose(round_name, task_text, checks, exp_dir, round_idx, log_fn, 
     imgs = [os.path.join(ddir, "hero_4k.jpg"), os.path.join(ddir, "sheet.jpg"), os.path.join(ddir, "detail.jpg")] if has_sheets else []
     imgs += [os.path.join(ddir, n) for n, ok in (("motion.jpg", has_motion), ("key_event.jpg", has_key)) if ok]
     imgs += failure_images(chk_res)
+    active_r = renderers.active_renderer()
+    if active_r.is_blender:
+        if active_r.profile == "eevee":
+            std_line = "Your standard is a feature-film photorealistic Blender EEVEE Next short film (comparable to top human / frontier-agent studio builds)."
+        else:
+            std_line = "Your standard is an award-winning Blender Cycles photorealistic short film (comparable to top human / frontier-agent studio builds)."
+    else:
+        std_line = "Your standard is an award-winning photorealistic 3D VFX short film (comparable to top human / frontier-agent studio builds)."
+    craft_rule = active_r.judge_craft_rule()
     prompt = f"""You are a ruthless, Reference-Free Feature-Film VFX Supervisor & Technical Director in Argus.
-Your standard is an award-winning Blender Cycles photorealistic short film (comparable to top human / frontier-agent studio builds).
+{std_line}
 
 Task specification:
 ---
@@ -120,7 +129,7 @@ Evaluate ruthlessly across ALL 5 cinema axes:
 2. HDR Photometry, Warm/Cool Color Separation & Volumetric Atmosphere: Does the image achieve true filmic HDR dynamic range (luminous key peaks + rich dark silhouettes, crisp warm-vs-cool color temperature separation) and multi-plane volumetric depth/aerial perspective (self-shadowed volumetric clouds/fog/halation, NO flat muddy grey/brown midtones, NO visible volume box edges, NO blown-out specular patches)?
 3. Asset, Material & Micro-Detail Photorealism: Real high-detail Poly Haven / sculpted assets properly grounded and weathered (natural sky-exposed accumulation/wetness, realistic PBR micro-roughness — zero toy primitives or repeating tile seams)?
 4. Authentic, Depth-Stratified 3D Physics & Temporal Choreography: Is the requested 3D physical motion (multi-depth drifting volumetric clouds, choppy wind waves + traveling grass gusts + swaying trees, multi-depth falling/DOF-blurred snowflakes + real accumulated snow, or high-res fluid swirl + legible mechanism + wet sheen, or real volumetric fire/smoke/embers) genuinely simulated and unmistakably legible across foreground, midground, and background with natural motion blur?
-5. Render Craft & Delivery Hygiene: Cycles GPU (`>=48-64` samples + denoising), sufficient ray bounces (glossy/transmission/volume), full frame count, all verified checks passing.
+{craft_rule}
 
 CRITICAL ANTI-LOCK-IN, MACRO-IMPACT RANKING & DIAGNOSIS RULES:
 - **NEVER lock in mediocre layout, flat 50/50 framing, cramped diorama depth, toy-proportioned hero props, flat smooth ground planes, exposed straight horizon seams, intrusive foreground bars, or muddy desaturated lighting into `preserved_strengths`!** Only put genuinely strong, studio-grade elements (or reliable working physics/render pipelines) in `preserved_strengths`. If camera framing, 3-plane depth, horizon occlusion, terrain relief, asset proportions, volumetric haze, or HDR mood are holding the shot back from 4.5-5/5 film quality, explicitly list them as top `failures` so the next gate is empowered to re-compose and elevate them!

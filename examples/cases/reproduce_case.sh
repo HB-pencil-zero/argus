@@ -25,6 +25,7 @@ export ARGUS_WORKSPACE=${ARGUS_WORKSPACE:-$REPO/workspace}
 PY=${ARGUS_PYTHON:-python3}
 EXP=${ARGUS_EXP:-case_$CASE}
 ARGS=(--task "$REPO/tasks/$TASK" --backend "${ARGUS_BACKEND:-gpt}" --gpu "${ARGUS_GPU:-0}"
+      --renderer "${ARGUS_RENDERER:-blender}" --render-profile "${ARGUS_RENDER_PROFILE:-balanced}"
       --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish
       --rounds "${ARGUS_ROUNDS:-1}" --seed-mode "${ARGUS_SEED_MODE:-${SEED_MODE:-round0}}"
       --r0-min "${ARGUS_R0_MIN:-${R0_MIN:-48}}" --gate-min "${ARGUS_GATE_MIN:-${GATE_MIN:-45}}"

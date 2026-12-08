@@ -20,6 +20,9 @@ esac
 
 argus_gate_copy_feedback "$FB" hero_4k.jpg sheet.jpg detail.jpg diagnosis.md
 
+DEFAULT_GATE_RENDER="Render ALL required frames using \`$PY -m argus.renderers.blender_render out/scene.blend --out out/frames --video out/video.mp4 --profile ${ARGUS_RENDER_PROFILE:-balanced} --gpus \${CUDA_VISIBLE_DEVICES:-0}\`, and produce \`out/video.mp4\`."
+GATE_RENDER_BLOCK=${ARGUS_RENDER_PROMPT:-$DEFAULT_GATE_RENDER}
+
 cat > "$G/TASK.md" <<EOT
 # Surgical Cinema Upgrade Task (Argus Gate)
 
@@ -36,7 +39,8 @@ Make targeted, high-leverage surgical upgrades to apply the skill card below so 
 ## Execution Discipline (Time budget: ~$MIN minutes)
 1. Apply the skill card surgically to \`make_scene.py\` (do not rewrite working parts from scratch).
 2. Render 3-4 diagnostic keyframes into \`out/preview/\`, run \`$PY lookdev_inspect.py out/preview --out out/preview\`, visually inspect them against \`teacher_feedback/hero_4k.jpg\`, and refine once if needed so the upgrade clearly beats the base render!
-3. Regenerate full \`out/scene.blend\`, ALL \`out/frames/\` (Cycles OPTIX GPU, >=48-64 samples + denoising, 4-6 parallel GPU workers), and \`out/video.mp4\`.
+3. Regenerate final scene, ALL \`out/frames/\`, and \`out/video.mp4\`.
+   ${GATE_RENDER_BLOCK}
 4. Append a concise "Repair & Measured Delta" section to \`NOTES.md\`.
 5. SIMULATION CACHE (read before any bake): ${CACHE_LINE}.
    ${CACHE_TXT}

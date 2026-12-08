@@ -8,7 +8,7 @@ import subprocess
 import cv2
 import numpy as np
 
-from argus import config
+from argus import config, renderers
 from argus.teacher import fall_check as FC
 from argus.teacher import fire_check as FI
 
@@ -62,9 +62,11 @@ def find_round_video(round_dir):
 
 
 def measure_fall(task_text, round_dir):
-    """Run fall_check only when the task brief describes a falling body."""
+    """Run fall_check only when the task brief describes a falling body and a .blend scene exists."""
     if not _FALL_RE.search(task_text or ""):
         return {"falls": [], "flag": False, "summary": "not a fall task", "skipped": True}
+    if not glob.glob(os.path.join(os.path.abspath(round_dir), "out", "*.blend")):
+        return {"falls": [], "flag": False, "summary": "skipped (no .blend scene)", "skipped": True}
     real_time = re.search(r"real[ -]time only|no slow[ -]motion|normal speed", task_text or "", re.I)
     return FC.fall_check(round_dir, blender=config.BLENDER, max_slowmo=1.5 if real_time else 5.0)
 
@@ -409,16 +411,20 @@ def inspect_round_telemetry(round_dir):
         bpath = sorted(blends, key=os.path.getsize, reverse=True)[0]
         blend_info = _probe_blend(bpath)
     else:
-        blend_info = {
-            "has_blend": False, "render_engine": None, "cycles_device": None, "cycles_samples": None,
-            "use_denoising": None, "active_camera_lens_mm": None,
-            "view_transform": None, "look": None, "exposure": None,
-            "use_dof": None, "fstop": None, "use_motion_blur": None,
-            "cycles_bounces": {}, "world_nodes": [], "has_volume_shaders": False,
-            "mesh_object_count": 0, "total_mesh_verts": 0, "light_count": 0,
-            "fluid_modifiers": [], "particle_systems": [], "armatures": [], "shape_keys": [],
-            "dynamic_vert_counts": [], "dynamic_z_max": [],
-        }
+        custom_probe = renderers.active_renderer().probe_scene(round_dir)
+        if isinstance(custom_probe, dict):
+            blend_info = custom_probe
+        else:
+            blend_info = {
+                "has_blend": False, "render_engine": None, "cycles_device": None, "cycles_samples": None,
+                "use_denoising": None, "active_camera_lens_mm": None,
+                "view_transform": None, "look": None, "exposure": None,
+                "use_dof": None, "fstop": None, "use_motion_blur": None,
+                "cycles_bounces": {}, "world_nodes": [], "has_volume_shaders": False,
+                "mesh_object_count": 0, "total_mesh_verts": 0, "light_count": 0,
+                "fluid_modifiers": [], "particle_systems": [], "armatures": [], "shape_keys": [],
+                "dynamic_vert_counts": [], "dynamic_z_max": [],
+            }
 
     return {
         "frame_count": n,

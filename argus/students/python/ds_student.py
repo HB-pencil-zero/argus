@@ -16,6 +16,8 @@ MODEL = "deepseek-flash"
 WORKSPACE = os.environ.get("ARGUS_WORKSPACE") or sys.exit("set ARGUS_WORKSPACE")
 KEY_DIR = os.environ.get("ARGUS_KEY_DIR") or os.path.join(WORKSPACE, "keys")
 USERPREF = os.environ.get("ARGUS_BLENDER_USERPREF") or os.path.expanduser("~/.config/blender/4.5/config/userpref.blend")
+RENDERER = os.environ.get("ARGUS_RENDERER", "blender")
+RENDER_PROFILE = os.environ.get("ARGUS_RENDER_PROFILE", "balanced")
 WS_NAME = os.path.basename(WORKSPACE.rstrip("/"))
 MAX_CALLS = 600
 OUT_CAP = 8000
@@ -149,7 +151,7 @@ def check_delivery(work):
         issues.append(f"only {len(frames)} rendered frames in out/frames/")
     if not (os.path.exists(vid) and os.path.getsize(vid) > 100_000):
         issues.append("out/video.mp4 is missing or empty")
-    if not (os.path.exists(blend) and os.path.getsize(blend) > 10_000):
+    if RENDERER.startswith("blender") and not (os.path.exists(blend) and os.path.getsize(blend) > 10_000):
         issues.append("out/scene.blend is missing or empty")
     return issues
 
@@ -181,9 +183,10 @@ def main():
     say("START " + time.strftime("%F %T") + f" deepseek {MODEL} v2 official, gpu {a.gpu}, {a.minutes} min")
     os.makedirs(log, exist_ok=True)
     os.makedirs(work + "/tmp", exist_ok=True)
-    os.makedirs(work + "/.config/blender/4.5/config", exist_ok=True)
-    if os.path.exists(USERPREF) and not os.path.exists(work + "/.config/blender/4.5/config/userpref.blend"):
-        shutil.copy2(USERPREF, work + "/.config/blender/4.5/config/userpref.blend")
+    if RENDERER.startswith("blender"):
+        os.makedirs(work + "/.config/blender/4.5/config", exist_ok=True)
+        if os.path.exists(USERPREF) and not os.path.exists(work + "/.config/blender/4.5/config/userpref.blend"):
+            shutil.copy2(USERPREF, work + "/.config/blender/4.5/config/userpref.blend")
     if os.path.exists(log + "/meta.json"):
         print("done already")
         return
@@ -196,13 +199,13 @@ def main():
             "`teacher_feedback/sheet.jpg`, and `teacher_feedback/detail.jpg`. Inspect them FIRST via `view_image` and read "
             "`teacher_feedback/diagnosis.md` before editing `make_scene.py`, and strictly preserve every working strength listed there!"
         )
-    hw_note = (
-        "\n\n[Hardware & Quality Execution Standard]: You have a dedicated 96 GB RTX PRO 6000 GPU via CUDA_VISIBLE_DEVICES. "
-        "ALWAYS enable Cycles OPTIX GPU (`prefs.compute_device_type='OPTIX'`, `scene.cycles.device='GPU'`, OPTIX/OpenImageDenoise, "
-        "`use_persistent_data=True`, >=48 samples — NEVER drop to muddy 12 samples or slow CPU Cycles rendering!). "
-        "Split final full-frame rendering across 3-5 parallel Blender GPU workers so 240-360 frames finish in ~3-5 minutes, "
-        "leaving plenty of budget for visual self-inspection via `view_image` on start/mid/end frames + 1:1 close-up crops!"
+    default_hw_note = (
+        f"You have GPU {a.gpu} via CUDA_VISIBLE_DEVICES. Render full sequences with the built-in parallel "
+        f"persistent-data renderer: `python -m argus.renderers.blender_render out/scene.blend --out out/frames "
+        f"--video out/video.mp4 --profile {RENDER_PROFILE} --gpus {a.gpu}` (avoid slow single-process loops), "
+        f"then inspect keyframes via `view_image`!"
     )
+    hw_note = "\n\n[Render Execution Standard]:\n" + (os.environ.get("ARGUS_RENDER_PROMPT") or default_hw_note)
     p = (
         f"You are working on a Linux server with two tools: bash (runs one shell command, working directory {work}, at most"
         f" 10 minutes per command; start long jobs in the background with nohup and poll them) and view_image (shows you a PNG/JPG"
@@ -292,8 +295,8 @@ def main():
                     nudges += 1
                     msg = (
                         "Wait — delivery check found incomplete outputs: " + "; ".join(issues) +
-                        f". You still have ~{rem_min:.1f} min remaining. Finish rendering on OPTIX GPU (3-5 parallel workers), "
-                        "encode out/video.mp4, verify keyframes with view_image, and update NOTES.md before stopping!"
+                        f". You still have ~{rem_min:.1f} min remaining. Finish rendering with the configured renderer "
+                        f"({RENDERER}/{RENDER_PROFILE}), encode out/video.mp4, verify keyframes with view_image, and update NOTES.md before stopping!"
                     )
                     msgs.append({"role": "user", "content": msg})
                     w({"delivery_nudge": msg})
