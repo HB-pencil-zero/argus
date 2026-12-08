@@ -39,15 +39,25 @@ BLENDER_USERPREF = _env("ARGUS_BLENDER_USERPREF", os.path.expanduser("~/.config/
 CODEX_BIN = _env("ARGUS_CODEX_BIN", str(WORKSPACE / "tools" / "codex" / "node_modules" / ".bin" / "codex"))
 
 # --- model endpoints ----------------------------------------------------------------------------------------------
-# OpenAI-compatible relay used by the astra_sub2 / astra_sub500 / qwen4 / glm backends and by web search
+# OpenAI-compatible relay used by the gpt / astra_sub2 / qwen4 / glm backends and by web search
 # (/v1/responses with the web_search tool). Empty = not configured -> only --dry-run / offline modes work.
 RELAY_BASE = _env("ARGUS_RELAY_BASE", "")
-# Second OpenAI-compatible relay used by the `astra` backend.
+# OpenAI-compatible endpoint used by the deepseek backend.
 DEEPSEEK_BASE = _env("ARGUS_DEEPSEEK_BASE", "https://api.deepseek.com")
 # session_id header sent to ARGUS_RELAY_BASE (other endpoints get a fresh uuid per request).
 RELAY_SESSION_ID = _env("ARGUS_RELAY_SESSION_ID", "codex-cli-default")
+
+
+def _default_codex_home(ws=None):
+    """Prefer codex_home, with safe fallback to legacy codex_home_sub500 if only that key file exists."""
+    root = Path(ws or WORKSPACE)
+    if (root / "codex_home" / "key.env").exists() or not (root / "codex_home_sub500" / "key.env").exists():
+        return "codex_home"
+    return "codex_home_sub500"
+
+
 # key.env read by the search tools (line `export SUB2API_OPENAI_API_KEY=...`).
-SEARCH_KEY_ENV = Path(_env("ARGUS_SEARCH_KEY_ENV", str(WORKSPACE / "codex_home_sub500" / "key.env")))
+SEARCH_KEY_ENV = Path(_env("ARGUS_SEARCH_KEY_ENV", str(WORKSPACE / _default_codex_home() / "key.env")))
 
 
 def is_relay(base):
@@ -84,17 +94,17 @@ def backends():
 
     Credentials: `env_file` backends read `export <env_var>=...` from $ARGUS_WORKSPACE/<codex_home>/key.env (the same
     file the Codex CLI student uses); `key_file` backends read a one-line file in $ARGUS_KEY_DIR. Either can be
-    overridden with ARGUS_KEY_<BACKEND> (e.g. ARGUS_KEY_ASTRA_SUB500) - distinct names, because astra_sub2 and
-    astra_sub500 use different keys under the same variable name.
+    overridden with ARGUS_KEY_<BACKEND> (e.g. ARGUS_KEY_GPT, with ARGUS_KEY_ASTRA_SUB500 fallback).
     """
     ws = str(WORKSPACE)
+    ch_name = _default_codex_home(ws)
     table = {
-        "astra_sub500": {
+        "gpt": {
             "base": RELAY_BASE,
             "model": _env("ARGUS_MODEL", "gpt-6.1-sol"),
-            "env_file": os.path.join(ws, "codex_home_sub500", "key.env"),
+            "env_file": os.path.join(ws, ch_name, "key.env"),
             "env_var": "SUB2API_OPENAI_API_KEY",
-            "codex_home": "codex_home_sub500",
+            "codex_home": ch_name,
             "runner": "codex",
             "student_sh": "student.sh",
             "gate_sh": "gate.sh",
@@ -139,8 +149,8 @@ def backends():
             "max_tokens": 16000,
         },
     }
-    # `gpt` = the default backend under a plain name (same dict object, so identity checks treat it as the default).
-    table["gpt"] = table["astra_sub500"]
+    # Backward-compatible alias for scripts/runs passing --backend astra_sub500.
+    table["astra_sub500"] = table["gpt"]
     return table
 
 
@@ -150,7 +160,10 @@ def backend_name(backend, table):
 
 def backend_key(backend, table):
     """API key for a backend dict (never logged)."""
-    override = os.environ.get("ARGUS_KEY_" + backend_name(backend, table).upper())
+    name = backend_name(backend, table).upper()
+    override = os.environ.get("ARGUS_KEY_" + name)
+    if not override and name == "GPT":
+        override = os.environ.get("ARGUS_KEY_ASTRA_SUB500")
     if override:
         return override
     if "env_file" in backend:

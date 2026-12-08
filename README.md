@@ -145,7 +145,7 @@ values.
 tool-calling Python students in `argus/students/python/`.
 
 **Credentials** are never stored in the repository. The `gpt` backend reads the key from
-`$ARGUS_WORKSPACE/codex_home_sub500/key.env`, which `setup_workspace.sh` writes with mode 600; the Python students read
+`$ARGUS_WORKSPACE/codex_home/key.env`, which `setup_workspace.sh` writes with mode 600; the Python students read
 one-line files in `$ARGUS_KEY_DIR`. `ARGUS_KEY_<BACKEND>` overrides either, for example `ARGUS_KEY_DEEPSEEK`. Without an
 endpoint or a key the runner switches to `--dry-run` by itself.
 
@@ -200,14 +200,18 @@ briefs without a packaged case, and `examples/skill_library/` holds the librarie
 
 ```
 argus/
-  search/        knowledge search: research agent over web pages, GitHub, Stack Exchange, arXiv and the Blender
-                 docs (agentic_search.py), offline Blender 4.5 API check (api_check.py), review-criteria search
+  search/        knowledge search: multi-turn research agent (agentic_search.py), web/API fetchers & URL filters
+                 (http_fetch.py), per-step verbatim quote & numeric audit (card_audit.py), offline Blender 4.5 API
+                 check (api_check.py), mixed-source & review-criteria search (mixed_search.py, rubric_search.py)
   library/       rubric checks and their validation on labelled rounds (verify_rubrics.py, data/)
   teacher/       measurements, Blender probes, blind review, substance check, key-event, fall and fire checks
-  runner/        the loop: attempt -> judge -> search -> gates -> adopt -> merge (main.py, run with python -m argus)
-  students/      Codex CLI student and one-card gate (student.sh, gate.sh); Python students for DeepSeek, Qwen, GLM
+  runner/        the loop: attempt -> judge -> search -> gates -> adopt -> merge (main.py, client.py, evidence.py,
+                 judge.py, library_io.py; run with `python -m argus` or `argus` after `pip install -e .`)
+  students/      Codex CLI student and one-card gates (student.sh, gate*.sh, shared _gate_common.sh); Python students
+                 for DeepSeek, Qwen, GLM
   integrations/  verified cards as Codex skills
   config.py      every path, endpoint and credential lookup
+pyproject.toml   package metadata, dependencies (matching requirements.txt) and `argus` console script
 scripts/         setup_workspace.sh, install_codex.sh, fetch_assets.py, smoke_relay.py, dump_blender_api.py
 tasks/           one brief per shot
 examples/        finished cases and skill libraries

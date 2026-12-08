@@ -12,7 +12,7 @@
 #                           copy the packaged scene scripts of the shipped best round (default: $BEST, i.e. the round
 #                           shown in media/) into D with the machine paths filled in from ARGUS_* and print the
 #                           build/render command the student documented (also in that round's NOTES.md).
-# Env: ARGUS_WORKSPACE (default <repo>/workspace), ARGUS_GPU (default 0), ARGUS_BACKEND (default astra_sub500),
+# Env: ARGUS_WORKSPACE (default <repo>/workspace), ARGUS_GPU (default 0), ARGUS_BACKEND (default gpt),
 #      ARGUS_EXP (default case_<case>), ARGUS_ROUNDS (default 1), ARGUS_R0_MIN / ARGUS_GATE_MIN / ARGUS_IMPROVE_MIN
 #      (student budgets in minutes; a case may set R0_MIN/GATE_MIN, e.g. longer ones for Mantaflow fire), 
 #      ARGUS_SEED_MODE (round0 | gate; a case may set SEED_MODE), ARGUS_WALL_MIN (whole-run wall clock in minutes; gates /
@@ -24,7 +24,7 @@ export PYTHONPATH=$REPO${PYTHONPATH:+:$PYTHONPATH}
 export ARGUS_WORKSPACE=${ARGUS_WORKSPACE:-$REPO/workspace}
 PY=${ARGUS_PYTHON:-python3}
 EXP=${ARGUS_EXP:-case_$CASE}
-ARGS=(--task "$REPO/tasks/$TASK" --backend "${ARGUS_BACKEND:-astra_sub500}" --gpu "${ARGUS_GPU:-0}"
+ARGS=(--task "$REPO/tasks/$TASK" --backend "${ARGUS_BACKEND:-gpt}" --gpu "${ARGUS_GPU:-0}"
       --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish
       --rounds "${ARGUS_ROUNDS:-1}" --seed-mode "${ARGUS_SEED_MODE:-${SEED_MODE:-round0}}"
       --r0-min "${ARGUS_R0_MIN:-${R0_MIN:-48}}" --gate-min "${ARGUS_GATE_MIN:-${GATE_MIN:-45}}"

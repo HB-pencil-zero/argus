@@ -28,23 +28,20 @@ def validate(rule):
 def call_json(purpose, prompt, imgs, limit):
     """Keep the verified reviewer on its original model, independent of the CLI blind reviewer."""
     import os
-    from argus.runner import base_v62 as parent
-    # follow ARGUS_CHECK_BACKEND or the run's active backend for the check calls
+    from argus.runner import client
     check_backend_name = os.environ.get('ARGUS_CHECK_BACKEND')
     if check_backend_name:
-        check_backend = parent.BACKENDS.get(check_backend_name, parent.ACTIVE_BACKEND)
+        check_backend = client.BACKENDS.get(check_backend_name, client.ACTIVE_BACKEND)
     else:
-        check_backend = parent.ACTIVE_BACKEND
-    # but keep cache keys identical (the original sub500 key) for offline re-scoring
-    _original_active = parent.ACTIVE_BACKEND
-    parent.ACTIVE_BACKEND = check_backend
+        check_backend = client.ACTIVE_BACKEND
     def record(status):
         with LOCK:
             ART.mkdir(parents=True,exist_ok=True)
             with (ART/'llm_calls.jsonl').open('a') as log:
                 print(json.dumps(dict(purpose=purpose,status=status,max_tokens=limit,chars=len(prompt),images=len(imgs),request=digest(prompt))),file=log)
-    record('start'); result=parent.llm_json(prompt,images=[str(path) for path in imgs],max_tokens=limit,retries=1); record('ok');
-    parent.ACTIVE_BACKEND = _original_active
+    record('start')
+    result = client.llm_json(prompt, images=[str(path) for path in imgs], max_tokens=limit, retries=1, backend=check_backend)
+    record('ok')
     return result
 
 
@@ -78,9 +75,12 @@ def panel_results(panel, telemetry, folder, brief, offline=False):
                 vals=[row[name]['visible_fraction'] for row in data['samples'].values() if name in row]; areas=[row[name]['screen_area'] for row in data['samples'].values() if name in row];
                 if vals: camera[name]=dict(median_visible=round(median(vals),2),fraction_mostly_out=round(sum(val<.5 for val in vals)/len(vals),2),median_screen_area=round(median(areas),3))
     prompt=('You are a professional VFX dailies reviewer. Judge the supplied visual evidence, not how the task was implemented. Images in order: '+', '.join(keys)+'. Timeline is always uncropped. Subject = magnified details; never infer a framing failure from a crop. Distinguish camera motion/refraction/intentional close-ups from defects. Report YES only with positive visible evidence. Return JSON {"results": {"rule_id":{"fires":true or false,"why":"short observation, cite a visible panel"}}} for each question separately. No speculation.\nShot brief: '+brief.split('Assets (read only)')[0][:1600]+'\nQuestions: '+json.dumps(questions)+'\nApproximate bbox geometry (not occlusion): '+json.dumps(camera)+'\nDisplay pixel probes (mixed background possible, not ground truth): '+json.dumps(colors))
-    key=digest([prompt,[(path.name,hashlib.sha256(path.read_bytes()).hexdigest()) for path in paths],'astra_sub500:gpt-6.1-sol']); dest=folder/'vlm'/f'{key}.json'
-    if dest.exists():
-        reply=read_json(dest)['reply']
+    file_hashes=[(path.name,hashlib.sha256(path.read_bytes()).hexdigest()) for path in paths]
+    key=digest([prompt,file_hashes,'gpt:gpt-6.1-sol']); dest=folder/'vlm'/f'{key}.json'
+    legacy_dest=folder/'vlm'/f"{digest([prompt,file_hashes,'astra_sub500:gpt-6.1-sol'])}.json"
+    cache_hit=dest if dest.exists() else (legacy_dest if legacy_dest.exists() else None)
+    if cache_hit is not None:
+        reply=read_json(cache_hit)['reply']
     elif offline:
         raise FileNotFoundError(f'No cached VLM response: {dest}')
     else:
@@ -90,7 +90,7 @@ def panel_results(panel, telemetry, folder, brief, offline=False):
         if type(verdict.get('fires')) is not bool or not isinstance(verdict.get('why'),str):
             raise ValueError(f'Invalid VLM answer for {question["id"]}')
         fixed[question['id']]=(verdict['fires'],verdict['why'])
-    if not dest.exists():
+    if cache_hit is None:
         write_json(dest,{'model':'gpt-6.1-sol','prompt':prompt,'images':keys,'reply':reply})
     return fixed
 

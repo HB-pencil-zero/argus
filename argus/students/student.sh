@@ -1,6 +1,5 @@
 #!/bin/bash
-# student.sh v5 ROUND [GPU] : one Codex (gpt-6-astra high) build in rounds/ROUND
-# Argus v5 upgrades:
+# student.sh ROUND [GPU] : one Codex build in rounds/ROUND
 # - Two-Stage Look-Dev & Visual Self-Critique Protocol (asset audit -> multi-iter look-dev keyframes -> full OPTIX parallel render).
 # - Copies stateless lookdev_inspect.py into the round folder for rapid objective + visual self-inspection.
 # - Inherits headless OPTIX GPU userpref.blend via XDG_CONFIG_HOME and uses /dev/shm TMPDIR when available.
@@ -17,7 +16,12 @@ if [ -n "$SHM_FREE" ] && [ "$SHM_FREE" -ge 25 ] 2>/dev/null; then
 else
   TMPD=$W/tmp/$1
 fi
-export CODEX_HOME=$W/${CH:-codex_home_sub500} TMPDIR=$TMPD CUDA_VISIBLE_DEVICES=${2:-0} XDG_CONFIG_HOME=$R/.config OMP_NUM_THREADS=${OMP_NUM_THREADS:-16}
+DEFAULT_CH=codex_home
+if [ ! -f "$W/codex_home/key.env" ] && [ -f "$W/codex_home_sub500/key.env" ]; then
+  DEFAULT_CH=codex_home_sub500
+fi
+CH_NAME=${CH:-$DEFAULT_CH}
+export CODEX_HOME=$W/$CH_NAME TMPDIR=$TMPD CUDA_VISIBLE_DEVICES=${2:-0} XDG_CONFIG_HOME=$R/.config OMP_NUM_THREADS=${OMP_NUM_THREADS:-16}
 mkdir -p "$TMPDIR" "$R/.config/blender/4.5/config"
 if [ -f "$USERPREF" ] && [ ! -f "$R/.config/blender/4.5/config/userpref.blend" ]; then
   cp -p "$USERPREF" "$R/.config/blender/4.5/config/userpref.blend"
@@ -28,7 +32,7 @@ fi
 chmod -R u+w "$R/out" "$R/make_scene.py" 2>/dev/null || true
 . "$CODEX_HOME/key.env"; NODE_BIN=$(ls -d ~/.nvm/versions/node/*/bin 2>/dev/null | tail -1); [ -n "$NODE_BIN" ] && export PATH=$NODE_BIN:$PATH
 ACTUAL_BUDGET_MIN=$(( ${TMO:-5400} / 60 ))
-cd "$R"; date +"START %F %T (CH=${CH:-codex_home_sub500}, GPU=${2:-0}, BUDGET=${ACTUAL_BUDGET_MIN}m)" > "$R/student.log"
+cd "$R"; date +"START %F %T (CH=$CH_NAME, GPU=${2:-0}, BUDGET=${ACTUAL_BUDGET_MIN}m)" > "$R/student.log"
 PROMPT="Read TASK.md in the current folder and complete the task autonomously without asking questions.
 STRICT WALL-CLOCK BUDGET OVERRIDE: Your ACTUAL hard wall-clock budget for this round is **${ACTUAL_BUDGET_MIN} minutes** (this overrides any larger time number mentioned in TASK.md!). Plan your asset audit, look-dev previews, physics bake resolution, and parallel OPTIX GPU render so ALL required frames + out/video.mp4 + out/scene.blend + NOTES.md finish cleanly with >=5 minutes to spare. Never spend >35% of this ${ACTUAL_BUDGET_MIN}-minute budget on previews or experimental bakes before launching the final bake + full-sequence render!
 CACHE STORAGE RULE (CRITICAL): NEVER write Mantaflow fluid/smoke/gas caches (cache_directory), OpenVDB (.vdb), .uni, .bphys, .npz, or large temporary bake files into $R on shared storage! ALWAYS store physics/fluid/smoke/particle bake caches inside $TMPDIR (fast local /dev/shm RAM disk with hundreds of GB free) so shared storage NEVER runs out of space!

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "argus"
+version = "0.1.0"
+description = "Turning external knowledge into verified skills for self-improving visual agents"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "opencv-python-headless",
+    "pillow",
+    "pypdf",
+]
+
+[project.scripts]
+argus = "argus.runner.main:main"
+
+[tool.setuptools.packages.find]
+include = ["argus*"]
+
+[tool.setuptools.package-data]
+"argus.library" = ["data/*.json"]
+"argus.search" = ["data/*.json"]
+"argus.integrations.codex" = ["*.md"]
+"argus.students" = ["*.sh"]

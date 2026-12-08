@@ -6,7 +6,7 @@
 #
 # Options:  --workspace DIR (default: $ARGUS_WORKSPACE or <repo>/workspace)   --no-codex   --assets none|sink|all (default sink)
 # Writes:   <workspace>/{rounds,argus_auto_runs,argus_artifacts,keys,tools,assets_scenes}
-#           <workspace>/codex_home_sub500/{config.toml,key.env}   (the default backend; key.env is chmod 600)
+#           <workspace>/codex_home/{config.toml,key.env}          (the default backend; key.env is chmod 600)
 #           <workspace>/tools/codex                                (Codex CLI, needs Node.js >= 18 + npm)
 #           <workspace>/argus.env                                  (source it before every run)
 # Never prints the key.
@@ -29,7 +29,7 @@ mkdir -p "$WS"; WS=$(cd "$WS" && pwd)
 echo "== workspace $WS"
 mkdir -p "$WS"/{rounds,argus_auto_runs,argus_artifacts,keys,tools,assets_scenes}
 
-CH="$WS/codex_home_sub500"; mkdir -p "$CH"
+CH="$WS/codex_home"; mkdir -p "$CH"
 sed -e "s#__MODEL__#$MODEL#" -e "s#__BASE__#$BASE#" -e "s#__WORKSPACE__#$WS#" -e "s#__CODEX_HOME__#$CH#" \
     "$REPO/configs/codex_config.toml.example" > "$CH/config.toml"
 if [ -n "$KEY" ]; then
