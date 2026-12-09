@@ -13,11 +13,20 @@ dependencies = [
     "numpy",
     "opencv-python-headless",
     "pillow",
-    "pypdf",
 ]
+
+[project.optional-dependencies]
+pdf = ["pypdf"]
+full = ["pypdf"]
 
 [project.scripts]
 argus = "argus.cli:main"
+argus-run = "argus.cli:cmd_run_entry"
+argus-train = "argus.cli:cmd_run_entry"
+argus-render = "argus.cli:cmd_render_entry"
+argus-skills = "argus.integrations.codex.skills:main"
+argus-download-assets = "argus.cli:cmd_download_assets_entry"
+argus-doctor = "argus.cli:cmd_doctor_entry"
 
 [tool.setuptools.packages.find]
 include = ["argus*"]

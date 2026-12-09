@@ -1,4 +1,4 @@
-"""Unified command-line interface for Argus (`argus run|render|renderers|doctor|cases|skills`)."""
+"""Unified NeRFStudio-style command-line interface for Argus."""
 from __future__ import annotations
 
 import argparse
@@ -11,14 +11,28 @@ import subprocess
 import sys
 from pathlib import Path
 
-from argus import config, renderers
+from argus import config
 
 
 def _repo_root() -> Path:
     return config.REPO
 
 
+def _cmd_init(argv=None) -> int:
+    raw = list(sys.argv[1:] if argv is None else argv)
+    script = _repo_root() / "scripts" / "setup_workspace.sh"
+    return subprocess.run(["bash", str(script), *raw]).returncode
+
+
+def _cmd_download_assets(argv=None) -> int:
+    raw = list(sys.argv[1:] if argv is None else argv)
+    script = _repo_root() / "scripts" / "fetch_assets.py"
+    return subprocess.run([sys.executable, str(script), *raw]).returncode
+
+
 def _cmd_renderers(argv=None) -> int:
+    from argus import renderers
+
     ap = argparse.ArgumentParser(prog="argus renderers", description="List built-in renderers and speed profiles.")
     ap.add_argument("--json", action="store_true", help="Print JSON instead of a table")
     args = ap.parse_args(argv)
@@ -33,7 +47,7 @@ def _cmd_renderers(argv=None) -> int:
     print()
     print("Examples:")
     print("  argus run --exp my_run --task tasks/vase_shatter.md --renderer blender-eevee")
-    print("  argus run --exp my_run --task tasks/vase_shatter.md --renderer custom --render-cmd \"python my_render.py --out {frames_dir} --video {video}\"")
+    print('  argus run --exp my_run --task tasks/vase_shatter.md --renderer custom --render-cmd "python my_render.py --out {frames_dir} --video {video}"')
     print("  argus run --exp my_run --task tasks/vase_shatter.md --renderer my_pkg.render:MyRenderer")
     return 0
 
@@ -59,6 +73,8 @@ def _check_gpu() -> tuple[str, str]:
 
 
 def _cmd_doctor(argv=None) -> int:
+    from argus import renderers
+
     ap = argparse.ArgumentParser(prog="argus doctor", description="Check Python deps, Blender, ffmpeg, GPU, and config.")
     ap.add_argument("--json", action="store_true", help="Print JSON summary")
     args = ap.parse_args(argv)
@@ -152,6 +168,8 @@ def _cmd_cases(argv=None) -> int:
 
 
 def _cmd_render(argv=None) -> int:
+    from argus import renderers
+
     raw = list(sys.argv[1:] if argv is None else argv)
     ap = argparse.ArgumentParser(add_help=False)
     ap.add_argument("--renderer", default=config.RENDERER)
@@ -178,24 +196,47 @@ def _cmd_render(argv=None) -> int:
     return blender_render.main(rest)
 
 
+def cmd_run_entry(argv=None) -> int:
+    from argus.runner import main as runner_main
+    return runner_main.main(list(sys.argv[1:] if argv is None else argv)) or 0
+
+
+def cmd_render_entry(argv=None) -> int:
+    return _cmd_render(argv)
+
+
+def cmd_doctor_entry(argv=None) -> int:
+    return _cmd_doctor(argv)
+
+
+def cmd_download_assets_entry(argv=None) -> int:
+    return _cmd_download_assets(argv)
+
+
 def _top_help() -> str:
-    return """Argus CLI — Self-improving visual agent framework with pluggable fast renderers.
+    return """Argus CLI — Self-improving visual agents from verified external knowledge.
 
 Usage:
   argus <command> [options]
   argus --exp <name> --task <task.md> [...]     (shorthand for `argus run ...`)
 
 Commands:
-  run         Run the Argus self-improvement loop (or --dry-run / --rubric-only)
-  render      Render a scene directly with the fast parallel/persistent-data orchestrator
-  renderers   List built-in renderers & speed profiles (blender-balanced, fast, eevee, cinema, custom)
-  doctor      Check Python dependencies, Blender, ffmpeg, GPU, workspace, and endpoints
-  cases       List packaged example cases and quick reproduction commands
-  skills      Export or list verified Argus cards as Codex skills
+  skills           Browse, install, list, or remove verified skill cards (works standalone, stdlib only)
+  init             Initialize a workspace (`workspace/`, `argus.env`, optional Codex CLI & assets)
+  download-assets  Download Poly Haven CC0 scene assets (`sink` or `all`)
+  run              Run the Argus self-improvement loop (or `--dry-run` / `--rubric-only`)
+  render           Render a scene directly with the fast parallel/persistent-data orchestrator
+  renderers        List built-in renderers & speed profiles (`blender-balanced`, `fast`, `eevee`, `cinema`, `custom`)
+  doctor           Check Python dependencies, Blender, ffmpeg, GPU, workspace, and endpoints
+  cases            List packaged example cases and quick reproduction commands
+
+Namespaced shortcuts (installed via `pip install -e .`):
+  argus-run / argus-train | argus-render | argus-skills | argus-download-assets | argus-doctor
 
 Examples:
+  argus skills catalog
+  argus skills install --agent codex
   argus doctor
-  argus renderers
   argus run --exp demo --task tasks/vase_shatter.md --renderer blender-eevee --dry-run
   argus render out/scene.blend --out out/frames --video out/video.mp4 --profile fast --dry-run
 """
@@ -208,9 +249,12 @@ def main(argv=None) -> int:
         return 0
 
     cmd, rest = args[0], args[1:]
+    if cmd == "init":
+        return _cmd_init(rest)
+    if cmd == "download-assets":
+        return _cmd_download_assets(rest)
     if cmd == "run":
-        from argus.runner import main as runner_main
-        return runner_main.main(rest) or 0
+        return cmd_run_entry(rest)
     if cmd == "render":
         return _cmd_render(rest)
     if cmd == "renderers":
@@ -223,8 +267,7 @@ def main(argv=None) -> int:
         from argus.integrations.codex import skills
         return skills.main(rest) or 0
     if cmd.startswith("-"):
-        from argus.runner import main as runner_main
-        return runner_main.main(args) or 0
+        return cmd_run_entry(args)
 
     print(f"Unknown command: {cmd}\n\n" + _top_help().rstrip(), file=sys.stderr)
     return 2

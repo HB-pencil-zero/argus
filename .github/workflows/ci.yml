@@ -31,11 +31,17 @@ jobs:
           python tests/codex_skills_check.py
           python tests/renderer_check.py
           python tests/cli_check.py
-      - name: Verify CLI and dry-runs
+      - name: Verify CLI, standalone skills, and dry-runs
         run: |
           argus doctor
           argus renderers
           argus cases
+          argus skills catalog
+          TMP_SKILLS=$(mktemp -d)
+          argus skills install --cases kitchen_sink --dest "$TMP_SKILLS" --with-argus
+          argus skills list --dest "$TMP_SKILLS"
+          argus skills remove --dest "$TMP_SKILLS"
+          rm -rf "$TMP_SKILLS"
           TMP_WS=$(mktemp -d)
           ARGUS_WORKSPACE="$TMP_WS" argus run --exp ci_eevee --task tasks/vase_shatter.md --renderer blender-eevee --dry-run
           ARGUS_WORKSPACE="$TMP_WS" argus run --exp ci_custom --task tasks/vase_shatter.md --renderer custom --render-cmd "python render.py --out {frames_dir}" --dry-run

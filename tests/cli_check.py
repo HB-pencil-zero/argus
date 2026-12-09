@@ -1,4 +1,4 @@
-"""Offline checks for argus.cli (subcommands, doctor, cases, dry-runs, and legacy flags)."""
+"""Offline checks for argus.cli (subcommands, skills installer, doctor, cases, dry-runs, and stdlib check)."""
 import json
 import os
 import subprocess
@@ -25,7 +25,54 @@ def _run_cli(args, env=None):
 
 def main():
     r_help = _run_cli(["--help"])
-    assert r_help.returncode == 0 and "renderers" in r_help.stdout and "doctor" in r_help.stdout, r_help.stdout
+    assert r_help.returncode == 0 and "skills" in r_help.stdout and "init" in r_help.stdout and "download-assets" in r_help.stdout, r_help.stdout
+
+    # Pure-stdlib check for CLI + standalone skills module (must not import numpy/cv2/PIL)
+    r_stdlib = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import sys, argus.cli, argus.integrations.codex.skills; "
+            "bad = [m for m in ('numpy', 'cv2', 'PIL') if m in sys.modules]; "
+            "assert not bad, bad",
+        ],
+        cwd=str(ROOT),
+        env=dict(os.environ, PYTHONPATH=str(ROOT)),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert r_stdlib.returncode == 0, r_stdlib.stderr
+
+    r_init_h = _run_cli(["init", "--help"])
+    assert r_init_h.returncode == 0 and "--workspace" in r_init_h.stdout, r_init_h.stdout
+
+    r_dl_h = _run_cli(["download-assets", "--help"])
+    assert r_dl_h.returncode == 0, r_dl_h.stdout
+
+    r_cat = _run_cli(["skills", "catalog", "--json"])
+    assert r_cat.returncode == 0, r_cat.stderr
+    cat_rows = json.loads(r_cat.stdout)
+    assert any(row["case"] == "kitchen_sink" and row["count"] >= 4 for row in cat_rows)
+
+    with tempfile.TemporaryDirectory() as skill_dir:
+        sd = Path(skill_dir)
+        (sd / "my-foreign-skill").mkdir()
+        (sd / "my-foreign-skill" / "SKILL.md").write_text("keep me")
+
+        r_inst = _run_cli(["skills", "install", "--cases", "kitchen_sink", "--dest", skill_dir, "--with-argus"])
+        assert r_inst.returncode == 0, r_inst.stderr
+        assert (sd / "argus" / "SKILL.md").is_file()
+
+        r_list = _run_cli(["skills", "list", "--dest", skill_dir, "--json"])
+        assert r_list.returncode == 0, r_list.stderr
+        listed = [x["name"] for x in json.loads(r_list.stdout)]
+        assert "argus" in listed and any(name.startswith("argus-") for name in listed)
+
+        r_rem = _run_cli(["skills", "remove", "--dest", skill_dir])
+        assert r_rem.returncode == 0, r_rem.stderr
+        assert not (sd / "argus").exists()
+        assert (sd / "my-foreign-skill" / "SKILL.md").read_text() == "keep me"
 
     r_rend = _run_cli(["renderers", "--json"])
     assert r_rend.returncode == 0, r_rend.stderr
