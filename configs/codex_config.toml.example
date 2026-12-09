@@ -1,5 +1,5 @@
 # Codex CLI config for the Argus students (scripts/setup_workspace.sh writes this to
-# $ARGUS_WORKSPACE/codex_home_sub500/config.toml with the values filled in).
+# $ARGUS_WORKSPACE/codex_home/config.toml with the values filled in).
 # The student script sources $CODEX_HOME/key.env, which holds:  export SUB2API_OPENAI_API_KEY=<your key>
 model = "__MODEL__"
 model_provider = "argus"

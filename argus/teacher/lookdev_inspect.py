@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Argus v5 Universal Look-Dev Self-Inspection Tool (Stateless, Zero-Task-Hardcoding).
+Argus Universal Look-Dev Self-Inspection Tool (Stateless, Zero-Task-Hardcoding).
 Students run this on `out/preview/` or `out/frames/` during Look-Dev and pre-delivery checks
 to generate high-res 2x2 keyframe grids + 1:1 crop strips and objective photography telemetry.
 """

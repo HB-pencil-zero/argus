@@ -24,11 +24,11 @@ cards = [{"name": "vor", "check": "x", "do": ["Create ShaderNodeTexVoronoi with 
 out = A.audit_cards_per_step(cards, {"https://docs.blender.org/x": "The Volume Absorption node allows light to be absorbed as it passes."}, "", "", "", print)
 print(out[0]["do"][0]); assert "'2D'" in out[0]["do"][0] and "'F1'" in out[0]["do"][0] and "4 [starting guess]" in out[0]["do"][0]
 print("t_audit OK")
-# C1b: numbers from the task/brief are not world facts (never deleted), even if the checker calls them facts
+# search test 2: numbers from the task/brief are not world facts (never deleted), even if the checker calls them facts
 A._support_check = lambda steps, quotes, *a: {1: {"supported_by": ["q1"], "why": "x", "numeric_claims": [{"value": "24", "kind": "fact", "labelled_guess": False}, {"value": "9.81", "kind": "fact", "labelled_guess": False}]}}
 cards = [{"name": "fps", "check": "x", "do": ["Render at 24 fps derived from 240 frames over 10 seconds. The Volume Absorption node allows light. Gravity is 9.81 here."],
           "evidence": [{"step": 1, "url": "https://docs.blender.org/x/", "quote": "The Volume Absorption node allows light to be absorbed"}]}]
 out = A.audit_cards_per_step(cards, {"https://docs.blender.org/x": "The Volume Absorption node allows light to be absorbed as it passes."}, "", "", "", print, given_text="Shot: 240 frames at 24 fps, 10 seconds.")
 print(out[0]["do"][0]); assert "24 fps" in out[0]["do"][0] and "9.81" not in out[0]["do"][0]
 assert A.url_layer("https://docs.blender.org/api/current/bpy.types.Volume.html") == "api" and A.url_layer("https://80.lv/articles/x") == "craft" and A.url_layer("https://arxiv.org/abs/1") == "reality"
-print("t_audit C1b OK")
+print("t_audit search test 2 OK")

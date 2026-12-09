@@ -10,6 +10,7 @@ MODEL = os.environ.get("QWEN_MODEL", "qwen4-max")
 WORKSPACE = os.environ.get("ARGUS_WORKSPACE") or sys.exit("set ARGUS_WORKSPACE")
 KEY_DIR = os.environ.get("ARGUS_KEY_DIR") or os.path.join(WORKSPACE, "keys")
 USERPREF = os.environ.get("ARGUS_BLENDER_USERPREF") or os.path.expanduser("~/.config/blender/4.5/config/userpref.blend")
+RENDERER = os.environ.get("ARGUS_RENDERER", "blender")
 WS_NAME = os.path.basename(WORKSPACE.rstrip("/"))
 MAX_CALLS = 500
 OUT_CAP = 8000
@@ -97,9 +98,11 @@ def main():
     BLOCK = [r"rounds/(?!" + re.escape(a.round) + r"(/|\b))", r"/teacher", r"\bteacher/", r"codex_home", r"\.key\b", r"_key\b",
              r"library/(?!resources)", r"\.\./", re.escape(WS_NAME) + "_ds", r"argus_auto_runs", r"tasks3/", r"\bpkill\b", r"\bkillall\b", r"\bkill\s",
              r"nvidia-smi\s+-(r|-gpu-reset)", r"rm\s+-rf\s+/(\s|$)", r"\breboot\b", r"\bshutdown\b"]
-    os.makedirs(log, exist_ok=True); os.makedirs(work + "/tmp", exist_ok=True); os.makedirs(work + "/.config/blender/4.5/config", exist_ok=True)
-    if os.path.exists(USERPREF) and not os.path.exists(work + "/.config/blender/4.5/config/userpref.blend"):
-        shutil.copy2(USERPREF, work + "/.config/blender/4.5/config/userpref.blend")
+    os.makedirs(log, exist_ok=True); os.makedirs(work + "/tmp", exist_ok=True)
+    if RENDERER.startswith("blender"):
+        os.makedirs(work + "/.config/blender/4.5/config", exist_ok=True)
+        if os.path.exists(USERPREF) and not os.path.exists(work + "/.config/blender/4.5/config/userpref.blend"):
+            shutil.copy2(USERPREF, work + "/.config/blender/4.5/config/userpref.blend")
     slog = open(work + "/student.log", "a")
     def say(x): slog.write(x + "\n"); slog.flush()
     say("START " + time.strftime("%F %T") + f" qwen {MODEL} relay, gpu {a.gpu}, {a.minutes} min")
@@ -121,6 +124,9 @@ def main():
     rawf = open(log + "/raw.jsonl", "a")
     env = {"PATH": os.path.dirname(os.environ.get("ARGUS_PYTHON") or sys.executable) + ":/usr/local/bin:/usr/bin:/bin", "HOME": work, "TMPDIR": work + "/tmp", "LANG": "C.UTF-8",
            "CUDA_VISIBLE_DEVICES": str(a.gpu)}
+    for ek in ("ARGUS_WORKSPACE", "ARGUS_BLENDER", "ARGUS_PYTHON", "ARGUS_RENDERER", "ARGUS_RENDER_PROFILE", "ARGUS_RENDER_CMD", "ARGUS_RENDER_WORKERS", "ARGUS_RENDER_PROMPT"):
+        if os.environ.get(ek):
+            env[ek] = os.environ[ek]
     def w(o):
         rawf.write(json.dumps(o, ensure_ascii=False) + "\n"); rawf.flush()
         if "tool" in o: say(f"[{o['t']/60:.1f} min] {o['tool']}: " + json.dumps(o['args'], ensure_ascii=False)[:300])

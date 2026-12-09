@@ -1,1 +1,1 @@
-"""Runner: the Argus experiment loop (main = v6.3/v6.4) and the v6.2 base module that also provides the LLM client."""
+"""Runner: the modular Argus experiment loop (client, evidence, judge, library I/O, and main CLI)."""

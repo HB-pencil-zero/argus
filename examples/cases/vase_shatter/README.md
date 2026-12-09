@@ -4,7 +4,7 @@
 gallery and shatters on a stone floor. The fracture must be real rigid-body physics. Student: `gpt-6.1-sol` (Codex
 CLI).
 
-## Original run (v6.4 runner, 2026-11-28, Zenith 4-GPU job)
+## Original run (v6.4 runner, 2026-11-28, 4-GPU node)
 
 Run: `argus_v64_vase_shatter`. Round 0 was seeded from the v6.2 delivery `argus_v62_vase_shatter_r0`. The run had
 2 rounds, gate-parallel 2, and pareto polish plus incremental merges. The best round is
@@ -37,7 +37,7 @@ Round 0 → best, watched frame by frame:
 
 ## Fresh runs from this repo (C11, 2026-11-29) — the original best stays the shipped result
 
-**Attempt 1** (`reproduce.sh --live`, Zenith PRO6000-96GB-4, GPU 1): zero-start round 0 with the 4 seed cards. The
+**Attempt 1** (`reproduce.sh --live`, 4x RTX PRO 6000 96 GB node, GPU 1): zero-start round 0 with the 4 seed cards. The
 run crashed at 10:13 right after the gate-1 verdict: the pairwise judge returned JSON without the `look` key and
 `pair_judge_noref` raised `KeyError`. Gate 0 had rendered 240 frames but was never judged. Its log is in
 `fresh/first_attempt_argus.log`. **Fixed** in `argus/runner/main.py` and `base_v62.py`: `_pair_verdict_json` now

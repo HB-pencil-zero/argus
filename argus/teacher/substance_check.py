@@ -18,7 +18,7 @@ Rule provenance (pages read by Argus search, quotes verified in v64/c1/qc_search
 
 Design: (1) pixels only -> brief-blind VLM description, place by place and time by time, with the moving subject cropped at high
 resolution during the action (thin streams are invisible in thumbnails); (2) deterministic decision from the structured answer;
-(3) a separate text-only call compares the description with the brief for identity. Model-agnostic: uses argus_auto.llm_json.
+(3) a separate text-only call compares the description with the brief for identity. Model-agnostic: uses client.llm_json.
 """
 import hashlib
 import json
@@ -32,7 +32,7 @@ import numpy as np
 
 from argus.teacher.common import ART, DATA, HERE, ROUNDS, digest, frame_files, read_json, write_json
 
-from argus.runner import base_v62 as argus_auto
+from argus.runner import client
 
 CACHE = ART / 'substance_check'
 VERSION = 'c1-1127-v2'  # v2: container-emptying exclusion (after red-wine false alarm in run 1)
@@ -153,7 +153,7 @@ def build_images(sequence, sel, out_dir):
 
 
 def _cached(stage, key, create):
-    path = CACHE / stage / (digest([VERSION, argus_auto.ACTIVE_BACKEND['model'], key]) + '.json')
+    path = CACHE / stage / (digest([VERSION, client.ACTIVE_BACKEND['model'], key]) + '.json')
     if path.is_file():
         return read_json(path)
     result = create(); write_json(path, result); return result
@@ -180,7 +180,7 @@ def review(round_dir, brief, out_dir=None):
     hashes = [hashlib.sha256(p.read_bytes()).hexdigest() for p in paths]
 
     def ask_desc():
-        d = argus_auto.llm_json(DESC, images=[str(p) for p in paths], max_tokens=4000)
+        d = client.llm_json(DESC, images=[str(p) for p in paths], max_tokens=4000)
         if not isinstance(d, dict) or not isinstance(d.get('substances'), list):
             raise ValueError('incomplete substance description')
         return d
@@ -199,7 +199,7 @@ def review(round_dir, brief, out_dir=None):
         prompt = IDENT + '\nShot brief:\n' + brief.split('Assets (read only)')[0][:2500] + '\nDescription:\n' + json.dumps(desc, ensure_ascii=False)
 
         def ask_ident():
-            r = argus_auto.llm_json(prompt, max_tokens=2500)
+            r = client.llm_json(prompt, max_tokens=2500)
             if not isinstance(r, dict) or not isinstance(r.get('items'), list):
                 raise ValueError('incomplete identity comparison')
             return r

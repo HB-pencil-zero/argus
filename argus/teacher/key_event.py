@@ -1,6 +1,6 @@
 """Key-event evidence and the per-event gate check.
 
-Why: C11's fresh reruns of vase_shatter / campfire_push adopted cards (+2) while the named key event (the shatter, the
+Why: rerun 1's fresh reruns of vase_shatter / campfire_push adopted cards (+2) while the named key event (the shatter, the
 fire) stayed bad. The pairwise judge only saw a 16-frame storyboard + 4 hero frames + 6 crops: the impact got 2-4
 frames, so "the vase drifts sideways weightlessly for 60 frames" or "the fire is one blob" was invisible, and the
 judge itself wrote "sampled frames cannot verify the rigid-body motion". This module gives the teacher and the gate
@@ -239,7 +239,7 @@ def key_event_gate(ke_verdict):
     if ke_verdict.get("weak_base"):
         if not per_defect:
             return (s >= 1), f"key event weak in base -> needs a visible key-event improvement (score {s:+d}, need >= +1)"
-        # (after watching the C22 vase run): the key-event judge preferred a candidate (+2) for a new
+        # (after watching the rerun 2 vase run): the key-event judge preferred a candidate (+2) for a new
         # rotation while writing that the main defect (weightless hover f53-101) was still there -> nothing named was fixed.
         # Now a weak key event needs score >= +1 AND >= 1 known defect reduced in BOTH orders AND none made worse.
         ok = s >= 1 and bool(imp) and not reg
@@ -257,7 +257,7 @@ def apply_fall_measure(ke_v, key_event, fc_a, fc_b, worst):
     """overrule the LLM on gravity with the measured fall (teacher/fall_check.py).
     For every known defect about hover / drift / weight (and the MEASURED defect itself) the candidate counts as
     'reduced' only if its measured fall is clearly closer to free fall (score x1.5 or no longer flagged), and as
-    'worse' if the measured fall got worse (score x0.8). C22 vase g1: judge 'hover reduced' in both orders while the
+    'worse' if the measured fall got worse (score x0.8). rerun 2 vase g1: judge 'hover reduced' in both orders while the
     vase held at pedestal height longer -> now decided by the numbers."""
     if not ke_v or not fc_a or not fc_a.get("flag"):
         return ke_v

@@ -3,7 +3,7 @@
   python tests/keyevent_replay.py EXP_DIR DIAG_SUBDIR TASK_MD BASE_VIDEO CAND_VIDEO [LABEL]
 Uses the key_event block stored in EXP_DIR/DIAG_SUBDIR/evidence.json (what the run's teacher wrote), extracts all frames of both
 videos, runs teacher/key_event.judge_key_event and prints the per-defect gate decision. Written to check the
-per-defect rule against what the C22 runs actually adopted.
+per-defect rule against what the rerun 2 runs actually adopted.
 """
 import json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
