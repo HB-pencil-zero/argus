@@ -127,6 +127,9 @@ Open a new Codex session afterwards (skills are read at start-up). Only folders 
 | start with verified cards in round 0 | `--library examples/cases/<case>/skill_library/skills.json` |
 | start with cards, but each must re-earn its place in a gate | add `--seed-mode gate` |
 | reuse cards that were already searched and verified, with no web search at all: one round-0 build with the cards, no gates or merges (fastest) | add `--no-search` (with `--library`) |
+| new shot, no own library: pick transferable cards from every earlier verified library (one LLM call, no web) | add `--retrieve-k 4` (optionally `--retrieve-exclude <shot>`) |
+| one short fix round after round 0 (teacher diagnosis, kept only if the pair judge prefers it) | with `--no-search`, add `--polish-min 10` |
+| still grow the library without waiting for search: search runs while round 0 builds, its cards go into the fix round | with `--no-search --polish-min N`, add `--parallel-search` |
 | do not export this run's new cards to Codex | `--no-codex-export` (overrides 2c for one run) |
 
 Every case's `reproduce.sh` offers both: `--live` (with the case's cards) and `--live-zero` (empty library).

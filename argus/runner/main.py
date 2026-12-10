@@ -1020,6 +1020,49 @@ def _copy_feedback(diag_dir, dst_round_dir):
                 shutil.copy2(src, os.path.join(fb, fn))
 
 
+
+def retrieve_cards(task_text, k, exclude, log_fn):
+    """Cross-task retrieval: choose transferable cards from every verified library on disk (one LLM call, no web)."""
+    t0 = time.time(); pool, seen = [], set()
+    for p in sorted(glob.glob(os.path.join(W, "argus_auto_runs", "*", "library", "skills.json"))):
+        exp = p.split(os.sep)[-3]
+        if any(x and x in exp for x in exclude):
+            continue
+        try:
+            cards = json.load(open(p))
+        except Exception:
+            continue
+        for c in cards:
+            if not isinstance(c, dict) or c.get("name") in seen or "do" not in c:
+                continue
+            seen.add(c["name"]); c = dict(c); c["_src"] = exp; pool.append(c)
+    menu = "\n".join(f"[{i}] {c['name']} (learned on {c['_src']}): fixes: {str(c.get('fixes', ''))[:220]} | when: {str(c.get('when', ''))[:160]}"
+                     for i, c in enumerate(pool))
+    prompt = f"""You select reusable, already verified skill cards for a NEW Blender video task.
+TASK:
+---
+{task_text[:5000]}
+---
+CANDIDATE CARDS (each was verified on a different shot):
+{menu}
+
+Return JSON {{"picks": [{{"idx": <int>, "why": "<one line>"}}]}} with at most {k} cards whose technique clearly transfers to THIS task
+(same physics / material / lighting / camera problem). Prefer general method cards; skip cards tied to another shot's props or set.
+Return an empty list if nothing transfers."""
+    try:
+        js = llm_json(prompt, max_tokens=4000)
+    except Exception as e:
+        log_fn(f"[Retrieve] LLM selection failed: {e!r}"); return []
+    picks = []
+    for p in (js.get("picks") or [])[:k]:
+        try:
+            c = dict(pool[int(p["idx"])]); c["retrieved_why"] = p.get("why", ""); picks.append(c)
+        except Exception:
+            pass
+    log_fn(f"[Retrieve] {len(picks)}/{len(pool)} cards picked in {time.time() - t0:.0f} s: " + "; ".join(f"{c['name']} <- {c['_src']}" for c in picks))
+    return picks
+
+
 def run_fresh_round(round_name, task_file, library_cards, gpu, minutes, target_frames, log_fn):
     rdir = os.path.join(W, "rounds", round_name)
     os.makedirs(rdir, exist_ok=True)
@@ -1498,6 +1541,17 @@ def main():
                          "and handed to the zero-start round-0 student. Dry-run: the library to show.")
     ap.add_argument("--search", action=argparse.BooleanOptionalAction, default=True,
                     help="--no-search: no web search at all. Uses the --library cards (and the review checks saved next to them in checks/verified_checks.json, if any): one round-0 student build with those cards, then stop. No gates, merges or extra rounds. Fastest way to reuse a library that was already searched and verified.")
+    ap.add_argument("--polish-min", type=int, default=0,
+                    help="--no-search: after round 0, one teacher diagnosis + a short fix round of this many minutes; "
+                         "kept only if the blind pair judge prefers it")
+    ap.add_argument("--retrieve-k", type=int, default=0,
+                    help="pick up to K verified cards from every earlier run's library on disk (one LLM selection call, no web); "
+                         "they go to round 0 like --library cards")
+    ap.add_argument("--retrieve-exclude", default="",
+                    help="comma-separated substrings: libraries of runs whose name contains one are skipped (leave-one-task-out)")
+    ap.add_argument("--parallel-search", action="store_true",
+                    help="--no-search: run the web card search from the task text WHILE round 0 builds; "
+                         "the cards it finds go into the --polish-min round and join the library if that round is adopted")
     ap.add_argument("--seed-mode", choices=("round0", "gate"), default="round0",
                     help="how --library cards are used in a live run. round0: all cards go into the zero-start round-0 "
                          "student's brief. gate: round 0 is a plain zero-start round and the library cards are the "
@@ -1563,6 +1617,13 @@ def main():
     if seeded_cards:
         log_fn(f"Seed skill library {args.library}: {len(seeded_cards)} verified cards -> "
                + ("round-0 gate candidates" if args.seed_mode == "gate" else "round 0 student"))
+    if args.retrieve_k > 0:
+        names = {c["name"] for c in seeded_cards}
+        picked = [c for c in retrieve_cards(task_text, args.retrieve_k, [x for x in args.retrieve_exclude.split(",") if x], log_fn) if c["name"] not in names]
+        seeded_cards += picked
+        if args.seed_mode == "round0":
+            library += [c for c in picked if c["name"] not in {x["name"] for x in library}]
+            json.dump(library, open(lib_path, "w"), indent=2, ensure_ascii=False)
     if args.search:
         checks = run_check_first_search(task_text, exp_dir, log_fn)
     else:
@@ -1574,6 +1635,21 @@ def main():
             os.makedirs(os.path.dirname(ck_dst), exist_ok=True); shutil.copy2(ck_src, ck_dst)
         checks = json.load(open(ck_dst)) if os.path.exists(ck_dst) else []
         log_fn(f"No-search mode: {len(seeded_cards)} library cards, {len(checks)} saved checks; no web search, gates or merges.")
+
+    bg_search, bg_thread = {}, None
+    if not args.search and args.parallel_search:
+        pseudo = {"failures": [{"id": "F0", "symptom": "Hardest visual/physics goals of the task (round 0 not built yet): " + task_text[:900]}],
+                  "search_mode": "method", "preserved_strengths": [], "visual_quality_1_to_5": 1}
+
+        def _bg_search():
+            t0 = time.time()
+            try:
+                bg_search["cards"] = search_mixed_sources_for_failures(task_text, pseudo, exp_dir, 0, log_fn,
+                                                                       existing_skill_names=[c["name"] for c in seeded_cards])
+            except Exception as e:
+                log_fn(f"[Parallel search] failed: {e!r}"); bg_search["cards"] = []
+            log_fn(f"[Parallel search] {len(bg_search['cards'])} cards in {(time.time() - t0) / 60:.1f} min (ran during round 0)")
+        bg_thread = threading.Thread(target=_bg_search, daemon=True); bg_thread.start()
 
     best_round = f"{args.exp}_r0"
     r0_dir = os.path.join(W, "rounds", best_round)
@@ -1589,6 +1665,28 @@ def main():
         log_fn(f"Seeded {best_round} from existing round {args.seed_round}.")
     elif not find_round_video(r0_dir):
         run_fresh_round(best_round, args.task, seeded_cards if (args.seed_mode == "round0" or not args.search) else [], gpu=args.gpu, minutes=args.r0_min, target_frames=target_frames, log_fn=log_fn)
+    if not args.search and args.polish_min > 0 and fits(args.polish_min + STUDENT_GRACE + JUDGE_MIN, "polish round", log_fn):
+        diag = teacher_diagnose(best_round, task_text, checks, exp_dir, 0, log_fn)
+        if diag.get("solved") and diag.get("all_checks_passed") and diag.get("visual_quality_1_to_5", 0) >= 5:
+            log_fn(f"[Polish] {best_round} already 5/5; no polish round.")
+        else:
+            new_cards = []
+            if bg_thread is not None:
+                bg_thread.join(timeout=max(60.0, (time_left_min() - args.polish_min - STUDENT_GRACE) * 60.0))
+                new_cards = bg_search.get("cards") or []
+            pol = f"{args.exp}_r0_p1"
+            run_warm_round(best_round, pol, args.task, seeded_cards + new_cards, diag, args.gpu, args.polish_min, target_frames, log_fn)
+            fix = "; ".join(f.get("symptom", "")[:160] for f in diag.get("failures", [])[:3])
+            verdict = pair_judge_noref(task_text, checks, best_round, pol, os.path.join(exp_dir, "polish_cmp"),
+                                       target_fix=fix, preserved_strengths=diag.get("preserved_strengths", []))
+            if _should_adopt(verdict):
+                log_fn(f"[Polish] ACCEPTED {pol} over {best_round} (overall={verdict.get('overall')}, scores={verdict.get('scores')})")
+                best_round = pol
+                if new_cards:
+                    library += new_cards; json.dump(library, open(lib_path, "w"), indent=2, ensure_ascii=False)
+                    log_fn(f"[Parallel search] {len(new_cards)} cards verified by the adopted polish round")
+            else:
+                log_fn(f"[Polish] REJECTED {pol} (overall={verdict.get('overall')}, scores={verdict.get('scores')}); keeping {best_round}")
     if not args.search:
         log_fn(f"=== ARGUS v5.5 COMPLETE (no-search): BEST ROUND = {best_round}, VERIFIED SKILLS = {len(seeded_cards)}, VERIFIED CHECKS = {len(checks)} ===")
         return
