@@ -126,6 +126,7 @@ Open a new Codex session afterwards (skills are read at start-up). Only folders 
 | start from an empty library: Argus searches and verifies its own cards (what the paper measures) | default; no `--library` |
 | start with verified cards in round 0 | `--library examples/cases/<case>/skill_library/skills.json` |
 | start with cards, but each must re-earn its place in a gate | add `--seed-mode gate` |
+| reuse cards that were already searched and verified, with no web search at all: one round-0 build with the cards, no gates or merges (fastest) | add `--no-search` (with `--library`) |
 | do not export this run's new cards to Codex | `--no-codex-export` (overrides 2c for one run) |
 
 Every case's `reproduce.sh` offers both: `--live` (with the case's cards) and `--live-zero` (empty library).

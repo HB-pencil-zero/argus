@@ -1496,6 +1496,8 @@ def main():
                     help="seed skill library (skills.json), e.g. examples/cases/<case>/skill_library/skills.json. "
                          "Live run: its verified cards are copied into the experiment library (if that is still empty) "
                          "and handed to the zero-start round-0 student. Dry-run: the library to show.")
+    ap.add_argument("--search", action=argparse.BooleanOptionalAction, default=True,
+                    help="--no-search: no web search at all. Uses the --library cards (and the review checks saved next to them in checks/verified_checks.json, if any): one round-0 student build with those cards, then stop. No gates, merges or extra rounds. Fastest way to reuse a library that was already searched and verified.")
     ap.add_argument("--seed-mode", choices=("round0", "gate"), default="round0",
                     help="how --library cards are used in a live run. round0: all cards go into the zero-start round-0 "
                          "student's brief. gate: round 0 is a plain zero-start round and the library cards are the "
@@ -1561,7 +1563,17 @@ def main():
     if seeded_cards:
         log_fn(f"Seed skill library {args.library}: {len(seeded_cards)} verified cards -> "
                + ("round-0 gate candidates" if args.seed_mode == "gate" else "round 0 student"))
-    checks = run_check_first_search(task_text, exp_dir, log_fn)
+    if args.search:
+        checks = run_check_first_search(task_text, exp_dir, log_fn)
+    else:
+        if not seeded_cards:
+            log_fn("--no-search without --library: round 0 runs with no cards")
+        ck_dst = os.path.join(exp_dir, "library", "checks", "verified_checks.json")
+        ck_src = os.path.join(os.path.dirname(args.library), "checks", "verified_checks.json") if args.library else ""
+        if ck_src and os.path.exists(ck_src) and not os.path.exists(ck_dst):
+            os.makedirs(os.path.dirname(ck_dst), exist_ok=True); shutil.copy2(ck_src, ck_dst)
+        checks = json.load(open(ck_dst)) if os.path.exists(ck_dst) else []
+        log_fn(f"No-search mode: {len(seeded_cards)} library cards, {len(checks)} saved checks; no web search, gates or merges.")
 
     best_round = f"{args.exp}_r0"
     r0_dir = os.path.join(W, "rounds", best_round)
@@ -1576,7 +1588,10 @@ def main():
         _share_cache(args.seed_round, best_round, log_fn)   # also rewrites the seed's hard-coded TMPDIR paths
         log_fn(f"Seeded {best_round} from existing round {args.seed_round}.")
     elif not find_round_video(r0_dir):
-        run_fresh_round(best_round, args.task, seeded_cards if args.seed_mode == "round0" else [], gpu=args.gpu, minutes=args.r0_min, target_frames=target_frames, log_fn=log_fn)
+        run_fresh_round(best_round, args.task, seeded_cards if (args.seed_mode == "round0" or not args.search) else [], gpu=args.gpu, minutes=args.r0_min, target_frames=target_frames, log_fn=log_fn)
+    if not args.search:
+        log_fn(f"=== ARGUS v5.5 COMPLETE (no-search): BEST ROUND = {best_round}, VERIFIED SKILLS = {len(seeded_cards)}, VERIFIED CHECKS = {len(checks)} ===")
+        return
 
     force_next_mode = None
     for r in range(args.rounds):
