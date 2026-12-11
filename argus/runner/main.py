@@ -1503,8 +1503,8 @@ def dry_run(args, ready, why):
 
 
 SEARCH_WARNING = (
-    "NOTE: --mode search runs web searches while the student works (one task usually takes 50-60 min, a slow search can "
-    "push it past an hour). For the fastest run reuse verified cards with --mode cards --library <skills.json> (about 40 min).")
+    "NOTE: --mode search runs three web searches while the student works (15-min round 0 + three 8-min fix rounds; one task "
+    "usually takes 50-60 min, a slow search can push it past an hour). For the fastest run reuse verified cards with --mode cards --library <skills.json> (about 40 min).")
 
 
 def apply_mode(args, argv):
@@ -1516,10 +1516,13 @@ def apply_mode(args, argv):
     given = lambda flag: any(a == flag or a.startswith(flag + "=") for a in argv)
     args.search = False  # both fast modes use the no-search round structure
     args.parallel_search = args.mode == "search"
+    search = args.mode == "search"  # search: 15-min round 0 + three 8-min fix rounds, each overlapped with the next search
     if not given("--r0-min"):
-        args.r0_min = 20
+        args.r0_min = 15 if search else 20
     if not given("--polish-min"):
-        args.polish_min = 10
+        args.polish_min = 8 if search else 10
+    if not given("--polish-rounds"):
+        args.polish_rounds = 3 if search else 1
     if not args.library and not args.cards and not given("--retrieve-k"):
         args.retrieve_k = 4
     if args.mode == "search":
@@ -1575,6 +1578,8 @@ def main():
     ap.add_argument("--polish-min", type=int, default=0,
                     help="--no-search: after round 0, one teacher diagnosis + a short fix round of this many minutes; "
                          "kept only if the blind pair judge prefers it")
+    ap.add_argument("--polish-rounds", type=int, default=1,
+                    help="number of fix rounds after round 0 (--mode search: 3; with --parallel-search, search k+1 runs during fix round k)")
     ap.add_argument("--retrieve-k", type=int, default=0,
                     help="pick up to K verified cards from every earlier run's library on disk (one LLM selection call, no web); "
                          "they go to round 0 like --library cards")
@@ -1704,28 +1709,47 @@ def main():
         log_fn(f"Seeded {best_round} from existing round {args.seed_round}.")
     elif not find_round_video(r0_dir):
         run_fresh_round(best_round, args.task, seeded_cards if (args.seed_mode == "round0" or not args.search) else [], gpu=args.gpu, minutes=args.r0_min, target_frames=target_frames, log_fn=log_fn)
-    if not args.search and args.polish_min > 0 and fits(args.polish_min + STUDENT_GRACE + JUDGE_MIN, "polish round", log_fn):
-        diag = teacher_diagnose(best_round, task_text, checks, exp_dir, 0, log_fn)
-        if diag.get("solved") and diag.get("all_checks_passed") and diag.get("visual_quality_1_to_5", 0) >= 5:
-            log_fn(f"[Polish] {best_round} already 5/5; no polish round.")
-        else:
-            new_cards = []
-            if bg_thread is not None:
-                bg_thread.join(timeout=max(60.0, (time_left_min() - args.polish_min - STUDENT_GRACE) * 60.0))
-                new_cards = bg_search.get("cards") or []
-            pol = f"{args.exp}_r0_p1"
-            run_warm_round(best_round, pol, args.task, seeded_cards + new_cards, diag, args.gpu, args.polish_min, target_frames, log_fn)
+    if not args.search and args.polish_min > 0:
+        # Fix rounds: round k gets the cards of search k (search 1 = the parallel search during round 0); with
+        # --parallel-search, search k+1 runs WHILE fix round k works, targeted at the diagnosis before round k.
+        # Cards join the library only when the round that used them is adopted by the blind pair judge.
+        cards_next = []
+        if bg_thread is not None:
+            bg_thread.join(timeout=max(60.0, (time_left_min() - args.polish_min - STUDENT_GRACE) * 60.0))
+            cards_next = bg_search.get("cards") or []
+        for k in range(1, max(1, args.polish_rounds) + 1):
+            if not fits(args.polish_min + STUDENT_GRACE + JUDGE_MIN, f"fix round {k}", log_fn):
+                break
+            diag = teacher_diagnose(best_round, task_text, checks, exp_dir, k - 1, log_fn)
+            if diag.get("solved") and diag.get("all_checks_passed") and diag.get("visual_quality_1_to_5", 0) >= 5:
+                log_fn(f"[Fix {k}] {best_round} already 5/5; stop.")
+                break
+            nxt, th = {}, None
+            if args.parallel_search and k < args.polish_rounds:
+                def _next_search(d=diag, k=k, used=tuple(c["name"] for c in seeded_cards + library + cards_next)):
+                    t0 = time.time()
+                    try:
+                        nxt["cards"] = search_mixed_sources_for_failures(task_text, d, exp_dir, k, log_fn, existing_skill_names=list(used))
+                    except Exception as e:
+                        log_fn(f"[Search {k + 1}] failed: {e!r}"); nxt["cards"] = []
+                    log_fn(f"[Search {k + 1}] {len(nxt['cards'])} cards in {(time.time() - t0) / 60:.1f} min (ran during fix round {k})")
+                th = threading.Thread(target=_next_search, daemon=True); th.start()
+            pol = f"{args.exp}_r0_p{k}"
+            run_warm_round(best_round, pol, args.task, seeded_cards + cards_next, diag, args.gpu, args.polish_min, target_frames, log_fn)
             fix = "; ".join(f.get("symptom", "")[:160] for f in diag.get("failures", [])[:3])
-            verdict = pair_judge_noref(task_text, checks, best_round, pol, os.path.join(exp_dir, "polish_cmp"),
+            verdict = pair_judge_noref(task_text, checks, best_round, pol, os.path.join(exp_dir, f"polish{k}_cmp"),
                                        target_fix=fix, preserved_strengths=diag.get("preserved_strengths", []))
             if _should_adopt(verdict):
-                log_fn(f"[Polish] ACCEPTED {pol} over {best_round} (overall={verdict.get('overall')}, scores={verdict.get('scores')})")
+                log_fn(f"[Fix {k}] ACCEPTED {pol} over {best_round} (overall={verdict.get('overall')}, scores={verdict.get('scores')}); "
+                       f"{len(cards_next)} searched cards verified")
                 best_round = pol
-                if new_cards:
-                    library += new_cards; json.dump(library, open(lib_path, "w"), indent=2, ensure_ascii=False)
-                    log_fn(f"[Parallel search] {len(new_cards)} cards verified by the adopted polish round")
+                if cards_next:
+                    library += cards_next; json.dump(library, open(lib_path, "w"), indent=2, ensure_ascii=False)
             else:
-                log_fn(f"[Polish] REJECTED {pol} (overall={verdict.get('overall')}, scores={verdict.get('scores')}); keeping {best_round}")
+                log_fn(f"[Fix {k}] REJECTED {pol} (overall={verdict.get('overall')}, scores={verdict.get('scores')}); keeping {best_round}")
+            if th is not None:
+                th.join(timeout=max(30.0, (time_left_min() - args.polish_min - STUDENT_GRACE) * 60.0))
+            cards_next = nxt.get("cards") or []
     if not args.search:
         log_fn(f"=== ARGUS v5.5 COMPLETE (no-search): BEST ROUND = {best_round}, VERIFIED SKILLS = {len(seeded_cards)}, VERIFIED CHECKS = {len(checks)} ===")
         return

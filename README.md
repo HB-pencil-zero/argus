@@ -126,7 +126,7 @@ Open a new Codex session afterwards (skills are read at start-up). Only folders 
 | mode | what happens | time per task |
 |---|---|---|
 | `--mode cards` | uses verified cards directly, **no web search**: round 0 (20 min) builds the shot with the cards, one teacher diagnosis + a 10-min fix round, kept only if the blind pair judge prefers it, then one final-quality render | about 40 min |
-| `--mode search` (default) | the same rounds, plus web card searches that run **while the student works** (from the task text during round 0; the found cards go into the fix round and join the library only if that round is adopted) | usually 50-60 min, **a slow search can push it past an hour** |
+| `--mode search` (default) | a 15-min round 0 and three 8-min fix rounds; three web card searches run **while the student works** (search 1 from the task text during round 0, search k+1 during fix round k, targeted at its diagnosis); fix round k uses the cards of search k, and cards join the library only if the round that used them is adopted | usually 50-60 min, **a slow search can push it past an hour** |
 
 Which cards round 0 gets, in both modes:
 
@@ -136,7 +136,7 @@ Which cards round 0 gets, in both modes:
 | extra card files, e.g. a recipe card measured from an accepted scene (`blender -b <round>/out/scene.blend -P scripts/recipe_card.py -- recipe.json <task>`) | `--cards recipe.json [more.json ...]` |
 | no library given: transferable cards picked from every earlier verified library (one LLM call, no web) | automatic (`--retrieve-k 4`; `--retrieve-exclude <shot>` for leave-one-out) |
 
-Round lengths can still be set with `--r0-min` and `--polish-min`. `--no-codex-export` stops exporting this run's new cards to Codex (overrides 2c for one run).
+Round lengths and counts can still be set with `--r0-min`, `--polish-min` and `--polish-rounds`. `--no-codex-export` stops exporting this run's new cards to Codex (overrides 2c for one run).
 
 Every case's `reproduce.sh` offers both: `--live` (with the case's cards) and `--live-zero` (empty library).
 
