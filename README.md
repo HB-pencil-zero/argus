@@ -34,8 +34,10 @@ python -m argus.config                                      # check paths
 python scripts/smoke_relay.py gpt                           # one tiny call
 python -m argus --exp demo_vase --task tasks/vase_shatter.md --backend gpt --dry-run
 bash scripts/install_codex.sh                               # optional, see Options: cards and/or the argus skill in your own Codex
-python -m argus --exp vase1 --task tasks/vase_shatter.md --backend gpt --gpu 0 \
-    --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish --rounds 2 --r0-min 48 --gate-min 45 --improve-min 45
+# two ways to run (see "3. When you run Argus"):
+python -m argus --mode cards  --exp vase1 --task tasks/vase_shatter.md --backend gpt --gpu 0 \
+    --library examples/skill_library/argus_v64_vase_shatter/skills.json     # verified cards, no web search, ~40 min
+python -m argus --mode search --exp vase2 --task tasks/vase_shatter.md --backend gpt --gpu 0   # default; may take long
 ```
 
 Results: `workspace/argus_auto_runs/<exp>/argus.log` (what the teacher saw and decided), `.../library/skills.json`
@@ -119,14 +121,22 @@ Open a new Codex session afterwards (skills are read at start-up). Only folders 
 `.argus_skill.json`) are ever overwritten or removed; your own skills are left alone. Tested 2026-12-01 with Codex CLI
 0.153: a new session listed the skills and chose `argus-leak-proof-flip-setup-for-a-basin` for a leaking sink.
 
-**3. When you run Argus: start with or without cards.**
+**3. When you run Argus: use cards directly, or search.** There are two modes:
 
-| choice | how |
+| mode | what happens | time per task |
+|---|---|---|
+| `--mode cards` | uses verified cards directly, **no web search**: round 0 (20 min) builds the shot with the cards, one teacher diagnosis + a 10-min fix round, kept only if the blind pair judge prefers it, then one final-quality render | about 40 min |
+| `--mode search` (default) | the same rounds, plus web card searches that run **while the student works** (from the task text during round 0; the found cards go into the fix round and join the library only if that round is adopted) | usually 50-60 min, **a slow search can push it past an hour** |
+
+Which cards round 0 gets, in both modes:
+
+| cards | how |
 |---|---|
-| start from an empty library: Argus searches and verifies its own cards (what the paper measures) | default; no `--library` |
-| start with verified cards in round 0 | `--library examples/cases/<case>/skill_library/skills.json` |
-| start with cards, but each must re-earn its place in a gate | add `--seed-mode gate` |
-| do not export this run's new cards to Codex | `--no-codex-export` (overrides 2c for one run) |
+| a verified library of this (or a similar) shot | `--library examples/cases/<case>/skill_library/skills.json` |
+| extra card files, e.g. a recipe card measured from an accepted scene (`blender -b <round>/out/scene.blend -P scripts/recipe_card.py -- recipe.json <task>`) | `--cards recipe.json [more.json ...]` |
+| no library given: transferable cards picked from every earlier verified library (one LLM call, no web) | automatic (`--retrieve-k 4`; `--retrieve-exclude <shot>` for leave-one-out) |
+
+Round lengths can still be set with `--r0-min` and `--polish-min`. `--no-codex-export` stops exporting this run's new cards to Codex (overrides 2c for one run).
 
 Every case's `reproduce.sh` offers both: `--live` (with the case's cards) and `--live-zero` (empty library).
 
@@ -197,16 +207,14 @@ Check the endpoint with one tiny call (a few tokens):
 python scripts/smoke_relay.py astra_sub500
 ```
 
-Live run on one GPU. It takes hours and needs Blender + GPU + relay:
+Live run on one GPU (needs Blender + GPU + relay):
 
 ```bash
-python -m argus --exp vase_demo --task tasks/vase_shatter.md --backend astra_sub500 --gpu 0 \
-    --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish --rounds 2 --r0-min 48 --gate-min 45 --improve-min 45
-# optional: --seed-round <existing round under $ARGUS_WORKSPACE/rounds> to start from an earlier delivery
-# optional: --library <skills.json> hands an existing verified skill library (e.g. examples/cases/<case>/skill_library)
-#           to the zero-start round-0 student and starts the experiment library from it
-# optional: --seed-mode gate   tests those library cards as round-0 gates on a plain round 0 instead (better for
-#           heavy liquid shots, where many cards at once overload round 0)
+python -m argus --mode cards --exp vase_demo --task tasks/vase_shatter.md --backend astra_sub500 --gpu 0 \
+    --library examples/skill_library/argus_v64_vase_shatter/skills.json      # ~40 min, no web search
+python -m argus --exp vase_search --task tasks/vase_shatter.md --backend astra_sub500 --gpu 0   # --mode search, may take long
+# optional: --cards recipe.json      extra card files (e.g. scripts/recipe_card.py output)
+# optional: --r0-min / --polish-min  round lengths (default 20 / 10)
 ```
 
 To score an existing delivery with the frozen rubric library: `python -m argus --rubric-only <round> [--offline]`
