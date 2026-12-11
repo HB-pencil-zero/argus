@@ -1502,11 +1502,42 @@ def dry_run(args, ready, why):
     say(f"DRY RUN COMPLETE -> {out}")
 
 
+SEARCH_WARNING = (
+    "NOTE: --mode search runs web searches while the student works (one task usually takes 50-60 min, a slow search can "
+    "push it past an hour). For the fastest run reuse verified cards with --mode cards --library <skills.json> (about 40 min).")
+
+
+def apply_mode(args, argv):
+    """Two ways to run (12-11):
+    cards  - use verified cards directly, no web search: round 0 with the --library / --cards cards (or --retrieve-k
+             cards picked from earlier libraries), one short fix round kept only if the pair judge prefers it.
+    search - (default) the same rounds, plus web searches that run WHILE the student works: one from the task text during
+             round 0, its cards go into the fix round. Slower and less predictable; see SEARCH_WARNING."""
+    given = lambda flag: any(a == flag or a.startswith(flag + "=") for a in argv)
+    args.search = False  # both fast modes use the no-search round structure
+    args.parallel_search = args.mode == "search"
+    if not given("--r0-min"):
+        args.r0_min = 20
+    if not given("--polish-min"):
+        args.polish_min = 10
+    if not args.library and not args.cards and not given("--retrieve-k"):
+        args.retrieve_k = 4
+    if args.mode == "search":
+        print(SEARCH_WARNING, flush=True)
+
+
 def main():
     global ACTIVE_BACKEND
     ap = argparse.ArgumentParser()
     ap.add_argument("--exp")
     ap.add_argument("--task")
+    ap.add_argument("--mode", choices=("cards", "search"), default="search",
+                    help="cards: use verified cards directly, no web search (fastest, ~40 min). "
+                         "search (default): same rounds plus web searches that run while the student works; may take "
+                         "long (usually 50-60 min, can exceed an hour).")
+    ap.add_argument("--cards", nargs="*", default=[],
+                    help="extra card files (JSON lists) added to round 0 next to --library, e.g. a recipe card of an "
+                         "accepted scene made by scripts/recipe_card.py")
     ap.add_argument('--rubric-only', metavar='ROUND', help='score delivered frames using the frozen rubric library; never render')
     ap.add_argument('--offline', action='store_true', help='rubric-only: require cached VLM decisions')
     ap.add_argument("--backend", choices=list(BACKENDS.keys()), default="astra_sub500")
@@ -1559,6 +1590,7 @@ def main():
                          "cards - the way the cards were verified originally. Use gate for heavy liquid shots, where "
                          "several cards at once overload a 48-min round 0 (C11 11-29: red_wine_pour timed out, static pour).")
     args = ap.parse_args()
+    apply_mode(args, sys.argv[1:])
     global GATE_GPUS
     GATE_GPUS = [int(x) for x in args.gate_gpus.split(",") if x.strip() != ""]
     ACTIVE_BACKEND = BACKENDS[args.backend]
@@ -1611,9 +1643,16 @@ def main():
             json.dump(library, open(lib_path, "w"), indent=2, ensure_ascii=False)
             open(os.path.join(exp_dir, "library", "verified_library.md"), "w").write("\n".join(format_card_md(c) for c in library))
             codex_skills.maybe_export(library, args.exp, log_fn)
+    for cf in args.cards:  # extra card files, e.g. a recipe card measured from an accepted scene
+        extra = json.load(open(cf))
+        extra = [extra] if isinstance(extra, dict) else extra
+        names = {c["name"] for c in seeded_cards}
+        seeded_cards += [c for c in extra if c.get("name") not in names]
     rejected_history = []
 
-    log_fn(f"=== ARGUS v5 START: exp={args.exp}, wall_min={args.wall_min or 'none'}, backend={args.backend} ({ACTIVE_BACKEND['model']}), gpu={args.gpu}, gate_parallel={args.gate_parallel}, zero_start={not bool(args.seed_round)}, chain_gates={args.chain_gates}, warm_start={args.warm_start}, pareto_polish={args.pareto_polish}, rounds={args.rounds}, target_frames={target_frames} ===")
+    if args.mode == "search":
+        log_fn(SEARCH_WARNING)
+    log_fn(f"=== ARGUS v5 START: mode={args.mode}, exp={args.exp}, wall_min={args.wall_min or 'none'}, backend={args.backend} ({ACTIVE_BACKEND['model']}), gpu={args.gpu}, gate_parallel={args.gate_parallel}, zero_start={not bool(args.seed_round)}, chain_gates={args.chain_gates}, warm_start={args.warm_start}, pareto_polish={args.pareto_polish}, rounds={args.rounds}, target_frames={target_frames} ===")
     if seeded_cards:
         log_fn(f"Seed skill library {args.library}: {len(seeded_cards)} verified cards -> "
                + ("round-0 gate candidates" if args.seed_mode == "gate" else "round 0 student"))
