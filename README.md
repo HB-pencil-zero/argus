@@ -90,7 +90,21 @@ bash examples/cases/vase_shatter/reproduce.sh --live
 
 Watch the initial render at `$ARGUS_WORKSPACE/rounds/case_vase_shatter_r0/out/video.mp4`. The log at `$ARGUS_WORKSPACE/argus_auto_runs/case_vase_shatter/argus.log` identifies the best round.
 
-**More experiments** · See the [experiment guide](docs/testing.md#blender-experiments) for all 11 Blender tasks, including [runs with and without skill cards](docs/testing.md#compare-starting-libraries). Browse [eight recorded comparisons](docs/cases.md) or view the [paper's benchmark results](https://hb-pencil-zero.github.io/argus-page/#results).
+## Start from an empty skill library
+
+Run the same vase task with no skill cards in the initial brief. After the first render, Argus diagnoses failures, searches for repairs and saves the cards that pass verification.
+
+```bash
+bash examples/cases/vase_shatter/reproduce.sh --live-zero
+```
+
+Compare `$ARGUS_WORKSPACE/rounds/case_vase_shatter_zero_r0/out/video.mp4` with the first render above. Both runs can learn new cards after round zero. For a fresh repeat, set `ARGUS_EXP` to a new experiment name.
+
+## Reproduce More Experiments
+
+**[Run all 11 Blender tasks](docs/testing.md#blender-experiments)** · **[Compare starting libraries](docs/testing.md#compare-starting-libraries)**
+
+Browse [eight recorded comparisons](docs/cases.md) or view the [paper's benchmark results](https://hb-pencil-zero.github.io/argus-page/#results).
 
 ## Explore the implementation
 
