@@ -630,6 +630,11 @@ def main(argv=None):
     config.export_env()
     client.ACTIVE_BACKEND = BACKENDS[args.backend]
     ready, why = config.backend_ready(client.ACTIVE_BACKEND, BACKENDS)
+    if args.live:
+        if not ready:
+            raise SystemExit(f"Cannot start --live with {args.backend}: {why}. See docs/setup.md")
+        if not shutil.which(config.BLENDER):
+            raise SystemExit(f"Blender executable not found: {config.BLENDER}. Set ARGUS_BLENDER.")
     if not ready and not args.dry_run and not (args.rubric_only and args.offline):
         print(
             f"[argus] backend '{args.backend}' is not usable: {why}. Falling back to --dry-run "

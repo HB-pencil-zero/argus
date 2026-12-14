@@ -67,6 +67,16 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(preview, (self.root / "rounds/demo_r0/TASK.md").read_text())
         return preview, judge, launch
 
+    def test_explicit_live_run_cannot_fall_back_to_preview(self):
+        args = ["--live", "--task", str(self.task), "--exp", "demo"]
+        with patch.object(config, "backend_ready", return_value=(False, "missing credential")):
+            with self.assertRaisesRegex(SystemExit, "missing credential"):
+                runner.main(args)
+        with patch.object(config, "backend_ready", return_value=(True, "ok")), patch.object(config, "BLENDER", str(self.root / "missing")):
+            with self.assertRaisesRegex(SystemExit, "Blender executable not found"):
+                runner.main(args)
+        self.assertFalse(self.exp.exists())
+
     def test_round_zero_seeds(self):
         preview, judge, launch = self.simulate("round0")
         self.assertIn("## card: impact", preview)

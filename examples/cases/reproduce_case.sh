@@ -32,9 +32,9 @@ ARGS=(--task "$REPO/tasks/$TASK" --backend "${ARGUS_BACKEND:-astra_sub500}" --gp
 cd "$REPO"
 case "${1:-}" in
   ""|--dry-run) exec "$PY" -m argus --exp "$EXP" "${ARGS[@]}" --library "$HERE/skill_library/skills.json" --dry-run ;;
-  --live)       exec "$PY" -u -m argus.runner.main --exp "$EXP" "${ARGS[@]}" --library "$HERE/skill_library/skills.json" ;;
+  --live)       exec "$PY" -u -m argus.runner.main --live --exp "$EXP" "${ARGS[@]}" --library "$HERE/skill_library/skills.json" ;;
   --dry-run-zero) exec "$PY" -m argus --exp "${EXP}_zero" "${ARGS[@]}" --dry-run ;;
-  --live-zero)  exec "$PY" -u -m argus.runner.main --exp "${EXP}_zero" "${ARGS[@]}" ;;
+  --live-zero)  exec "$PY" -u -m argus.runner.main --live --exp "${EXP}_zero" "${ARGS[@]}" ;;
   --scene)
     D=${2:?usage: reproduce.sh --scene <empty dir> [fresh|original]}; SRC=${3:-${BEST:-original}}; mkdir -p "$D"
     cp -R "$HERE/$SRC/scene/." "$D/"

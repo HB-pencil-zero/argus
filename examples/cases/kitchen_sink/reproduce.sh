@@ -24,9 +24,9 @@ cd "$REPO"
 case "${1:-}" in
   ""|--dry-run) exec "$PY" -m argus --exp "${ARGUS_EXP:-case_kitchen_sink}" "${ARGS[@]}" \
                   --library "$HERE/skill_library/skills.json" --dry-run ;;
-  --live)       exec "$PY" -u -m argus.runner.main --exp "${ARGUS_EXP:-case_kitchen_sink}" "${ARGS[@]}" \
+  --live)       exec "$PY" -u -m argus.runner.main --live --exp "${ARGUS_EXP:-case_kitchen_sink}" "${ARGS[@]}" \
                   --library "$HERE/skill_library/skills.json" ;;
-  --live-zero)  exec "$PY" -u -m argus.runner.main --exp "${ARGUS_EXP:-case_kitchen_sink_zero}" "${ARGS[@]}" ;;
+  --live-zero)  exec "$PY" -u -m argus.runner.main --live --exp "${ARGUS_EXP:-case_kitchen_sink_zero}" "${ARGS[@]}" ;;
   --render)
     R=${2:-r2}; D=${3:-$ARGUS_WORKSPACE/rounds/kitchen_sink_${R}_render}
     [ -f "$HERE/rounds/$R/make_scene.py" ] || { echo "no round $R (use r0, r1 or r2)" >&2; exit 2; }

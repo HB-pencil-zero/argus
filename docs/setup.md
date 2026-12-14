@@ -1,6 +1,6 @@
 # Run an experiment
 
-For a CPU-only preview, start with the [offline example](../README.md#try-argus-offline).
+Use this setup for [live experiments with skill cards](testing.md#compare-starting-libraries).
 
 ## Live setup
 
@@ -8,7 +8,7 @@ For a CPU-only preview, start with the [offline example](../README.md#try-argus-
 untested), Blender 4.5.x, ffmpeg, Python >= 3.9, Node.js >= 18 (for the Codex CLI students), and an OpenAI-compatible
 endpoint whose model supports the Responses API with the `web_search` tool (search depends on it). One task with 2
 rounds takes about 2.5-4 hours on one GPU and, in our runs with `gpt-6.1-sol`, roughly US$20-40 of model calls.
-A dry run needs none of this (only Python + the pip packages).
+Choose a model supported by your endpoint. The student uses Responses and the teacher uses Chat Completions with image inputs.
 
 ```bash
 git clone git@github.com:HB-pencil-zero/argus.git
@@ -21,13 +21,22 @@ bash scripts/setup_workspace.sh      # workspace, student config, Codex CLI, sin
 #   slow npm (e.g. in mainland China):  npm_config_registry=https://registry.npmmirror.com bash scripts/setup_workspace.sh ...
 set -a; . workspace/argus.env; set +a                      # every new shell
 python -m argus.config                                      # check paths
-python scripts/smoke_relay.py gpt                           # one tiny call
+python3 tests/blender_smoke.py                              # eight frames on CPU
+python3 scripts/smoke_relay.py gpt                          # one paid call
 ```
+
+## First experiment
+
+```bash
+bash examples/cases/vase_shatter/reproduce.sh --live
+```
+
+Look for `case_vase_shatter_r0/out/video.mp4` under `$ARGUS_WORKSPACE/rounds`. See [experiments and tests](testing.md) for the comparison run, evidence files and other scenes.
 
 ## Configure
 
 All machine-specific settings are environment variables (see `argus/config.py`). Run `python -m argus.config` to
-print the effective values. Copy `configs/argus.env.example` to `configs/local.env` (git-ignored), edit it, and load
+print the effective values. For manual configuration instead of the generated workspace file, copy `configs/argus.env.example` to `configs/local.env` (git-ignored), edit it, and load
 it with `set -a; . configs/local.env; set +a`.
 
 | Variable | Default | Meaning |
@@ -54,51 +63,9 @@ it with `set -a; . configs/local.env; set +a`.
 `$ARGUS_WORKSPACE/<codex_home>/key.env`; this is the same file the Codex CLI student sources. Backends
 `deepseek`/`qwen4`/`glm` read a one-line file in `$ARGUS_KEY_DIR`. Per-backend overrides are `ARGUS_KEY_ASTRA_SUB500`,
 `ARGUS_KEY_SOL_SUB2`, `ARGUS_KEY_ASTRA_SUB2`, `ARGUS_KEY_ASTRA`, `ARGUS_KEY_DEEPSEEK`, `ARGUS_KEY_QWEN4` and `ARGUS_KEY_GLM`. If the selected
-backend has no endpoint or no credential, the runner automatically switches to `--dry-run`.
+backend has no endpoint or credential, explicit `--live` runs exit with an error. The CLI defaults to a preview in that situation when neither mode flag is set.
 
 Backends (`--backend`): `gpt` = `astra_sub500` (default, `$ARGUS_MODEL`, default `gpt-6.1-sol`), `sol_sub2` (`gpt-6.1-sol`), `astra_sub2` / `astra` (`gpt-6-astra`), all with
 Codex CLI students; `deepseek`, `qwen4`, `glm` with the built-in python tool-calling students in `argus/students/python/`.
 
-## Run one example task
-
-Dry run. It needs no relay and no GPU, and makes no model calls. It walks through the whole experiment: config, task,
-target frame count, frozen rubric library with veto/advisory status, the skill library plus the offline Blender API
-check, the round-0 `TASK.md` the student would get, one gate card per candidate, and the exact student/gate commands:
-
-```bash
-export ARGUS_WORKSPACE=$PWD/workspace
-python -m argus --exp demo_vase --task tasks/vase_shatter.md --backend astra_sub500 --gate-parallel 2 \
-    --library examples/skill_library/argus_v64_vase_shatter/skills.json --dry-run
-# -> workspace/argus_auto_runs/demo_vase/dry_run/{TASK_r0.md, card_0.md, card_1.md}
-```
-
-Check the endpoint with one tiny call (a few tokens):
-
-```bash
-python scripts/smoke_relay.py astra_sub500
-```
-
-Live run on one GPU. It takes hours and needs Blender + GPU + relay:
-
-```bash
-python -m argus --exp vase_demo --task tasks/vase_shatter.md --backend astra_sub500 --gpu 0 \
-    --gate-parallel 2 --no-chain-gates --warm-start --pareto-polish --rounds 2 --r0-min 48 --gate-min 45 --improve-min 45
-# optional: --seed-round <existing round under $ARGUS_WORKSPACE/rounds> to start from an earlier delivery
-# optional: --library <skills.json> hands an existing verified skill library (e.g. examples/cases/<case>/skill_library)
-#           to the zero-start round-0 student and starts the experiment library from it
-# optional: --seed-mode gate   tests those library cards as round-0 gates on a plain round 0 instead (better for
-#           heavy liquid shots, where many cards at once overload round 0)
-```
-
-To score an existing delivery with the frozen rubric library: `python -m argus --rubric-only <round> [--offline]`
-(`--offline` only uses cached VLM decisions). `scripts/zenith/run_zenith_4gpu.sh` is the job script for a 4-GPU node
-(one experiment per GPU, with pre-flight checks).
-
-Logs: `$ARGUS_WORKSPACE/argus_auto_runs/<exp>/argus.log`; the search trace for each round is in
-`search_r*/agentic_search_trace.json`; the video for each round is in `$ARGUS_WORKSPACE/rounds/<round>/out/video.mp4`.
-Watch the whole video frame by frame before trusting a verdict. Screenshots miss defects such as a pour that is
-transparent until it reaches the glass.
-
-## Additional checks
-
-Run `python3 -m compileall -q argus scripts tests` to check syntax. The optional `python3 tests/search_e2e.py` calls the configured provider and incurs model charges.
+Use `--seed-round ROUND` to clone a previous delivery. The [four-GPU launcher](../scripts/zenith/run_zenith_4gpu.sh) accepts one run per GPU with a shared workspace.

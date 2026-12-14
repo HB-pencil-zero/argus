@@ -14,6 +14,6 @@ print(f"backend={name} model={client.ACTIVE_BACKEND['model']} ready={ok} ({why})
 if not ok:
     sys.exit(2)
 t = time.time()
-reply = client.llm_call("Reply with exactly the word OK.", max_tokens=16)
+reply = client.llm_call("Reply with exactly the word OK.", max_tokens=128)
 print(f"reply={reply.strip()[:40]!r} in {time.time() - t:.1f}s")
-sys.exit(0 if reply.strip() else 1)
+sys.exit(0 if reply.strip().upper() == "OK" else 1)

@@ -13,4 +13,4 @@ Each [case directory](../examples/cases/) includes a task, skill cards, scripts 
 | [red_wine_pour](../examples/cases/red_wine_pour/) | small glass far away, orange room → hero-scale glass, backlit ruby stream, cellar depth | **original** `r0_g0` | [video](../examples/cases/red_wine_pour/media/original_run_r0_vs_best.mp4) |
 | [campfire_push](../examples/cases/campfire_push/) | one soft flame cone on a neat log pile, blocky stone ring, flat floor → separate flame tongues, smoke column, embers, mossy scanned hearth, layered blue forest | **original** `r1_m1` | [video](../examples/cases/campfire_push/media/original_run_r0_vs_best.mp4) |
 
-Run a case's `reproduce.sh` from its directory for an offline preview. Read its README before launching a GPU run with `--live`.
+[Run any case with its skill library or start from zero](testing.md#case-library). The guide also covers rebuilding archived scenes without a new teacher run.

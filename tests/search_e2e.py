@@ -15,9 +15,13 @@ fails = [{"id": "F1", "symptom": "The cola pouring from the bottle is colourless
          {"id": "F2", "symptom": "The pour ends at ~2.5 s; the remaining 7 s are a static full glass.", "frames": "f060-f239"}]
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(str(config.WORKSPACE), "search_test_cola")
 cards = A.run_agentic_search(task_text=task, failures=fails, search_mode="method", api_base=config.require_base(config.RELAY_BASE),
-                             api_key=key, model="gpt-6.1-sol", max_tokens=16000, out_dir=out, log_fn=print, max_turns=12, visual_quality=3)
+                             api_key=key, model=config.backends()["gpt"]["model"], max_tokens=16000, out_dir=out, log_fn=print, max_turns=12, visual_quality=3)
 t = json.load(open(out + "/agentic_search_trace.json"))
 print("READ:", t["read_urls"]); print("JUNK:", t["junk_visited"])
+if not t["read_urls"] or not cards:
+    raise SystemExit(f"Search returned no pages or no audited cards. Inspect {out}/agentic_search_trace.json")
 for c in cards:
     print("\nCARD", c["name"], "| sources", c["sources"])
-    for ev in c["evidence"]: print("   EV", ev.get("layer"), ev["url"][:80], "|", ev["quote"][:140])
+    for step in c.get("step_evidence", []):
+        for ev in step.get("quotes", []):
+            print("   EV", step["step"], ev["url"][:80], "|", ev["quote"][:140])

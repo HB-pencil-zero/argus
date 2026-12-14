@@ -23,8 +23,8 @@ ARGS=(--task "$REPO/tasks/snowfall_at_dusk.md" --backend "${ARGUS_BACKEND:-gpt}"
 cd "$REPO"
 case "${1:-}" in
   ""|--dry-run) exec "$PYB" -m argus --exp "${ARGUS_EXP:-case_snowfall_at_dusk}" "${ARGS[@]}" --library "$HERE/skill_library/skills.json" --dry-run ;;
-  --live)       exec "$PYB" -u -m argus.runner.main --exp "${ARGUS_EXP:-case_snowfall_at_dusk}" "${ARGS[@]}" --library "$HERE/skill_library/skills.json" ;;
-  --live-zero)  exec "$PYB" -u -m argus.runner.main --exp "${ARGUS_EXP:-case_snowfall_at_dusk_zero}" "${ARGS[@]}" ;;
+  --live)       exec "$PYB" -u -m argus.runner.main --live --exp "${ARGUS_EXP:-case_snowfall_at_dusk}" "${ARGS[@]}" --library "$HERE/skill_library/skills.json" ;;
+  --live-zero)  exec "$PYB" -u -m argus.runner.main --live --exp "${ARGUS_EXP:-case_snowfall_at_dusk_zero}" "${ARGS[@]}" ;;
   --render|--scene)
     R=${2:-dusk_gpt_r1}; D=${3:-$ARGUS_WORKSPACE/rounds/snowfall_at_dusk_${R}_render}
     if [ "$1" = --scene ]; then CMD="true"; else

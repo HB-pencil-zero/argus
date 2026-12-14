@@ -29,21 +29,35 @@
   <a href="https://hb-pencil-zero.github.io/argus-page/#explore">All 28 panoramas</a>
 </p>
 
-## Try Argus offline
+## Run Argus with skill cards
 
-Run these commands from the repository root with Python 3.9 or later. The preview needs no GPU, Blender installation or API key.
+Start with [Vase shatter](examples/cases/vase_shatter/). The agent receives [four verified cards](examples/cases/vase_shatter/skill_library/skills.json) covering fracture, the stone floor, camera motion and gallery layout. It builds the scene in Blender, renders a ten-second shot and tests repairs proposed by the teacher.
+
+Complete the [live setup](docs/setup.md) first. Both runs use an NVIDIA GPU, Blender 4.5 and paid model calls. Run each command separately from the repository root.
+
+**With skill cards**
 
 ```bash
-python3 -m pip install -r requirements.txt
-python3 -m argus --exp demo_vase --task tasks/vase_shatter.md --backend gpt \
-    --library examples/skill_library/argus_v64_vase_shatter/skills.json --dry-run
+bash examples/cases/vase_shatter/reproduce.sh --live
 ```
 
-Open `workspace/argus_auto_runs/demo_vase/dry_run/TASK_r0.md` to inspect the student's brief. Add `--seed-mode gate` to keep the brief unchanged and preview a separate test for each repair in the first batch.
+**Same task, empty starting library**
 
-## Configure
+```bash
+bash examples/cases/vase_shatter/reproduce.sh --live-zero
+```
 
-The [setup guide](docs/setup.md#configure) covers model endpoints, credentials and Blender. Run `python3 -m argus.config` to inspect the active paths.
+Compare the initial impact in `$ARGUS_WORKSPACE/rounds/{case_vase_shatter,case_vase_shatter_zero}_r0/out/video.mp4`. Both runs can learn new cards after that first render. The [experiment guide](docs/testing.md#compare-starting-libraries) also shows how to test each card on a copy of the same scene.
+
+## Experiments and tests
+
+| Goal | Start here |
+| --- | --- |
+| Reproduce a scene | [Eight cases with skill libraries and comparison videos](docs/testing.md#case-library) |
+| Test an installation | [Render in Blender](docs/testing.md#blender-render) · [Check the model endpoint](docs/testing.md#model-access) |
+| Inspect knowledge search | [Trace a proposed repair to its sources](docs/testing.md#knowledge-search) |
+| Evaluate existing renders | [Diagnose and compare](docs/testing.md#visual-review) · [Replay a key event](docs/testing.md#video-replay) · [Score a round](docs/testing.md#rubric-scoring) |
+| Check a code change | [Developer tests](docs/testing.md#developer-tests) |
 
 ## Explore the implementation
 
@@ -53,14 +67,6 @@ The [setup guide](docs/setup.md#configure) covers model endpoints, credentials a
 | [Follow one round](docs/method.md) | [Runner](argus/runner/main.py) · [Knowledge search](argus/search/agentic_search.py) · [Review](argus/runner/review.py) |
 | [Reuse verified skills](docs/skills.md) | [Skill library](argus/runner/cards.py) · [Codex integration](argus/integrations/codex/skills.py) |
 | [Inspect eight recorded cases](docs/cases.md) | [Tasks](tasks/) · [Run archives](examples/cases/) |
-
-## Offline tests
-
-```bash
-python3 -m unittest discover -s tests -v
-python3 tests/t_audit.py
-python3 tests/codex_skills_check.py
-```
 
 ## Citation
 

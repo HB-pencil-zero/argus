@@ -64,12 +64,14 @@ def parse_args(argv=None):
         help="wall-clock budget of the whole run in minutes (0 = none). Gates, Pareto polishes, merges and extra "
         "rounds are only launched when their student budget + judging still fits.",
     )
-    ap.add_argument(
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--live", action="store_true", help="Require a configured backend and Blender. Fail instead of previewing.")
+    mode.add_argument(
         "--dry-run",
         action="store_true",
         help="no model calls, no students/renders: resolve config, load task + rubric/skill libraries, "
         "write the TASK.md / gate cards that would be handed to students, print the commands. "
-        "Enabled automatically when the chosen backend has no endpoint/credential.",
+        "Automatic when credentials are missing unless --live is set.",
     )
     ap.add_argument(
         "--no-codex-export",
@@ -90,6 +92,8 @@ def parse_args(argv=None):
         help="Give verified skills to the initial student or test each one on the unmodified first render.",
     )
     args = ap.parse_args(argv)
+    if args.rubric_only and (args.live or args.dry_run):
+        ap.error("--rubric-only uses --offline for cached results and cannot be combined with --live or --dry-run")
     if not args.rubric_only and not (args.exp and args.task):
         ap.error("--exp and --task are required unless --rubric-only is used")
     try:
