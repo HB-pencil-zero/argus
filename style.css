@@ -198,7 +198,9 @@ details p{margin-top:15px}
 .pano-title small{color:white;border:1px solid #fffa;border-radius:3px;padding:2px 5px}
 #pano-message{position:absolute;left:50%;top:65%;transform:translate(-50%,-50%);text-shadow:0 0 4px #000;font-size:14px}
 #pano-controls{position:absolute;inset:auto 0 0;background:#0b1214a0;backdrop-filter:blur(10px);padding:10px 16px}
-#pano-controls #pano-quality{font-size:13px;font-weight:750;color:#fff;font-variant-numeric:tabular-nums}
+#pano-controls #pano-quality{background-color:transparent;border:0;border-radius:4px;height:32px;max-width:68px;cursor:pointer;font-size:13px;font-weight:750;color:#fff;font-variant-numeric:tabular-nums;color-scheme:dark}
+#pano-controls #pano-quality option{background:#182120;color:#fff}
+@media(max-width:480px){#pano-controls #pano-quality{font-size:12px;padding:0;width:52px}}
 #pano-controls #pano-quality:hover{background:#ffffff30}
 .stills{margin-top:14px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
 .pano-still{flex-direction:column;gap:9px;border-radius:5px;min-width:0;opacity:.64;font-size:13px;white-space:normal;text-align:center;display:flex;justify-content:flex-start}
