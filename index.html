@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Argus: Self-improving Visual Agents from Unreliable Knowledge</title>
-<meta name="description" content="Argus tests advice from the web in 3D scenes and keeps the skills that work. Research by Bei Huang, Shaofei Wang, Gang Zeng, Yuru Pei, Hongbin Zha, Yixin Chen and Siyuan Huang.">
+<meta name="description" content="How does Argus get better on its own? Watch a visual agent build 3D scenes, test fixes in Blender and reuse what works. See results across nine models.">
 <meta name="theme-color" content="#131d24">
 <meta name="citation_title" content="Argus: Self-improving Visual Agents from Unreliable Knowledge">
 <meta name="citation_author" content="Bei Huang">
@@ -18,12 +18,12 @@
 <meta name="citation_pdf_url" content="Argus.pdf">
 <meta property="og:title" content="Argus: Self-improving Visual Agents from Unreliable Knowledge">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Argus tests advice from the web and saves verified skills for later tasks. Explore 3D scenes and results across nine models.">
+<meta property="og:description" content="A flag snaps in the sea wind. Sparkling water splashes over ice. See how Argus learns to build 3D scenes by testing one fix at a time.">
 <meta property="og:image" content="assets/cover.jpg">
 <link rel="icon" href="assets/iris.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="featured/station.webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=method2">
-<script defer src="page.js?v=motion1"></script>
+<link rel="stylesheet" href="style.css?v=x42">
+<script defer src="page.js?v=x42"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -102,12 +102,14 @@
      <details id="abstract"><summary><span>Abstract</span><i data-icon="Plus"></i></summary><p id="abstract-text"></p></details>
     </div>
    </div>
-   <div class="steps">
-    <article><div><i data-icon="Search"></i><span>01</span></div><h3>Knowledge search</h3><p>The agent searches manuals, code and Q&amp;A posts. Each candidate skill spells out when to use it, what to do and how to test it.</p></article>
-    <article><div><i data-icon="ScanEye"></i><span>02</span></div><h3>Teacher verification</h3><p>A separate teacher compares attempts with and without the skill and checks for regressions. Proposed checks face their own tests on examples with known outcomes.</p></article>
-    <article><div><i data-icon="Library"></i><span>03</span></div><h3>Skill library</h3><p>Experiences guide decisions, tools perform operations and checks evaluate outcomes. For each task, the agent retrieves relevant skills from the verified library.</p></article>
+   <div class="steps" role="group" aria-label="How Argus improves the kitchen sink">
+    <article><div><i data-icon="Library"></i><span>01</span></div><h3>Check</h3><p>Argus looks through its skill cards for ways to model a sink, flowing water and a drain.</p></article>
+    <article><div><i data-icon="Box"></i><span>02</span></div><h3>Build</h3><p>It sets up the scene in Blender and renders a video of the sink filling and draining.</p></article>
+    <article><div><i data-icon="ScanEye"></i><span>03</span></div><h3>Review</h3><p>A fresh instance of the model acts as a teacher. It spots the misplaced stopper and barely visible water.</p></article>
+    <article><div><i data-icon="Search"></i><span>04</span></div><h3>Fix</h3><p>Argus looks up a fix or runs a small experiment. Here, the teacher tests ideas in its own sink scene.</p></article>
+    <article><div><i data-icon="ClipboardCheck"></i><span>05</span></div><h3>Verify</h3><p>The teacher compares renders with and without each fix. Argus keeps the cards that help.</p></article>
    </div>
-   <div class="cases">
+   <div class="cases" id="comparisons">
     <div class="section-head">
      <h2>Before and after</h2>
      <div class="filters" id="case-list" role="group" aria-label="Case studies"></div>
@@ -162,12 +164,12 @@
  </section>
  <section id="results" class="results wrap">
   <div class="intro">
-    <div><p class="kicker">Results</p><h2>Nine models, <br>two benchmarks</h2></div>
-    <p class="intro-copy">All nine models achieve higher mean scores with Argus on both benchmarks. A separate physics experiment tests whether the skills carry over to 11 held-out tasks.</p>
+    <div><p class="kicker">Results</p><h2>Does Argus help <br>other models?</h2></div>
+    <p class="intro-copy">All nine models scored higher with Argus on both 4DCodeBench and ALE-3D. In round four of a separate test on 11 new physics tasks, GPT-6 Astra passed 12.7% of attempts on its own and 50.3% with Argus. The model weights stayed fixed.</p>
   </div>
   <div class="filters" id="chart-tabs" role="group" aria-label="Results"></div>
   <div id="chart" aria-live="polite"></div>
-  <div class="result-foot"><a href="Argus.pdf" target="_blank" rel="noopener"><span>Full experiments</span><i data-icon="ArrowUpRight"></i></a><a href="assets/results.csv" download="argus-results.csv"><i data-icon="Download"></i> CSV</a></div>
+  <div class="result-foot"><a href="Argus.pdf" target="_blank" rel="noopener"><span>Read the experiments</span><i data-icon="ArrowUpRight"></i></a><a href="assets/results.csv" download="argus-results.csv"><i data-icon="Download"></i> CSV</a></div>
  </section>
  <section id="citation" class="citation">
   <div class="wrap cite-layout">
