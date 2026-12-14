@@ -22,8 +22,8 @@
 <meta property="og:image" content="assets/cover.jpg">
 <link rel="icon" href="assets/iris.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="featured/station.webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=orbit1">
-<script defer src="page.js?v=orbit1"></script>
+<link rel="stylesheet" href="style.css?v=motion1">
+<script defer src="page.js?v=motion1"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -141,7 +141,8 @@
     <div class="transport" id="pano-controls" hidden>
      <button id="pano-play" data-label="Play"><i data-icon="Play"></i></button>
      <input type="range" id="pano-time" min="0" max="1000" value="0" data-label="Playback position">
-     <output id="orbit-angle" aria-hidden="true" aria-live="off" hidden></output>
+     <output id="orbit-time" aria-hidden="true" aria-live="off" hidden></output>
+     <button id="orbit-auto" data-label="Auto-orbit camera" aria-pressed="false" hidden><i data-icon="Rotate3d"></i></button>
      <button id="pano-quality" hidden>4K</button>
      <button id="pano-home" data-label="Follow original camera"><i data-icon="Focus"></i></button>
      <button id="pano-out" data-label="Zoom out"><i data-icon="Minus"></i></button>

@@ -568,7 +568,7 @@ dialog::backdrop{background:#04090ae3;backdrop-filter:blur(8px)}
 .orbit-entry.film-orbit:hover,.orbit-entry.film-orbit:focus-visible,#inline-orbit:hover{background:white;color:#142724}
 #inline-orbit{position:absolute;top:18px;right:18px;background:#101c1dd6;z-index:2}
 #inline-orbit svg{width:16px;height:16px}
-#orbit-angle{margin-right:auto;font:13px/1.35 var(--mono);font-variant-numeric:tabular-nums;color:#ecf6f3;white-space:pre}
+#orbit-time{margin-inline:4px 10px;font:13px/1.35 var(--mono);font-variant-numeric:tabular-nums;color:#ecf6f3;white-space:pre}
 #view-mode button:hover:not([aria-pressed=true]){background:#ffffff20;color:white}
 #sphere canvas:focus-visible{outline:2px solid #62bea5;outline-offset:-3px}
 .object-view #pano-controls{background:#0b1214d1}
@@ -576,8 +576,12 @@ dialog::backdrop{background:#04090ae3;backdrop-filter:blur(8px)}
 #pano-message{line-height:1.45;text-align:center;background:#0b1214bd;padding:8px 14px;border-radius:5px}
 @media(max-width:720px){
  .orbit-entry.film-orbit{left:7px}
+ #orbit-time{display:none}
+ #pano-controls #pano-time{min-width:32px}
+ #pano-controls button{width:33px}
+ #pano-controls{gap:4px}
  #inline-orbit{top:10px;right:10px}
- #orbit-angle{font-size:11px;white-space:nowrap}
+ #orbit-time{font-size:11px;white-space:nowrap}
  .viewer-top:has(#view-orbit:not([hidden])){display:grid;grid-template-columns:1fr auto;gap:10px}
  .viewer-top:has(#view-orbit:not([hidden]))>div:first-child{display:flex;gap:9px;align-items:center}
  .viewer-top:has(#view-orbit:not([hidden])) #view-mode{grid-area:2 / 1 / 3 / -1;width:100%}
@@ -593,7 +597,7 @@ dialog::backdrop{background:#04090ae3;backdrop-filter:blur(8px)}
 @media(max-width:380px){
  .orbit-entry.film-orbit{left:5px}
  .film-orbit{padding:0 5px;font-size:11px;gap:4px;right:5px;top:5px}
- #orbit-angle{font-size:10px}
+ #orbit-time{font-size:10px}
  #pano-controls{gap:3px}
  .viewer-top:has(#view-orbit:not([hidden])) #viewer-index{display:none}
 }
