@@ -22,15 +22,15 @@
 <meta property="og:image" content="assets/cover.jpg">
 <link rel="icon" href="assets/iris.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="featured/station.webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css">
-<script defer src="page.js"></script>
+<link rel="stylesheet" href="style.css?v=orbit1">
+<script defer src="page.js?v=orbit1"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
  <symbol id="iris" viewBox="0 0 46 36"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M1.4 18Q23-11 44.6 18Q23 47 1.4 18Z"/><ellipse cx="23" cy="18" rx="12.5" ry="15.5"/><ellipse cx="23" cy="18" rx="7.3" ry="12.2"/></g><circle cx="23" cy="18" r="4.7" fill="currentColor"/></symbol>
  <symbol id="octocat" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297a12 12 0 0 0-3.79 23.39c.6.113.82-.26.82-.577v-2.23c-3.338.727-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.084-.729.084-.729 1.205.085 1.839 1.237 1.839 1.237 1.07 1.835 2.807 1.306 3.492.998.108-.776.418-1.306.762-1.605-2.665-.304-5.467-1.334-5.467-5.933 0-1.311.468-2.382 1.236-3.222-.124-.303-.535-1.525.117-3.178 0 0 1.009-.323 3.3 1.231a11.5 11.5 0 0 1 6.008 0c2.291-1.554 3.297-1.231 3.297-1.231.654 1.653.243 2.875.119 3.178.77.84 1.235 1.911 1.235 3.222 0 4.61-2.807 5.625-5.48 5.921.431.371.815 1.102.815 2.222v3.294c0 .32.216.695.825.577A12 12 0 0 0 12 .297Z"/></symbol>
 </svg>
-<a href="#gallery" class="skip" data-zh="跳至场景">Skip to scenes</a>
+<a href="#gallery" class="skip">Skip to scenes</a>
 <header id="top" class="hero">
  <div class="backdrop" aria-hidden="true" data-scene="station">
   <video id="hero-video" muted loop playsinline preload="none" poster="featured/station.webp"></video>
@@ -39,43 +39,42 @@
   <nav class="nav" aria-label="Main">
    <a href="#top" class="brand" aria-label="Argus home"><svg aria-hidden="true"><use href="#iris"/></svg>Argus</a>
    <div class="nav-links" id="nav-links">
-    <a href="#gallery" data-zh="场景">Gallery</a>
-    <a href="#method" data-zh="方法">Method</a>
-    <a href="#explore" data-zh="360° 全景">360° Scenes</a>
-    <a href="#results" data-zh="实验结果">Results</a>
-    <a href="#citation" data-zh="引用">Citation</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#method">Method</a>
+    <a href="#explore">360° Scenes</a>
+    <a href="#results">Results</a>
+    <a href="#citation">Citation</a>
    </div>
-   <div class="nav-tools"><button class="locale" id="lang"><i data-icon="Languages"></i><span>中文</span></button>
-    <button id="menu" aria-expanded="false" aria-controls="nav-links" data-label="Menu|导航"><i data-icon="Menu"></i></button>
-   </div>
+   <button id="menu" aria-expanded="false" aria-controls="nav-links" data-label="Menu"><i data-icon="Menu"></i></button>
   </nav>
   <div class="identity">
    <h1>Argus</h1>
-   <p class="subtitle" data-zh="从不可靠的知识中学习，让视觉智能体自我改进">Self-improving Visual Agents <br>from Unreliable Knowledge</p>
+   <p class="subtitle">Self-improving Visual Agents <br>from Unreliable Knowledge</p>
    <div class="authors" aria-label="Authors">
     <span>Bei Huang<sup>1,2</sup></span><span>Shaofei Wang<sup>2</sup></span><span>Gang Zeng<sup>1</sup></span><span>Yuru Pei<sup>1</sup></span>
     <span>Hongbin Zha<sup>1,3</sup></span><span>Yixin Chen<sup>2</sup></span><span>Siyuan Huang<sup>2</sup></span>
    </div>
    <div class="affiliations">
-    <span><sup>1</sup><span data-zh="北京大学">Peking University</span></span>
-    <span><sup>2</sup><span data-zh="北京通用人工智能研究院">BIGAI</span></span>
-    <span><sup>3</sup><span data-zh="安庆师范大学">Anqing Normal University</span></span>
+    <span><sup>1</sup><span>Peking University</span></span>
+    <span><sup>2</sup><span>BIGAI</span></span>
+    <span><sup>3</sup><span>Anqing Normal University</span></span>
    </div>
    <div class="actions">
-    <a class="action light" href="Argus.pdf" target="_blank" rel="noopener"><i data-icon="FileText"></i><span data-zh="论文">Paper</span><i data-icon="ArrowUpRight"></i></a>
-    <a class="action glass" href="https://github.com/HB-pencil-zero/argus" target="_blank" rel="noopener" data-label="GitHub · Private repository|GitHub · 私有仓库"><svg aria-hidden="true"><use href="#octocat"/></svg>GitHub<i data-icon="LockKeyhole"></i></a>
-    <a class="action text" href="#citation"><i data-icon="Quote"></i><span data-zh="引用">Cite</span></a>
+    <a class="action light" href="Argus.pdf" target="_blank" rel="noopener"><i data-icon="FileText"></i><span>Paper</span><i data-icon="ArrowUpRight"></i></a>
+    <a class="action glass" href="https://github.com/HB-pencil-zero/argus-page" target="_blank" rel="noopener" data-label="GitHub · Website files"><svg aria-hidden="true"><use href="#octocat"/></svg>GitHub</a>
+    <a class="action text" href="#citation"><i data-icon="Quote"></i><span>Cite</span></a>
    </div>
   </div>
   <div class="hero-controls">
    <div class="film-strip">
-    <button class="circle" id="hero-play" data-label="Play|播放"><i data-icon="Play"></i></button>
+    <button class="circle" id="hero-play" data-label="Play"><i data-icon="Play"></i></button>
     <div id="hero-tracks" class="tracks"></div>
     <span class="count" id="scene-num">01 / 05</span>
    </div>
    <div class="film-caption">
-    <button id="hero-open" data-label="Watch in 360°|观看全景"><span id="scene-name">The Wandering Earth</span><span class="hero-orbit"><i data-icon="Orbit"></i>360°</span></button>
-    <div class="arrow-pair"><button class="circle" id="hero-prev" data-label="Previous scene|上一幕"><i data-icon="ArrowLeft"></i></button><button class="circle" id="hero-next" data-label="Next scene|下一幕"><i data-icon="ArrowRight"></i></button></div>
+    <button id="hero-open" data-label="Watch in 360°"><span id="scene-name">The Wandering Earth</span><span class="hero-orbit"><i data-icon="Orbit"></i>360°</span></button>
+    <button id="hero-object" class="hero-orbit"><i data-icon="Box"></i>Orbit</button>
+    <div class="arrow-pair"><button class="circle" id="hero-prev" data-label="Previous scene"><i data-icon="ArrowLeft"></i></button><button class="circle" id="hero-next" data-label="Next scene"><i data-icon="ArrowRight"></i></button></div>
    </div>
   </div>
  </div>
@@ -83,7 +82,7 @@
 <main>
  <section id="gallery" class="wrap gallery">
   <div class="section-head">
-   <h2><span data-zh="360° 场景影集">360° gallery</span><sup id="gallery-count">21</sup></h2>
+   <h2><span>360° gallery</span><sup id="gallery-count">21</sup></h2>
    <div class="filters" id="filters" role="group" aria-label="Scene category"></div>
   </div>
   <div id="film-grid" class="film-grid"></div>
@@ -93,22 +92,22 @@
   <div class="wrap">
    <div class="intro">
     <div>
-     <p class="kicker" data-zh="方法">Method</p>
-     <h2 data-zh="一条建议怎样变成技能？">How does advice <br>become a skill?</h2>
+     <p class="kicker">Method</p>
+     <h2>How does advice <br>become a skill?</h2>
     </div>
     <div class="intro-copy">
-     <p data-zh="同一条仿真建议，在一个场景里有效，换个场景却可能让物体穿模。Argus 让智能体实际测试建议，并由独立的教师智能体检查结果。有证据支持的技能会留在库中，供之后的任务调用，整个过程无需更新模型权重。">A simulation setting that works in one scene can make objects pass through each other in another. Argus lets a visual agent test advice and asks a separate teacher to check the result. The agent builds a library of skills it can use again, without updating its model weights.</p>
-     <details id="abstract"><summary><span data-zh="论文摘要">Abstract</span><i data-icon="Plus"></i></summary><p id="abstract-text"></p></details>
+     <p>A simulation setting that works in one scene can make objects pass through each other in another. Argus lets a visual agent test advice and asks a separate teacher to check the result. The agent builds a library of skills it can use again, without updating its model weights.</p>
+     <details id="abstract"><summary><span>Abstract</span><i data-icon="Plus"></i></summary><p id="abstract-text"></p></details>
     </div>
    </div>
    <div class="steps">
-    <article><div><i data-icon="Search"></i><span>01</span></div><h3 data-zh="检索知识">Knowledge search</h3><p data-zh="智能体从文档、代码和问答中找办法，把建议写成技能卡，说明适用条件、操作步骤和判断成功的依据。">The agent searches manuals, code and Q&amp;A posts. Each candidate skill spells out when to use it, what to do and how to test it.</p></article>
-    <article><div><i data-icon="ScanEye"></i><span>02</span></div><h3 data-zh="教师验证">Teacher verification</h3><p data-zh="独立的教师比较应用前后的结果，检查相关任务是否退步。新提出的检查方法也要在已知对错的样例上通过验证。">A separate teacher compares attempts with and without the skill and checks for regressions. Proposed checks face their own tests on examples with known outcomes.</p></article>
-    <article><div><i data-icon="Library"></i><span>03</span></div><h3 data-zh="复用技能">Skill library</h3><p data-zh="经验指导具体选择，工具执行操作，检查项判断结果。每次任务开始时，智能体只检索与任务相关的已验证技能。">Experiences guide decisions, tools perform operations and checks evaluate outcomes. For each task, the agent retrieves relevant skills from the verified library.</p></article>
+    <article><div><i data-icon="Search"></i><span>01</span></div><h3>Knowledge search</h3><p>The agent searches manuals, code and Q&amp;A posts. Each candidate skill spells out when to use it, what to do and how to test it.</p></article>
+    <article><div><i data-icon="ScanEye"></i><span>02</span></div><h3>Teacher verification</h3><p>A separate teacher compares attempts with and without the skill and checks for regressions. Proposed checks face their own tests on examples with known outcomes.</p></article>
+    <article><div><i data-icon="Library"></i><span>03</span></div><h3>Skill library</h3><p>Experiences guide decisions, tools perform operations and checks evaluate outcomes. For each task, the agent retrieves relevant skills from the verified library.</p></article>
    </div>
    <div class="cases">
     <div class="section-head">
-     <h2 data-zh="逐轮对比">Before and after</h2>
+     <h2>Before and after</h2>
      <div class="filters" id="case-list" role="group" aria-label="Case studies"></div>
     </div>
     <div class="comparison">
@@ -118,9 +117,9 @@
        <video id="after-video" preload="none" muted playsinline></video>
        <div class="pair-labels"><span id="before-label"></span><span id="after-label"></span></div>
        <div class="divider"><span><i data-icon="ChevronsLeftRight"></i></span></div>
-       <input type="range" min="0" max="100" value="50" id="wipe" data-label="Compare renders|对比渲染结果">
+       <input type="range" min="0" max="100" value="50" id="wipe" data-label="Compare renders">
       </div>
-      <div class="transport"><button id="pair-play" data-label="Play|播放"><i data-icon="Play"></i></button><input type="range" id="pair-time" min="0" max="1000" value="0" data-label="Playback position|播放位置"><span id="pair-clock" class="mono"></span><button id="pair-wide" data-label="Side by side|并排查看"><i data-icon="Columns2"></i></button><button id="pair-full" data-label="Expand comparison|放大对比"><i data-icon="Maximize"></i></button></div>
+      <div class="transport"><button id="pair-play" data-label="Play"><i data-icon="Play"></i></button><input type="range" id="pair-time" min="0" max="1000" value="0" data-label="Playback position"><span id="pair-clock" class="mono"></span><button id="pair-wide" data-label="Side by side"><i data-icon="Columns2"></i></button><button id="pair-full" data-label="Expand comparison"><i data-icon="Maximize"></i></button></div>
      </div>
      <article id="case-notes"></article>
     </div>
@@ -130,50 +129,52 @@
  <section id="explore" class="explore">
   <div class="wrap">
    <div class="section-head">
-    <h2><span data-zh="全景放映厅">360° cinema</span><sup id="pano-count"></sup></h2>
-    <div class="select-wrap"><i data-icon="Orbit"></i><select id="pano-list" data-label="Choose panorama|选择全景"></select><i data-icon="ChevronDown"></i></div>
+    <h2><span>360° cinema</span><sup id="pano-count"></sup></h2>
+    <div class="select-wrap"><i data-icon="Orbit"></i><select id="pano-list" data-label="Choose panorama"></select><i data-icon="ChevronDown"></i></div>
    </div>
    <div id="pano-slot"><div class="panorama" id="panorama">
     <div id="sphere"></div>
-    <button id="pano-start"><i data-icon="Orbit"></i><span data-zh="进入全景">Explore 360°</span></button>
+    <button id="inline-orbit" class="hero-orbit" hidden><i data-icon="Box"></i><span>Orbit</span></button>
+    <button id="pano-start"><i data-icon="Orbit"></i><span>Explore 360°</span></button>
     <div id="pano-message" role="status" hidden></div>
     <div class="pano-title"><span></span><small>360°</small></div>
     <div class="transport" id="pano-controls" hidden>
-     <button id="pano-play" data-label="Play|播放"><i data-icon="Play"></i></button>
-     <input type="range" id="pano-time" min="0" max="1000" value="0" data-label="Playback position|播放位置">
+     <button id="pano-play" data-label="Play"><i data-icon="Play"></i></button>
+     <input type="range" id="pano-time" min="0" max="1000" value="0" data-label="Playback position">
+     <output id="orbit-angle" aria-hidden="true" aria-live="off" hidden></output>
      <button id="pano-quality" hidden>4K</button>
-     <button id="pano-home" data-label="Follow original camera|跟随原镜头"><i data-icon="Focus"></i></button>
-     <button id="pano-out" data-label="Zoom out|缩小"><i data-icon="Minus"></i></button>
-     <button id="pano-in" data-label="Zoom in|放大"><i data-icon="Plus"></i></button>
-     <button id="pano-full" data-label="Full screen|全屏"><i data-icon="Maximize"></i></button>
+     <button id="pano-home" data-label="Follow original camera"><i data-icon="Focus"></i></button>
+     <button id="pano-out" data-label="Zoom out"><i data-icon="Minus"></i></button>
+     <button id="pano-in" data-label="Zoom in"><i data-icon="Plus"></i></button>
+     <button id="pano-full" data-label="Full screen"><i data-icon="Maximize"></i></button>
     </div>
    </div>
    </div>
    <div class="pano-nav">
-    <button id="pano-prev" class="circle" data-label="Previous panorama|上一个全景"><i data-icon="ArrowLeft"></i></button>
+    <button id="pano-prev" class="circle" data-label="Previous panorama"><i data-icon="ArrowLeft"></i></button>
     <div class="stills" id="pano-stills"></div>
-    <button id="pano-next" class="circle" data-label="Next panorama|下一个全景"><i data-icon="ArrowRight"></i></button>
+    <button id="pano-next" class="circle" data-label="Next panorama"><i data-icon="ArrowRight"></i></button>
    </div>
   </div>
  </section>
  <section id="results" class="results wrap">
   <div class="intro">
-    <div><p class="kicker" data-zh="实验结果">Results</p><h2 data-zh="九个模型，两项基准">Nine models, <br>two benchmarks</h2></div>
-    <p class="intro-copy" data-zh="使用 Argus 后，九个模型在两项基准上的平均得分均提高。物理仿真实验另用 11 项留出任务，检验技能能否用于新问题。">All nine models achieve higher mean scores with Argus on both benchmarks. A separate physics experiment tests whether the skills carry over to 11 held-out tasks.</p>
+    <div><p class="kicker">Results</p><h2>Nine models, <br>two benchmarks</h2></div>
+    <p class="intro-copy">All nine models achieve higher mean scores with Argus on both benchmarks. A separate physics experiment tests whether the skills carry over to 11 held-out tasks.</p>
   </div>
   <div class="filters" id="chart-tabs" role="group" aria-label="Results"></div>
   <div id="chart" aria-live="polite"></div>
-  <div class="result-foot"><a href="Argus.pdf" target="_blank" rel="noopener"><span data-zh="阅读完整实验">Full experiments</span><i data-icon="ArrowUpRight"></i></a><a href="assets/results.csv" download="argus-results.csv"><i data-icon="Download"></i> CSV</a></div>
+  <div class="result-foot"><a href="Argus.pdf" target="_blank" rel="noopener"><span>Full experiments</span><i data-icon="ArrowUpRight"></i></a><a href="assets/results.csv" download="argus-results.csv"><i data-icon="Download"></i> CSV</a></div>
  </section>
  <section id="citation" class="citation">
   <div class="wrap cite-layout">
    <div>
-    <h2 data-zh="引用">Citation</h2>
-    <p data-zh="2026 年预印本">Preprint · 2026</p>
-    <a class="pdf-link" href="Argus.pdf" target="_blank" rel="noopener"><i data-icon="FileText"></i><span data-zh="阅读论文">Read the paper</span><i data-icon="ArrowUpRight"></i></a>
+    <h2>Citation</h2>
+    <p>Preprint · 2026</p>
+    <a class="pdf-link" href="Argus.pdf" target="_blank" rel="noopener"><i data-icon="FileText"></i><span>Read the paper</span><i data-icon="ArrowUpRight"></i></a>
    </div>
    <div class="bib">
-    <div><span>BibTeX</span><a href="assets/Argus.bib" download data-label="Download BibTeX|下载引用"><i data-icon="Download"></i></a><button id="copy"><i data-icon="Copy"></i><span data-zh="复制">Copy</span></button></div>
+    <div><span>BibTeX</span><a href="assets/Argus.bib" download data-label="Download BibTeX"><i data-icon="Download"></i></a><button id="copy"><i data-icon="Copy"></i><span>Copy</span></button></div>
     <pre id="bib"></pre>
     <span id="copy-status" class="sr-only" role="status"></span>
    </div>
@@ -182,15 +183,15 @@
 </main>
 <footer class="wrap">
  <a href="#top" class="brand"><svg aria-hidden="true"><use href="#iris"/></svg>Argus</a>
- <a href="https://github.com/HB-pencil-zero/argus" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#octocat"/></svg><span data-zh="GitHub · 私有仓库">GitHub · Private repository</span></a>
- <a class="back" href="#top" data-label="Back to top|返回顶部"><i data-icon="ArrowUp"></i></a>
+ <a href="https://github.com/HB-pencil-zero/argus-page" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#octocat"/></svg><span>GitHub · Website files</span></a>
+ <a class="back" href="#top" data-label="Back to top"><i data-icon="ArrowUp"></i></a>
 </footer>
-<p class="wrap credits"><span data-zh="空间站场景的地球表面和云层贴图经调色，原图来自 ">Earth and cloud textures in the orbital scene adapted from </span><a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+<p class="wrap credits"><span>Earth and cloud textures in the orbital scene adapted from </span><a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
 <dialog id="viewer" aria-labelledby="viewer-title">
- <div class="viewer-top"><div><span id="viewer-index"></span><h3 id="viewer-title"></h3></div><div id="view-mode" role="group" data-label="View|视图"><button id="view-flat" aria-pressed="true"><i data-icon="Film"></i><span data-zh="原片">Film</span></button><button id="view-360" aria-pressed="false"><i data-icon="Orbit"></i>360°</button></div><button class="circle" id="dismiss" data-label="Close|关闭"><i data-icon="X"></i></button></div>
+ <div class="viewer-top"><div><span id="viewer-index"></span><h3 id="viewer-title"></h3></div><div id="view-mode" role="group" data-label="View"><button id="view-flat" aria-pressed="true"><i data-icon="Film"></i><span>Film</span></button><button id="view-360" aria-pressed="false"><i data-icon="Orbit"></i>360°</button><button id="view-orbit" aria-pressed="false" hidden><i data-icon="Box"></i>Orbit</button></div><button class="circle" id="dismiss" data-label="Close"><i data-icon="X"></i></button></div>
  <div id="pano-modal" hidden></div>
  <video id="viewer-film" muted playsinline controls></video>
- <div class="viewer-bottom"><p id="viewer-desc"></p><button class="circle" id="prev" data-label="Previous clip|上一段"><i data-icon="ArrowLeft"></i></button><button class="circle" id="next" data-label="Next clip|下一段"><i data-icon="ArrowRight"></i></button></div>
+ <div class="viewer-bottom"><p id="viewer-desc"></p><button class="circle" id="prev" data-label="Previous clip"><i data-icon="ArrowLeft"></i></button><button class="circle" id="next" data-label="Next clip"><i data-icon="ArrowRight"></i></button></div>
 </dialog>
 </body>
 </html>
