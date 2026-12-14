@@ -4,34 +4,43 @@ Use this setup for [live experiments with skill cards](testing.md#compare-starti
 
 ## Live setup
 
-**What you need.** Linux with an NVIDIA GPU (Cycles/OptiX; our runs used 96 GB RTX PRO 6000 cards, smaller cards are
-untested), Blender 4.5.x, ffmpeg, Python >= 3.9, Node.js >= 18 (for the Codex CLI students), and an OpenAI-compatible
-endpoint whose model supports the Responses API with the `web_search` tool (search depends on it). One task with 2
-rounds takes about 2.5-4 hours on one GPU and, in our runs with `gpt-6.1-sol`, roughly US$20-40 of model calls.
-Choose a model supported by your endpoint. The student uses Responses and the teacher uses Chat Completions with image inputs.
+Follow the [README quick start](../README.md#set-up-a-live-run) from the repository root. In a fresh checkout, use `bash scripts/setup_workspace.sh --interactive` to configure the default `gpt` backend. The script installs the Codex CLI and downloads the sink assets used by the vase task. The API account you provide pays for model usage. A two-round experiment on one RTX PRO 6000 took about 2.5 to 4 hours and cost roughly US$20 to US$40 in our runs. Costs vary by model and task.
+
+## Provider settings
+
+| Setup prompt | What to enter | Where it is used |
+| --- | --- | --- |
+| API base URL | The provider's API root, such as `https://api.openai.com/v1`. Omit operation paths such as `/responses`. | Teacher, student and knowledge search |
+| Model ID | The exact model ID available to your account. The CLI flag `--backend gpt` selects the adapter. | Teacher and Codex student |
+| API key | Your own token without quotes or a `Bearer` prefix. Input stays hidden. | Saved in `workspace/codex_home_sub500/key.env` with owner-only permissions |
+
+The teacher needs streaming Chat Completions with image input and JSON output. The Codex student needs Responses. Knowledge search uses Responses with the `web_search` tool. If a different model handles search, export `ARGUS_SEARCH_MODEL` before setup. Use a trusted endpoint since the selected provider receives your API key, prompts and render evidence.
+
+For unattended setup, supply `OPENAI_API_KEY` through your environment or secret manager. Set `ARGUS_RELAY_BASE` and `ARGUS_MODEL` to your provider's values, then run `bash scripts/setup_workspace.sh`. Use `--assets all` for the outdoor scenes or `--workspace /absolute/path` for a custom directory.
+
+## Reopen or change a workspace
+
+For a new shell, run these commands from the repository root. Substitute the actual workspace path if you used `--workspace`.
 
 ```bash
-git clone git@github.com:HB-pencil-zero/argus.git
-cd argus
-python -m pip install -r requirements.txt
-# Set OPENAI_API_KEY in your shell first.
-bash scripts/setup_workspace.sh      # workspace, student config, Codex CLI, sink assets
-#   other endpoint/model:  ARGUS_RELAY_BASE=https://host/v1 ARGUS_MODEL=<model> OPENAI_API_KEY=... bash scripts/setup_workspace.sh
-#   campfire_push also needs the outdoor asset set:  --assets all  (~1.6 GB, Poly Haven, CC0)
-#   slow npm (e.g. in mainland China):  npm_config_registry=https://registry.npmmirror.com bash scripts/setup_workspace.sh ...
-set -a; . workspace/argus.env; set +a                      # every new shell
-python -m argus.config                                      # check paths
-python3 tests/blender_smoke.py                              # eight frames on CPU
-python3 scripts/smoke_relay.py gpt                          # one paid call
+source .venv/bin/activate
+set -a
+source workspace/argus.env
+set +a
+python3 -m argus.config
 ```
 
-## First experiment
+To rotate the key or change providers, rerun `bash scripts/setup_workspace.sh --interactive --no-codex --assets none` on an existing installation, then reload the environment. This rewrites `argus.env` and the student's `config.toml`. Set `ARGUS_SEARCH_MODEL` separately or run `unset ARGUS_SEARCH_MODEL` before setup to follow the new model.
 
-```bash
-bash examples/cases/vase_shatter/reproduce.sh --live
-```
+## Troubleshooting
 
-Look for `case_vase_shatter_r0/out/video.mp4` under `$ARGUS_WORKSPACE/rounds`. See [experiments and tests](testing.md) for the comparison run, evidence files and other scenes.
+| Symptom | What to check |
+| --- | --- |
+| Missing credential or HTTP 401 | Verify that you loaded the intended workspace. Rerun interactive setup with a valid key. Keep the key file private. |
+| HTTP 404 or model unavailable | Check the base URL and model ID against your provider. Avoid duplicated `/v1` and operation paths. |
+| Model check passes but search fails | The endpoint check covers Chat Completions only. Verify Responses and `web_search` support with the [search test](testing.md#knowledge-search), which makes paid calls. |
+| Blender executable missing | Set `ARGUS_BLENDER` in `workspace/argus.env` to the executable's absolute path. Reload the environment and run `python3 tests/blender_smoke.py`. |
+| Codex CLI missing | Check `node --version` and `npm --version`, then repeat setup without `--no-codex`. |
 
 ## Configure
 

@@ -29,35 +29,68 @@
   <a href="https://hb-pencil-zero.github.io/argus-page/#explore">All 28 panoramas</a>
 </p>
 
+## Set up a live run
+
+**Bring your own API key.** The repository provides no credentials. Live experiments use paid calls billed to the account associated with your key. Installing the skill cards alone makes no model calls.
+
+Use Bash on a Linux machine with an NVIDIA GPU, Blender 4.5, FFmpeg, Python 3.9+, Node.js 18+ and npm. Use an isolated environment for live runs because the Codex student executes generated code without a sandbox.
+
+### 1. Install Python dependencies
+
+Run these commands from the repository root.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+```
+
+### 2. Connect your model provider
+
+If Blender is outside your `PATH`, set its location first, for example `export ARGUS_BLENDER=/opt/blender-4.5/blender`.
+
+Enter the API base URL and model ID from your provider. For OpenAI, use `https://api.openai.com/v1`. For another provider, use its compatible base URL, including the version prefix. Argus appends `/responses` and `/chat/completions` itself.
+
+The model needs Responses for the student, image input through Chat Completions for the teacher, and `web_search` for knowledge search. See [provider settings](docs/setup.md#provider-settings) if search uses a separate model.
+
+Run the setup script in an interactive Bash terminal. It prompts for the base URL, model ID and your API key. The key stays hidden as you type.
+
+```bash
+bash scripts/setup_workspace.sh --interactive
+```
+
+Setup installs the Codex CLI, downloads the example assets and stores the key in `workspace/codex_home_sub500/key.env`. Keep this file private.
+
+### 3. Load and verify
+
+Run the first four lines again in each new terminal from the repository root.
+
+```bash
+source .venv/bin/activate
+set -a
+source workspace/argus.env
+set +a
+python3 -m argus.config
+python3 tests/blender_smoke.py
+```
+
+The Blender check should print `PASS`. The following optional check makes one **paid** request. Expect `ready=True` and `reply='OK'`. See [troubleshooting](docs/setup.md#troubleshooting) if either check fails.
+
+```bash
+python3 scripts/smoke_relay.py gpt
+```
+
 ## Run Argus with skill cards
 
 Start with [Vase shatter](examples/cases/vase_shatter/). The agent receives [four verified cards](examples/cases/vase_shatter/skill_library/skills.json) covering fracture, the stone floor, camera motion and gallery layout. It builds the scene in Blender, renders a ten-second shot and tests repairs proposed by the teacher.
-
-Complete the [live setup](docs/setup.md) first. Both runs use an NVIDIA GPU, Blender 4.5 and paid model calls. Run each command separately from the repository root.
-
-**With skill cards**
 
 ```bash
 bash examples/cases/vase_shatter/reproduce.sh --live
 ```
 
-**Same task, empty starting library**
+Watch the initial render at `$ARGUS_WORKSPACE/rounds/case_vase_shatter_r0/out/video.mp4`. The log at `$ARGUS_WORKSPACE/argus_auto_runs/case_vase_shatter/argus.log` identifies the best round.
 
-```bash
-bash examples/cases/vase_shatter/reproduce.sh --live-zero
-```
-
-Compare the initial impact in `$ARGUS_WORKSPACE/rounds/{case_vase_shatter,case_vase_shatter_zero}_r0/out/video.mp4`. Both runs can learn new cards after that first render. The [experiment guide](docs/testing.md#compare-starting-libraries) also shows how to test each card on a copy of the same scene.
-
-## Experiments and tests
-
-| Goal | Start here |
-| --- | --- |
-| Reproduce a scene | [Eight cases with skill libraries and comparison videos](docs/testing.md#case-library) |
-| Test an installation | [Render in Blender](docs/testing.md#blender-render) · [Check the model endpoint](docs/testing.md#model-access) |
-| Inspect knowledge search | [Trace a proposed repair to its sources](docs/testing.md#knowledge-search) |
-| Evaluate existing renders | [Diagnose and compare](docs/testing.md#visual-review) · [Replay a key event](docs/testing.md#video-replay) · [Score a round](docs/testing.md#rubric-scoring) |
-| Check a code change | [Developer tests](docs/testing.md#developer-tests) |
+**More experiments** · See the [experiment guide](docs/testing.md#blender-experiments) for all 11 Blender tasks, including [runs with and without skill cards](docs/testing.md#compare-starting-libraries). Browse [eight recorded comparisons](docs/cases.md) or view the [paper's benchmark results](https://hb-pencil-zero.github.io/argus-page/#results).
 
 ## Explore the implementation
 

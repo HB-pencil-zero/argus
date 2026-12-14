@@ -2,6 +2,12 @@
 
 Start at the repository root after [setting up the workspace](setup.md). Live experiments use Blender, an NVIDIA GPU and paid model calls. The cost depends on the number of repairs and the render budget. Run one experiment at a time on a single GPU.
 
+## Blender experiments
+
+This repository includes 11 Blender tasks. The [eight archived cases](#case-library) include skill libraries and recorded results. The [three additional tasks](#additional-tasks) have standalone commands. Model sampling, search results and simulation settings can change the output of a fresh run.
+
+For 4DCodeBench, ALE-3D and the other paper evaluations, see the [results tables](https://hb-pencil-zero.github.io/argus-page/#results) and [downloadable scores](https://hb-pencil-zero.github.io/argus-page/assets/results.csv). This branch does not include the full benchmark evaluation pipelines.
+
 ## Compare starting libraries
 
 Run the same [vase task](../tasks/vase_shatter.md) under three conditions. Each command starts a separate experiment with one teacher round by default.
@@ -69,6 +75,29 @@ For the other five cases, `--scene` unpacks the scripts into a new directory and
 
 ```bash
 bash examples/cases/vase_shatter/reproduce.sh --scene "$ARGUS_WORKSPACE/vase_scene"
+```
+
+## Additional tasks
+
+Run one command at a time from the repository root. Each task produces a new experiment under `$ARGUS_WORKSPACE/argus_auto_runs/`. These three tasks have no packaged comparison videos here.
+
+| Task | Initial skills |
+| --- | --- |
+| [Silk reveal](../tasks/silk_drape_reveal.md) | [Verified silk cards](../examples/skill_library/argus_v64_silk_drape/skills.json) |
+| [Brick wall](../tasks/brick_wall_topple.md) | Empty library |
+| [Cola pour](../tasks/cola_fizz_pour.md) | Empty library |
+
+```bash
+python3 -m argus --live --exp silk --task tasks/silk_drape_reveal.md --rounds 1 \
+    --library examples/skill_library/argus_v64_silk_drape/skills.json
+```
+
+```bash
+python3 -m argus --live --exp wall --task tasks/brick_wall_topple.md --rounds 1
+```
+
+```bash
+python3 -m argus --live --exp cola --task tasks/cola_fizz_pour.md --rounds 1
 ```
 
 ## Blender render
