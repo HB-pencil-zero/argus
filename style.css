@@ -634,3 +634,57 @@ dialog::backdrop{background:#04090ae3;backdrop-filter:blur(8px)}
 #hero-object:hover,#hero-object:focus-visible{background:#fff;color:#16342d}
 #sphere canvas:focus-visible{outline-color:#8cbbab99;outline-width:1px}
 @media(max-width:960px){#hero-object{display:none}}
+
+/* Inline cinema */
+.explore{background:var(--paper);color:var(--ink);padding:44px 0 30px}
+.explore .section-head{margin-bottom:21px}
+.explore .select-wrap{background:transparent;border-color:#bcc6bf}
+.explore #pano-count{color:var(--gray)}
+.explore .pano-nav .circle{border-color:#bcc6bf}
+.explore .pano-nav .circle:hover{background:var(--mist)}
+.explore .pano-still[aria-pressed=true] img{outline:3px solid var(--green);outline-offset:-3px}
+.explore .pano-still[aria-pressed=true] span{font-weight:750;color:var(--green)}
+.explore .pano-still:not([aria-pressed=true]){opacity:.8}
+.explore .pano-still:hover{opacity:1}
+#pano-slot,#pano-slot:empty{aspect-ratio:16/9;position:relative;border-radius:7px}
+#pano-slot .panorama:not(:fullscreen,.expanded){aspect-ratio:inherit;width:100%}
+#pano-preview{position:absolute;inset:0;width:100%;height:100%;background:#0a111c;object-fit:cover}
+#panorama.waiting #sphere canvas{opacity:0;pointer-events:none}
+#pano-slot .panorama:not(:fullscreen,.expanded) .pano-title{display:none}
+#panorama.film-fallback #pano-start{position:absolute;left:12px;top:12px;font-size:13px;padding:7px 10px;background:#0b1214c9;border-color:#fff5}
+#panorama.film-fallback #pano-start svg{width:17px;height:17px}
+#panorama.film-fallback .pano-title{display:none}
+#panorama.film-fallback #pano-message{top:58px;left:12px;bottom:auto;transform:none;font-size:12px;padding:5px 10px;background:#0b1214bf}
+#panorama.waiting #pano-message{top:auto;left:16px;bottom:16px;transform:none;font-size:13px;line-height:1.35;display:flex;align-items:center;gap:8px}
+#panorama.waiting #pano-message:before{content:"";display:block;width:12px;height:12px;border-radius:50%;border:2px solid #ffffff52;border-top-color:#fff;animation:buffer 1s linear infinite}
+@keyframes buffer{to{transform:rotate(360deg)}}
+#drag-hint{position:absolute;bottom:22%;pointer-events:none;border:1px solid #fff7;background:#0a181799;padding:8px 16px;border-radius:24px;animation:glide 2.7s ease-in-out forwards}
+#drag-hint svg{width:28px;height:23px}
+@keyframes glide{0%,100%{opacity:0}28%,75%{opacity:1}20%,70%{transform:translateX(-18px)}48%{transform:translateX(18px)}}
+#pano-slot .pano-title{top:18px;left:18px;background:#101c1dd6;border-radius:5px;min-height:32px;font-size:14px;padding:4px 10px;gap:9px}
+#pano-slot .pano-title small{border:0;padding:0;line-height:1}
+#pano-home span{display:none}
+#pano-slot .panorama:not(.object-view) #pano-home{width:auto;padding:0 12px;gap:8px;font-size:13px;white-space:nowrap}
+#pano-slot #pano-home span{display:inline}
+#pano-slot #pano-home[aria-pressed=true]{background:#ffffff29;color:#fff}
+#gallery{border-top:1px solid var(--line)}
+@media(max-width:800px){
+ .explore{padding:32px 0 22px}
+ #pano-slot,#pano-slot:empty{aspect-ratio:1.55}
+ #pano-slot .pano-title{left:10px;top:10px;min-height:28px;font-size:12px}
+ #pano-slot .panorama:not(.object-view) #pano-home{width:33px;padding:0}
+ #pano-slot #pano-home span{display:none}
+}
+@media(max-width:600px){
+ .explore{padding-top:24px}
+ .explore .section-head{gap:10px;margin-bottom:14px}
+ .explore .section-head h2{font-size:34px}
+ #pano-slot,#pano-slot:empty{aspect-ratio:1.15}
+ #pano-slot .pano-title small{display:none}
+ #pano-slot .pano-title{max-width:calc(100% - 104px)}
+ #pano-slot .pano-title span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){
+ #panorama.waiting #pano-message:before{animation:none}
+ #drag-hint{display:none}
+}

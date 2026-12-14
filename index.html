@@ -22,26 +22,26 @@
 <meta property="og:image" content="assets/cover.jpg">
 <link rel="icon" href="assets/iris.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="featured/station.webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=x42">
-<script defer src="page.js?v=x42"></script>
+<link rel="stylesheet" href="style.css?v=cinema1">
+<script defer src="page.js?v=cinema1"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
  <symbol id="iris" viewBox="0 0 46 36"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M1.4 18Q23-11 44.6 18Q23 47 1.4 18Z"/><ellipse cx="23" cy="18" rx="12.5" ry="15.5"/><ellipse cx="23" cy="18" rx="7.3" ry="12.2"/></g><circle cx="23" cy="18" r="4.7" fill="currentColor"/></symbol>
  <symbol id="octocat" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297a12 12 0 0 0-3.79 23.39c.6.113.82-.26.82-.577v-2.23c-3.338.727-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.084-.729.084-.729 1.205.085 1.839 1.237 1.839 1.237 1.07 1.835 2.807 1.306 3.492.998.108-.776.418-1.306.762-1.605-2.665-.304-5.467-1.334-5.467-5.933 0-1.311.468-2.382 1.236-3.222-.124-.303-.535-1.525.117-3.178 0 0 1.009-.323 3.3 1.231a11.5 11.5 0 0 1 6.008 0c2.291-1.554 3.297-1.231 3.297-1.231.654 1.653.243 2.875.119 3.178.77.84 1.235 1.911 1.235 3.222 0 4.61-2.807 5.625-5.48 5.921.431.371.815 1.102.815 2.222v3.294c0 .32.216.695.825.577A12 12 0 0 0 12 .297Z"/></symbol>
 </svg>
-<a href="#gallery" class="skip">Skip to scenes</a>
+<a href="#explore" class="skip">Skip to scenes</a>
 <header id="top" class="hero">
  <div class="backdrop" aria-hidden="true" data-scene="station">
-  <video id="hero-video" muted loop playsinline preload="none" poster="featured/station.webp"></video>
+  <video id="hero-video" muted playsinline preload="none" poster="featured/station.webp"></video>
  </div>
  <div class="wrap hero-wrap">
   <nav class="nav" aria-label="Main">
    <a href="#top" class="brand" aria-label="Argus home"><svg aria-hidden="true"><use href="#iris"/></svg>Argus</a>
    <div class="nav-links" id="nav-links">
+    <a href="#explore">360° Scenes</a>
     <a href="#gallery">Gallery</a>
     <a href="#method">Method</a>
-    <a href="#explore">360° Scenes</a>
     <a href="#results">Results</a>
     <a href="#citation">Citation</a>
    </div>
@@ -81,9 +81,43 @@
  </div>
 </header>
 <main>
+ <section id="explore" class="explore">
+  <div class="wrap">
+   <div class="section-head">
+    <h2><span>360° scenes</span><sup id="pano-count"></sup></h2>
+    <div class="select-wrap"><i data-icon="Orbit"></i><select id="pano-list" data-label="Choose panorama"></select><i data-icon="ChevronDown"></i></div>
+   </div>
+   <div id="pano-slot"><div class="panorama" id="panorama">
+    <div id="sphere"></div>
+    <video id="pano-preview" muted loop playsinline preload="none" hidden></video>
+    <div id="drag-hint" aria-hidden="true" hidden><i data-icon="MoveHorizontal"></i></div>
+    <button id="inline-orbit" class="hero-orbit" hidden><i data-icon="Box"></i><span>Orbit</span></button>
+    <button id="pano-start" hidden><i data-icon="Orbit"></i><span>Explore 360°</span></button>
+    <div id="pano-message" role="status" hidden></div>
+    <div class="pano-title"><span></span><small>360°</small></div>
+    <div class="transport" id="pano-controls" hidden>
+     <button id="pano-play" data-label="Play"><i data-icon="Play"></i></button>
+     <input type="range" id="pano-time" min="0" max="1000" value="0" data-label="Playback position">
+     <output id="orbit-time" aria-hidden="true" aria-live="off" hidden></output>
+     <button id="orbit-auto" data-label="Auto-orbit camera" aria-pressed="false" hidden><i data-icon="Rotate3d"></i></button>
+     <button id="pano-quality" hidden>4K</button>
+     <button id="pano-home" data-label="Follow original camera"><i data-icon="Focus"></i><span>Follow camera</span></button>
+     <button id="pano-out" data-label="Zoom out"><i data-icon="Minus"></i></button>
+     <button id="pano-in" data-label="Zoom in"><i data-icon="Plus"></i></button>
+     <button id="pano-full" data-label="Full screen"><i data-icon="Maximize"></i></button>
+    </div>
+   </div>
+   </div>
+   <div class="pano-nav">
+    <button id="pano-prev" class="circle" data-label="Previous panorama"><i data-icon="ArrowLeft"></i></button>
+    <div class="stills" id="pano-stills"></div>
+    <button id="pano-next" class="circle" data-label="Next panorama"><i data-icon="ArrowRight"></i></button>
+   </div>
+  </div>
+ </section>
  <section id="gallery" class="wrap gallery">
   <div class="section-head">
-   <h2><span>360° gallery</span><sup id="gallery-count">21</sup></h2>
+   <h2><span>Scene gallery</span><sup id="gallery-count">21</sup></h2>
    <div class="filters" id="filters" role="group" aria-label="Scene category"></div>
   </div>
   <div id="film-grid" class="film-grid"></div>
@@ -127,38 +161,6 @@
      </div>
      <article id="case-notes"></article>
     </div>
-   </div>
-  </div>
- </section>
- <section id="explore" class="explore">
-  <div class="wrap">
-   <div class="section-head">
-    <h2><span>360° cinema</span><sup id="pano-count"></sup></h2>
-    <div class="select-wrap"><i data-icon="Orbit"></i><select id="pano-list" data-label="Choose panorama"></select><i data-icon="ChevronDown"></i></div>
-   </div>
-   <div id="pano-slot"><div class="panorama" id="panorama">
-    <div id="sphere"></div>
-    <button id="inline-orbit" class="hero-orbit" hidden><i data-icon="Box"></i><span>Orbit</span></button>
-    <button id="pano-start"><i data-icon="Orbit"></i><span>Explore 360°</span></button>
-    <div id="pano-message" role="status" hidden></div>
-    <div class="pano-title"><span></span><small>360°</small></div>
-    <div class="transport" id="pano-controls" hidden>
-     <button id="pano-play" data-label="Play"><i data-icon="Play"></i></button>
-     <input type="range" id="pano-time" min="0" max="1000" value="0" data-label="Playback position">
-     <output id="orbit-time" aria-hidden="true" aria-live="off" hidden></output>
-     <button id="orbit-auto" data-label="Auto-orbit camera" aria-pressed="false" hidden><i data-icon="Rotate3d"></i></button>
-     <button id="pano-quality" hidden>4K</button>
-     <button id="pano-home" data-label="Follow original camera"><i data-icon="Focus"></i></button>
-     <button id="pano-out" data-label="Zoom out"><i data-icon="Minus"></i></button>
-     <button id="pano-in" data-label="Zoom in"><i data-icon="Plus"></i></button>
-     <button id="pano-full" data-label="Full screen"><i data-icon="Maximize"></i></button>
-    </div>
-   </div>
-   </div>
-   <div class="pano-nav">
-    <button id="pano-prev" class="circle" data-label="Previous panorama"><i data-icon="ArrowLeft"></i></button>
-    <div class="stills" id="pano-stills"></div>
-    <button id="pano-next" class="circle" data-label="Next panorama"><i data-icon="ArrowRight"></i></button>
    </div>
   </div>
  </section>
