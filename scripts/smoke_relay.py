@@ -5,8 +5,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from argus import config
-from argus.runner import base_v62 as client
+from argus import client, config
 
 name = sys.argv[1] if len(sys.argv) > 1 else "astra_sub500"
 client.ACTIVE_BACKEND = client.BACKENDS[name]

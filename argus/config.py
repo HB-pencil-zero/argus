@@ -1,7 +1,7 @@
 """Central configuration for Argus.
 
 Every machine-specific path and every remote endpoint is read from an environment variable here, so no module
-hard-codes a storage location, relay URL or key file. Defaults are documented in README.md ("Configure") and in
+hard-codes a storage location, relay URL or key file. Defaults are documented in docs/setup.md and in
 configs/argus.env.example. Run `python -m argus.config` to print the effective configuration (never prints keys).
 """
 import os
@@ -64,7 +64,7 @@ def use_stream(base):
 def require_base(base, what="model endpoint"):
     if not base:
         raise RuntimeError(f"{what} is not configured: set ARGUS_RELAY_BASE / ARGUS_ALT_RELAY_BASE "
-                           "(see README 'Configure'), or use --dry-run")
+                           "(see docs/setup.md), or use --dry-run")
     return base
 
 

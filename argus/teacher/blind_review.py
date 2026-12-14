@@ -3,16 +3,21 @@ import concurrent.futures
 import fcntl
 import hashlib
 import json
-from pathlib import Path
-import sys
 import tempfile
+from pathlib import Path
 
 import cv2
 import numpy as np
 
-from argus.teacher.common import ART, HERE, ROUNDS, digest, frame_files, read_json, write_json
-
-from argus.runner import base_v62 as argus_auto
+from argus import client
+from argus.teacher.common import (
+    ART,
+    ROUNDS,
+    digest,
+    frame_files,
+    read_json,
+    write_json,
+)
 
 CACHE = ART / 'blind_review'
 HALVES = ((0.10, 0.25, 0.40, 0.50), (0.60, 0.75, 0.90, 0.999))
@@ -39,7 +44,7 @@ Return JSON {"mismatches": [{"kind": "one of the five kinds", "evidence": "a ver
 
 
 def _cached(stage, inputs, create):
-    backend = argus_auto.ACTIVE_BACKEND
+    backend = client.ACTIVE_BACKEND
     key = digest([backend['base'], backend['model'], inputs])
     path = CACHE / stage / (key + '.json')
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -79,7 +84,7 @@ def describe(round_dir):
                 path = Path(directory) / f'half_{index + 1}.jpg'
                 path.write_bytes(grid)
                 paths.append(str(path))
-            desc = argus_auto.llm_json(DESC, images=paths, max_tokens=3000)
+            desc = client.llm_json(DESC, images=paths, max_tokens=3000)
         if (not isinstance(desc, dict) or
                 not all(isinstance(desc.get(key), list) for key in ('objects', 'liquids', 'physically_wrong', 'cg_tells')) or
                 not all(isinstance(desc.get(key), str) for key in ('first_half_events', 'second_half_new_events'))):
@@ -102,7 +107,7 @@ def compare(brief, desc):
     prompt = CMP + '\nShot brief:\n' + brief + '\nBlind description:\n' + json.dumps(desc, ensure_ascii=False, sort_keys=True)
 
     def ask():
-        reply = argus_auto.llm_json(prompt, max_tokens=2000)
+        reply = client.llm_json(prompt, max_tokens=2000)
         if not isinstance(reply, dict) or not isinstance(reply.get('mismatches'), list):
             raise ValueError('Missing blind mismatch list')
         statements = list(_strings(desc))

@@ -12,6 +12,7 @@ import difflib
 import json
 import os
 import re
+from pathlib import Path
 
 API_JSON = os.environ.get("ARGUS_BLENDER_API_JSON") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "blender45_api.json")
 _API = None
@@ -26,7 +27,7 @@ NON_BPY = {"bm", "np", "math", "mathutils", "bmesh", "os", "sys", "json", "self"
 def api():
     global _API
     if _API is None:
-        _API = json.load(open(API_JSON)) if os.path.exists(API_JSON) else {}
+        _API = json.loads(Path(API_JSON).read_text()) if os.path.exists(API_JSON) else {}
     return _API
 
 
@@ -63,7 +64,7 @@ def check_step(text):
     A = api()
     if not A:
         return text, []
-    props, ops, sockets = A["props"], A["ops"], A["sockets"]
+    props, ops = A["props"], A["ops"]
     pyset = _pyset()
     issues, fixes = [], {}
     for m in ASSIGN_RE.finditer(text):
