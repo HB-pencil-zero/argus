@@ -88,7 +88,7 @@ Browse [eight recorded comparisons](docs/cases.md) or view the [paper's benchmar
 
 ```bibtex
 @misc{huang2026argus,
-  title  = {{Argus}: Self-improving Visual Agents from Unreliable Knowledge},
+  title = {{Argus}: Self-improving Visual Agents from Unreliable Knowledge},
   author = {Huang, Bei and
             Wang, Shaofei and
             Zeng, Gang and
@@ -96,8 +96,9 @@ Browse [eight recorded comparisons](docs/cases.md) or view the [paper's benchmar
             Zha, Hongbin and
             Chen, Yixin and
             Huang, Siyuan},
-  year   = {2026},
-  note   = {Preprint}
+  year = {2026},
+  howpublished = {Preprint},
+  url = {https://hb-pencil-zero.github.io/argus-page/Argus.pdf}
 }
 ```
 
