@@ -22,7 +22,7 @@
 <meta property="og:image" content="assets/cover.jpg">
 <link rel="icon" href="assets/iris.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="featured/station.webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=motion1">
+<link rel="stylesheet" href="style.css?v=method2">
 <script defer src="page.js?v=motion1"></script>
 </head>
 <body>
@@ -52,13 +52,14 @@
    <p class="subtitle">Self-improving Visual Agents <br>from Unreliable Knowledge</p>
    <div class="authors" aria-label="Authors">
     <span>Bei Huang<sup>1,2</sup></span><span>Shaofei Wang<sup>2</sup></span><span>Gang Zeng<sup>1</sup></span><span>Yuru Pei<sup>1</sup></span>
-    <span>Hongbin Zha<sup>1,3</sup></span><span>Yixin Chen<sup>2</sup></span><span>Siyuan Huang<sup>2</sup></span>
+    <span>Hongbin Zha<sup>1,3</sup></span><span>Yixin Chen<sup>2,*†</sup></span><span>Siyuan Huang<sup>2,†</sup></span>
    </div>
    <div class="affiliations">
     <span><sup>1</sup><span>Peking University</span></span>
     <span><sup>2</sup><span>BIGAI</span></span>
     <span><sup>3</sup><span>Anqing Normal University</span></span>
    </div>
+   <div class="author-roles"><span><sup>*</sup>Project lead</span><span><sup>†</sup>Corresponding authors</span></div>
    <div class="actions">
     <a class="action light" href="Argus.pdf" target="_blank" rel="noopener"><i data-icon="FileText"></i><span>Paper</span><i data-icon="ArrowUpRight"></i></a>
     <a class="action glass" href="https://github.com/HB-pencil-zero/argus-page" target="_blank" rel="noopener" data-label="GitHub · Website files"><svg aria-hidden="true"><use href="#octocat"/></svg>GitHub</a>
@@ -93,10 +94,11 @@
    <div class="intro">
     <div>
      <p class="kicker">Method</p>
-     <h2>How does advice <br>become a skill?</h2>
+     <h2><span>How does Argus</span> get better <span>on its own?</span></h2>
     </div>
     <div class="intro-copy">
-     <p>A simulation setting that works in one scene can make objects pass through each other in another. Argus lets a visual agent test advice and asks a separate teacher to check the result. The agent builds a library of skills it can use again, without updating its model weights.</p>
+     <p>When a 3D artist gets stuck, they turn to the Blender manual, Q&amp;A sites, tutorials, or even research papers. Argus does the same.</p>
+     <p>It watches its own video, spots what went wrong, and looks up a fix or runs a small experiment. Then it renders the same scene with and without the fix. If the fix works, Argus saves it as a skill card for future scenes.</p>
      <details id="abstract"><summary><span>Abstract</span><i data-icon="Plus"></i></summary><p id="abstract-text"></p></details>
     </div>
    </div>

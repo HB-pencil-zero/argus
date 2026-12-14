@@ -52,6 +52,9 @@ h1{font-size:156px;font-weight:410;line-height:.97;margin-left:-3px;font-optical
 .authors sup,.affiliations sup{display:inline;font:inherit;font-size:.72em;line-height:0;margin:0 2px;color:inherit;vertical-align:super}
 .affiliations{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;line-height:1.6;margin-top:8px;opacity:.9}
 .affiliations>span{white-space:nowrap}
+.author-roles{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:3px;font-size:13px;line-height:1.6;color:#f1f3f4}
+.author-roles sup{font-size:.84em;line-height:0;vertical-align:super;margin-right:3px}
+@media(max-width:430px){.author-roles{font-size:12px;gap:2px 12px}}
 .actions{gap:12px;margin-top:30px}
 .action,.outline{display:inline-flex;justify-content:center;align-items:center;border-radius:6px;gap:10px;min-height:47px;padding:0 20px;font-size:15px;font-weight:700;line-height:1.25}
 .action svg{width:19px;height:19px}
@@ -106,6 +109,19 @@ h1{font-size:156px;font-weight:410;line-height:.97;margin-left:-3px;font-optical
 .method{background:var(--mist);padding:100px 0 110px}
 .intro,.comparison,.cite-layout{display:grid;grid-template-columns: .85fr 1.15fr;gap:7%;align-items:start}
 .intro h2{font-size:62px}
+.method .intro h2{text-wrap:balance}
+@media(min-width:801px){
+ .method .intro h2 span{display:block}
+}
+@media(min-width:801px) and (max-width:970px){.method .intro h2{font-size:41px}}
+@media(min-width:971px) and (max-width:1160px){.method .intro h2{font-size:48px}}
+@media(min-width:1161px) and (max-width:1350px){.method .intro h2{font-size:54px}}
+.method .intro-copy>p{text-wrap:pretty}
+@media(min-width:601px) and (max-width:760px){
+ .film-strip .tracks button{width:23px}
+ .film-strip .count{display:none}
+}
+.method .intro-copy>p+p{margin-top:.7em}
 .kicker,.case-type,.figure-caption,.pano-title small,.viewer-top #viewer-index{font:400 12px/1.4 var(--mono);color:var(--green);text-transform:uppercase}
 .kicker,.case-type{margin-bottom:18px;display:flex;align-items:center;gap:10px}
 .kicker:before,.case-type:before{content:"";height:1px;width:28px;background:currentColor}
