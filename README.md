@@ -35,50 +35,19 @@
 
 Use Bash on a Linux machine with an NVIDIA GPU, Blender 4.5, FFmpeg, Python 3.9+, Node.js 18+ and npm. Use an isolated environment for live runs because the Codex student executes generated code without a sandbox.
 
-### 1. Install Python dependencies
-
-Run these commands from the repository root.
+Run these commands from the repository root. Setup prompts for your provider's API base URL, model ID and API key.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
-```
-
-### 2. Connect your model provider
-
-If Blender is outside your `PATH`, set its location first, for example `export ARGUS_BLENDER=/opt/blender-4.5/blender`.
-
-Enter the API base URL and model ID from your provider. For OpenAI, use `https://api.openai.com/v1`. For another provider, use its compatible base URL, including the version prefix. Argus appends `/responses` and `/chat/completions` itself.
-
-The model needs Responses for the student, image input through Chat Completions for the teacher, and `web_search` for knowledge search. See [provider settings](docs/setup.md#provider-settings) if search uses a separate model.
-
-Run the setup script in an interactive Bash terminal. It prompts for the base URL, model ID and your API key. The key stays hidden as you type.
-
-```bash
 bash scripts/setup_workspace.sh --interactive
-```
-
-Setup installs the Codex CLI, downloads the example assets and stores the key in `workspace/codex_home_sub500/key.env`. Keep this file private.
-
-### 3. Load and verify
-
-Run the first four lines again in each new terminal from the repository root.
-
-```bash
-source .venv/bin/activate
 set -a
 source workspace/argus.env
 set +a
-python3 -m argus.config
-python3 tests/blender_smoke.py
 ```
 
-The Blender check should print `PASS`. The following optional check makes one **paid** request. Expect `ready=True` and `reply='OK'`. See [troubleshooting](docs/setup.md#troubleshooting) if either check fails.
-
-```bash
-python3 scripts/smoke_relay.py gpt
-```
+[Provider settings](docs/setup.md#provider-settings) · [Reopen a workspace](docs/setup.md#reopen-or-change-a-workspace) · [Optional checks](docs/testing.md#blender-render) · [Troubleshooting](docs/setup.md#troubleshooting)
 
 ## Run Argus with skill cards
 
