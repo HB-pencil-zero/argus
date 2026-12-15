@@ -20,8 +20,8 @@
 **Argus** improves a visual agent through repeated experiments in Blender. A teacher identifies a failure in a render, searches for possible repairs and tests each repair on a copy of the scene. Verified repairs become reusable skill cards. The model weights stay fixed.
 
 <p align="center">
-  <a href="https://hb-pencil-zero.github.io/argus-page/#orbit-station"><img src="https://raw.githubusercontent.com/HB-pencil-zero/argus-page/main/assets/station.webp" width="49%" alt="Orbit a rotating space station above Earth"></a>
-  <a href="https://hb-pencil-zero.github.io/argus-page/#orbit-silk"><img src="https://raw.githubusercontent.com/HB-pencil-zero/argus-page/main/assets/silk.webp" width="49%" alt="Orbit a bronze sculpture as red silk lifts away"></a>
+  <a href="https://hb-pencil-zero.github.io/argus-page/#orbit-station"><img src="docs/figures/station.webp" width="49%" alt="Orbit a rotating space station above Earth"></a>
+  <a href="https://hb-pencil-zero.github.io/argus-page/#orbit-silk"><img src="docs/figures/silk.webp" width="49%" alt="Orbit a bronze sculpture as red silk lifts away"></a>
 </p>
 <p align="center">
   <a href="https://hb-pencil-zero.github.io/argus-page/#orbit-station"><strong>Space station</strong></a> &nbsp; · &nbsp;
@@ -83,6 +83,7 @@ Browse [eight recorded comparisons](docs/cases.md) or view the [paper's benchmar
 | [Follow one round](docs/method.md) | [Runner](argus/runner/main.py) · [Knowledge search](argus/search/agentic_search.py) · [Review](argus/runner/review.py) |
 | [Reuse verified skills](docs/skills.md) | [Skill library](argus/runner/cards.py) · [Codex integration](argus/integrations/codex/skills.py) |
 | [Inspect eight recorded cases](docs/cases.md) | [Tasks](tasks/) · [Run archives](examples/cases/) |
+| [Explore the interactive gallery](https://hb-pencil-zero.github.io/argus-page/#gallery) | [Website source and media](https://github.com/HB-pencil-zero/argus/tree/gh-pages) |
 
 ## Citation
 
