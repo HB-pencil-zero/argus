@@ -60,8 +60,10 @@ h1{font-size:156px;font-weight:410;line-height:.97;margin-left:-3px;font-optical
 .action svg{width:19px;height:19px}
 .action svg:last-child{width:15px;height:15px;margin-left:3px}
 .action.glass svg:last-child{width:13px;height:13px;opacity:.8}
-.light{background:#fefefa;color:var(--ink)}
-.light:hover{background:#ffdfb6}
+.action.paper-pending:disabled{background:#d9dcde;color:#43494e;opacity:1;cursor:default}
+.paper-pending small{font-size:12px;font-weight:600;margin-left:8px;padding-left:10px;border-left:1px solid #999fa3}
+.paper-status{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:#626b70}
+.paper-status svg{height:16px;width:16px}
 .glass,.circle{border:1px solid #ffffff82;background:#0a141b26;backdrop-filter:blur(8px)}
 .glass:hover,.circle:hover,.action.text:hover{background:#ffffff24;border-color:white}
 .action.text{padding:0 14px}
@@ -404,6 +406,8 @@ dialog::backdrop{background:#04090ae3;backdrop-filter:blur(8px)}
  .action,.outline{font-size:14px;min-height:44px;padding:0 14px;gap:7px}
  .action svg{width:17px}
  .action svg:last-child{margin-left:0}
+ .action.paper-pending{padding-inline:10px}
+ .paper-pending small{display:block;font-size:11px;margin:0;padding:0;border:0}
  .action.text{padding:0 8px}
  .hero-controls{padding-bottom:23px;display:grid;grid-template-columns:1fr 1fr;gap:12px 0}
  .film-strip{display:contents}
@@ -494,6 +498,8 @@ dialog::backdrop{background:#04090ae3;backdrop-filter:blur(8px)}
  .subtitle{font-size:19px}
  .action{gap:6px;padding:0 9px}
  .action.text{padding:0 5px}
+ .action.paper-pending{padding-inline:7px}
+ .action.paper-pending svg{display:none}
  .authors{gap:1px 14px;font-size:12px}
  .filters button{font-size:12px;padding:6px}
  .film-info{font-size:13px}

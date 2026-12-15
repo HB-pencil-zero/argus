@@ -1,6 +1,6 @@
 # Argus project page
 
-[Project page](https://hb-pencil-zero.github.io/argus/) · [Paper](https://hb-pencil-zero.github.io/argus/Argus.pdf) · [BibTeX](https://hb-pencil-zero.github.io/argus/assets/Argus.bib) · [Results](https://hb-pencil-zero.github.io/argus/#results)
+[Project page](https://hb-pencil-zero.github.io/argus/) · Paper coming soon · [BibTeX](https://hb-pencil-zero.github.io/argus/assets/Argus.bib) · [Results](https://hb-pencil-zero.github.io/argus/#results)
 
 GitHub Pages publishes this branch from its root. It holds the viewer, films, panoramas, paper and citation. The [research implementation](https://github.com/HB-pencil-zero/argus) is on `main`.
 
