@@ -18,6 +18,7 @@ authors:
     given-names: "Siyuan"
 url: "https://hb-pencil-zero.github.io/argus-page/"
 repository-code: "https://github.com/HB-pencil-zero/argus"
+license: MIT
 preferred-citation:
   type: unpublished
   title: "Argus: Self-improving Visual Agents from Unreliable Knowledge"

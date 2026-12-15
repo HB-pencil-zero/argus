@@ -105,4 +105,6 @@ Browse [eight recorded comparisons](docs/cases.md) or view the [paper's benchmar
 
 [Download BibTeX](https://hb-pencil-zero.github.io/argus-page/assets/Argus.bib) · [Read the preprint](https://hb-pencil-zero.github.io/argus-page/Argus.pdf)
 
-The project page uses Earth and cloud textures from [Solar System Scope](https://www.solarsystemscope.com/textures/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This research repository has no license file. Contact the authors before reuse.
+## License
+
+The Argus code is available under the [MIT License](LICENSE). The paper and demonstration media are separate from the code license. The project page uses Earth and cloud textures adapted from [Solar System Scope](https://www.solarsystemscope.com/textures/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
