@@ -1,6 +1,6 @@
 # Recorded Blender experiments
 
-Each [case directory](../examples/cases/) includes a task, skill cards, scripts and teacher evidence. The videos show selected results from the original runs or later reproductions. These are qualitative examples. See the [paper](https://hb-pencil-zero.github.io/argus-page/Argus.pdf) for benchmark results.
+Each [case directory](../examples/cases/) includes a task, skill cards, scripts and teacher evidence. The videos show selected results from the original runs or later reproductions. These are qualitative examples. See the [paper](https://hb-pencil-zero.github.io/argus/Argus.pdf) for benchmark results.
 
 | Case | What changed | Selected run | Comparison |
 | --- | --- | --- | --- |

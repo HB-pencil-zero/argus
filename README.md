@@ -11,22 +11,22 @@
 </p>
 
 <p align="center">
-  <a href="https://hb-pencil-zero.github.io/argus-page/Argus.pdf"><img height="23" src="docs/figures/paper.svg" alt="Paper"></a>
-  <a href="https://hb-pencil-zero.github.io/argus-page/"><img height="23" src="docs/figures/project.svg" alt="Project page"></a>
-  <a href="https://hb-pencil-zero.github.io/argus-page/#gallery"><img height="23" src="docs/figures/gallery.svg" alt="Interactive gallery"></a>
-  <a href="https://hb-pencil-zero.github.io/argus-page/assets/Argus.bib"><img height="23" src="docs/figures/bibtex.svg" alt="BibTeX"></a>
+  <a href="https://hb-pencil-zero.github.io/argus/Argus.pdf"><img height="23" src="docs/figures/paper.svg" alt="Paper"></a>
+  <a href="https://hb-pencil-zero.github.io/argus/"><img height="23" src="docs/figures/project.svg" alt="Project page"></a>
+  <a href="https://hb-pencil-zero.github.io/argus/#gallery"><img height="23" src="docs/figures/gallery.svg" alt="Interactive gallery"></a>
+  <a href="https://hb-pencil-zero.github.io/argus/assets/Argus.bib"><img height="23" src="docs/figures/bibtex.svg" alt="BibTeX"></a>
 </p>
 
 **Argus** improves a visual agent through repeated experiments in Blender. A teacher identifies a failure in a render, searches for possible repairs and tests each repair on a copy of the scene. Verified repairs become reusable skill cards. The model weights stay fixed.
 
 <p align="center">
-  <a href="https://hb-pencil-zero.github.io/argus-page/#orbit-station"><img src="docs/figures/station.webp" width="49%" alt="Orbit a rotating space station above Earth"></a>
-  <a href="https://hb-pencil-zero.github.io/argus-page/#orbit-silk"><img src="docs/figures/silk.webp" width="49%" alt="Orbit a bronze sculpture as red silk lifts away"></a>
+  <a href="https://hb-pencil-zero.github.io/argus/#orbit-station"><img src="docs/figures/station.webp" width="49%" alt="Orbit a rotating space station above Earth"></a>
+  <a href="https://hb-pencil-zero.github.io/argus/#orbit-silk"><img src="docs/figures/silk.webp" width="49%" alt="Orbit a bronze sculpture as red silk lifts away"></a>
 </p>
 <p align="center">
-  <a href="https://hb-pencil-zero.github.io/argus-page/#orbit-station"><strong>Space station</strong></a> &nbsp; · &nbsp;
-  <a href="https://hb-pencil-zero.github.io/argus-page/#orbit-silk"><strong>Silk reveal</strong></a> &nbsp; · &nbsp;
-  <a href="https://hb-pencil-zero.github.io/argus-page/#explore">All 28 panoramas</a>
+  <a href="https://hb-pencil-zero.github.io/argus/#orbit-station"><strong>Space station</strong></a> &nbsp; · &nbsp;
+  <a href="https://hb-pencil-zero.github.io/argus/#orbit-silk"><strong>Silk reveal</strong></a> &nbsp; · &nbsp;
+  <a href="https://hb-pencil-zero.github.io/argus/#explore">All 28 panoramas</a>
 </p>
 
 ## Set up a live run
@@ -73,7 +73,7 @@ Compare `$ARGUS_WORKSPACE/rounds/case_vase_shatter_zero_r0/out/video.mp4` with t
 
 **[Run all 11 Blender tasks](docs/testing.md#blender-experiments)** · **[Compare starting libraries](docs/testing.md#compare-starting-libraries)**
 
-Browse [eight recorded comparisons](docs/cases.md) or view the [paper's benchmark results](https://hb-pencil-zero.github.io/argus-page/#results).
+Browse [eight recorded comparisons](docs/cases.md) or view the [paper's benchmark results](https://hb-pencil-zero.github.io/argus/#results).
 
 ## Explore the implementation
 
@@ -83,7 +83,7 @@ Browse [eight recorded comparisons](docs/cases.md) or view the [paper's benchmar
 | [Follow one round](docs/method.md) | [Runner](argus/runner/main.py) · [Knowledge search](argus/search/agentic_search.py) · [Review](argus/runner/review.py) |
 | [Reuse verified skills](docs/skills.md) | [Skill library](argus/runner/cards.py) · [Codex integration](argus/integrations/codex/skills.py) |
 | [Inspect eight recorded cases](docs/cases.md) | [Tasks](tasks/) · [Run archives](examples/cases/) |
-| [Explore the interactive gallery](https://hb-pencil-zero.github.io/argus-page/#gallery) | [Website source and media](https://github.com/HB-pencil-zero/argus/tree/gh-pages) |
+| [Explore the interactive gallery](https://hb-pencil-zero.github.io/argus/#gallery) | [Website source and media](https://github.com/HB-pencil-zero/argus/tree/gh-pages) |
 
 ## Citation
 
@@ -99,11 +99,11 @@ Browse [eight recorded comparisons](docs/cases.md) or view the [paper's benchmar
             Huang, Siyuan},
   year = {2026},
   howpublished = {Preprint},
-  url = {https://hb-pencil-zero.github.io/argus-page/Argus.pdf}
+  url = {https://hb-pencil-zero.github.io/argus/Argus.pdf}
 }
 ```
 
-[Download BibTeX](https://hb-pencil-zero.github.io/argus-page/assets/Argus.bib) · [Read the preprint](https://hb-pencil-zero.github.io/argus-page/Argus.pdf)
+[Download BibTeX](https://hb-pencil-zero.github.io/argus/assets/Argus.bib) · [Read the preprint](https://hb-pencil-zero.github.io/argus/Argus.pdf)
 
 ## License
 

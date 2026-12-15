@@ -16,7 +16,7 @@ authors:
     given-names: "Yixin"
   - family-names: "Huang"
     given-names: "Siyuan"
-url: "https://hb-pencil-zero.github.io/argus-page/"
+url: "https://hb-pencil-zero.github.io/argus/"
 repository-code: "https://github.com/HB-pencil-zero/argus"
 license: MIT
 preferred-citation:
@@ -39,4 +39,4 @@ preferred-citation:
       given-names: "Siyuan"
   year: 2026
   notes: "Preprint"
-  url: "https://hb-pencil-zero.github.io/argus-page/Argus.pdf"
+  url: "https://hb-pencil-zero.github.io/argus/Argus.pdf"

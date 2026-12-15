@@ -6,7 +6,7 @@ Start at the repository root after [setting up the workspace](setup.md). Live ex
 
 This repository includes 11 Blender tasks. The [eight archived cases](#case-library) include skill libraries and recorded results. The [three additional tasks](#additional-tasks) have standalone commands. Model sampling, search results and simulation settings can change the output of a fresh run.
 
-For 4DCodeBench, ALE-3D and the other paper evaluations, see the [results tables](https://hb-pencil-zero.github.io/argus-page/#results) and [downloadable scores](https://hb-pencil-zero.github.io/argus-page/assets/results.csv). This branch does not include the full benchmark evaluation pipelines.
+For 4DCodeBench, ALE-3D and the other paper evaluations, see the [results tables](https://hb-pencil-zero.github.io/argus/#results) and [downloadable scores](https://hb-pencil-zero.github.io/argus/assets/results.csv). This branch does not include the full benchmark evaluation pipelines.
 
 ## Compare starting libraries
 
